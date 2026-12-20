@@ -8,479 +8,475 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>Summary</title>
+<title>Feature Engineering & Scaling — DS Bridging Bootcamp</title>
 
 <link rel="stylesheet" href="/assets/style.css">
 
 <link rel="manifest" href="/manifest.json">
 
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Ctext%20fill='%23111827'%20font-family='Verdana'%20font-size='34'%20text-anchor='middle'%3E%3Ctspan%20x='32'%20y='50'%3EDS%3C/tspan%3E%3C/text%3E%3C/svg%3E">
+
+<meta name="theme-color" content="#111827">
+
 </head>
 
 <body>
 
-  <a class="skip-link" href="#top"><span class="visually-skip">Skip to main content</span></a>
+  <a class="skip-link" href="#content">Skip to main content</a>
 
-  <!-- LESSON HEADER -->
-  <header class="lesson-header">
-    <div class="lesson-nav">
-      <a class="prev" href="<a class="pn prev" href="/lessons/05-statistics-probability.html">← Statistics &amp; Probability</a>" title="Previous lesson">&laquo; Previous</a>
-      <h1 id="top">Summary</h1>
-      <a class="next" href="<a class="pn next" href="/lessons/07-regression.html">Regression →</a>" title="Next lesson">Next &raquo;</a>
+  <nav class="nav" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a class="nav-brand" href="/">DS<span class="accent">Bridging</span></a>
+      <div class="nav-actions">
+        <a href="/" class="btn btn-ghost">← Home</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="lesson-hero">
+    <div class="lesson-hero-inner">
+      <p class="lesson-meta">Module 7 · Feature Engineering & Scaling</p>
+      <h1 id="content">Feature Engineering & Scaling</h1>
     </div>
   </header>
 
   <main class="lesson-content">
-    <section>
-# Module 6 — Feature Engineering, Scaling & Encoding
+    <nav class="lesson-nav" aria-label="Lesson navigation">
+      <a class="pn prev" href="/lessons/05-statistics-probability.html">← Statistics &amp; Probability</a>
+      <a class="pn next" href="/lessons/07-regression.html">Regression →</a>
+    </nav>
+    <article class="lesson-body">
+      <section>
+<h1>Module 6 — Feature Engineering, Scaling & Encoding</h1>
 
-> "Applied machine learning is basically feature engineering." — Andrew Ng
+<blockquote>"Applied machine learning is basically feature engineering." — Andrew Ng</blockquote>
 
-Here's the honest truth: the raw columns in your data are rarely the best food for a
-model. <strong>Feature engineering</strong> is the craft of reshaping them into <em>signal</em> the
-model can actually digest — fixing lopsided distributions, putting numbers on a fair
-scale, and turning words into numbers.
+<p>Here's the honest truth: the raw columns in your data are rarely the best food for a</p>
+<p>model. <strong>Feature engineering</strong> is the craft of reshaping them into <em>signal</em> the</p>
+<p>model can actually digest — fixing lopsided distributions, putting numbers on a fair</p>
+<p>scale, and turning words into numbers.</p>
 
-This module also directly answers a question every interviewer asks: *"which scaler
-do you use, and why?"* We'll make the answer visual and concrete, so you can defend
-your choice instead of reciting it.
+<p>This module also directly answers a question every interviewer asks: *"which scaler</p>
+<p>do you use, and why?"* We'll make the answer visual and concrete, so you can defend</p>
+<p>your choice instead of reciting it.</p>
 </section>
 
 <section>
-> 🧠 <strong>Analogy</strong> — Feature engineering is like prepping ingredients for a recipe. Whole raw onions and unpeeled potatoes technically ARE food, but the dish turns out far better if you chop, peel, and measure first. Same data, better form.
+<blockquote>🧠 <strong>Analogy</strong> — Feature engineering is like prepping ingredients for a recipe. Whole raw onions and unpeeled potatoes technically ARE food, but the dish turns out far better if you chop, peel, and measure first. Same data, better form.</blockquote>
 </section>
 
 <section>
-## 6.1 Setup
+<h2>6.1 Setup</h2>
 </section>
 
 <section>
-```python<br>>> loaded: (500, 16)
-<br>```
+<pre><code class="language-python">import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+from sklearn.preprocessing import (StandardScaler, MinMaxScaler, RobustScaler,
+                                    MaxAbsScaler, Normalizer, QuantileTransformer,
+                                    OneHotEncoder, OrdinalEncoder)
+
+sns.set_theme(style=&quot;whitegrid&quot;)
+rng = np.random.default_rng(0)
+df = pd.read_csv(&quot;../data/customers_clean.csv&quot;)
+print(&quot;loaded:&quot;, df.shape)</code></pre>
+<div class="output stream"><pre>loaded: (500, 16)
+</pre></div>
 </section>
 
 <section>
-> 📖 <strong>feature</strong> = an input column the model learns from (age, income, ...)
+<blockquote>📖 <strong>feature</strong> = an input column the model learns from (age, income, ...)</blockquote>
 </section>
 
 <section>
-> 📖 <strong>scikit-learn (sklearn)</strong> = Python's main classic-ML library — models, scalers, encoders, and more
+<blockquote>📖 <strong>scikit-learn (sklearn)</strong> = Python's main classic-ML library — models, scalers, encoders, and more</blockquote>
 </section>
 
 <section>
-## 6.2 Skewness — why lopsided data hurts, and how to fix it
+<h2>6.2 Skewness — why lopsided data hurts, and how to fix it</h2>
 </section>
 
 <section>
-> 🌱 <strong>In plain English</strong>
->
-> A <em></em>skewed** column has a long tail on one side (income: most people modest, a few
-> enormous). Many models — linear regression, KNN, neural nets, PCA — get bullied by
-> those few giant values. The cure is a **transform** that squashes the tail toward
-> symmetry. The workhorse is `log1p` (log of 1+x), which shrinks big numbers far more
-> than small ones.
+<blockquote>🌱 <strong>In plain English</strong>   A <strong>skewed</strong> column has a long tail on one side (income: most people modest, a few enormous). Many models — linear regression, KNN, neural nets, PCA — get bullied by those few giant values. The cure is a <strong>transform</strong> that squashes the tail toward symmetry. The workhorse is <code>log1p</code> (log of 1+x), which shrinks big numbers far more than small ones.</blockquote>
 </section>
 
 <section>
-```python<br>>> <Figure size 1300x380 with 3 Axes><br>```
+<pre><code class="language-python">from sklearn.preprocessing import PowerTransformer
+
+income = df[&quot;income&quot;].values.reshape(-1, 1)
+log_income = np.log1p(df[&quot;income&quot;].values)
+yj = PowerTransformer(method=&quot;yeo-johnson&quot;).fit_transform(income).ravel()
+
+fig, ax = plt.subplots(1, 3, figsize=(13, 3.8))
+for a, data, name in zip(ax, [df[&quot;income&quot;], pd.Series(log_income), pd.Series(yj)],
+                         [&quot;raw&quot;, &quot;log1p&quot;, &quot;yeo-johnson&quot;]):
+    sns.histplot(data, kde=True, ax=a); a.set_title(f&quot;{name}  (skew={data.skew():.2f})&quot;)
+plt.tight_layout(); plt.show()</code></pre>
+<div class="output result"><pre>&lt;Figure size 1300x380 with 3 Axes&gt;</pre></div>
 </section>
 
 <section>
-> 🔤 <strong>Reading the code (line by line)</strong>
->
-> - `np.log1p(x)` → log(1+x); the +1 lets it handle zeros safely.
-> - `PowerTransformer(method="yeo-johnson")` → an automatic transform that finds the
->   best power to symmetrize (and, unlike log, tolerates negatives/zeros).
-> - The three panels show the same income with its skew number shrinking toward 0.
+<blockquote>🔤 <strong>Reading the code (line by line)</strong>   - <code>np.log1p(x)</code> → log(1+x); the +1 lets it handle zeros safely. - <code>PowerTransformer(method="yeo-johnson")</code> → an automatic transform that finds the best power to symmetrize (and, unlike log, tolerates negatives/zeros). - The three panels show the same income with its skew number shrinking toward 0.</blockquote>
 </section>
 
 <section>
-> 🎓 <strong>Go deeper</strong>
->
-> The transform that pushes skew closest to 0 usually helps linear/distance models the
-> most. But here's senior-level judgment: <em></em>tree models are immune to any monotonic
-> transform** (they only care about order, not magnitude), so you can skip skew-fixing
-> for them entirely. Knowing when a step is UNNECESSARY is as valuable as knowing when
-> it's needed.
+<blockquote>🎓 <strong>Go deeper</strong>   The transform that pushes skew closest to 0 usually helps linear/distance models the most. But here's senior-level judgment: <strong>tree models are immune to any monotonic transform</strong> (they only care about order, not magnitude), so you can skip skew-fixing for them entirely. Knowing when a step is UNNECESSARY is as valuable as knowing when it's needed.</blockquote>
 </section>
 
 <section>
-> 📖 <strong>log transform</strong> = replacing x with log(x); compresses long right tails toward symmetry
+<blockquote>📖 <strong>log transform</strong> = replacing x with log(x); compresses long right tails toward symmetry</blockquote>
 </section>
 
 <section>
-> 📖 <strong>Yeo-Johnson</strong> = an automatic power transform that symmetrizes data, allowing zeros/negatives
+<blockquote>📖 <strong>Yeo-Johnson</strong> = an automatic power transform that symmetrizes data, allowing zeros/negatives</blockquote>
 </section>
 
 <section>
-## 6.3 Scaling — putting features on a fair playing field
+<h2>6.3 Scaling — putting features on a fair playing field</h2>
 </section>
 
 <section>
-> 🌱 <strong>In plain English</strong>
->
-> Imagine measuring 'distance' between two customers using income (tens of thousands)
-> and support_calls (0–6). Income's sheer size drowns out calls completely — the model
-> basically ignores calls. <em></em>Scaling** rescales every feature to a comparable range so
-> each gets a fair say. It matters for distance/gradient models (KNN, SVM, K-Means,
-> regularized linear models, neural nets).
+<blockquote>🌱 <strong>In plain English</strong>   Imagine measuring 'distance' between two customers using income (tens of thousands) and support_calls (0–6). Income's sheer size drowns out calls completely — the model basically ignores calls. <strong>Scaling</strong> rescales every feature to a comparable range so each gets a fair say. It matters for distance/gradient models (KNN, SVM, K-Means, regularized linear models, neural nets).</blockquote>
 </section>
 
 <section>
-> 🧠 <strong>Analogy</strong> — Scaling is like converting everyone's height and weight into the same unit of 'how unusual is this?' Otherwise weight-in-grams (big numbers) would swamp height-in-metres (small numbers) in any comparison.
+<blockquote>🧠 <strong>Analogy</strong> — Scaling is like converting everyone's height and weight into the same unit of 'how unusual is this?' Otherwise weight-in-grams (big numbers) would swamp height-in-metres (small numbers) in any comparison.</blockquote>
 </section>
 
 <section>
-The three scalers you must know cold:
+<p>The three scalers you must know cold:</p>
 
-| Scaler | Centers by | Scales by | Output | Outliers |
-|---|---|---|---|---|
-| <strong>StandardScaler</strong> | mean | std | mean 0, std 1 | <em></em>distorted** |
-| **MinMaxScaler** | min | max−min | [0, 1] | **destroyed** |
-| **RobustScaler** | median | IQR | ~centered | **survives** |
+<p>| Scaler | Centers by | Scales by | Output | Outliers |</p>
+<p>|---|---|---|---|---|</p>
+<p>| <strong>StandardScaler</strong> | mean | std | mean 0, std 1 | <strong>distorted</strong> |</p>
+<p>| <strong>MinMaxScaler</strong> | min | max−min | [0, 1] | <strong>destroyed</strong> |</p>
+<p>| <strong>RobustScaler</strong> | median | IQR | ~centered | <strong>survives</strong> |</p>
 </section>
 
 <section>
-```python<br>>> How the NORMAL points (excluding outlier) get spread out:
+<pre><code class="language-python"># Build a feature with normal values + ONE crash outlier (like a stock return)
+normal = rng.normal(0, 1, 200)
+data = np.append(normal, [15.0])            # the outlier
+X = data.reshape(-1, 1)
 
->>        raw  Standard  MinMax  Robust
+scaled = pd.DataFrame({
+    &quot;raw&quot;: data,
+    &quot;Standard&quot;: StandardScaler().fit_transform(X).ravel(),
+    &quot;MinMax&quot;: MinMaxScaler().fit_transform(X).ravel(),
+    &quot;Robust&quot;: RobustScaler().fit_transform(X).ravel(),
+})
 
->> min -2.398    -1.746   0.000  -1.858
+print(&quot;How the NORMAL points (excluding outlier) get spread out:&quot;)
+print(scaled.iloc[:-1].describe().loc[[&quot;min&quot;, &quot;max&quot;, &quot;std&quot;]].round(3))
+print(&quot;\nThe OUTLIER&#x27;s scaled value under each scaler:&quot;)
+print(scaled.iloc[-1].round(3))</code></pre>
+<div class="output stream"><pre>How the NORMAL points (excluding outlier) get spread out:
+       raw  Standard  MinMax  Robust
+min -2.398    -1.746   0.000  -1.858
+max  2.002     1.342   0.253   1.483
+std  0.964     0.676   0.055   0.731
 
->> max  2.002     1.342   0.253   1.483
-
->> std  0.964     0.676   0.055   0.731
-
->> 
-
->> The OUTLIER's scaled value under each scaler:
-
->> raw         15.000
-
->> Standard    10.463
-
->> MinMax       1.000
-
->> Robust      11.348
-
->> Name: 200, dtype: float64
-<br>```
+The OUTLIER&#x27;s scaled value under each scaler:
+raw         15.000
+Standard    10.463
+MinMax       1.000
+Robust      11.348
+Name: 200, dtype: float64
+</pre></div>
 </section>
 
 <section>
-> 🔤 <strong>Reading the code (line by line)</strong>
->
-> - We make 200 normal points and tack on one extreme value (15).
-> - `.fit_transform(X)` for each scaler → learn the scaling from the data and apply it.
-> - We print how the NORMAL points spread out, and where the single OUTLIER lands under
->   each scaler.
+<blockquote>🔤 <strong>Reading the code (line by line)</strong>   - We make 200 normal points and tack on one extreme value (15). - <code>.fit_transform(X)</code> for each scaler → learn the scaling from the data and apply it. - We print how the NORMAL points spread out, and where the single OUTLIER lands under each scaler.</blockquote>
 </section>
 
 <section>
-> 🎓 <strong>Go deeper</strong>
->
-> Read the numbers:
-> - MinMax crushes the 200 normal points into a tiny sliver near 0, because the lone
->   outlier defines max=1. Normal variation is lost.
-> - Standard inflates the std because of the outlier, so normal points shrink and the
->   outlier is muted.
-> - Robust uses median + IQR (which ignore the tails), so normal points keep a sensible
->   spread AND the outlier stays visibly extreme — ideal for anomaly-heavy data.
+<blockquote>🎓 <strong>Go deeper</strong>   Read the numbers: - MinMax crushes the 200 normal points into a tiny sliver near 0, because the lone outlier defines max=1. Normal variation is lost. - Standard inflates the std because of the outlier, so normal points shrink and the outlier is muted. - Robust uses median + IQR (which ignore the tails), so normal points keep a sensible spread AND the outlier stays visibly extreme — ideal for anomaly-heavy data.</blockquote>
 </section>
 
 <section>
-```python<br>>> <Figure size 1400x350 with 4 Axes><br>```
+<pre><code class="language-python">fig, axes = plt.subplots(1, 4, figsize=(14, 3.5))
+for ax, col, color in zip(axes, [&quot;raw&quot;, &quot;Standard&quot;, &quot;MinMax&quot;, &quot;Robust&quot;],
+                          [&quot;gray&quot;, &quot;steelblue&quot;, &quot;indianred&quot;, &quot;seagreen&quot;]):
+    sns.histplot(scaled[col], ax=ax, bins=30, color=color)
+    ax.set_title(col)
+plt.suptitle(&quot;Same data, four scalings — watch where normal points land&quot;, y=1.05)
+plt.tight_layout(); plt.show()</code></pre>
+<div class="output result"><pre>&lt;Figure size 1400x350 with 4 Axes&gt;</pre></div>
 </section>
 
 <section>
-> 🗣️ <strong>Say this in an interview</strong> — "For fat-tailed data like financial returns I default to RobustScaler: it centers on the median and scales by the IQR, so a crash doesn't distort the scale for every normal day. StandardScaler and MinMax both let outliers hijack the scaling."
+<blockquote>🗣️ <strong>Say this in an interview</strong> — "For fat-tailed data like financial returns I default to RobustScaler: it centers on the median and scales by the IQR, so a crash doesn't distort the scale for every normal day. StandardScaler and MinMax both let outliers hijack the scaling."</blockquote>
 </section>
 
 <section>
-## 6.4 Three more scalers you should recognize
+<h2>6.4 Three more scalers you should recognize</h2>
 </section>
 
 <section>
-> 🌱 <strong>In plain English</strong>
->
-> The big three cover ~90% of cases. These three complete the picture — and the last
-> one is a favorite interview trap.
+<blockquote>🌱 <strong>In plain English</strong>   The big three cover ~90% of cases. These three complete the picture — and the last one is a favorite interview trap.</blockquote>
 </section>
 
 <section>
-| Scaler | What it does | Reach for it when |
-|---|---|---|
-| <strong>MaxAbsScaler</strong> | divides by max absolute value → [−1, 1], keeps zeros as zeros | <em></em>sparse** data (TF-IDF, one-hot) where zeros must stay zero |
-| **Normalizer** | scales each **ROW** to length 1 | **direction matters more than size** — text/cosine similarity |
-| **QuantileTransformer** | remaps values by rank to a target shape | you want to **force** normal/uniform; crushes outliers hard |
+<p>| Scaler | What it does | Reach for it when |</p>
+<p>|---|---|---|</p>
+<p>| <strong>MaxAbsScaler</strong> | divides by max absolute value → [−1, 1], keeps zeros as zeros | <strong>sparse</strong> data (TF-IDF, one-hot) where zeros must stay zero |</p>
+<p>| <strong>Normalizer</strong> | scales each <strong>ROW</strong> to length 1 | <strong>direction matters more than size</strong> — text/cosine similarity |</p>
+<p>| <strong>QuantileTransformer</strong> | remaps values by rank to a target shape | you want to <strong>force</strong> normal/uniform; crushes outliers hard |</p>
 </section>
 
 <section>
-> ⚠️ <strong>Watch out</strong> — The classic mix-up: Normalizer works PER ROW (per sample), while every other scaler works PER COLUMN (per feature). Say it out loud: 'Normalizer is per-row, the rest are per-column.'
+<blockquote>⚠️ <strong>Watch out</strong> — The classic mix-up: Normalizer works PER ROW (per sample), while every other scaler works PER COLUMN (per feature). Say it out loud: 'Normalizer is per-row, the rest are per-column.'</blockquote>
 </section>
 
 <section>
-```python<br>>>     raw  MaxAbs  MinMax  Standard
+<pre><code class="language-python"># MaxAbs vs the rest on a SPARSE-style feature (many zeros + a few large values)
+sparse_feat = np.array([0, 0, 0, 2, 0, 0, 8, 0, 0, 20]).reshape(-1, 1).astype(float)
+comp = pd.DataFrame({
+    &quot;raw&quot;:      sparse_feat.ravel(),
+    &quot;MaxAbs&quot;:   MaxAbsScaler().fit_transform(sparse_feat).ravel(),   # zeros stay 0
+    &quot;MinMax&quot;:   MinMaxScaler().fit_transform(sparse_feat).ravel(),
+    &quot;Standard&quot;: StandardScaler().fit_transform(sparse_feat).ravel(), # zeros move!
+})
+print(comp.round(3))
+print(&quot;\nMaxAbs keeps zeros EXACTLY 0 (sparsity preserved);&quot;)
+print(&quot;Standard turns zeros into non-zeros (sparsity destroyed).&quot;)</code></pre>
+<div class="output stream"><pre>    raw  MaxAbs  MinMax  Standard
+0   0.0     0.0     0.0    -0.488
+1   0.0     0.0     0.0    -0.488
+2   0.0     0.0     0.0    -0.488
+3   2.0     0.1     0.1    -0.163
+4   0.0     0.0     0.0    -0.488
+5   0.0     0.0     0.0    -0.488
+6   8.0     0.4     0.4     0.813
+7   0.0     0.0     0.0    -0.488
+8   0.0     0.0     0.0    -0.488
+9  20.0     1.0     1.0     2.765
 
->> 0   0.0     0.0     0.0    -0.488
-
->> 1   0.0     0.0     0.0    -0.488
-
->> 2   0.0     0.0     0.0    -0.488
-
->> 3   2.0     0.1     0.1    -0.163
-
->> 4   0.0     0.0     0.0    -0.488
-
->> 5   0.0     0.0     0.0    -0.488
-
->> 6   8.0     0.4     0.4     0.813
-
->> 7   0.0     0.0     0.0    -0.488
-
->> 8   0.0     0.0     0.0    -0.488
-
->> 9  20.0     1.0     1.0     2.765
-
->> 
-
->> MaxAbs keeps zeros EXACTLY 0 (sparsity preserved);
-
->> Standard turns zeros into non-zeros (sparsity destroyed).
-<br>```
+MaxAbs keeps zeros EXACTLY 0 (sparsity preserved);
+Standard turns zeros into non-zeros (sparsity destroyed).
+</pre></div>
 </section>
 
 <section>
-```python<br>>> row lengths BEFORE: [ 5.     1.    14.142]
+<pre><code class="language-python"># Normalizer works per-ROW: scale each sample&#x27;s [x, y] to unit length.
+rows = np.array([[3.0, 4.0],     # length 5  -&gt; becomes (0.6, 0.8)
+                 [1.0, 0.0],     # length 1  -&gt; stays (1, 0)
+                 [10.0, 10.0]])  # length ~14.1 -&gt; (0.707, 0.707)
+normed = Normalizer().fit_transform(rows)
+print(&quot;row lengths BEFORE:&quot;, np.linalg.norm(rows, axis=1).round(3))
+print(&quot;row lengths AFTER :&quot;, np.linalg.norm(normed, axis=1).round(3), &quot;(all 1.0)&quot;)
 
->> row lengths AFTER : [1. 1. 1.] (all 1.0)
+# QuantileTransformer forces income to a normal shape:
+qt = QuantileTransformer(output_distribution=&quot;normal&quot;, n_quantiles=200,
+                         random_state=0)
+income_q = qt.fit_transform(df[[&quot;income&quot;]]).ravel()
+print(&quot;\nincome skew  raw: {:.2f}  -&gt;  quantile-normal: {:.2f}&quot;.format(
+    df[&quot;income&quot;].skew(), pd.Series(income_q).skew()))</code></pre>
+<div class="output stream"><pre>row lengths BEFORE: [ 5.     1.    14.142]
+row lengths AFTER : [1. 1. 1.] (all 1.0)
 
->> 
-
->> income skew  raw: 21.84  ->  quantile-normal: -0.00
-<br>```
+income skew  raw: 21.84  -&gt;  quantile-normal: -0.00
+</pre></div>
 </section>
 
 <section>
-> 🔤 <strong>Reading the code (line by line)</strong>
->
-> - MaxAbs block: notice the zeros stay 0 under MaxAbs but move under Standard.
-> - Normalizer block: `np.linalg.norm(rows, axis=1)` = each row's length; after
->   Normalizer every row has length 1.0.
-> - QuantileTransformer: forces income's skew from big → ~0 by remapping ranks to a
->   normal shape.
+<blockquote>🔤 <strong>Reading the code (line by line)</strong>   - MaxAbs block: notice the zeros stay 0 under MaxAbs but move under Standard. - Normalizer block: <code>np.linalg.norm(rows, axis=1)</code> = each row's length; after Normalizer every row has length 1.0. - QuantileTransformer: forces income's skew from big → ~0 by remapping ranks to a normal shape.</blockquote>
 </section>
 
 <section>
-### The scaler decision ladder (memorize)
-1. Outliers / fat tails / finance → <strong>RobustScaler</strong>
-2. Sparse data (TF-IDF, one-hot) → <em></em>MaxAbsScaler** (keeps zeros)
-3. Row-direction matters (text similarity) → **Normalizer**
-4. Must be Gaussian & shape is ugly → **PowerTransformer** or **QuantileTransformer**
-5. Neat-ish data, no strong reason → **StandardScaler** (sane default)
-6. Trees / Random Forest / boosting → **don't scale at all**
+<h3>The scaler decision ladder (memorize)</h3>
+<p>1. Outliers / fat tails / finance → <strong>RobustScaler</strong></p>
+<p>2. Sparse data (TF-IDF, one-hot) → <strong>MaxAbsScaler</strong> (keeps zeros)</p>
+<p>3. Row-direction matters (text similarity) → <strong>Normalizer</strong></p>
+<p>4. Must be Gaussian & shape is ugly → <strong>PowerTransformer</strong> or <strong>QuantileTransformer</strong></p>
+<p>5. Neat-ish data, no strong reason → <strong>StandardScaler</strong> (sane default)</p>
+<p>6. Trees / Random Forest / boosting → <strong>don't scale at all</strong></p>
 </section>
 
 <section>
-> ✅ <strong>Takeaway</strong> — Pick the scaler from the data's shape: Robust for outliers, MaxAbs for sparse, Normalizer for direction, Standard as the default, and skip scaling entirely for tree models.
+<blockquote>✅ <strong>Takeaway</strong> — Pick the scaler from the data's shape: Robust for outliers, MaxAbs for sparse, Normalizer for direction, Standard as the default, and skip scaling entirely for tree models.</blockquote>
 </section>
 
 <section>
-## 6.5 Encoding categoricals — models need numbers
+<h2>6.5 Encoding categoricals — models need numbers</h2>
 </section>
 
 <section>
-> 🌱 <strong>In plain English</strong>
->
-> Models do math, and you can't multiply the word "Nairobi". <em></em>Encoding** turns
-> categories into numbers. Two main styles:
-> - **One-Hot**: one 0/1 column per category. Use for **nominal** (unordered) things
->   like city.
-> - **Ordinal**: map ordered categories to integers (0,1,2). Use ONLY when the order
->   is real, like Basic < Standard < Premium.
+<blockquote>🌱 <strong>In plain English</strong>   Models do math, and you can't multiply the word "Nairobi". <strong>Encoding</strong> turns categories into numbers. Two main styles: - <strong>One-Hot</strong>: one 0/1 column per category. Use for <strong>nominal</strong> (unordered) things like city. - <strong>Ordinal</strong>: map ordered categories to integers (0,1,2). Use ONLY when the order is real, like Basic < Standard < Premium.</blockquote>
 </section>
 
 <section>
-```python<br>>> one-hot columns: ['city_Eldoret', 'city_Kisumu', 'city_Mombasa', 'city_Nairobi', 'city_Nakuru']
+<pre><code class="language-python"># One-hot for nominal &#x27;city&#x27;
+ohe = OneHotEncoder(sparse_output=False, handle_unknown=&quot;ignore&quot;)
+city_ohe = ohe.fit_transform(df[[&quot;city&quot;]])
+city_cols = ohe.get_feature_names_out([&quot;city&quot;])
+print(&quot;one-hot columns:&quot;, list(city_cols))
+print(pd.DataFrame(city_ohe, columns=city_cols).head(3).astype(int))
 
->>    city_Eldoret  city_Kisumu  city_Mombasa  city_Nairobi  city_Nakuru
+# Ordinal for the genuinely ordered &#x27;plan&#x27;
+ord_enc = OrdinalEncoder(categories=[[&quot;Basic&quot;, &quot;Standard&quot;, &quot;Premium&quot;]])
+df[&quot;plan_ord&quot;] = ord_enc.fit_transform(df[[&quot;plan&quot;]]).astype(int)
+print(&quot;\nplan -&gt; ordinal:&quot;)
+print(df[[&quot;plan&quot;, &quot;plan_ord&quot;]].drop_duplicates().sort_values(&quot;plan_ord&quot;))</code></pre>
+<div class="output stream"><pre>one-hot columns: [&#x27;city_Eldoret&#x27;, &#x27;city_Kisumu&#x27;, &#x27;city_Mombasa&#x27;, &#x27;city_Nairobi&#x27;, &#x27;city_Nakuru&#x27;]
+   city_Eldoret  city_Kisumu  city_Mombasa  city_Nairobi  city_Nakuru
+0             0            1             0             0            0
+1             0            0             0             0            1
+2             0            0             0             1            0
 
->> 0             0            1             0             0            0
-
->> 1             0            0             0             0            1
-
->> 2             0            0             0             1            0
-
->> 
-
->> plan -> ordinal:
-
->>        plan  plan_ord
-
->> 0     Basic         0
-
->> 7  Standard         1
-
->> 3   Premium         2
-<br>```
+plan -&gt; ordinal:
+       plan  plan_ord
+0     Basic         0
+7  Standard         1
+3   Premium         2
+</pre></div>
 </section>
 
 <section>
-> 🔤 <strong>Reading the code (line by line)</strong>
->
-> - `OneHotEncoder(handle_unknown="ignore")` → new column per city; unseen cities at
->   predict-time become all-zeros instead of crashing.
-> - `get_feature_names_out(...)` → the readable names of the new 0/1 columns.
-> - `OrdinalEncoder(categories=[[...]])` → map the plan tiers to 0/1/2 IN that order.
+<blockquote>🔤 <strong>Reading the code (line by line)</strong>   - <code>OneHotEncoder(handle_unknown="ignore")</code> → new column per city; unseen cities at predict-time become all-zeros instead of crashing. - <code>get_feature_names_out(...)</code> → the readable names of the new 0/1 columns. - <code>OrdinalEncoder(categories=[[...]])</code> → map the plan tiers to 0/1/2 IN that order.</blockquote>
 </section>
 
 <section>
-> ⚠️ <strong>Watch out</strong> — Never ordinal-encode an UNORDERED category (like city) for a linear/distance model — it invents a fake ranking (Nairobi=0, Mombasa=1...) the model will wrongly treat as meaningful. One-hot avoids that.
+<blockquote>⚠️ <strong>Watch out</strong> — Never ordinal-encode an UNORDERED category (like city) for a linear/distance model — it invents a fake ranking (Nairobi=0, Mombasa=1...) the model will wrongly treat as meaningful. One-hot avoids that.</blockquote>
 </section>
 
 <section>
-> 🎓 <strong>Go deeper</strong>
->
-> For very high-cardinality features (e.g. zip code with hundreds of values) one-hot
-> explodes into hundreds of columns. Alternatives: target/mean encoding (encode by the
-> average target per category — but compute it INSIDE cross-validation to avoid
-> leakage), frequency encoding, or learned embeddings. Naming these shows range.
+<blockquote>🎓 <strong>Go deeper</strong>   For very high-cardinality features (e.g. zip code with hundreds of values) one-hot explodes into hundreds of columns. Alternatives: target/mean encoding (encode by the average target per category — but compute it INSIDE cross-validation to avoid leakage), frequency encoding, or learned embeddings. Naming these shows range.</blockquote>
 </section>
 
 <section>
-> 📖 <strong>one-hot encoding</strong> = a 0/1 column per category — for unordered (nominal) features
+<blockquote>📖 <strong>one-hot encoding</strong> = a 0/1 column per category — for unordered (nominal) features</blockquote>
 </section>
 
 <section>
-> 📖 <strong>ordinal encoding</strong> = mapping ordered categories to integers 0,1,2 — only when order is real
+<blockquote>📖 <strong>ordinal encoding</strong> = mapping ordered categories to integers 0,1,2 — only when order is real</blockquote>
 </section>
 
 <section>
-> 📖 <strong>cardinality</strong> = how many distinct values a categorical column has
+<blockquote>📖 <strong>cardinality</strong> = how many distinct values a categorical column has</blockquote>
 </section>
 
 <section>
-## 6.6 Creating new features — where domain knowledge pays
+<h2>6.6 Creating new features — where domain knowledge pays</h2>
 </section>
 
 <section>
-> 🌱 <strong>In plain English</strong>
->
-> The most valuable features often don't exist in the raw data — you build them from
-> understanding the problem. Ratios, flags, and buckets frequently beat raw columns.
+<blockquote>🌱 <strong>In plain English</strong>   The most valuable features often don't exist in the raw data — you build them from understanding the problem. Ratios, flags, and buckets frequently beat raw columns.</blockquote>
 </section>
 
 <section>
-```python<br>>>    spend_per_tenure  calls_per_tenure  is_new age_bucket
+<pre><code class="language-python">df[&quot;spend_per_tenure&quot;] = df[&quot;monthly_spend&quot;] / (df[&quot;tenure_months&quot;] + 1)  # ratio
+df[&quot;calls_per_tenure&quot;] = df[&quot;support_calls&quot;] / (df[&quot;tenure_months&quot;] + 1)  # friction
+df[&quot;is_new&quot;] = (df[&quot;tenure_months&quot;] &lt; 6).astype(int)                      # flag
+df[&quot;age_bucket&quot;] = pd.cut(df[&quot;age&quot;], bins=[0, 25, 40, 60, 100],
+                          labels=[&quot;&lt;25&quot;, &quot;25-40&quot;, &quot;40-60&quot;, &quot;60+&quot;])
+print(df[[&quot;spend_per_tenure&quot;, &quot;calls_per_tenure&quot;, &quot;is_new&quot;, &quot;age_bucket&quot;]].head())
+print(&quot;\nchurn rate by age bucket:&quot;)
+print(df.groupby(&quot;age_bucket&quot;, observed=True)[&quot;churn&quot;].mean().round(3))</code></pre>
+<div class="output stream"><pre>   spend_per_tenure  calls_per_tenure  is_new age_bucket
+0         12.443333          0.066667       0      25-40
+1          1.634681          0.021277       0        &lt;25
+2          1.245333          0.033333       0      25-40
+3          0.897692          0.000000       0      40-60
+4          0.238627          0.078431       0        &lt;25
 
->> 0         12.443333          0.066667       0      25-40
-
->> 1          1.634681          0.021277       0        <25
-
->> 2          1.245333          0.033333       0      25-40
-
->> 3          0.897692          0.000000       0      40-60
-
->> 4          0.238627          0.078431       0        <25
-
->> 
-
->> churn rate by age bucket:
-
->> age_bucket
-
->> <25      0.268
-
->> 25-40    0.316
-
->> 40-60    0.322
-
->> 60+      1.000
-
->> Name: churn, dtype: float64
-<br>```
+churn rate by age bucket:
+age_bucket
+&lt;25      0.268
+25-40    0.316
+40-60    0.322
+60+      1.000
+Name: churn, dtype: float64
+</pre></div>
 </section>
 
 <section>
-> 🔤 <strong>Reading the code (line by line)</strong>
->
-> - `monthly_spend / (tenure_months + 1)` → a ratio (the +1 avoids divide-by-zero).
-> - `(tenure_months < 6).astype(int)` → a 0/1 flag for brand-new customers.
-> - `pd.cut(age, bins=[...], labels=[...])` → bucket a numeric column into named ranges.
-> - The groupby shows churn rate per age bucket — a quick check that the feature carries signal.
+<blockquote>🔤 <strong>Reading the code (line by line)</strong>   - <code>monthly_spend / (tenure_months + 1)</code> → a ratio (the +1 avoids divide-by-zero). - <code>(tenure_months < 6).astype(int)</code> → a 0/1 flag for brand-new customers. - <code>pd.cut(age, bins=[...], labels=[...])</code> → bucket a numeric column into named ranges. - The groupby shows churn rate per age bucket — a quick check that the feature carries signal.</blockquote>
 </section>
 
 <section>
-## 6.7 DATA LEAKAGE — the silent project-killer
+<h2>6.7 DATA LEAKAGE — the silent project-killer</h2>
 </section>
 
 <section>
-> 🌱 <strong>In plain English</strong>
->
-> <em></em>Leakage** is when information the model shouldn't have at prediction time sneaks
-> into training. The model looks amazing in testing, then flops in the real world. The
-> most common cause: scaling or imputing on the WHOLE dataset before splitting — so the
-> test set's secrets leak into training. The fix: **split first, then fit transforms on
-> the training data only.**
+<blockquote>🌱 <strong>In plain English</strong>   <strong>Leakage</strong> is when information the model shouldn't have at prediction time sneaks into training. The model looks amazing in testing, then flops in the real world. The most common cause: scaling or imputing on the WHOLE dataset before splitting — so the test set's secrets leak into training. The fix: <strong>split first, then fit transforms on the training data only.</strong></blockquote>
 </section>
 
 <section>
-> 🧠 <strong>Analogy</strong> — Leakage is like practicing for an exam using the actual exam answer key. You'll ace the practice and bomb the real thing — because you never learned, you memorized answers you won't have on the day.
+<blockquote>🧠 <strong>Analogy</strong> — Leakage is like practicing for an exam using the actual exam answer key. You'll ace the practice and bomb the real thing — because you never learned, you memorized answers you won't have on the day.</blockquote>
 </section>
 
 <section>
-```python<br>>> train mean after scaling (~0): [ 0. -0.]
+<pre><code class="language-python">from sklearn.model_selection import train_test_split
 
->> test  mean after scaling (not forced to 0 — correct!): [-0.047 -0.014]
-<br>```
+X = df[[&quot;income&quot;, &quot;monthly_spend&quot;]].copy()
+y = df[&quot;churn&quot;]
+X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.25, random_state=0)
+
+scaler = StandardScaler()
+X_tr_s = scaler.fit_transform(X_tr)   # FIT on train only
+X_te_s = scaler.transform(X_te)       # only TRANSFORM test (no peeking)
+
+print(&quot;train mean after scaling (~0):&quot;, X_tr_s.mean(axis=0).round(3))
+print(&quot;test  mean after scaling (not forced to 0 — correct!):&quot;,
+      X_te_s.mean(axis=0).round(3))</code></pre>
+<div class="output stream"><pre>train mean after scaling (~0): [ 0. -0.]
+test  mean after scaling (not forced to 0 — correct!): [-0.047 -0.014]
+</pre></div>
 </section>
 
 <section>
-> 🔤 <strong>Reading the code (line by line)</strong>
->
-> - `train_test_split(...)` → split into training and test sets BEFORE any scaling.
-> - `scaler.fit_transform(X_tr)` → LEARN the mean/std from training AND apply it.
-> - `scaler.transform(X_te)` → only APPLY the training-learned scaling to test (never
->   `fit` on test). The test mean NOT being exactly 0 is proof we didn't cheat.
+<blockquote>🔤 <strong>Reading the code (line by line)</strong>   - <code>train_test_split(...)</code> → split into training and test sets BEFORE any scaling. - <code>scaler.fit_transform(X_tr)</code> → LEARN the mean/std from training AND apply it. - <code>scaler.transform(X_te)</code> → only APPLY the training-learned scaling to test (never <code>fit</code> on test). The test mean NOT being exactly 0 is proof we didn't cheat.</blockquote>
 </section>
 
 <section>
-> 🗣️ <strong>Say this in an interview</strong> — "I fit scalers and imputers on the training fold only and apply them to validation/test — ideally via a scikit-learn Pipeline — so no information leaks. Test statistics being slightly off-center is expected and proves I didn't peek."
+<blockquote>🗣️ <strong>Say this in an interview</strong> — "I fit scalers and imputers on the training fold only and apply them to validation/test — ideally via a scikit-learn Pipeline — so no information leaks. Test statistics being slightly off-center is expected and proves I didn't peek."</blockquote>
 </section>
 
 <section>
-> 📖 <strong>data leakage</strong> = when info from test/target sneaks into training, inflating scores unrealistically
+<blockquote>📖 <strong>data leakage</strong> = when info from test/target sneaks into training, inflating scores unrealistically</blockquote>
 </section>
 
 <section>
-## 6.8 Try it yourself
+<h2>6.8 Try it yourself</h2>
 </section>
 
 <section>
-> ✍️ <strong>Try this yourself</strong> — 1. Transform `monthly_spend` with `log1p` and Yeo-Johnson; which gets skew closest to 0?
-2. Scale `[age, income, support_calls]` with all three scalers; which feature would
-   dominate a KNN distance WITHOUT scaling?
-3. One-hot encode `city` and ordinal-encode `plan`; explain why swapping the two
-   methods would be wrong.
-4. Give one concrete example of leakage that could occur in the churn problem.
+<blockquote>✍️ <strong>Try this yourself</strong> — 1. Transform <code>monthly_spend</code> with <code>log1p</code> and Yeo-Johnson; which gets skew closest to 0?</blockquote>
+<p>2. Scale <code>[age, income, support_calls]</code> with all three scalers; which feature would</p>
+<p>dominate a KNN distance WITHOUT scaling?</p>
+<p>3. One-hot encode <code>city</code> and ordinal-encode <code>plan</code>; explain why swapping the two</p>
+<p>methods would be wrong.</p>
+<p>4. Give one concrete example of leakage that could occur in the churn problem.</p>
 </section>
 
 <section>
-## Summary
+<h2>Summary</h2>
 
-- Fix <strong>positive skew</strong> with `log1p`/Yeo-Johnson for linear/distance models; trees don't need it.
-- <em></em>Scale** for distance/gradient models: Standard distorts under outliers, MinMax
-  gets destroyed by them, **Robust** survives (finance/fraud default). MaxAbs for
-  sparse, Normalizer for row-direction, Quantile to force a shape.
-- **One-hot** unordered, **ordinal** only truly-ordered; watch high cardinality.
-- Engineer features from **domain knowledge** (ratios, flags, buckets).
-- **Prevent leakage**: split first, `fit` on train only, use Pipelines.
+<ul>
+<li>Fix <strong>positive skew</strong> with <code>log1p</code>/Yeo-Johnson for linear/distance models; trees don't need it.</li>
+<li><strong>Scale</strong> for distance/gradient models: Standard distorts under outliers, MinMax</li>
+</ul>
+<p>gets destroyed by them, <strong>Robust</strong> survives (finance/fraud default). MaxAbs for</p>
+<p>sparse, Normalizer for row-direction, Quantile to force a shape.</p>
+<ul>
+<li><strong>One-hot</strong> unordered, <strong>ordinal</strong> only truly-ordered; watch high cardinality.</li>
+<li>Engineer features from <strong>domain knowledge</strong> (ratios, flags, buckets).</li>
+<li><strong>Prevent leakage</strong>: split first, <code>fit</code> on train only, use Pipelines.</li>
+</ul>
 
-Next: **Regression**, our first real predictive model.
+<p>Next: <strong>Regression</strong>, our first real predictive model.</p>
 </section>
+    </article>
   </main>
 
-  <footer>
-    <p>© 2026 DS Bridging Bootcamp • <a href="/">Home</a></p>
+  <footer class="foot">
+    <div class="foot-inner">
+      <div class="foot-brand">DS<span class="accent">Bridging</span></div>
+      <div class="foot-copy">&copy; 2026 DS Bridging Bootcamp. All rights reserved.</div>
+    </div>
   </footer>
 
 </body>

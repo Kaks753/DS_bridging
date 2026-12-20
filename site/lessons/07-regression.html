@@ -8,444 +8,448 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>Next: **Module 8 — Classification & KNN**, where we stop predicting numbers and</title>
+<title>Regression — DS Bridging Bootcamp</title>
 
 <link rel="stylesheet" href="/assets/style.css">
 
 <link rel="manifest" href="/manifest.json">
 
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Ctext%20fill='%23111827'%20font-family='Verdana'%20font-size='34'%20text-anchor='middle'%3E%3Ctspan%20x='32'%20y='50'%3EDS%3C/tspan%3E%3C/text%3E%3C/svg%3E">
+
+<meta name="theme-color" content="#111827">
+
 </head>
 
 <body>
 
-  <a class="skip-link" href="#top"><span class="visually-skip">Skip to main content</span></a>
+  <a class="skip-link" href="#content">Skip to main content</a>
 
-  <!-- LESSON HEADER -->
-  <header class="lesson-header">
-    <div class="lesson-nav">
-      <a class="prev" href="<a class="pn prev" href="/lessons/06-feature-engineering-scaling.html">← Feature Engineering &amp; Scaling</a>" title="Previous lesson">&laquo; Previous</a>
-      <h1 id="top">Next: **Module 8 — Classification & KNN**, where we stop predicting numbers and</h1>
-      <a class="next" href="<a class="pn next" href="/lessons/08-classification-knn.html">Classification (KNN) →</a>" title="Next lesson">Next &raquo;</a>
+  <nav class="nav" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a class="nav-brand" href="/">DS<span class="accent">Bridging</span></a>
+      <div class="nav-actions">
+        <a href="/" class="btn btn-ghost">← Home</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="lesson-hero">
+    <div class="lesson-hero-inner">
+      <p class="lesson-meta">Module 8 · Regression</p>
+      <h1 id="content">Regression</h1>
     </div>
   </header>
 
   <main class="lesson-content">
-    <section>
-# Module 7 — Regression: your first predictive model, understood deeply
+    <nav class="lesson-nav" aria-label="Lesson navigation">
+      <a class="pn prev" href="/lessons/06-feature-engineering-scaling.html">← Feature Engineering &amp; Scaling</a>
+      <a class="pn next" href="/lessons/08-classification-knn.html">Classification (KNN) →</a>
+    </nav>
+    <article class="lesson-body">
+      <section>
+<h1>Module 7 — Regression: your first predictive model, understood deeply</h1>
 
-<strong>Regression</strong> predicts a <em>continuous number</em> — a price, a demand, a temperature —
-as opposed to a category. It's the "hello world" of machine learning, and because
-you have a Maths background, this is the module where the theory actually *clicks*
-instead of feeling like a black box.
+<p><strong>Regression</strong> predicts a <em>continuous number</em> — a price, a demand, a temperature —</p>
+<p>as opposed to a category. It's the "hello world" of machine learning, and because</p>
+<p>you have a Maths background, this is the module where the theory actually <em>clicks</em></p>
+<p>instead of feeling like a black box.</p>
 
-We'll do it in three passes:
-1. Build linear regression **from the math up** (and prove scikit-learn isn't magic).
-2. Use it the **professional way** (split → scale → fit → evaluate).
-3. Learn to **diagnose and improve** it (assumptions, metrics, regularization).
+<p>We'll do it in three passes:</p>
+<p>1. Build linear regression <strong>from the math up</strong> (and prove scikit-learn isn't magic).</p>
+<p>2. Use it the <strong>professional way</strong> (split → scale → fit → evaluate).</p>
+<p>3. Learn to <strong>diagnose and improve</strong> it (assumptions, metrics, regularization).</p>
 </section>
 
 <section>
-> 🧠 <strong>Analogy</strong> — Linear regression is drawing the single straight line that sits as close as possible to a cloud of dots. 'As close as possible' has a precise meaning — and that precise meaning is the whole subject.
+<blockquote>🧠 <strong>Analogy</strong> — Linear regression is drawing the single straight line that sits as close as possible to a cloud of dots. 'As close as possible' has a precise meaning — and that precise meaning is the whole subject.</blockquote>
 </section>
 
 <section>
-## 7.1 Setup
+<h2>7.1 Setup</h2>
 </section>
 
 <section>
-```python<br>>> shape: (400, 5)
-<br>>>    size_sqft  bedrooms  age_years  dist_center_km     price
+<pre><code class="language-python">import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression, Ridge, Lasso
+from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
+from sklearn.preprocessing import StandardScaler
 
->> 0     1701.0         4         18            2.10  387377.0
-
->> 1     1506.0         2         21            8.01  334021.0
-
->> 2      729.0         2         17            8.34  153041.0
-
->> 3     1190.0         1         54            3.43  269103.0
-
->> 4     1296.0         2         34            8.55  227354.0<br>```
+sns.set_theme(style=&quot;whitegrid&quot;)
+df = pd.read_csv(&quot;../data/house_prices.csv&quot;)
+print(&quot;shape:&quot;, df.shape)
+df.head()</code></pre>
+<div class="output stream"><pre>shape: (400, 5)
+</pre></div>
+<div class="output result"><pre>   size_sqft  bedrooms  age_years  dist_center_km     price
+0     1701.0         4         18            2.10  387377.0
+1     1506.0         2         21            8.01  334021.0
+2      729.0         2         17            8.34  153041.0
+3     1190.0         1         54            3.43  269103.0
+4     1296.0         2         34            8.55  227354.0</pre></div>
 </section>
 
 <section>
-> 📖 <strong>regression</strong> = predicting a continuous number (e.g. price), not a category
+<blockquote>📖 <strong>regression</strong> = predicting a continuous number (e.g. price), not a category</blockquote>
 </section>
 
 <section>
-> 📖 <strong>feature</strong> = an input column the model learns from (size, bedrooms, ...)
+<blockquote>📖 <strong>feature</strong> = an input column the model learns from (size, bedrooms, ...)</blockquote>
 </section>
 
 <section>
-> 📖 <strong>target</strong> = the thing you're trying to predict (here: price)
+<blockquote>📖 <strong>target</strong> = the thing you're trying to predict (here: price)</blockquote>
 </section>
 
 <section>
-## 7.2 What the model actually optimizes
+<h2>7.2 What the model actually optimizes</h2>
 </section>
 
 <section>
-> 🌱 <strong>In plain English</strong>
->
-> Linear regression assumes the target is a weighted sum of the features plus some
-> noise. Each feature gets a <em></em>coefficient** (a weight) saying "how much price moves
-> when this feature goes up by one". Training = finding the weights that make the
-> line fit the data as tightly as possible.
+<blockquote>🌱 <strong>In plain English</strong>   Linear regression assumes the target is a weighted sum of the features plus some noise. Each feature gets a <strong>coefficient</strong> (a weight) saying "how much price moves when this feature goes up by one". Training = finding the weights that make the line fit the data as tightly as possible.</blockquote>
 </section>
 
 <section>
-Formally, the model is:
+<p>Formally, the model is:</p>
 
-$$ y = \beta_0 + \beta_1 x_1 + \beta_2 x_2 + \dots + \beta_p x_p + \varepsilon $$
+<p>$$ y = \beta_0 + \beta_1 x_1 + \beta_2 x_2 + \dots + \beta_p x_p + \varepsilon $$</p>
 
-and we pick the betas to <strong>minimize the sum of squared residuals</strong> — this is
-<em></em>OLS (Ordinary Least Squares)**:
+<p>and we pick the betas to <strong>minimize the sum of squared residuals</strong> — this is</p>
+<p><strong>OLS (Ordinary Least Squares)</strong>:</p>
 
-$$ \text{minimize} \quad \sum_{i=1}^{n} (y_i - \hat{y}_i)^2 $$
+<p>$$ \text{minimize} \quad \sum_{i=1}^{n} (y_i - \hat{y}_i)^2 $$</p>
 </section>
 
 <section>
-> 🎓 <strong>Go deeper</strong>
->
-> <em></em>Why *squared* residuals, not absolute?** Three reasons, and interviewers love this:
-> (1) squaring makes every error positive so they don't cancel out; (2) it punishes
-> one big miss far more than several small ones (a 10-unit error counts 100, two
-> 5-unit errors count 50 total); (3) it's smooth and differentiable, which gives a
-> clean closed-form solution — the **normal equation**:
->
-> $$ \hat{\beta} = (X^\top X)^{-1} X^\top y $$
->
-> Using absolute error instead gives *quantile/median* regression, which is more
-> robust to outliers but has no neat closed form.
+<blockquote>🎓 <strong>Go deeper</strong>   <strong>Why <em>squared</em> residuals, not absolute?</strong> Three reasons, and interviewers love this: (1) squaring makes every error positive so they don't cancel out; (2) it punishes one big miss far more than several small ones (a 10-unit error counts 100, two 5-unit errors count 50 total); (3) it's smooth and differentiable, which gives a clean closed-form solution — the <strong>normal equation</strong>:   $$ \hat{\beta} = (X^\top X)^{-1} X^\top y $$   Using absolute error instead gives <em>quantile/median</em> regression, which is more robust to outliers but has no neat closed form.</blockquote>
 </section>
 
 <section>
-> 📖 <strong>residual</strong> = the miss for one row: actual minus predicted (y − ŷ)
+<blockquote>📖 <strong>residual</strong> = the miss for one row: actual minus predicted (y − ŷ)</blockquote>
 </section>
 
 <section>
-> 📖 <strong>OLS</strong> = Ordinary Least Squares — the method that minimizes summed squared residuals
+<blockquote>📖 <strong>OLS</strong> = Ordinary Least Squares — the method that minimizes summed squared residuals</blockquote>
 </section>
 
 <section>
-> 📖 <strong>coefficient</strong> = the weight on a feature: how much y changes per 1-unit change in that feature
+<blockquote>📖 <strong>coefficient</strong> = the weight on a feature: how much y changes per 1-unit change in that feature</blockquote>
 </section>
 
 <section>
-## 7.3 From scratch — prove sklearn isn't magic
+<h2>7.3 From scratch — prove sklearn isn't magic</h2>
 </section>
 
 <section>
-> 🌱 <strong>In plain English</strong>
->
-> Let's solve the normal equation ourselves with NumPy on a one-feature model
-> (price vs size), then check scikit-learn lands on the exact same numbers. Seeing
-> them match once removes the 'black box' fear forever.
+<blockquote>🌱 <strong>In plain English</strong>   Let's solve the normal equation ourselves with NumPy on a one-feature model (price vs size), then check scikit-learn lands on the exact same numbers. Seeing them match once removes the 'black box' fear forever.</blockquote>
 </section>
 
 <section>
-```python<br>>> from scratch:  intercept = 34,396.0, slope = 187.51
+<pre><code class="language-python">x = df[&quot;size_sqft&quot;].values
+y = df[&quot;price&quot;].values
 
->> scikit-learn:  intercept = 34,396.0, slope = 187.51
+# Design matrix: a column of 1s (for the intercept) next to the feature
+X_mat = np.column_stack([np.ones_like(x), x])       # shape (n, 2)
 
->> 
+# Normal equation:  beta = (X&#x27;X)^-1 X&#x27;y
+beta = np.linalg.inv(X_mat.T @ X_mat) @ X_mat.T @ y
+print(f&quot;from scratch:  intercept = {beta[0]:,.1f}, slope = {beta[1]:.2f}&quot;)
 
->> Same numbers -> OLS is just linear algebra, not magic.
-<br>```
+lr = LinearRegression().fit(x.reshape(-1, 1), y)
+print(f&quot;scikit-learn:  intercept = {lr.intercept_:,.1f}, slope = {lr.coef_[0]:.2f}&quot;)
+print(&quot;\nSame numbers -&gt; OLS is just linear algebra, not magic.&quot;)</code></pre>
+<div class="output stream"><pre>from scratch:  intercept = 34,396.0, slope = 187.51
+scikit-learn:  intercept = 34,396.0, slope = 187.51
+
+Same numbers -&gt; OLS is just linear algebra, not magic.
+</pre></div>
 </section>
 
 <section>
-> 🔤 <strong>Reading the code (line by line)</strong>
->
-> - `np.column_stack([ones, x])` builds the design matrix X with a bias column so the
->   intercept β0 is learned like any other weight.
-> - `X.T @ X` is matrix multiply; `np.linalg.inv(...)` inverts it; the whole line is
->   the normal equation typed out.
-> - We fit sklearn on the same data and print both — they agree to the decimal.
+<blockquote>🔤 <strong>Reading the code (line by line)</strong>   - <code>np.column_stack([ones, x])</code> builds the design matrix X with a bias column so the intercept β0 is learned like any other weight. - <code>X.T @ X</code> is matrix multiply; <code>np.linalg.inv(...)</code> inverts it; the whole line is the normal equation typed out. - We fit sklearn on the same data and print both — they agree to the decimal.</blockquote>
 </section>
 
 <section>
-```python<br>>> <Figure size 700x450 with 1 Axes><br>```
+<pre><code class="language-python">plt.figure(figsize=(7, 4.5))
+plt.scatter(x, y, alpha=0.5, label=&quot;data&quot;)
+xs = np.linspace(x.min(), x.max(), 100)
+plt.plot(xs, beta[0] + beta[1]*xs, &quot;r&quot;, lw=2, label=&quot;OLS fit&quot;)
+plt.xlabel(&quot;size (sqft)&quot;); plt.ylabel(&quot;price&quot;); plt.legend()
+plt.title(f&quot;Each extra sqft is worth about +{beta[1]:.0f} in price&quot;); plt.show()</code></pre>
+<div class="output result"><pre>&lt;Figure size 700x450 with 1 Axes&gt;</pre></div>
 </section>
 
 <section>
-> ✅ <strong>Takeaway</strong> — The slope is a price tag: a fixed amount of extra price per extra square foot. That single interpretable number is why linear regression is still the first model businesses trust.
+<blockquote>✅ <strong>Takeaway</strong> — The slope is a price tag: a fixed amount of extra price per extra square foot. That single interpretable number is why linear regression is still the first model businesses trust.</blockquote>
 </section>
 
 <section>
-## 7.4 A tiny worked example — by hand, then verified
+<h2>7.4 A tiny worked example — by hand, then verified</h2>
 </section>
 
 <section>
-> 🌱 <strong>In plain English</strong>
->
-> Numbers on paper beat a formula every time. Take four houses and fit the best line
-> BY HAND with the slope/intercept formulas, then let NumPy confirm we got it right.
+<blockquote>🌱 <strong>In plain English</strong>   Numbers on paper beat a formula every time. Take four houses and fit the best line BY HAND with the slope/intercept formulas, then let NumPy confirm we got it right.</blockquote>
 </section>
 
 <section>
-For one feature, OLS has a friendly closed form:
+<p>For one feature, OLS has a friendly closed form:</p>
 
-$$ \text{slope} = \frac{\sum (x_i-\bar x)(y_i-\bar y)}{\sum (x_i-\bar x)^2}, \qquad
-   \text{intercept} = \bar y - \text{slope}\cdot \bar x $$
+<p>$$ \text{slope} = \frac{\sum (x_i-\bar x)(y_i-\bar y)}{\sum (x_i-\bar x)^2}, \qquad</p>
+<p>\text{intercept} = \bar y - \text{slope}\cdot \bar x $$</p>
 </section>
 
 <section>
-```python<br>>> step 1  means:      x̄ = 2.5, ȳ = 3.5
+<pre><code class="language-python"># Four toy houses: size (100s of sqft) -&gt; price (10k)
+xs = np.array([1.0, 2.0, 3.0, 4.0])
+ys = np.array([2.0, 3.0, 5.0, 4.0])
 
->> step 2  numerator Σ(x-x̄)(y-ȳ) = 4.0
+xbar, ybar = xs.mean(), ys.mean()
+print(f&quot;step 1  means:      x̄ = {xbar}, ȳ = {ybar}&quot;)
 
->> step 3  denominator Σ(x-x̄)²   = 5.0
+num = np.sum((xs - xbar) * (ys - ybar))
+den = np.sum((xs - xbar) ** 2)
+print(f&quot;step 2  numerator Σ(x-x̄)(y-ȳ) = {num}&quot;)
+print(f&quot;step 3  denominator Σ(x-x̄)²   = {den}&quot;)
 
->> step 4  slope     = 4.0/5.0 = 0.8
+slope = num / den
+intercept = ybar - slope * xbar
+print(f&quot;step 4  slope     = {num}/{den} = {slope}&quot;)
+print(f&quot;step 5  intercept = {ybar} - {slope}*{xbar} = {intercept}&quot;)
 
->> step 5  intercept = 3.5 - 0.8*2.5 = 1.5
+# verify against numpy&#x27;s polyfit
+m, b = np.polyfit(xs, ys, 1)
+print(f&quot;\nnumpy check: slope = {m:.4f}, intercept = {b:.4f}&quot;)</code></pre>
+<div class="output stream"><pre>step 1  means:      x̄ = 2.5, ȳ = 3.5
+step 2  numerator Σ(x-x̄)(y-ȳ) = 4.0
+step 3  denominator Σ(x-x̄)²   = 5.0
+step 4  slope     = 4.0/5.0 = 0.8
+step 5  intercept = 3.5 - 0.8*2.5 = 1.5
 
->> 
-
->> numpy check: slope = 0.8000, intercept = 1.5000
-<br>```
+numpy check: slope = 0.8000, intercept = 1.5000
+</pre></div>
 </section>
 
 <section>
-> ✅ <strong>Takeaway</strong> — You just fit a regression with nothing but a mean, a sum, and a division. 'Machine learning' is often this humble underneath.
+<blockquote>✅ <strong>Takeaway</strong> — You just fit a regression with nothing but a mean, a sum, and a division. 'Machine learning' is often this humble underneath.</blockquote>
 </section>
 
 <section>
-## 7.5 Multiple regression — the professional workflow
+<h2>7.5 Multiple regression — the professional workflow</h2>
 </section>
 
 <section>
-> 🌱 <strong>In plain English</strong>
->
-> Real predictions use several features at once. The disciplined recipe never changes:
-> <em></em>split** the data (so we can measure honestly), **scale** the features (so their
-> sizes are comparable), **fit** on the training set, and **evaluate on the held-out
-> test set** the model has never seen.
+<blockquote>🌱 <strong>In plain English</strong>   Real predictions use several features at once. The disciplined recipe never changes: <strong>split</strong> the data (so we can measure honestly), <strong>scale</strong> the features (so their sizes are comparable), <strong>fit</strong> on the training set, and <strong>evaluate on the held-out test set</strong> the model has never seen.</blockquote>
 </section>
 
 <section>
-```python<br>>> Standardized coefficients (impact per 1 std of the feature):
+<pre><code class="language-python">features = [&quot;size_sqft&quot;, &quot;bedrooms&quot;, &quot;age_years&quot;, &quot;dist_center_km&quot;]
+X = df[features]
+y = df[&quot;price&quot;]
 
->> size_sqft         92135.0
+X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.2, random_state=42)
 
->> bedrooms          22070.0
+scaler = StandardScaler().fit(X_tr)              # FIT ON TRAIN ONLY (no leakage)
+X_tr_s = scaler.transform(X_tr)
+X_te_s = scaler.transform(X_te)
 
->> dist_center_km   -21319.0
+model = LinearRegression().fit(X_tr_s, y_tr)
+pred = model.predict(X_te_s)
 
->> age_years        -14104.0
-
->> dtype: float64
-<br>```
+coefs = pd.Series(model.coef_, index=features).sort_values(key=abs, ascending=False)
+print(&quot;Standardized coefficients (impact per 1 std of the feature):&quot;)
+print(coefs.round(0))</code></pre>
+<div class="output stream"><pre>Standardized coefficients (impact per 1 std of the feature):
+size_sqft         92135.0
+bedrooms          22070.0
+dist_center_km   -21319.0
+age_years        -14104.0
+dtype: float64
+</pre></div>
 </section>
 
 <section>
-> 🔤 <strong>Reading the code (line by line)</strong>
->
-> - `train_test_split(..., test_size=0.2, random_state=42)` holds back 20% for an
->   honest exam; the seed makes it reproducible.
-> - `StandardScaler().fit(X_tr)` learns mean/std FROM TRAIN, then we `.transform` both
->   sets with those same numbers — the test set must not influence the scaling.
-> - Because features are standardized, coefficient <em>magnitude</em> now means importance on
->   a common scale: `size_sqft` dominates, `dist_center_km` is negative (farther = cheaper).
+<blockquote>🔤 <strong>Reading the code (line by line)</strong>   - <code>train_test_split(..., test_size=0.2, random_state=42)</code> holds back 20% for an honest exam; the seed makes it reproducible. - <code>StandardScaler().fit(X_tr)</code> learns mean/std FROM TRAIN, then we <code>.transform</code> both sets with those same numbers — the test set must not influence the scaling. - Because features are standardized, coefficient <em>magnitude</em> now means importance on a common scale: <code>size_sqft</code> dominates, <code>dist_center_km</code> is negative (farther = cheaper).</blockquote>
 </section>
 
 <section>
-> 🎓 <strong>Go deeper</strong>
->
-> 'Holding others fixed' is the soul of multiple regression. A coefficient answers:
-> <em>if I nudge THIS feature by one unit and freeze all the rest, how does price move?</em>
-> That conditional interpretation is exactly why you can't read a coefficient in
-> isolation when features are correlated — a classic interview trap.
+<blockquote>🎓 <strong>Go deeper</strong>   'Holding others fixed' is the soul of multiple regression. A coefficient answers: <em>if I nudge THIS feature by one unit and freeze all the rest, how does price move?</em> That conditional interpretation is exactly why you can't read a coefficient in isolation when features are correlated — a classic interview trap.</blockquote>
 </section>
 
 <section>
-## 7.6 Metrics — measuring error like a pro
+<h2>7.6 Metrics — measuring error like a pro</h2>
 </section>
 
 <section>
-> 🌱 <strong>In plain English</strong>
->
-> 'Is the model good?' needs a number. Four you must know cold:
-> - <em></em>MAE** — average size of the miss, in real units, shrugs off outliers.
-> - **MSE** — average squared miss; punishes big misses; units are squared (unreadable).
-> - **RMSE** — square root of MSE; back in real units; the most-reported one.
-> - **R²** — the fraction of the target's variance the model explains.
+<blockquote>🌱 <strong>In plain English</strong>   'Is the model good?' needs a number. Four you must know cold: - <strong>MAE</strong> — average size of the miss, in real units, shrugs off outliers. - <strong>MSE</strong> — average squared miss; punishes big misses; units are squared (unreadable). - <strong>RMSE</strong> — square root of MSE; back in real units; the most-reported one. - <strong>R²</strong> — the fraction of the target's variance the model explains.</blockquote>
 </section>
 
 <section>
-```python<br>>> MAE  = 20,520   (typical miss, in price units)
-
->> RMSE = 25,870   (miss, but big errors weigh more)
-
->> R2   = 0.910   -> explains 91.0% of price variance
-<br>```
+<pre><code class="language-python">mae  = mean_absolute_error(y_te, pred)
+mse  = mean_squared_error(y_te, pred)
+rmse = np.sqrt(mse)
+r2   = r2_score(y_te, pred)
+print(f&quot;MAE  = {mae:,.0f}   (typical miss, in price units)&quot;)
+print(f&quot;RMSE = {rmse:,.0f}   (miss, but big errors weigh more)&quot;)
+print(f&quot;R2   = {r2:.3f}   -&gt; explains {r2*100:.1f}% of price variance&quot;)</code></pre>
+<div class="output stream"><pre>MAE  = 20,520   (typical miss, in price units)
+RMSE = 25,870   (miss, but big errors weigh more)
+R2   = 0.910   -&gt; explains 91.0% of price variance
+</pre></div>
 </section>
 
 <section>
-Reading R²: it lives in $(-\infty, 1]$. <strong>1</strong> = perfect, <em></em>0** = no better than
-just predicting the average price every time, **negative** = worse than that.
+<p>Reading R²: it lives in $(-\infty, 1]$. <strong>1</strong> = perfect, <strong>0</strong> = no better than</p>
+<p>just predicting the average price every time, <strong>negative</strong> = worse than that.</p>
 </section>
 
 <section>
-> 🗣️ <strong>Say this in an interview</strong> — Q: 'MAE vs RMSE — which and when?' Answer: RMSE when large errors are especially
-costly (pricing, safety, demand planning), because squaring makes the metric scream
-about big misses. MAE when you want a robust, plain-English 'we're off by about X on
-average' that outliers can't hijack. And never report R² alone — a high R² can still
-hide predictions that are useless in practice.
+<blockquote>🗣️ <strong>Say this in an interview</strong> — Q: 'MAE vs RMSE — which and when?' Answer: RMSE when large errors are especially</blockquote>
+<p>costly (pricing, safety, demand planning), because squaring makes the metric scream</p>
+<p>about big misses. MAE when you want a robust, plain-English 'we're off by about X on</p>
+<p>average' that outliers can't hijack. And never report R² alone — a high R² can still</p>
+<p>hide predictions that are useless in practice.</p>
 </section>
 
 <section>
-## 7.7 Diagnostics — is a straight line even appropriate?
+<h2>7.7 Diagnostics — is a straight line even appropriate?</h2>
 </section>
 
 <section>
-> 🌱 <strong>In plain English</strong>
->
-> Before trusting a linear model, check its assumptions. The single most useful check
-> is the <em></em>residual plot**: plot the misses against the predictions. You want a
-> shapeless, boring cloud centred on zero. Any pattern (a curve, a widening funnel)
-> means the straight line is the wrong shape for this data.
+<blockquote>🌱 <strong>In plain English</strong>   Before trusting a linear model, check its assumptions. The single most useful check is the <strong>residual plot</strong>: plot the misses against the predictions. You want a shapeless, boring cloud centred on zero. Any pattern (a curve, a widening funnel) means the straight line is the wrong shape for this data.</blockquote>
 </section>
 
 <section>
-```python<br>>> <Figure size 1200x400 with 2 Axes><br>```
+<pre><code class="language-python">resid = y_te - pred
+fig, ax = plt.subplots(1, 2, figsize=(12, 4))
+ax[0].scatter(pred, resid, alpha=0.5); ax[0].axhline(0, color=&quot;red&quot;, ls=&quot;--&quot;)
+ax[0].set_xlabel(&quot;predicted&quot;); ax[0].set_ylabel(&quot;residual (actual - predicted)&quot;)
+ax[0].set_title(&quot;Residuals vs predicted (want: shapeless cloud around 0)&quot;)
+sns.histplot(resid, kde=True, ax=ax[1], color=&quot;steelblue&quot;)
+ax[1].set_title(&quot;Residual distribution (want: ~normal, centred on 0)&quot;)
+plt.tight_layout(); plt.show()</code></pre>
+<div class="output result"><pre>&lt;Figure size 1200x400 with 2 Axes&gt;</pre></div>
 </section>
 
 <section>
-> 🔤 <strong>Reading the code (line by line)</strong>
->
-> - Left panel: residual vs prediction. A funnel shape = non-constant spread
->   (heteroscedasticity); a curve = the true relationship is non-linear.
-> - Right panel: the shape of the misses. Roughly bell-shaped and centred on 0 is
->   what valid confidence intervals assume.
+<blockquote>🔤 <strong>Reading the code (line by line)</strong>   - Left panel: residual vs prediction. A funnel shape = non-constant spread (heteroscedasticity); a curve = the true relationship is non-linear. - Right panel: the shape of the misses. Roughly bell-shaped and centred on 0 is what valid confidence intervals assume.</blockquote>
 </section>
 
 <section>
-> 🎓 <strong>Go deeper</strong>
->
-> The four OLS assumptions worth naming: linearity, constant residual spread
-> (homoscedasticity), roughly-normal residuals (for valid inference), and low
-> <em></em>multicollinearity** — features that aren't near-duplicates of each other.
-> Multicollinearity doesn't hurt predictions much but makes individual coefficients
-> wobble wildly, so you can't trust their story. The formal detector is **VIF**
-> (Variance Inflation Factor); VIF above ~5–10 is a red flag. Fixes: drop one of the
-> pair, combine them, or use Ridge.
+<blockquote>🎓 <strong>Go deeper</strong>   The four OLS assumptions worth naming: linearity, constant residual spread (homoscedasticity), roughly-normal residuals (for valid inference), and low <strong>multicollinearity</strong> — features that aren't near-duplicates of each other. Multicollinearity doesn't hurt predictions much but makes individual coefficients wobble wildly, so you can't trust their story. The formal detector is <strong>VIF</strong> (Variance Inflation Factor); VIF above ~5–10 is a red flag. Fixes: drop one of the pair, combine them, or use Ridge.</blockquote>
 </section>
 
 <section>
-> 📖 <strong>residual plot</strong> = misses plotted against predictions; a pattern means the model shape is wrong
+<blockquote>📖 <strong>residual plot</strong> = misses plotted against predictions; a pattern means the model shape is wrong</blockquote>
 </section>
 
 <section>
-> 📖 <strong>multicollinearity</strong> = two or more features carry nearly the same information, destabilising coefficients
+<blockquote>📖 <strong>multicollinearity</strong> = two or more features carry nearly the same information, destabilising coefficients</blockquote>
 </section>
 
 <section>
-> 📖 <strong>homoscedasticity</strong> = residuals have roughly constant spread across all predictions
+<blockquote>📖 <strong>homoscedasticity</strong> = residuals have roughly constant spread across all predictions</blockquote>
 </section>
 
 <section>
-## 7.8 Regularization — Ridge & Lasso fight overfitting
+<h2>7.8 Regularization — Ridge & Lasso fight overfitting</h2>
 </section>
 
 <section>
-> 🌱 <strong>In plain English</strong>
->
-> An unconstrained model can chase noise and memorise the training set — great on the
-> exam it already saw, bad on new data. <em></em>Regularization** adds a penalty for large
-> coefficients, gently forcing the model to stay simple. Two flavours:
-> - **Ridge (L2)** — shrinks all coefficients smoothly toward zero.
-> - **Lasso (L1)** — can push weak coefficients *exactly* to zero, doing automatic
->   feature selection.
+<blockquote>🌱 <strong>In plain English</strong>   An unconstrained model can chase noise and memorise the training set — great on the exam it already saw, bad on new data. <strong>Regularization</strong> adds a penalty for large coefficients, gently forcing the model to stay simple. Two flavours: - <strong>Ridge (L2)</strong> — shrinks all coefficients smoothly toward zero. - <strong>Lasso (L1)</strong> — can push weak coefficients <em>exactly</em> to zero, doing automatic feature selection.</blockquote>
 </section>
 
 <section>
-Ridge minimises $\text{RSS} + \alpha\sum\beta_j^2$; Lasso minimises
-$\text{RSS} + \alpha\sum|\beta_j|$. The knob <strong>α</strong> sets the strength: `α = 0` is
-plain OLS; larger α = simpler, more biased, less variance.
+<p>Ridge minimises $\text{RSS} + \alpha\sum\beta_j^2$; Lasso minimises</p>
+<p>$\text{RSS} + \alpha\sum|\beta_j|$. The knob <strong>α</strong> sets the strength: <code>α = 0</code> is</p>
+<p>plain OLS; larger α = simpler, more biased, less variance.</p>
 </section>
 
 <section>
-```python<br>>> OLS            R2=0.910  RMSE=25,870  coefs=[ 92135.  22070. -14104. -21319.]
-
->> Ridge(a=10)    R2=0.911  RMSE=25,762  coefs=[ 89415.  21580. -13732. -21079.]
-
->> Lasso(a=1000)  R2=0.912  RMSE=25,631  coefs=[ 91337.  21115. -13184. -20482.]
-<br>```
+<pre><code class="language-python">for name, mdl in [(&quot;OLS&quot;,            LinearRegression()),
+                  (&quot;Ridge(a=10)&quot;,    Ridge(alpha=10)),
+                  (&quot;Lasso(a=1000)&quot;,  Lasso(alpha=1000, max_iter=10000))]:
+    mdl.fit(X_tr_s, y_tr)
+    p = mdl.predict(X_te_s)
+    print(f&quot;{name:14s} R2={r2_score(y_te, p):.3f}  &quot;
+          f&quot;RMSE={np.sqrt(mean_squared_error(y_te, p)):,.0f}  &quot;
+          f&quot;coefs={np.round(mdl.coef_, 0)}&quot;)</code></pre>
+<div class="output stream"><pre>OLS            R2=0.910  RMSE=25,870  coefs=[ 92135.  22070. -14104. -21319.]
+Ridge(a=10)    R2=0.911  RMSE=25,762  coefs=[ 89415.  21580. -13732. -21079.]
+Lasso(a=1000)  R2=0.912  RMSE=25,631  coefs=[ 91337.  21115. -13184. -20482.]
+</pre></div>
 </section>
 
 <section>
-> 🔤 <strong>Reading the code (line by line)</strong>
->
-> - Same features, three penalties. Watch Lasso zero-out weak coefficients while Ridge
->   merely shrinks them.
-> - On this clean synthetic data plain OLS is already strong; the payoff from
->   regularization shows up on real, noisy, correlated data.
+<blockquote>🔤 <strong>Reading the code (line by line)</strong>   - Same features, three penalties. Watch Lasso zero-out weak coefficients while Ridge merely shrinks them. - On this clean synthetic data plain OLS is already strong; the payoff from regularization shows up on real, noisy, correlated data.</blockquote>
 </section>
 
 <section>
-> 🧠 <strong>Analogy</strong> — α is a strictness dial on a teacher. Turn it up and the model is forced to keep its answer simple (few strong coefficients); turn it to zero and it's free to overcomplicate and memorise. The sweet spot is found by cross-validation.
+<blockquote>🧠 <strong>Analogy</strong> — α is a strictness dial on a teacher. Turn it up and the model is forced to keep its answer simple (few strong coefficients); turn it to zero and it's free to overcomplicate and memorise. The sweet spot is found by cross-validation.</blockquote>
 </section>
 
 <section>
-> 🎓 <strong>Go deeper</strong>
->
-> This IS the bias–variance tradeoff made tangible: raising α adds bias (the model
-> can't fit as freely) but cuts variance (it stops chasing noise). The professional
-> move is to pick α by <em></em>cross-validation** — `RidgeCV` / `LassoCV` — which we cover
-> properly in the Evaluation module. Never hand-pick α from the test set: that leaks.
+<blockquote>🎓 <strong>Go deeper</strong>   This IS the bias–variance tradeoff made tangible: raising α adds bias (the model can't fit as freely) but cuts variance (it stops chasing noise). The professional move is to pick α by <strong>cross-validation</strong> — <code>RidgeCV</code> / <code>LassoCV</code> — which we cover properly in the Evaluation module. Never hand-pick α from the test set: that leaks.</blockquote>
 </section>
 
 <section>
-> 📖 <strong>regularization</strong> = adding a penalty on coefficient size to discourage overfitting
+<blockquote>📖 <strong>regularization</strong> = adding a penalty on coefficient size to discourage overfitting</blockquote>
 </section>
 
 <section>
-> 📖 <strong>Ridge (L2)</strong> = penalty on squared coefficients; shrinks all of them smoothly toward 0
+<blockquote>📖 <strong>Ridge (L2)</strong> = penalty on squared coefficients; shrinks all of them smoothly toward 0</blockquote>
 </section>
 
 <section>
-> 📖 <strong>Lasso (L1)</strong> = penalty on absolute coefficients; can zero some out (feature selection)
+<blockquote>📖 <strong>Lasso (L1)</strong> = penalty on absolute coefficients; can zero some out (feature selection)</blockquote>
 </section>
 
 <section>
-> 📖 <strong>alpha (α)</strong> = the regularization strength knob: 0 = plain OLS, larger = simpler model
+<blockquote>📖 <strong>alpha (α)</strong> = the regularization strength knob: 0 = plain OLS, larger = simpler model</blockquote>
 </section>
 
 <section>
-## 7.9 Try it yourself
+<h2>7.9 Try it yourself</h2>
 </section>
 
 <section>
-> ✍️ <strong>Try this yourself</strong> — 1. Refit using only `size_sqft` and `bedrooms`. How much R² do you lose — and what
-   does that tell you about the features you dropped?
-2. Add a column of pure random noise to X. Watch train R² creep up while test R²
-   stalls — that gap IS overfitting, seen live.
-3. Sweep Ridge `alpha` over [0.1, 1, 10, 100, 1000] and plot test RMSE vs α.
-4. Explain 'holding other variables constant' to a non-technical stakeholder in
-   one sentence.
+<blockquote>✍️ <strong>Try this yourself</strong> — 1. Refit using only <code>size_sqft</code> and <code>bedrooms</code>. How much R² do you lose — and what</blockquote>
+<p>does that tell you about the features you dropped?</p>
+<p>2. Add a column of pure random noise to X. Watch train R² creep up while test R²</p>
+<p>stalls — that gap IS overfitting, seen live.</p>
+<p>3. Sweep Ridge <code>alpha</code> over [0.1, 1, 10, 100, 1000] and plot test RMSE vs α.</p>
+<p>4. Explain 'holding other variables constant' to a non-technical stakeholder in</p>
+<p>one sentence.</p>
 </section>
 
 <section>
-## Summary
+<h2>Summary</h2>
 </section>
 
 <section>
-> ✅ <strong>Takeaway</strong> — - Linear regression minimises <em></em>squared residuals**; the closed form is the normal equation.
-- A coefficient = effect per unit **holding others fixed**; standardize to compare them.
-- Metrics: **MAE** (robust), **RMSE** (penalizes big misses), **R²** (variance explained — never alone).
-- Diagnose with a **residual plot**; watch for **multicollinearity** (VIF).
-- **Ridge/Lasso** trade a little bias for less variance; Lasso also selects features. Tune α by cross-validation.
+<blockquote>✅ <strong>Takeaway</strong> — - Linear regression minimises <strong>squared residuals</strong>; the closed form is the normal equation.</blockquote>
+<ul>
+<li>A coefficient = effect per unit <strong>holding others fixed</strong>; standardize to compare them.</li>
+<li>Metrics: <strong>MAE</strong> (robust), <strong>RMSE</strong> (penalizes big misses), <strong>R²</strong> (variance explained — never alone).</li>
+<li>Diagnose with a <strong>residual plot</strong>; watch for <strong>multicollinearity</strong> (VIF).</li>
+<li><strong>Ridge/Lasso</strong> trade a little bias for less variance; Lasso also selects features. Tune α by cross-validation.</li>
+</ul>
 </section>
 
 <section>
-Next: <strong>Module 8 — Classification & KNN</strong>, where we stop predicting numbers and
-start predicting <em>categories</em>.
+<p>Next: <strong>Module 8 — Classification & KNN</strong>, where we stop predicting numbers and</p>
+<p>start predicting <em>categories</em>.</p>
 </section>
+    </article>
   </main>
 
-  <footer>
-    <p>© 2026 DS Bridging Bootcamp • <a href="/">Home</a></p>
+  <footer class="foot">
+    <div class="foot-inner">
+      <div class="foot-brand">DS<span class="accent">Bridging</span></div>
+      <div class="foot-copy">&copy; 2026 DS Bridging Bootcamp. All rights reserved.</div>
+    </div>
   </footer>
 
 </body>

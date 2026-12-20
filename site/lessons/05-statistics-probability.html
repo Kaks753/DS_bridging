@@ -8,526 +8,522 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>Summary — statistics you can defend</title>
+<title>Statistics & Probability — DS Bridging Bootcamp</title>
 
 <link rel="stylesheet" href="/assets/style.css">
 
 <link rel="manifest" href="/manifest.json">
 
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Ctext%20fill='%23111827'%20font-family='Verdana'%20font-size='34'%20text-anchor='middle'%3E%3Ctspan%20x='32'%20y='50'%3EDS%3C/tspan%3E%3C/text%3E%3C/svg%3E">
+
+<meta name="theme-color" content="#111827">
+
 </head>
 
 <body>
 
-  <a class="skip-link" href="#top"><span class="visually-skip">Skip to main content</span></a>
+  <a class="skip-link" href="#content">Skip to main content</a>
 
-  <!-- LESSON HEADER -->
-  <header class="lesson-header">
-    <div class="lesson-nav">
-      <a class="prev" href="<a class="pn prev" href="/lessons/04-eda-visualization.html">← EDA &amp; Visualization</a>" title="Previous lesson">&laquo; Previous</a>
-      <h1 id="top">Summary — statistics you can defend</h1>
-      <a class="next" href="<a class="pn next" href="/lessons/06-feature-engineering-scaling.html">Feature Engineering &amp; Scaling →</a>" title="Next lesson">Next &raquo;</a>
+  <nav class="nav" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a class="nav-brand" href="/">DS<span class="accent">Bridging</span></a>
+      <div class="nav-actions">
+        <a href="/" class="btn btn-ghost">← Home</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="lesson-hero">
+    <div class="lesson-hero-inner">
+      <p class="lesson-meta">Module 6 · Statistics & Probability</p>
+      <h1 id="content">Statistics & Probability</h1>
     </div>
   </header>
 
   <main class="lesson-content">
-    <section>
-# Module 5 — Statistics & Probability for Data Science
+    <nav class="lesson-nav" aria-label="Lesson navigation">
+      <a class="pn prev" href="/lessons/04-eda-visualization.html">← EDA &amp; Visualization</a>
+      <a class="pn next" href="/lessons/06-feature-engineering-scaling.html">Feature Engineering &amp; Scaling →</a>
+    </nav>
+    <article class="lesson-body">
+      <section>
+<h1>Module 5 — Statistics & Probability for Data Science</h1>
 
-Statistics is the part that scares people, so let's demystify it up front:
-<strong>statistics is just the science of telling a real pattern apart from random luck,
-and saying how sure you are.</strong> That's the whole game.
+<p>Statistics is the part that scares people, so let's demystify it up front:</p>
+<p>**statistics is just the science of telling a real pattern apart from random luck,</p>
+<p>and saying how sure you are.** That's the whole game.</p>
 
-Every time you claim "customers who call support churn more," someone can ask: <em>are
-you sure, or did you get lucky with this sample?</em> Statistics is how you answer that
-without bluffing — and it's the #1 thing that makes your conclusions defensible in
-an interview or a meeting.
+<p>Every time you claim "customers who call support churn more," someone can ask: *are</p>
+<p>you sure, or did you get lucky with this sample?* Statistics is how you answer that</p>
+<p>without bluffing — and it's the #1 thing that makes your conclusions defensible in</p>
+<p>an interview or a meeting.</p>
 
-We'll build intuition by *simulating* everything (watching the math happen), and
-we'll compute a couple of things **by hand** first so the formulas aren't magic.
+<p>We'll build intuition by <em>simulating</em> everything (watching the math happen), and</p>
+<p>we'll compute a couple of things <strong>by hand</strong> first so the formulas aren't magic.</p>
 </section>
 
 <section>
-> 🧠 <strong>Analogy</strong> — Think of a food critic tasting one spoonful of soup to judge the whole pot. Statistics is the set of rules for how much you can trust that one spoonful (your sample) to tell you about the entire pot (the population).
+<blockquote>🧠 <strong>Analogy</strong> — Think of a food critic tasting one spoonful of soup to judge the whole pot. Statistics is the set of rules for how much you can trust that one spoonful (your sample) to tell you about the entire pot (the population).</blockquote>
 </section>
 
 <section>
-## 5.1 Setup
+<h2>5.1 Setup</h2>
 </section>
 
 <section>
-> 🌱 <strong>In plain English</strong>
->
-> We load our cleaned data and `scipy.stats` — the standard toolbox of statistical
-> functions. `rng` is a random-number generator with a fixed <em></em>seed** so every run
-> gives the same 'random' numbers (reproducibility).
+<blockquote>🌱 <strong>In plain English</strong>   We load our cleaned data and <code>scipy.stats</code> — the standard toolbox of statistical functions. <code>rng</code> is a random-number generator with a fixed <strong>seed</strong> so every run gives the same 'random' numbers (reproducibility).</blockquote>
 </section>
 
 <section>
-```python<br>>> loaded: (500, 16)
-<br>```
+<pre><code class="language-python">import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+from scipy import stats
+
+sns.set_theme(style=&quot;whitegrid&quot;)
+rng = np.random.default_rng(0)
+df = pd.read_csv(&quot;../data/customers_clean.csv&quot;)
+print(&quot;loaded:&quot;, df.shape)</code></pre>
+<div class="output stream"><pre>loaded: (500, 16)
+</pre></div>
 </section>
 
 <section>
-> 📖 <strong>population</strong> = the entire group you care about (all customers ever)
+<blockquote>📖 <strong>population</strong> = the entire group you care about (all customers ever)</blockquote>
 </section>
 
 <section>
-> 📖 <strong>sample</strong> = the subset you actually measured (the customers in your data)
+<blockquote>📖 <strong>sample</strong> = the subset you actually measured (the customers in your data)</blockquote>
 </section>
 
 <section>
-> 📖 <strong>scipy.stats</strong> = Python's library of statistical distributions and tests
+<blockquote>📖 <strong>scipy.stats</strong> = Python's library of statistical distributions and tests</blockquote>
 </section>
 
 <section>
-## 5.2 Center and spread — and why the median survives outliers
+<h2>5.2 Center and spread — and why the median survives outliers</h2>
 </section>
 
 <section>
-> 🌱 <strong>In plain English</strong>
->
-> Two questions you ask of any number column: "what's a typical value?" (center) and
-> "how spread out are they?" (spread).
-> - <em></em>Mean** = the average; it's the balance point but gets yanked by extremes.
-> - **Median** = the middle value; it shrugs off extremes.
-> - **Standard deviation (std)** = the typical distance of a value from the mean.
+<blockquote>🌱 <strong>In plain English</strong>   Two questions you ask of any number column: "what's a typical value?" (center) and "how spread out are they?" (spread). - <strong>Mean</strong> = the average; it's the balance point but gets yanked by extremes. - <strong>Median</strong> = the middle value; it shrugs off extremes. - <strong>Standard deviation (std)</strong> = the typical distance of a value from the mean.</blockquote>
 </section>
 
 <section>
-```python<br>>> mean   : 63,706
-
->> median : 47,496   <- lower than mean => right skew
-
->> std    : 222,935
-
->> skew   : 21.84      (>0 right-skewed)
-
->> IQR    : 29,858
-<br>```
+<pre><code class="language-python">x = df[&quot;income&quot;]
+print(f&quot;mean   : {x.mean():,.0f}&quot;)
+print(f&quot;median : {x.median():,.0f}   &lt;- lower than mean =&gt; right skew&quot;)
+print(f&quot;std    : {x.std():,.0f}&quot;)
+print(f&quot;skew   : {x.skew():.2f}      (&gt;0 right-skewed)&quot;)
+print(f&quot;IQR    : {x.quantile(.75) - x.quantile(.25):,.0f}&quot;)</code></pre>
+<div class="output stream"><pre>mean   : 63,706
+median : 47,496   &lt;- lower than mean =&gt; right skew
+std    : 222,935
+skew   : 21.84      (&gt;0 right-skewed)
+IQR    : 29,858
+</pre></div>
 </section>
 
 <section>
-> 🔤 <strong>Reading the code (line by line)</strong>
->
-> - `x.mean()` / `x.median()` → the average and the middle value.
-> - `x.std()` → standard deviation (typical spread around the mean).
-> - `x.skew()` → lopsidedness; > 0 means a long right tail.
-> - `x.quantile(.75) - x.quantile(.25)` → the IQR (middle-50% spread).
+<blockquote>🔤 <strong>Reading the code (line by line)</strong>   - <code>x.mean()</code> / <code>x.median()</code> → the average and the middle value. - <code>x.std()</code> → standard deviation (typical spread around the mean). - <code>x.skew()</code> → lopsidedness; > 0 means a long right tail. - <code>x.quantile(.75) - x.quantile(.25)</code> → the IQR (middle-50% spread).</blockquote>
 </section>
 
 <section>
-> 🎓 <strong>Go deeper</strong>
->
-> When the mean is BIGGER than the median, a few large values are pulling the average
-> up — the distribution 'leans right'. That's why for money and time data (almost
-> always right-skewed) you report the MEDIAN: it describes the typical person, not the
-> handful of whales. Saying this in an interview signals you understand your data.
+<blockquote>🎓 <strong>Go deeper</strong>   When the mean is BIGGER than the median, a few large values are pulling the average up — the distribution 'leans right'. That's why for money and time data (almost always right-skewed) you report the MEDIAN: it describes the typical person, not the handful of whales. Saying this in an interview signals you understand your data.</blockquote>
 </section>
 
 <section>
-> ✅ <strong>Takeaway</strong> — Mean > median ⇒ right-skewed. Report median + IQR for skewed data; mean + std for roughly symmetric data.
+<blockquote>✅ <strong>Takeaway</strong> — Mean > median ⇒ right-skewed. Report median + IQR for skewed data; mean + std for roughly symmetric data.</blockquote>
 </section>
 
 <section>
-## 5.3 The Normal distribution & the 68–95–99.7 rule
+<h2>5.3 The Normal distribution & the 68–95–99.7 rule</h2>
 </section>
 
 <section>
-> 🌱 <strong>In plain English</strong>
->
-> The <em></em>normal distribution** is the classic bell curve. It shows up everywhere, and
-> it has a handy rule of thumb: about 68% of values sit within 1 std of the mean, 95%
-> within 2 stds, and 99.7% within 3. That's how you judge whether a value is 'unusual'.
+<blockquote>🌱 <strong>In plain English</strong>   The <strong>normal distribution</strong> is the classic bell curve. It shows up everywhere, and it has a handy rule of thumb: about 68% of values sit within 1 std of the mean, 95% within 2 stds, and 99.7% within 3. That's how you judge whether a value is 'unusual'.</blockquote>
 </section>
 
 <section>
-```python<br>>> within 1 std: 68.4%
+<pre><code class="language-python">samples = rng.normal(loc=100, scale=15, size=100_000)   # e.g. IQ-like
+for k in (1, 2, 3):
+    within = np.mean(np.abs(samples - 100) &lt; k * 15) * 100
+    print(f&quot;within {k} std: {within:.1f}%&quot;)
 
->> within 2 std: 95.5%
-
->> within 3 std: 99.7%
-<br>>> <Figure size 700x400 with 1 Axes><br>```
+plt.figure(figsize=(7,4))
+sns.histplot(samples, bins=60, stat=&quot;density&quot;, color=&quot;steelblue&quot;)
+xs = np.linspace(40, 160, 300)
+plt.plot(xs, stats.norm.pdf(xs, 100, 15), &quot;r&quot;, lw=2, label=&quot;theoretical pdf&quot;)
+plt.title(&quot;Normal(100, 15): histogram vs true density&quot;); plt.legend(); plt.show()</code></pre>
+<div class="output stream"><pre>within 1 std: 68.4%
+within 2 std: 95.5%
+within 3 std: 99.7%
+</pre></div>
+<div class="output result"><pre>&lt;Figure size 700x400 with 1 Axes&gt;</pre></div>
 </section>
 
 <section>
-> 🔤 <strong>Reading the code (line by line)</strong>
->
-> - `rng.normal(loc=100, scale=15, size=...)` → draw random numbers from a normal
->   with mean 100 and std 15.
-> - `np.abs(samples - 100) < k<em>15` → True where a value is within k stds of the mean;
->   `.mean()</em>100` turns that into a percentage.
-> - `stats.norm.pdf(xs, 100, 15)` → the exact bell-curve height at each x (the red line).
+<blockquote>🔤 <strong>Reading the code (line by line)</strong>   - <code>rng.normal(loc=100, scale=15, size=...)</code> → draw random numbers from a normal with mean 100 and std 15. - <code>np.abs(samples - 100) < k<em>15</code> → True where a value is within k stds of the mean; <code>.mean()</em>100</code> turns that into a percentage. - <code>stats.norm.pdf(xs, 100, 15)</code> → the exact bell-curve height at each x (the red line).</blockquote>
 </section>
 
 <section>
-> 📖 <strong>normal distribution</strong> = the symmetric bell curve, defined by its mean and std
+<blockquote>📖 <strong>normal distribution</strong> = the symmetric bell curve, defined by its mean and std</blockquote>
 </section>
 
 <section>
-> 📖 <strong>pdf</strong> = Probability Density Function — the curve giving a distribution's shape
+<blockquote>📖 <strong>pdf</strong> = Probability Density Function — the curve giving a distribution's shape</blockquote>
 </section>
 
 <section>
-## 5.4 Law of Large Numbers — averages settle down
+<h2>5.4 Law of Large Numbers — averages settle down</h2>
 </section>
 
 <section>
-> 🌱 <strong>In plain English</strong>
->
-> The Law of Large Numbers is common sense made formal: <em></em>the more data you collect,
-> the closer your sample average gets to the true value.** Flip a fair-ish coin a few
-> times and the proportion of heads bounces around; flip it thousands of times and it
-> settles near the truth. This is *why* more data = more reliable estimates.
+<blockquote>🌱 <strong>In plain English</strong>   The Law of Large Numbers is common sense made formal: <strong>the more data you collect, the closer your sample average gets to the true value.</strong> Flip a fair-ish coin a few times and the proportion of heads bounces around; flip it thousands of times and it settles near the truth. This is <em>why</em> more data = more reliable estimates.</blockquote>
 </section>
 
 <section>
-```python<br>>> <Figure size 800x400 with 1 Axes><br>```
+<pre><code class="language-python">true_p = 0.3                      # true probability of &quot;heads&quot;
+flips = rng.binomial(1, true_p, size=5000)
+running_mean = np.cumsum(flips) / np.arange(1, 5001)
+
+plt.figure(figsize=(8,4))
+plt.plot(running_mean, color=&quot;darkgreen&quot;)
+plt.axhline(true_p, color=&quot;red&quot;, ls=&quot;--&quot;, label=f&quot;true p = {true_p}&quot;)
+plt.xscale(&quot;log&quot;); plt.xlabel(&quot;number of samples (log)&quot;)
+plt.ylabel(&quot;running proportion of heads&quot;)
+plt.title(&quot;Law of Large Numbers: estimate converges to truth&quot;)
+plt.legend(); plt.show()</code></pre>
+<div class="output result"><pre>&lt;Figure size 800x400 with 1 Axes&gt;</pre></div>
 </section>
 
 <section>
-> 🔤 <strong>Reading the code (line by line)</strong>
->
-> - `rng.binomial(1, true_p, size=5000)` → 5000 coin flips (1=heads) with P(heads)=0.3.
-> - `np.cumsum(flips) / np.arange(1, 5001)` → the running proportion of heads after
->   each flip (cumulative heads ÷ number of flips so far).
-> - The green line wiggles a lot early, then hugs the red 'truth' line as n grows.
+<blockquote>🔤 <strong>Reading the code (line by line)</strong>   - <code>rng.binomial(1, true_p, size=5000)</code> → 5000 coin flips (1=heads) with P(heads)=0.3. - <code>np.cumsum(flips) / np.arange(1, 5001)</code> → the running proportion of heads after each flip (cumulative heads ÷ number of flips so far). - The green line wiggles a lot early, then hugs the red 'truth' line as n grows.</blockquote>
 </section>
 
 <section>
-> 📖 <strong>Law of Large Numbers</strong> = as sample size grows, the sample average converges to the true average
+<blockquote>📖 <strong>Law of Large Numbers</strong> = as sample size grows, the sample average converges to the true average</blockquote>
 </section>
 
 <section>
-## 5.5 Central Limit Theorem — the crown jewel
+<h2>5.5 Central Limit Theorem — the crown jewel</h2>
 </section>
 
 <section>
-> 🌱 <strong>In plain English</strong>
->
-> Here's the most useful magic trick in statistics. Take ANY population — even a wildly
-> lopsided one — grab a sample, compute its average, and repeat many times. Those
-> <em></em>averages** form a nice bell curve, *even though the original data wasn't bell-shaped
-> at all.* That's the Central Limit Theorem (CLT). It's why we can use normal-based
-> tools (confidence intervals, t-tests) even on skewed data like income.
+<blockquote>🌱 <strong>In plain English</strong>   Here's the most useful magic trick in statistics. Take ANY population — even a wildly lopsided one — grab a sample, compute its average, and repeat many times. Those <strong>averages</strong> form a nice bell curve, <em>even though the original data wasn't bell-shaped at all.</em> That's the Central Limit Theorem (CLT). It's why we can use normal-based tools (confidence intervals, t-tests) even on skewed data like income.</blockquote>
 </section>
 
 <section>
-> 🧠 <strong>Analogy</strong> — Individual people's incomes are wildly uneven. But the AVERAGE income of random groups of 50 people is remarkably predictable and bell-shaped. The CLT says averaging 'tames' almost any messiness.
+<blockquote>🧠 <strong>Analogy</strong> — Individual people's incomes are wildly uneven. But the AVERAGE income of random groups of 50 people is remarkably predictable and bell-shaped. The CLT says averaging 'tames' almost any messiness.</blockquote>
 </section>
 
 <section>
-```python<br>>> <Figure size 1300x380 with 3 Axes><br>>> Even from a skewed population, the sample means look bell-shaped — and tighter for larger n.
-<br>```
+<pre><code class="language-python">population = rng.exponential(scale=2.0, size=200_000)   # heavily right-skewed
+
+def sample_means(n, reps=2000):
+    return np.array([rng.choice(population, n).mean() for _ in range(reps)])
+
+fig, axes = plt.subplots(1, 3, figsize=(13, 3.8))
+sns.histplot(population, bins=60, ax=axes[0], color=&quot;gray&quot;)
+axes[0].set_title(&quot;Population (exponential, skewed)&quot;)
+for ax, n in zip(axes[1:], (5, 50)):
+    sns.histplot(sample_means(n), bins=40, ax=ax, color=&quot;steelblue&quot;, kde=True)
+    ax.set_title(f&quot;Means of samples (n={n})&quot;)
+plt.tight_layout(); plt.show()
+print(&quot;Even from a skewed population, the sample means look bell-shaped — and &quot;
+      &quot;tighter for larger n.&quot;)</code></pre>
+<div class="output result"><pre>&lt;Figure size 1300x380 with 3 Axes&gt;</pre></div>
+<div class="output stream"><pre>Even from a skewed population, the sample means look bell-shaped — and tighter for larger n.
+</pre></div>
 </section>
 
 <section>
-> 🔤 <strong>Reading the code (line by line)</strong>
->
-> - `rng.exponential(...)` → a deliberately skewed population (long right tail).
-> - `sample_means(n)` → take 2000 samples of size n, return each sample's mean.
-> - The 3 panels: the skewed population, then the means for n=5 and n=50 — watch them
->   become bell-shaped AND narrower as n grows.
+<blockquote>🔤 <strong>Reading the code (line by line)</strong>   - <code>rng.exponential(...)</code> → a deliberately skewed population (long right tail). - <code>sample_means(n)</code> → take 2000 samples of size n, return each sample's mean. - The 3 panels: the skewed population, then the means for n=5 and n=50 — watch them become bell-shaped AND narrower as n grows.</blockquote>
 </section>
 
 <section>
-> 🎓 <strong>Go deeper</strong>
->
-> The set of all possible sample-means is called the <em></em>sampling distribution**. Its
-> spread has a name and a formula: the **standard error**, SE = std / √n. Bigger n →
-> smaller SE → a more precise estimate. This one formula is the engine behind
-> confidence intervals and p-values — everything below rests on it.
+<blockquote>🎓 <strong>Go deeper</strong>   The set of all possible sample-means is called the <strong>sampling distribution</strong>. Its spread has a name and a formula: the <strong>standard error</strong>, SE = std / √n. Bigger n → smaller SE → a more precise estimate. This one formula is the engine behind confidence intervals and p-values — everything below rests on it.</blockquote>
 </section>
 
 <section>
-> 📖 <strong>Central Limit Theorem</strong> = sample means become normally distributed as sample size grows, whatever the population shape
+<blockquote>📖 <strong>Central Limit Theorem</strong> = sample means become normally distributed as sample size grows, whatever the population shape</blockquote>
 </section>
 
 <section>
-> 📖 <strong>sampling distribution</strong> = the distribution of a statistic (like the mean) across many samples
+<blockquote>📖 <strong>sampling distribution</strong> = the distribution of a statistic (like the mean) across many samples</blockquote>
 </section>
 
 <section>
-> 📖 <strong>standard error (SE)</strong> = the std of a sample statistic; for the mean, SE = std/√n
+<blockquote>📖 <strong>standard error (SE)</strong> = the std of a sample statistic; for the mean, SE = std/√n</blockquote>
 </section>
 
 <section>
-## 5.6 Worked example BY HAND — standard error & a confidence interval
+<h2>5.6 Worked example BY HAND — standard error & a confidence interval</h2>
 </section>
 
 <section>
-> 🌱 <strong>In plain English</strong>
->
-> Before we let a library do it, let's compute a confidence interval step by step with
-> plain arithmetic, so the formula stops being a black box. A <em></em>95% confidence
-> interval** is a range around our estimate that captures the true mean 95% of the
-> time (over many repeats). Recipe: estimate ± (critical value) × (standard error).
+<blockquote>🌱 <strong>In plain English</strong>   Before we let a library do it, let's compute a confidence interval step by step with plain arithmetic, so the formula stops being a black box. A <strong>95% confidence interval</strong> is a range around our estimate that captures the true mean 95% of the time (over many repeats). Recipe: estimate ± (critical value) × (standard error).</blockquote>
 </section>
 
 <section>
-```python<br>>> step 1  n            = 500
-
->> step 2  mean         = 68.75
-
->> step 3  std (n-1)     = 46.78
+<pre><code class="language-python">sample = df[&quot;monthly_spend&quot;]
 
->> step 4  SE = std/sqrt(n) = 46.78/sqrt(500) = 2.092
+# --- step by step, like on paper ---
+n       = len(sample)
+mean    = sample.mean()
+std     = sample.std(ddof=1)          # sample std (ddof=1 = divide by n-1)
+se      = std / np.sqrt(n)            # standard error of the mean
+tcrit   = stats.t.ppf(0.975, df=n-1)  # t critical value for 95% (two-sided)
+margin  = tcrit * se                  # the +/- part
+lo, hi  = mean - margin, mean + margin
 
->> step 5  t* (95%)     = 1.965
-
->> step 6  margin = t*·SE = 1.965 x 2.092 = 4.110
-
->> RESULT  95% CI       = [64.64, 72.86]
-<br>```
+print(f&quot;step 1  n            = {n}&quot;)
+print(f&quot;step 2  mean         = {mean:.2f}&quot;)
+print(f&quot;step 3  std (n-1)     = {std:.2f}&quot;)
+print(f&quot;step 4  SE = std/sqrt(n) = {std:.2f}/sqrt({n}) = {se:.3f}&quot;)
+print(f&quot;step 5  t* (95%)     = {tcrit:.3f}&quot;)
+print(f&quot;step 6  margin = t*·SE = {tcrit:.3f} x {se:.3f} = {margin:.3f}&quot;)
+print(f&quot;RESULT  95% CI       = [{lo:.2f}, {hi:.2f}]&quot;)</code></pre>
+<div class="output stream"><pre>step 1  n            = 500
+step 2  mean         = 68.75
+step 3  std (n-1)     = 46.78
+step 4  SE = std/sqrt(n) = 46.78/sqrt(500) = 2.092
+step 5  t* (95%)     = 1.965
+step 6  margin = t*·SE = 1.965 x 2.092 = 4.110
+RESULT  95% CI       = [64.64, 72.86]
+</pre></div>
 </section>
 
 <section>
-> 🔤 <strong>Reading the code (line by line)</strong>
->
-> - `std(ddof=1)` → sample standard deviation (divide by n-1, the honest version).
-> - `se = std/sqrt(n)` → standard error, straight from the CLT.
-> - `stats.t.ppf(0.975, df=n-1)` → the t-distribution's 97.5% point; for large n it's
->   ~1.96. (Two-sided 95% leaves 2.5% in each tail → the 0.975 quantile.)
-> - `margin = t<em> × SE`, then CI = mean ± margin.
+<blockquote>🔤 <strong>Reading the code (line by line)</strong>   - <code>std(ddof=1)</code> → sample standard deviation (divide by n-1, the honest version). - <code>se = std/sqrt(n)</code> → standard error, straight from the CLT. - <code>stats.t.ppf(0.975, df=n-1)</code> → the t-distribution's 97.5% point; for large n it's ~1.96. (Two-sided 95% leaves 2.5% in each tail → the 0.975 quantile.) - <code>margin = t* × SE</code>, then CI = mean ± margin.</blockquote>
 </section>
 
 <section>
-> ⚠️ <strong>Watch out</strong> — Interpret a CI carefully: it means 'this PROCEDURE captures the true mean 95% of the time over many samples' — NOT '95% chance the truth is in THIS exact interval'. Interviewers love catching people on this.
+<blockquote>⚠️ <strong>Watch out</strong> — Interpret a CI carefully: it means 'this PROCEDURE captures the true mean 95% of the time over many samples' — NOT '95% chance the truth is in THIS exact interval'. Interviewers love catching people on this.</blockquote>
 </section>
 
 <section>
-> 🗣️ <strong>Say this in an interview</strong> — "A 95% CI reflects the long-run coverage of the method, not the probability the parameter lies in one particular interval. Its width is driven by SE = std/√n, so more data narrows it."
+<blockquote>🗣️ <strong>Say this in an interview</strong> — "A 95% CI reflects the long-run coverage of the method, not the probability the parameter lies in one particular interval. Its width is driven by SE = std/√n, so more data narrows it."</blockquote>
 </section>
 
 <section>
-## 5.7 Hypothesis testing — the logic (then a p-value by hand)
+<h2>5.7 Hypothesis testing — the logic (then a p-value by hand)</h2>
 </section>
 
 <section>
-> 🌱 <strong>In plain English</strong>
->
-> A hypothesis test is a courtroom for data. You assume 'nothing interesting is going
-> on' (the <em></em>null hypothesis, H0**) and see whether your data is too surprising for
-> that story to hold. The measure of surprise is the **p-value**: the probability of
-> seeing data at least this extreme *if H0 were true*. Small p (usually < 0.05) →
-> 'this would be too much of a coincidence' → reject H0.
+<blockquote>🌱 <strong>In plain English</strong>   A hypothesis test is a courtroom for data. You assume 'nothing interesting is going on' (the <strong>null hypothesis, H0</strong>) and see whether your data is too surprising for that story to hold. The measure of surprise is the <strong>p-value</strong>: the probability of seeing data at least this extreme <em>if H0 were true</em>. Small p (usually < 0.05) → 'this would be too much of a coincidence' → reject H0.</blockquote>
 </section>
 
 <section>
-The steps every test follows:
-1. <strong>H0 (null):</strong> the boring default ("no difference").
-2. <em></em>H1 (alternative):** what you suspect ("there IS a difference").
-3. Compute a **test statistic** and its **p-value**.
-4. Compare p to a threshold **α** (usually 0.05). If `p < α`, reject H0.
+<p>The steps every test follows:</p>
+<p>1. <strong>H0 (null):</strong> the boring default ("no difference").</p>
+<p>2. <strong>H1 (alternative):</strong> what you suspect ("there IS a difference").</p>
+<p>3. Compute a <strong>test statistic</strong> and its <strong>p-value</strong>.</p>
+<p>4. Compare p to a threshold <strong>α</strong> (usually 0.05). If <code>p < α</code>, reject H0.</p>
 </section>
 
 <section>
-> 🧠 <strong>Analogy</strong> — Court analogy: H0 = 'innocent' (assumed by default). The evidence (your data) has to be surprising enough under innocence to convict. The p-value is 'how likely is evidence this strong if the person were actually innocent?'
+<blockquote>🧠 <strong>Analogy</strong> — Court analogy: H0 = 'innocent' (assumed by default). The evidence (your data) has to be surprising enough under innocence to convict. The p-value is 'how likely is evidence this strong if the person were actually innocent?'</blockquote>
 </section>
 
 <section>
-> 🌱 <strong>In plain English</strong>
->
-> Let's demystify a p-value by computing one from scratch. We ask: is a coin fair? We
-> flip it 100 times and get 63 heads. If it were truly fair (H0: p=0.5), how weird is
-> 63+ heads? We'll simulate 'fair-coin' worlds and just COUNT how often we get a result
-> as extreme as ours — that count IS the p-value.
+<blockquote>🌱 <strong>In plain English</strong>   Let's demystify a p-value by computing one from scratch. We ask: is a coin fair? We flip it 100 times and get 63 heads. If it were truly fair (H0: p=0.5), how weird is 63+ heads? We'll simulate 'fair-coin' worlds and just COUNT how often we get a result as extreme as ours — that count IS the p-value.</blockquote>
 </section>
 
 <section>
-```python<br>>> Observed: 63/100 heads
-
->> Simulated p-value (two-sided): 0.0121
+<pre><code class="language-python">observed_heads = 63
+n_flips = 100
 
->> Exact p-value (scipy):        0.0120
+# Simulate 100,000 fair-coin experiments and see how extreme 63 is.
+sims = rng.binomial(n_flips, 0.5, size=100_000)
+# two-sided: as far from 50 as 63 is (i.e. &gt;=63 or &lt;=37)
+as_extreme = np.mean((sims &gt;= 63) | (sims &lt;= 37))
+print(f&quot;Observed: {observed_heads}/100 heads&quot;)
+print(f&quot;Simulated p-value (two-sided): {as_extreme:.4f}&quot;)
 
->> Decision at α=0.05: reject H0 (coin looks biased)
-<br>```
+# Compare with the exact math (scipy binomial test):
+exact = stats.binomtest(observed_heads, n_flips, 0.5).pvalue
+print(f&quot;Exact p-value (scipy):        {exact:.4f}&quot;)
+print(&quot;Decision at α=0.05:&quot;, &quot;reject H0 (coin looks biased)&quot;
+      if exact &lt; 0.05 else &quot;fail to reject H0 (could be fair)&quot;)</code></pre>
+<div class="output stream"><pre>Observed: 63/100 heads
+Simulated p-value (two-sided): 0.0121
+Exact p-value (scipy):        0.0120
+Decision at α=0.05: reject H0 (coin looks biased)
+</pre></div>
 </section>
 
 <section>
-> 🔤 <strong>Reading the code (line by line)</strong>
->
-> - `rng.binomial(100, 0.5, size=100_000)` → simulate 100,000 sets of 100 fair flips.
-> - `(sims >= 63) | (sims <= 37)` → count worlds at least as far from 50 as we saw
->   (63 is 13 away from 50, so 37 is the mirror). `.mean()` = fraction = the p-value.
-> - `stats.binomtest(...)` → the exact formula; it matches our simulation closely.
+<blockquote>🔤 <strong>Reading the code (line by line)</strong>   - <code>rng.binomial(100, 0.5, size=100_000)</code> → simulate 100,000 sets of 100 fair flips. - <code>(sims >= 63) | (sims <= 37)</code> → count worlds at least as far from 50 as we saw (63 is 13 away from 50, so 37 is the mirror). <code>.mean()</code> = fraction = the p-value. - <code>stats.binomtest(...)</code> → the exact formula; it matches our simulation closely.</blockquote>
 </section>
 
 <section>
-> 🎓 <strong>Go deeper</strong>
->
-> Notice what the p-value is and isn't. It IS: 'if H0 were true, how often would I see
-> something this extreme?' It is NOT: 'the probability H0 is true.' A p of 0.03 means a
-> 3% chance of data this extreme under the null — not a 3% chance the null is correct.
-> Also, 'not significant' (p ≥ 0.05) means 'not enough evidence', NOT 'proven no effect'.
+<blockquote>🎓 <strong>Go deeper</strong>   Notice what the p-value is and isn't. It IS: 'if H0 were true, how often would I see something this extreme?' It is NOT: 'the probability H0 is true.' A p of 0.03 means a 3% chance of data this extreme under the null — not a 3% chance the null is correct. Also, 'not significant' (p ≥ 0.05) means 'not enough evidence', NOT 'proven no effect'.</blockquote>
 </section>
 
 <section>
-> 📖 <strong>null hypothesis (H0)</strong> = the default 'nothing interesting here' assumption a test tries to disprove
+<blockquote>📖 <strong>null hypothesis (H0)</strong> = the default 'nothing interesting here' assumption a test tries to disprove</blockquote>
 </section>
 
 <section>
-> 📖 <strong>p-value</strong> = probability of data at least this extreme IF the null hypothesis were true
+<blockquote>📖 <strong>p-value</strong> = probability of data at least this extreme IF the null hypothesis were true</blockquote>
 </section>
 
 <section>
-> 📖 <strong>alpha (α)</strong> = the significance threshold, usually 0.05; reject H0 when p < α
+<blockquote>📖 <strong>alpha (α)</strong> = the significance threshold, usually 0.05; reject H0 when p < α</blockquote>
 </section>
 
 <section>
-> 📖 <strong>Type I error</strong> = false positive: rejecting a true null (rate = α)
+<blockquote>📖 <strong>Type I error</strong> = false positive: rejecting a true null (rate = α)</blockquote>
 </section>
 
 <section>
-> 📖 <strong>Type II error</strong> = false negative: failing to reject a false null (rate = β); power = 1−β
+<blockquote>📖 <strong>Type II error</strong> = false negative: failing to reject a false null (rate = β); power = 1−β</blockquote>
 </section>
 
 <section>
-## 5.8 The two tests you'll actually run
+<h2>5.8 The two tests you'll actually run</h2>
 </section>
 
 <section>
-> 🌱 <strong>In plain English</strong>
->
-> Now the real, library versions on our data. Two workhorses:
-> - <em></em>t-test** → compares the MEANS of two groups (numeric outcome).
-> - **chi-square test** → checks whether two CATEGORIES are associated.
+<blockquote>🌱 <strong>In plain English</strong>   Now the real, library versions on our data. Two workhorses: - <strong>t-test</strong> → compares the MEANS of two groups (numeric outcome). - <strong>chi-square test</strong> → checks whether two CATEGORIES are associated.</blockquote>
 </section>
 
 <section>
-### 5.8a t-test — do churners and stayers differ in support calls?
+<h3>5.8a t-test — do churners and stayers differ in support calls?</h3>
 </section>
 
 <section>
-```python<br>>> mean calls — churned: 1.99 | stayed: 1.25
+<pre><code class="language-python">churn_calls = df.loc[df[&quot;churn&quot;] == 1, &quot;support_calls&quot;]
+stay_calls  = df.loc[df[&quot;churn&quot;] == 0, &quot;support_calls&quot;]
 
->> t = 5.889, p = 1.186e-08
-
->> Decision: reject H0 (means differ)
-<br>```
+t_stat, p_val = stats.ttest_ind(churn_calls, stay_calls, equal_var=False)  # Welch
+print(f&quot;mean calls — churned: {churn_calls.mean():.2f} | stayed: {stay_calls.mean():.2f}&quot;)
+print(f&quot;t = {t_stat:.3f}, p = {p_val:.4g}&quot;)
+print(&quot;Decision:&quot;, &quot;reject H0 (means differ)&quot; if p_val &lt; 0.05
+      else &quot;fail to reject H0&quot;)</code></pre>
+<div class="output stream"><pre>mean calls — churned: 1.99 | stayed: 1.25
+t = 5.889, p = 1.186e-08
+Decision: reject H0 (means differ)
+</pre></div>
 </section>
 
 <section>
-> 🔤 <strong>Reading the code (line by line)</strong>
->
-> - `df.loc[df["churn"]==1, "support_calls"]` → support-call counts for churned customers.
-> - `stats.ttest_ind(a, b, equal_var=False)` → Welch's two-sample t-test (doesn't assume
->   equal variances — the safer default). Returns the t statistic and p-value.
+<blockquote>🔤 <strong>Reading the code (line by line)</strong>   - <code>df.loc[df["churn"]==1, "support_calls"]</code> → support-call counts for churned customers. - <code>stats.ttest_ind(a, b, equal_var=False)</code> → Welch's two-sample t-test (doesn't assume equal variances — the safer default). Returns the t statistic and p-value.</blockquote>
 </section>
 
 <section>
-### 5.8b chi-square — is churn associated with plan? (category vs category)
+<h3>5.8b chi-square — is churn associated with plan? (category vs category)</h3>
 </section>
 
 <section>
-```python<br>>> contingency table:
-
->>  churn       0    1
-
->> plan              
+<pre><code class="language-python">table = pd.crosstab(df[&quot;plan&quot;], df[&quot;churn&quot;])
+print(&quot;contingency table:\n&quot;, table)
+chi2, p, dof, expected = stats.chi2_contingency(table)
+print(f&quot;\nchi2 = {chi2:.3f}, dof = {dof}, p = {p:.4g}&quot;)
+print(&quot;Decision:&quot;, &quot;association exists&quot; if p &lt; 0.05 else &quot;no evidence of association&quot;)</code></pre>
+<div class="output stream"><pre>contingency table:
+ churn       0    1
+plan              
+Basic     148  101
+Premium    72   23
+Standard  123   33
 
->> Basic     148  101
-
->> Premium    72   23
-
->> Standard  123   33
-
->> 
-
->> chi2 = 19.587, dof = 2, p = 5.582e-05
-
->> Decision: association exists
-<br>```
+chi2 = 19.587, dof = 2, p = 5.582e-05
+Decision: association exists
+</pre></div>
 </section>
 
 <section>
-> 🔤 <strong>Reading the code (line by line)</strong>
->
-> - `pd.crosstab(plan, churn)` → a table counting customers in each (plan, churn) combo.
-> - `stats.chi2_contingency(table)` → tests whether the two categories are independent;
->   compares observed counts to what you'd expect if there were NO association.
+<blockquote>🔤 <strong>Reading the code (line by line)</strong>   - <code>pd.crosstab(plan, churn)</code> → a table counting customers in each (plan, churn) combo. - <code>stats.chi2_contingency(table)</code> → tests whether the two categories are independent; compares observed counts to what you'd expect if there were NO association.</blockquote>
 </section>
 
 <section>
-> 📖 <strong>t-test</strong> = test comparing the means of two groups
+<blockquote>📖 <strong>t-test</strong> = test comparing the means of two groups</blockquote>
 </section>
 
 <section>
-> 📖 <strong>chi-square test</strong> = test for association between two categorical variables
+<blockquote>📖 <strong>chi-square test</strong> = test for association between two categorical variables</blockquote>
 </section>
 
 <section>
-### 5.8c Effect size — significant ≠ important
+<h3>5.8c Effect size — significant ≠ important</h3>
 </section>
 
 <section>
-> 🌱 <strong>In plain English</strong>
->
-> A trap: with enough data, even a microscopic, useless difference becomes
-> 'statistically significant'. So always report an <em></em>effect size** — how BIG the
-> difference is — next to the p-value. Cohen's d expresses the gap in std units.
+<blockquote>🌱 <strong>In plain English</strong>   A trap: with enough data, even a microscopic, useless difference becomes 'statistically significant'. So always report an <strong>effect size</strong> — how BIG the difference is — next to the p-value. Cohen's d expresses the gap in std units.</blockquote>
 </section>
 
 <section>
-```python<br>>> Cohen's d = 0.60  (0.2 small, 0.5 medium, 0.8 large)
-<br>```
+<pre><code class="language-python">def cohens_d(a, b):
+    na, nb_ = len(a), len(b)
+    pooled = np.sqrt(((na-1)*a.var(ddof=1) + (nb_-1)*b.var(ddof=1)) / (na+nb_-2))
+    return (a.mean() - b.mean()) / pooled
+
+d = cohens_d(churn_calls, stay_calls)
+print(f&quot;Cohen&#x27;s d = {d:.2f}  (0.2 small, 0.5 medium, 0.8 large)&quot;)</code></pre>
+<div class="output stream"><pre>Cohen&#x27;s d = 0.60  (0.2 small, 0.5 medium, 0.8 large)
+</pre></div>
 </section>
 
 <section>
-> 🗣️ <strong>Say this in an interview</strong> — "I always pair a p-value with an effect size. Significance says an effect is probably real; effect size says whether it's big enough to care about."
+<blockquote>🗣️ <strong>Say this in an interview</strong> — "I always pair a p-value with an effect size. Significance says an effect is probably real; effect size says whether it's big enough to care about."</blockquote>
 </section>
 
 <section>
-## 5.9 Correlation ≠ causation (the sentence that saves careers)
+<h2>5.9 Correlation ≠ causation (the sentence that saves careers)</h2>
 </section>
 
 <section>
-> 🌱 <strong>In plain English</strong>
->
-> Two things moving together does NOT mean one causes the other. Ice-cream sales and
-> drownings both rise in summer — ice cream doesn't cause drowning; hot weather (a
-> hidden <em></em>confounder**) drives both. To claim causation you need a randomized
-> experiment (an A/B test) or careful causal inference — never a correlation alone.
+<blockquote>🌱 <strong>In plain English</strong>   Two things moving together does NOT mean one causes the other. Ice-cream sales and drownings both rise in summer — ice cream doesn't cause drowning; hot weather (a hidden <strong>confounder</strong>) drives both. To claim causation you need a randomized experiment (an A/B test) or careful causal inference — never a correlation alone.</blockquote>
 </section>
 
 <section>
-> 📖 <strong>confounder</strong> = a hidden variable that influences both things you see correlated, faking a link
+<blockquote>📖 <strong>confounder</strong> = a hidden variable that influences both things you see correlated, faking a link</blockquote>
 </section>
 
 <section>
-> ⚠️ <strong>Watch out</strong> — Never write 'X causes Y' from correlation alone. Say 'X is associated with Y' and note possible confounders. This one habit prevents embarrassing wrong claims.
+<blockquote>⚠️ <strong>Watch out</strong> — Never write 'X causes Y' from correlation alone. Say 'X is associated with Y' and note possible confounders. This one habit prevents embarrassing wrong claims.</blockquote>
 </section>
 
 <section>
-## 5.10 Try it yourself
+<h2>5.10 Try it yourself</h2>
 </section>
 
 <section>
-> ✍️ <strong>Try this yourself</strong> — 1. Build a 95% CI for mean `income` (reuse the by-hand recipe). Interpret it in one
-   correct sentence.
-2. Run a t-test: do Premium vs Basic customers differ in `monthly_spend`?
-3. Redo the p-value simulation for 55/100 heads. Is it still 'significant'? Why not?
-4. Explain to a non-technical manager what a p-value of 0.03 means — in one honest line.
+<blockquote>✍️ <strong>Try this yourself</strong> — 1. Build a 95% CI for mean <code>income</code> (reuse the by-hand recipe). Interpret it in one</blockquote>
+<p>correct sentence.</p>
+<p>2. Run a t-test: do Premium vs Basic customers differ in <code>monthly_spend</code>?</p>
+<p>3. Redo the p-value simulation for 55/100 heads. Is it still 'significant'? Why not?</p>
+<p>4. Explain to a non-technical manager what a p-value of 0.03 means — in one honest line.</p>
 </section>
 
 <section>
-## Summary — statistics you can defend
+<h2>Summary — statistics you can defend</h2>
 
-- Report <strong>median + IQR</strong> for skewed data; mean + std for symmetric.
-- <em></em>CLT** makes sample means normal → enables CIs and t-tests even for skewed data.
-- **SE = std/√n**: more data → tighter estimates.
-- A **CI** describes the procedure's long-run coverage, not one interval's probability.
-- A **p-value** = P(data this extreme | H0 true) — NOT P(H0 true).
-- Use a **t-test** (means) and **chi-square** (categorical association); always add an
-  **effect size**.
-- **Correlation ≠ causation.**
+<ul>
+<li>Report <strong>median + IQR</strong> for skewed data; mean + std for symmetric.</li>
+<li><strong>CLT</strong> makes sample means normal → enables CIs and t-tests even for skewed data.</li>
+<li><strong>SE = std/√n</strong>: more data → tighter estimates.</li>
+<li>A <strong>CI</strong> describes the procedure's long-run coverage, not one interval's probability.</li>
+<li>A <strong>p-value</strong> = P(data this extreme | H0 true) — NOT P(H0 true).</li>
+<li>Use a <strong>t-test</strong> (means) and <strong>chi-square</strong> (categorical association); always add an</li>
+</ul>
+<p><strong>effect size</strong>.</p>
+<ul>
+<li><strong>Correlation ≠ causation.</strong></li>
+</ul>
 
-Next: **Feature Engineering & Scaling**, turning raw columns into signal.
+<p>Next: <strong>Feature Engineering & Scaling</strong>, turning raw columns into signal.</p>
 </section>
+    </article>
   </main>
 
-  <footer>
-    <p>© 2026 DS Bridging Bootcamp • <a href="/">Home</a></p>
+  <footer class="foot">
+    <div class="foot-inner">
+      <div class="foot-brand">DS<span class="accent">Bridging</span></div>
+      <div class="foot-copy">&copy; 2026 DS Bridging Bootcamp. All rights reserved.</div>
+    </div>
   </footer>
 
 </body>

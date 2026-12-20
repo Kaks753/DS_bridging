@@ -8,506 +8,517 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>Next: **Module 9 — Evaluation, Cross-Validation & Grid Search**: doing all of this</title>
+<title>Classification (KNN) — DS Bridging Bootcamp</title>
 
 <link rel="stylesheet" href="/assets/style.css">
 
 <link rel="manifest" href="/manifest.json">
 
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Ctext%20fill='%23111827'%20font-family='Verdana'%20font-size='34'%20text-anchor='middle'%3E%3Ctspan%20x='32'%20y='50'%3EDS%3C/tspan%3E%3C/text%3E%3C/svg%3E">
+
+<meta name="theme-color" content="#111827">
+
 </head>
 
 <body>
 
-  <a class="skip-link" href="#top"><span class="visually-skip">Skip to main content</span></a>
+  <a class="skip-link" href="#content">Skip to main content</a>
 
-  <!-- LESSON HEADER -->
-  <header class="lesson-header">
-    <div class="lesson-nav">
-      <a class="prev" href="<a class="pn prev" href="/lessons/07-regression.html">← Regression</a>" title="Previous lesson">&laquo; Previous</a>
-      <h1 id="top">Next: **Module 9 — Evaluation, Cross-Validation & Grid Search**: doing all of this</h1>
-      <a class="next" href="<a class="pn next" href="/lessons/09-evaluation-cv-gridsearch.html">Evaluation &amp; CV/GridSearch →</a>" title="Next lesson">Next &raquo;</a>
+  <nav class="nav" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a class="nav-brand" href="/">DS<span class="accent">Bridging</span></a>
+      <div class="nav-actions">
+        <a href="/" class="btn btn-ghost">← Home</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="lesson-hero">
+    <div class="lesson-hero-inner">
+      <p class="lesson-meta">Module 9 · Classification (KNN)</p>
+      <h1 id="content">Classification (KNN)</h1>
     </div>
   </header>
 
   <main class="lesson-content">
-    <section>
-# Module 8 — Classification & KNN: predicting categories
+    <nav class="lesson-nav" aria-label="Lesson navigation">
+      <a class="pn prev" href="/lessons/07-regression.html">← Regression</a>
+      <a class="pn next" href="/lessons/09-evaluation-cv-gridsearch.html">Evaluation &amp; CV/GridSearch →</a>
+    </nav>
+    <article class="lesson-body">
+      <section>
+<h1>Module 8 — Classification & KNN: predicting categories</h1>
 
-Regression predicted a <em>number</em>. <strong>Classification</strong> predicts a *category* — will
-this customer churn or stay? Is this email spam or not? Is this transaction fraud
-or legit? We'll master two beautifully intuitive models — **Logistic Regression**
-and **K-Nearest Neighbors** — and then the part that separates juniors from
-seniors: **how to evaluate a classifier honestly**, because plain accuracy will
-lie to your face on real data.
+<p>Regression predicted a <em>number</em>. <strong>Classification</strong> predicts a <em>category</em> — will</p>
+<p>this customer churn or stay? Is this email spam or not? Is this transaction fraud</p>
+<p>or legit? We'll master two beautifully intuitive models — <strong>Logistic Regression</strong></p>
+<p>and <strong>K-Nearest Neighbors</strong> — and then the part that separates juniors from</p>
+<p>seniors: <strong>how to evaluate a classifier honestly</strong>, because plain accuracy will</p>
+<p>lie to your face on real data.</p>
 </section>
 
 <section>
-> 🧠 <strong>Analogy</strong> — A classifier is a bouncer at a door deciding 'in' or 'out'. The interesting question is never just 'how often is the bouncer right?' — it's 'who does he wrongly turn away, and who does he wrongly let in?' Those two mistakes have very different costs.
+<blockquote>🧠 <strong>Analogy</strong> — A classifier is a bouncer at a door deciding 'in' or 'out'. The interesting question is never just 'how often is the bouncer right?' — it's 'who does he wrongly turn away, and who does he wrongly let in?' Those two mistakes have very different costs.</blockquote>
 </section>
 
 <section>
-## 8.1 Setup
+<h2>8.1 Setup</h2>
 </section>
 
 <section>
-```python<br>>> churn balance (fraction of each class):
+<pre><code class="language-python">import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+from sklearn.model_selection import train_test_split, cross_val_score
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import LogisticRegression
+from sklearn.neighbors import KNeighborsClassifier, KNeighborsRegressor
+from sklearn.metrics import (confusion_matrix, classification_report,
+                             roc_curve, roc_auc_score, precision_recall_curve,
+                             ConfusionMatrixDisplay)
 
->> churn
-
->> 0    0.686
-
->> 1    0.314
-
->> Name: proportion, dtype: float64
-<br>```
+sns.set_theme(style=&quot;whitegrid&quot;)
+df = pd.read_csv(&quot;../data/customers_clean.csv&quot;)
+print(&quot;churn balance (fraction of each class):&quot;)
+print(df[&quot;churn&quot;].value_counts(normalize=True).round(3))</code></pre>
+<div class="output stream"><pre>churn balance (fraction of each class):
+churn
+0    0.686
+1    0.314
+Name: proportion, dtype: float64
+</pre></div>
 </section>
 
 <section>
-> 📖 <strong>classification</strong> = predicting a category/label instead of a number
+<blockquote>📖 <strong>classification</strong> = predicting a category/label instead of a number</blockquote>
 </section>
 
 <section>
-> 📖 <strong>class</strong> = one possible label (here: churn=1 or stay=0)
+<blockquote>📖 <strong>class</strong> = one possible label (here: churn=1 or stay=0)</blockquote>
 </section>
 
 <section>
-> 📖 <strong>positive class</strong> = the label you care about catching (here: churn)
+<blockquote>📖 <strong>positive class</strong> = the label you care about catching (here: churn)</blockquote>
 </section>
 
 <section>
-## 8.2 Logistic Regression — a linear model that outputs probabilities
+<h2>8.2 Logistic Regression — a linear model that outputs probabilities</h2>
 </section>
 
 <section>
-> 🌱 <strong>In plain English</strong>
->
-> Despite the confusing name, logistic regression is a <em></em>classifier**, not a
-> regressor. It does the same linear-score trick as linear regression
-> (z = weighted sum of features), then squashes that score through an S-shaped curve
-> called the **sigmoid** so the answer always lands between 0 and 1 — a probability.
-> Above 0.5 → predict the positive class; below → the negative class.
+<blockquote>🌱 <strong>In plain English</strong>   Despite the confusing name, logistic regression is a <strong>classifier</strong>, not a regressor. It does the same linear-score trick as linear regression (z = weighted sum of features), then squashes that score through an S-shaped curve called the <strong>sigmoid</strong> so the answer always lands between 0 and 1 — a probability. Above 0.5 → predict the positive class; below → the negative class.</blockquote>
 </section>
 
 <section>
-$$ z = \beta_0 + \beta_1 x_1 + \dots + \beta_p x_p, \qquad
-   \sigma(z) = \frac{1}{1 + e^{-z}} \in (0, 1) $$
+<p>$$ z = \beta_0 + \beta_1 x_1 + \dots + \beta_p x_p, \qquad</p>
+<p>\sigma(z) = \frac{1}{1 + e^{-z}} \in (0, 1) $$</p>
 </section>
 
 <section>
-```python<br>>> <Figure size 650x380 with 1 Axes><br>```
+<pre><code class="language-python">z = np.linspace(-8, 8, 200)
+plt.figure(figsize=(6.5, 3.8))
+plt.plot(z, 1/(1+np.exp(-z)), lw=2)
+plt.axhline(0.5, color=&quot;red&quot;, ls=&quot;--&quot;); plt.axvline(0, color=&quot;gray&quot;, ls=&quot;:&quot;)
+plt.title(&quot;Sigmoid: turns any score z into a probability in (0,1)&quot;)
+plt.xlabel(&quot;z (linear score)&quot;); plt.ylabel(&quot;probability&quot;); plt.show()</code></pre>
+<div class="output result"><pre>&lt;Figure size 650x380 with 1 Axes&gt;</pre></div>
 </section>
 
 <section>
-> 🔤 <strong>Reading the code (line by line)</strong>
->
-> - The curve is flat-then-steep-then-flat: extreme scores saturate near 0 or 1, while
->   scores near z=0 map to probabilities near the 0.5 decision line.
-> - That red line at 0.5 is the DEFAULT threshold — we'll later move it deliberately.
+<blockquote>🔤 <strong>Reading the code (line by line)</strong>   - The curve is flat-then-steep-then-flat: extreme scores saturate near 0 or 1, while scores near z=0 map to probabilities near the 0.5 decision line. - That red line at 0.5 is the DEFAULT threshold — we'll later move it deliberately.</blockquote>
 </section>
 
 <section>
-```python<br>>> Standardized log-odds coefficients:
+<pre><code class="language-python">features = [&quot;age&quot;, &quot;income&quot;, &quot;tenure_months&quot;, &quot;monthly_spend&quot;, &quot;support_calls&quot;]
+X = df[features]; y = df[&quot;churn&quot;]
 
->> income          -0.694
+X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.25,
+                                          random_state=42, stratify=y)
+scaler = StandardScaler().fit(X_tr)
+X_tr_s, X_te_s = scaler.transform(X_tr), scaler.transform(X_te)
 
->> support_calls    0.635
+logit = LogisticRegression(max_iter=1000).fit(X_tr_s, y_tr)
 
->> tenure_months   -0.615
-
->> monthly_spend   -0.227
-
->> age             -0.006
-
->> dtype: float64
-<br>```
+coef = pd.Series(logit.coef_[0], index=features).sort_values(key=abs, ascending=False)
+print(&quot;Standardized log-odds coefficients:&quot;)
+print(coef.round(3))</code></pre>
+<div class="output stream"><pre>Standardized log-odds coefficients:
+income          -0.694
+support_calls    0.635
+tenure_months   -0.615
+monthly_spend   -0.227
+age             -0.006
+dtype: float64
+</pre></div>
 </section>
 
 <section>
-> 🔤 <strong>Reading the code (line by line)</strong>
->
-> - `stratify=y` keeps the churn/stay ratio identical in train and test — essential
->   when one class is rare.
-> - We scale (fit on train only), then read the coefficients: positive raises churn
->   probability, negative lowers it. Expect support_calls positive, tenure negative.
+<blockquote>🔤 <strong>Reading the code (line by line)</strong>   - <code>stratify=y</code> keeps the churn/stay ratio identical in train and test — essential when one class is rare. - We scale (fit on train only), then read the coefficients: positive raises churn probability, negative lowers it. Expect support_calls positive, tenure negative.</blockquote>
 </section>
 
 <section>
-> 🎓 <strong>Go deeper</strong>
->
-> The coefficients are in <em></em>log-odds**. A coefficient β means: a one-unit increase in
-> that (standardized) feature multiplies the *odds* of churn by $e^{\beta}$. So
-> β = 0.7 → odds multiply by e^0.7 ≈ 2 (odds double). This is why logistic regression
-> stays a favourite in medicine and credit scoring: the effects translate into
-> 'the odds roughly double', which regulators and doctors can actually reason about.
-> It's fit by maximising likelihood, equivalently minimising **log loss**.
+<blockquote>🎓 <strong>Go deeper</strong>   The coefficients are in <strong>log-odds</strong>. A coefficient β means: a one-unit increase in that (standardized) feature multiplies the <em>odds</em> of churn by $e^{\beta}$. So β = 0.7 → odds multiply by e^0.7 ≈ 2 (odds double). This is why logistic regression stays a favourite in medicine and credit scoring: the effects translate into 'the odds roughly double', which regulators and doctors can actually reason about. It's fit by maximising likelihood, equivalently minimising <strong>log loss</strong>.</blockquote>
 </section>
 
 <section>
-> 📖 <strong>sigmoid</strong> = the S-shaped function that squashes any score into a (0,1) probability
+<blockquote>📖 <strong>sigmoid</strong> = the S-shaped function that squashes any score into a (0,1) probability</blockquote>
 </section>
 
 <section>
-> 📖 <strong>log-odds</strong> = log of the odds p/(1-p); logistic-regression coefficients live on this scale
+<blockquote>📖 <strong>log-odds</strong> = log of the odds p/(1-p); logistic-regression coefficients live on this scale</blockquote>
 </section>
 
 <section>
-> 📖 <strong>log loss</strong> = the error logistic regression minimizes; punishes confident wrong predictions hard
+<blockquote>📖 <strong>log loss</strong> = the error logistic regression minimizes; punishes confident wrong predictions hard</blockquote>
 </section>
 
 <section>
-## 8.3 KNN — you are the company you keep
+<h2>8.3 KNN — you are the company you keep</h2>
 </section>
 
 <section>
-> 🌱 <strong>In plain English</strong>
->
-> K-Nearest Neighbors is the most human algorithm there is: to classify a new point,
-> look at its <em></em>k closest neighbours** in the training data and take a majority vote.
-> There's no equation to train — it just memorises the data and measures distances at
-> prediction time (a 'lazy learner'). Two consequences follow directly.
+<blockquote>🌱 <strong>In plain English</strong>   K-Nearest Neighbors is the most human algorithm there is: to classify a new point, look at its <strong>k closest neighbours</strong> in the training data and take a majority vote. There's no equation to train — it just memorises the data and measures distances at prediction time (a 'lazy learner'). Two consequences follow directly.</blockquote>
 </section>
 
 <section>
-> 🧠 <strong>Analogy</strong> — KNN is judging someone by their five closest friends. Two catches: (1) you must measure 'closeness' fairly — if one trait is in dollars and another in years, dollars will dominate unless you scale; (2) how many friends you poll (k) changes the verdict.
+<blockquote>🧠 <strong>Analogy</strong> — KNN is judging someone by their five closest friends. Two catches: (1) you must measure 'closeness' fairly — if one trait is in dollars and another in years, dollars will dominate unless you scale; (2) how many friends you poll (k) changes the verdict.</blockquote>
 </section>
 
 <section>
-- <strong>Scaling is mandatory</strong> — distance is dominated by big-range features otherwise.
-  This is the concrete payoff of the scaling module.
-- <em></em>k is the bias–variance knob** — small k = wiggly, overfit boundary; large k =
-  smooth, possibly underfit boundary.
+<ul>
+<li><strong>Scaling is mandatory</strong> — distance is dominated by big-range features otherwise.</li>
+</ul>
+<p>This is the concrete payoff of the scaling module.</p>
+<ul>
+<li><strong>k is the bias–variance knob</strong> — small k = wiggly, overfit boundary; large k =</li>
+</ul>
+<p>smooth, possibly underfit boundary.</p>
 </section>
 
 <section>
-```python<br>>> KNN accuracy WITHOUT scaling: 0.68
-
->> KNN accuracy WITH    scaling: 0.728
-<br>```
+<pre><code class="language-python"># Proof that scaling changes KNN&#x27;s accuracy meaningfully
+knn_unscaled = KNeighborsClassifier(n_neighbors=15).fit(X_tr,   y_tr)
+knn_scaled   = KNeighborsClassifier(n_neighbors=15).fit(X_tr_s, y_tr)
+print(&quot;KNN accuracy WITHOUT scaling:&quot;, round(knn_unscaled.score(X_te,   y_te), 3))
+print(&quot;KNN accuracy WITH    scaling:&quot;, round(knn_scaled.score(X_te_s, y_te), 3))</code></pre>
+<div class="output stream"><pre>KNN accuracy WITHOUT scaling: 0.68
+KNN accuracy WITH    scaling: 0.728
+</pre></div>
 </section>
 
 <section>
-```python<br>>> <Figure size 700x400 with 1 Axes><br>```
+<pre><code class="language-python"># k sweep: the bias-variance knob, seen live
+ks  = range(1, 40, 2)
+acc = [KNeighborsClassifier(n_neighbors=k).fit(X_tr_s, y_tr).score(X_te_s, y_te) for k in ks]
+plt.figure(figsize=(7, 4))
+plt.plot(list(ks), acc, marker=&quot;o&quot;)
+plt.xlabel(&quot;k (number of neighbours)&quot;); plt.ylabel(&quot;test accuracy&quot;)
+plt.title(&quot;Choosing k: too small overfits, too large underfits&quot;); plt.show()</code></pre>
+<div class="output result"><pre>&lt;Figure size 700x400 with 1 Axes&gt;</pre></div>
 </section>
 
 <section>
-> ✅ <strong>Takeaway</strong> — KNN needs two decisions: scale your features (always) and pick k (by trying a range and watching validation performance). Small k memorises noise; large k blurs real structure.
+<blockquote>✅ <strong>Takeaway</strong> — KNN needs two decisions: scale your features (always) and pick k (by trying a range and watching validation performance). Small k memorises noise; large k blurs real structure.</blockquote>
 </section>
 
 <section>
-## 8.4 KNN, deeper — distance, weighting, regression, and its Achilles heel
+<h2>8.4 KNN, deeper — distance, weighting, regression, and its Achilles heel</h2>
 </section>
 
 <section>
-> 🎓 <strong>Go deeper</strong>
->
-> Four things that turn 'I know KNN' into 'I really know KNN':
->
-> (1) <em></em>Distance metric.** 'Nearest' depends on the ruler. Euclidean (straight-line,
-> p=2, the default) is standard; Manhattan (city-block, p=1) is more robust to
-> outliers and often better in high dimensions. Minkowski is the general family.
->
-> (2) **Weighting.** `weights="uniform"` lets all k neighbours vote equally;
-> `weights="distance"` gives closer neighbours a louder vote — helpful when clusters
-> overlap.
->
-> (3) **KNN also does regression.** Swap the majority vote for an *average* of the
-> neighbours' targets and you have `KNeighborsRegressor` — same geometry, continuous
-> output.
->
-> (4) **The curse of dimensionality — KNN's weakness.** Add enough feature columns
-> and every point becomes almost equally far from every other, so 'nearest' stops
-> meaning anything and KNN degrades.
+<blockquote>🎓 <strong>Go deeper</strong>   Four things that turn 'I know KNN' into 'I really know KNN':   (1) <strong>Distance metric.</strong> 'Nearest' depends on the ruler. Euclidean (straight-line, p=2, the default) is standard; Manhattan (city-block, p=1) is more robust to outliers and often better in high dimensions. Minkowski is the general family.   (2) <strong>Weighting.</strong> <code>weights="uniform"</code> lets all k neighbours vote equally; <code>weights="distance"</code> gives closer neighbours a louder vote — helpful when clusters overlap.   (3) <strong>KNN also does regression.</strong> Swap the majority vote for an <em>average</em> of the neighbours' targets and you have <code>KNeighborsRegressor</code> — same geometry, continuous output.   (4) <strong>The curse of dimensionality — KNN's weakness.</strong> Add enough feature columns and every point becomes almost equally far from every other, so 'nearest' stops meaning anything and KNN degrades.</blockquote>
 </section>
 
 <section>
-```python<br>>> metric=euclidean weights=uniform  -> CV F1 = 0.373
-
->> metric=euclidean weights=distance -> CV F1 = 0.369
-
->> metric=manhattan weights=uniform  -> CV F1 = 0.277
-
->> metric=manhattan weights=distance -> CV F1 = 0.335
-<br>```
+<pre><code class="language-python"># (1)+(2): compare metrics and weighting by cross-validated F1
+for metric, p in [(&quot;euclidean&quot;, 2), (&quot;manhattan&quot;, 1)]:
+    for w in [&quot;uniform&quot;, &quot;distance&quot;]:
+        clf = KNeighborsClassifier(n_neighbors=15, weights=w, p=p)
+        s = cross_val_score(clf, X_tr_s, y_tr, cv=5, scoring=&quot;f1&quot;).mean()
+        print(f&quot;metric={metric:9s} weights={w:8s} -&gt; CV F1 = {s:.3f}&quot;)</code></pre>
+<div class="output stream"><pre>metric=euclidean weights=uniform  -&gt; CV F1 = 0.373
+metric=euclidean weights=distance -&gt; CV F1 = 0.369
+metric=manhattan weights=uniform  -&gt; CV F1 = 0.277
+metric=manhattan weights=distance -&gt; CV F1 = 0.335
+</pre></div>
 </section>
 
 <section>
-```python<br>>> <Figure size 700x380 with 1 Axes><br>```
+<pre><code class="language-python"># (3): KNN regression = local average of neighbours&#x27; targets
+xr = np.linspace(0, 10, 60)
+yr = np.sin(xr) + np.random.default_rng(0).normal(0, 0.15, xr.size)
+knr = KNeighborsRegressor(n_neighbors=5).fit(xr.reshape(-1, 1), yr)
+grid = np.linspace(0, 10, 300).reshape(-1, 1)
+plt.figure(figsize=(7, 3.8))
+plt.scatter(xr, yr, s=15, alpha=0.6, label=&quot;data&quot;)
+plt.plot(grid, knr.predict(grid), &quot;r-&quot;, lw=2, label=&quot;KNN regression (k=5)&quot;)
+plt.title(&quot;KNN regression: predict a point as the average of its 5 nearest neighbours&quot;)
+plt.legend(); plt.show()</code></pre>
+<div class="output result"><pre>&lt;Figure size 700x380 with 1 Axes&gt;</pre></div>
 </section>
 
 <section>
-```python<br>>>  dims  min_dist  max_dist  min/max
+<pre><code class="language-python"># (4): the curse, quantified. As dims grow, nearest/farthest -&gt; 1.
+from scipy.spatial.distance import pdist
+rng = np.random.default_rng(0)
+print(f&quot;{&#x27;dims&#x27;:&gt;5} {&#x27;min_dist&#x27;:&gt;9} {&#x27;max_dist&#x27;:&gt;9} {&#x27;min/max&#x27;:&gt;8}&quot;)
+for d in [2, 5, 20, 100, 500]:
+    pts = rng.random((500, d))
+    dd = pdist(pts)
+    print(f&quot;{d:5d} {dd.min():9.3f} {dd.max():9.3f} {dd.min()/dd.max():8.3f}&quot;)
+print(&quot;\nmin/max heading to 1 =&gt; every point looks equally far =&gt; KNN loses its edge.&quot;)
+print(&quot;Fixes: cut dimensions (PCA / feature selection) or switch to Manhattan distance.&quot;)</code></pre>
+<div class="output stream"><pre> dims  min_dist  max_dist  min/max
+    2     0.002     1.364    0.002
+    5     0.076     1.849    0.041
+   20     0.771     2.957    0.261
+  100     3.037     5.044    0.602
+  500     7.963    10.152    0.784
 
->>     2     0.002     1.364    0.002
-
->>     5     0.076     1.849    0.041
-
->>    20     0.771     2.957    0.261
-
->>   100     3.037     5.044    0.602
-
->>   500     7.963    10.152    0.784
-
->> 
-
->> min/max heading to 1 => every point looks equally far => KNN loses its edge.
-
->> Fixes: cut dimensions (PCA / feature selection) or switch to Manhattan distance.
-<br>```
+min/max heading to 1 =&gt; every point looks equally far =&gt; KNN loses its edge.
+Fixes: cut dimensions (PCA / feature selection) or switch to Manhattan distance.
+</pre></div>
 </section>
 
 <section>
-> 📖 <strong>lazy learner</strong> = an algorithm that stores the data and does the work at prediction time (KNN)
+<blockquote>📖 <strong>lazy learner</strong> = an algorithm that stores the data and does the work at prediction time (KNN)</blockquote>
 </section>
 
 <section>
-> 📖 <strong>curse of dimensionality</strong> = in high dimensions points become near-equidistant, breaking distance methods
+<blockquote>📖 <strong>curse of dimensionality</strong> = in high dimensions points become near-equidistant, breaking distance methods</blockquote>
 </section>
 
 <section>
-## 8.5 Why plain accuracy is a TRAP
+<h2>8.5 Why plain accuracy is a TRAP</h2>
 </section>
 
 <section>
-> ⚠️ <strong>Watch out</strong> — If 95% of customers don't churn, a model that blindly predicts 'no churn' for
-everyone scores 95% accuracy — and is completely useless, because it never catches
-a single churner. On any imbalanced problem, accuracy alone is a lie. You MUST look
-at the confusion matrix.
+<blockquote>⚠️ <strong>Watch out</strong> — If 95% of customers don't churn, a model that blindly predicts 'no churn' for</blockquote>
+<p>everyone scores 95% accuracy — and is completely useless, because it never catches</p>
+<p>a single churner. On any imbalanced problem, accuracy alone is a lie. You MUST look</p>
+<p>at the confusion matrix.</p>
 </section>
 
 <section>
-```python<br>>> <Figure size 640x480 with 2 Axes><br>>> TN=80  FP=6  FN=25  TP=14
-<br>```
+<pre><code class="language-python">pred = logit.predict(X_te_s)
+cm = confusion_matrix(y_te, pred)
+disp = ConfusionMatrixDisplay(cm, display_labels=[&quot;stay(0)&quot;, &quot;churn(1)&quot;])
+disp.plot(cmap=&quot;Blues&quot;, values_format=&quot;d&quot;); plt.title(&quot;Confusion Matrix&quot;); plt.show()
+
+tn, fp, fn, tp = cm.ravel()
+print(f&quot;TN={tn}  FP={fp}  FN={fn}  TP={tp}&quot;)</code></pre>
+<div class="output result"><pre>&lt;Figure size 640x480 with 2 Axes&gt;</pre></div>
+<div class="output stream"><pre>TN=80  FP=6  FN=25  TP=14
+</pre></div>
 </section>
 
 <section>
-> 🌱 <strong>In plain English</strong>
->
-> The confusion matrix is just the four ways a yes/no prediction can land:
-> - <em></em>TP** true positive  — predicted churn, actually churned ✅
-> - **TN** true negative  — predicted stay, actually stayed ✅
-> - **FP** false positive — predicted churn, actually stayed (false alarm, Type I)
-> - **FN** false negative — predicted stay, actually churned (missed it, Type II)
-> Everything else is built from these four counts.
+<blockquote>🌱 <strong>In plain English</strong>   The confusion matrix is just the four ways a yes/no prediction can land: - <strong>TP</strong> true positive  — predicted churn, actually churned ✅ - <strong>TN</strong> true negative  — predicted stay, actually stayed ✅ - <strong>FP</strong> false positive — predicted churn, actually stayed (false alarm, Type I) - <strong>FN</strong> false negative — predicted stay, actually churned (missed it, Type II) Everything else is built from these four counts.</blockquote>
 </section>
 
 <section>
-## 8.6 Precision, recall, F1 — worked out by hand
+<h2>8.6 Precision, recall, F1 — worked out by hand</h2>
 </section>
 
 <section>
-> 🌱 <strong>In plain English</strong>
->
-> Let's compute the three headline metrics straight from TP/FP/FN/TN so the formulas
-> stop being abstract. Then we let scikit-learn print the same numbers.
+<blockquote>🌱 <strong>In plain English</strong>   Let's compute the three headline metrics straight from TP/FP/FN/TN so the formulas stop being abstract. Then we let scikit-learn print the same numbers.</blockquote>
 </section>
 
 <section>
-```python<br>>> precision = TP/(TP+FP) = 14/(14+6) = 0.700
+<pre><code class="language-python"># By hand, from the four counts we just extracted:
+precision = tp / (tp + fp)          # of those we FLAGGED, how many were right?
+recall    = tp / (tp + fn)          # of all REAL churners, how many did we catch?
+f1        = 2 * precision * recall / (precision + recall)
 
->> recall    = TP/(TP+FN) = 14/(14+25) = 0.359
-
->> F1        = 2·P·R/(P+R)                  = 0.475
-<br>```
+print(f&quot;precision = TP/(TP+FP) = {tp}/({tp}+{fp}) = {precision:.3f}&quot;)
+print(f&quot;recall    = TP/(TP+FN) = {tp}/({tp}+{fn}) = {recall:.3f}&quot;)
+print(f&quot;F1        = 2·P·R/(P+R)                  = {f1:.3f}&quot;)</code></pre>
+<div class="output stream"><pre>precision = TP/(TP+FP) = 14/(14+6) = 0.700
+recall    = TP/(TP+FN) = 14/(14+25) = 0.359
+F1        = 2·P·R/(P+R)                  = 0.475
+</pre></div>
 </section>
 
 <section>
-```python<br>>>               precision    recall  f1-score   support
+<pre><code class="language-python"># sklearn agrees:
+print(classification_report(y_te, pred, target_names=[&quot;stay&quot;, &quot;churn&quot;]))</code></pre>
+<div class="output stream"><pre>              precision    recall  f1-score   support
 
->> 
+        stay       0.76      0.93      0.84        86
+       churn       0.70      0.36      0.47        39
 
->>         stay       0.76      0.93      0.84        86
+    accuracy                           0.75       125
+   macro avg       0.73      0.64      0.66       125
+weighted avg       0.74      0.75      0.72       125
 
->>        churn       0.70      0.36      0.47        39
-
->> 
-
->>     accuracy                           0.75       125
-
->>    macro avg       0.73      0.64      0.66       125
-
->> weighted avg       0.74      0.75      0.72       125
-
->> 
-<br>```
+</pre></div>
 </section>
 
 <section>
-> 🎓 <strong>Go deeper</strong>
->
-> Why is F1 the <em>harmonic</em> mean, not the plain average? Because the harmonic mean is
-> dragged down by the smaller of the two. A model with precision 0.9 and recall 0.1
-> has a plain average of 0.5 (looks fine!) but an F1 of only 0.18 (honestly bad). F1
-> refuses to be fooled by one good number hiding one terrible one.
+<blockquote>🎓 <strong>Go deeper</strong>   Why is F1 the <em>harmonic</em> mean, not the plain average? Because the harmonic mean is dragged down by the smaller of the two. A model with precision 0.9 and recall 0.1 has a plain average of 0.5 (looks fine!) but an F1 of only 0.18 (honestly bad). F1 refuses to be fooled by one good number hiding one terrible one.</blockquote>
 </section>
 
 <section>
-> 🗣️ <strong>Say this in an interview</strong> — Q: 'Precision vs recall — which matters more?' The senior answer is: it depends on
-the COST of each mistake, and that's a business decision, not a maths one.
-- Catching fraud / disease / churn you must not miss → maximise RECALL (missing a
-  positive is expensive; a few false alarms are tolerable).
-- Spam filter / flagging cases for costly manual review → maximise PRECISION (crying
-  wolf wastes money and trust).
-You slide between the two by moving the decision threshold — which is exactly the
-next section.
+<blockquote>🗣️ <strong>Say this in an interview</strong> — Q: 'Precision vs recall — which matters more?' The senior answer is: it depends on</blockquote>
+<p>the COST of each mistake, and that's a business decision, not a maths one.</p>
+<ul>
+<li>Catching fraud / disease / churn you must not miss → maximise RECALL (missing a</li>
+</ul>
+<p>positive is expensive; a few false alarms are tolerable).</p>
+<ul>
+<li>Spam filter / flagging cases for costly manual review → maximise PRECISION (crying</li>
+</ul>
+<p>wolf wastes money and trust).</p>
+<p>You slide between the two by moving the decision threshold — which is exactly the</p>
+<p>next section.</p>
 </section>
 
 <section>
-> 📖 <strong>precision</strong> = of the cases you flagged positive, the fraction that truly were positive
+<blockquote>📖 <strong>precision</strong> = of the cases you flagged positive, the fraction that truly were positive</blockquote>
 </section>
 
 <section>
-> 📖 <strong>recall</strong> = of all truly positive cases, the fraction you managed to flag (a.k.a. sensitivity/TPR)
+<blockquote>📖 <strong>recall</strong> = of all truly positive cases, the fraction you managed to flag (a.k.a. sensitivity/TPR)</blockquote>
 </section>
 
 <section>
-> 📖 <strong>F1 score</strong> = harmonic mean of precision and recall; high only when BOTH are high
+<blockquote>📖 <strong>F1 score</strong> = harmonic mean of precision and recall; high only when BOTH are high</blockquote>
 </section>
 
 <section>
-## 8.7 ROC curve & AUC — evaluating across every threshold
+<h2>8.7 ROC curve & AUC — evaluating across every threshold</h2>
 </section>
 
 <section>
-> 🌱 <strong>In plain English</strong>
->
-> Every metric above assumed the 0.5 cutoff. But the model really outputs a
-> <em>probability</em>, and you're free to choose the cutoff. The **ROC curve** sweeps every
-> possible threshold and plots how many real positives you catch (TPR) against how
-> many false alarms you raise (FPR). **AUC** — the area under that curve — is one
-> number summarising the model's *ranking* skill, from 0.5 (coin flip) to 1.0 (perfect).
+<blockquote>🌱 <strong>In plain English</strong>   Every metric above assumed the 0.5 cutoff. But the model really outputs a <em>probability</em>, and you're free to choose the cutoff. The <strong>ROC curve</strong> sweeps every possible threshold and plots how many real positives you catch (TPR) against how many false alarms you raise (FPR). <strong>AUC</strong> — the area under that curve — is one number summarising the model's <em>ranking</em> skill, from 0.5 (coin flip) to 1.0 (perfect).</blockquote>
 </section>
 
 <section>
-```python<br>>> <Figure size 600x500 with 1 Axes><br>```
+<pre><code class="language-python">proba = logit.predict_proba(X_te_s)[:, 1]          # P(churn) for each test row
+fpr, tpr, thr = roc_curve(y_te, proba)
+auc = roc_auc_score(y_te, proba)
+
+plt.figure(figsize=(6, 5))
+plt.plot(fpr, tpr, lw=2, label=f&quot;Logistic (AUC={auc:.3f})&quot;)
+plt.plot([0, 1], [0, 1], &quot;k--&quot;, label=&quot;random (AUC=0.5)&quot;)
+plt.xlabel(&quot;False Positive Rate&quot;); plt.ylabel(&quot;True Positive Rate (recall)&quot;)
+plt.title(&quot;ROC curve&quot;); plt.legend(); plt.show()</code></pre>
+<div class="output result"><pre>&lt;Figure size 600x500 with 1 Axes&gt;</pre></div>
 </section>
 
 <section>
-> 🎓 <strong>Go deeper</strong>
->
-> AUC has a lovely plain-English meaning: it's the probability that the model gives a
-> randomly chosen real churner a HIGHER churn-score than a randomly chosen non-churner.
-> Because it judges ranking rather than a single cutoff, AUC is threshold-independent —
-> great for comparing models. Caveat: on heavily imbalanced data the precision-recall
-> curve (PR-AUC) is often more informative than ROC-AUC.
+<blockquote>🎓 <strong>Go deeper</strong>   AUC has a lovely plain-English meaning: it's the probability that the model gives a randomly chosen real churner a HIGHER churn-score than a randomly chosen non-churner. Because it judges ranking rather than a single cutoff, AUC is threshold-independent — great for comparing models. Caveat: on heavily imbalanced data the precision-recall curve (PR-AUC) is often more informative than ROC-AUC.</blockquote>
 </section>
 
 <section>
-```python<br>>> To reach ~70% recall, set the threshold to about 0.33
-<br>>>               precision    recall  f1-score   support
+<pre><code class="language-python"># Deliberately move the threshold to hit a recall target (catch &gt;=70% of churners)
+prec, rec, thresholds = precision_recall_curve(y_te, proba)
+target_recall = 0.70
+idx = np.argmin(np.abs(rec[:-1] - target_recall))
+chosen = thresholds[idx]
+print(f&quot;To reach ~{target_recall:.0%} recall, set the threshold to about {chosen:.2f}&quot;)
+new_pred = (proba &gt;= chosen).astype(int)
+print(classification_report(y_te, new_pred, target_names=[&quot;stay&quot;, &quot;churn&quot;]))</code></pre>
+<div class="output stream"><pre>To reach ~70% recall, set the threshold to about 0.33
+</pre></div>
+<div class="output stream"><pre>              precision    recall  f1-score   support
 
->> 
+        stay       0.83      0.70      0.76        86
+       churn       0.51      0.69      0.59        39
 
->>         stay       0.83      0.70      0.76        86
+    accuracy                           0.70       125
+   macro avg       0.67      0.69      0.67       125
+weighted avg       0.73      0.70      0.71       125
 
->>        churn       0.51      0.69      0.59        39
-
->> 
-
->>     accuracy                           0.70       125
-
->>    macro avg       0.67      0.69      0.67       125
-
->> weighted avg       0.73      0.70      0.71       125
-
->> 
-<br>```
+</pre></div>
 </section>
 
 <section>
-> 🔤 <strong>Reading the code (line by line)</strong>
->
-> - We lower the cutoff below 0.5, so more customers get flagged as churn: recall goes
->   UP (we catch more real churners) but precision goes DOWN (more false alarms).
-> - That single knob is how you translate a business priority into model behaviour.
+<blockquote>🔤 <strong>Reading the code (line by line)</strong>   - We lower the cutoff below 0.5, so more customers get flagged as churn: recall goes UP (we catch more real churners) but precision goes DOWN (more false alarms). - That single knob is how you translate a business priority into model behaviour.</blockquote>
 </section>
 
 <section>
-> 📖 <strong>ROC curve</strong> = TPR vs FPR traced across every threshold; shows the full precision/recall trade
+<blockquote>📖 <strong>ROC curve</strong> = TPR vs FPR traced across every threshold; shows the full precision/recall trade</blockquote>
 </section>
 
 <section>
-> 📖 <strong>AUC</strong> = area under the ROC curve; probability the model ranks a random positive above a random negative
+<blockquote>📖 <strong>AUC</strong> = area under the ROC curve; probability the model ranks a random positive above a random negative</blockquote>
 </section>
 
 <section>
-> 📖 <strong>decision threshold</strong> = the probability cutoff for calling something positive (default 0.5)
+<blockquote>📖 <strong>decision threshold</strong> = the probability cutoff for calling something positive (default 0.5)</blockquote>
 </section>
 
 <section>
-## 8.8 Handling class imbalance (the honest toolkit)
+<h2>8.8 Handling class imbalance (the honest toolkit)</h2>
 </section>
 
 <section>
-> 🌱 <strong>In plain English</strong>
->
-> When the positive class is rare, help the model care about it. In rough order of
-> preference: (1) use the right metric (F1/recall/AUC, never accuracy alone);
-> (2) `class_weight="balanced"` to reweight the loss toward the rare class — cheap and
-> effective; (3) resample (oversample the minority e.g. SMOTE, or undersample the
-> majority) <em>inside</em> CV folds to avoid leakage; (4) move the threshold to match the
-> cost of a false alarm vs a miss.
+<blockquote>🌱 <strong>In plain English</strong>   When the positive class is rare, help the model care about it. In rough order of preference: (1) use the right metric (F1/recall/AUC, never accuracy alone); (2) <code>class_weight="balanced"</code> to reweight the loss toward the rare class — cheap and effective; (3) resample (oversample the minority e.g. SMOTE, or undersample the majority) <em>inside</em> CV folds to avoid leakage; (4) move the threshold to match the cost of a false alarm vs a miss.</blockquote>
 </section>
 
 <section>
-```python<br>>> With class_weight='balanced':
+<pre><code class="language-python">balanced = LogisticRegression(max_iter=1000, class_weight=&quot;balanced&quot;).fit(X_tr_s, y_tr)
+bal_pred = balanced.predict(X_te_s)
+print(&quot;With class_weight=&#x27;balanced&#x27;:&quot;)
+print(classification_report(y_te, bal_pred, target_names=[&quot;stay&quot;, &quot;churn&quot;]))</code></pre>
+<div class="output stream"><pre>With class_weight=&#x27;balanced&#x27;:
+              precision    recall  f1-score   support
 
->>               precision    recall  f1-score   support
+        stay       0.85      0.70      0.76        86
+       churn       0.52      0.72      0.60        39
 
->> 
+    accuracy                           0.70       125
+   macro avg       0.68      0.71      0.68       125
+weighted avg       0.74      0.70      0.71       125
 
->>         stay       0.85      0.70      0.76        86
-
->>        churn       0.52      0.72      0.60        39
-
->> 
-
->>     accuracy                           0.70       125
-
->>    macro avg       0.68      0.71      0.68       125
-
->> weighted avg       0.74      0.70      0.71       125
-
->> 
-<br>```
+</pre></div>
 </section>
 
 <section>
-> ✅ <strong>Takeaway</strong> — Compared with the default model, class_weight='balanced' usually lifts churn RECALL (we catch more churners) at some cost to precision. Being able to say 'here's the trade I made and why' out loud is exactly what interviewers reward.
+<blockquote>✅ <strong>Takeaway</strong> — Compared with the default model, class_weight='balanced' usually lifts churn RECALL (we catch more churners) at some cost to precision. Being able to say 'here's the trade I made and why' out loud is exactly what interviewers reward.</blockquote>
 </section>
 
 <section>
-## 8.9 Try it yourself
+<h2>8.9 Try it yourself</h2>
 </section>
 
 <section>
-> ✍️ <strong>Try this yourself</strong> — 1. Fit KNN with the best k from the sweep; compare its F1 to logistic regression.
-2. Find the threshold that MAXIMISES F1 for the logistic model (hint: scan the
-   precision_recall_curve output).
-3. Explain precision vs recall to a manager using the churn example, in two sentences.
-4. Describe a real situation where a 99%-accuracy model is WORSE than an 80%-accuracy one.
+<blockquote>✍️ <strong>Try this yourself</strong> — 1. Fit KNN with the best k from the sweep; compare its F1 to logistic regression.</blockquote>
+<p>2. Find the threshold that MAXIMISES F1 for the logistic model (hint: scan the</p>
+<p>precision_recall_curve output).</p>
+<p>3. Explain precision vs recall to a manager using the churn example, in two sentences.</p>
+<p>4. Describe a real situation where a 99%-accuracy model is WORSE than an 80%-accuracy one.</p>
 </section>
 
 <section>
-## Summary
+<h2>Summary</h2>
 </section>
 
 <section>
-> ✅ <strong>Takeaway</strong> — - <em></em>Logistic regression**: linear score → sigmoid → probability; coefficients are log-odds.
-- **KNN**: majority vote of nearest neighbours; you MUST scale; k is the bias–variance knob; beware the curse of dimensionality.
-- **Accuracy lies under imbalance** — read the **confusion matrix**.
-- **Precision** (of flagged, how many right) vs **recall** (of real positives, how many caught); **F1** balances them.
-- **ROC/AUC** judge ranking across all thresholds; move the **threshold** to match business cost.
-- Fight imbalance with metrics, `class_weight`, resampling, and thresholding.
+<blockquote>✅ <strong>Takeaway</strong> — - <strong>Logistic regression</strong>: linear score → sigmoid → probability; coefficients are log-odds.</blockquote>
+<ul>
+<li><strong>KNN</strong>: majority vote of nearest neighbours; you MUST scale; k is the bias–variance knob; beware the curse of dimensionality.</li>
+<li><strong>Accuracy lies under imbalance</strong> — read the <strong>confusion matrix</strong>.</li>
+<li><strong>Precision</strong> (of flagged, how many right) vs <strong>recall</strong> (of real positives, how many caught); <strong>F1</strong> balances them.</li>
+<li><strong>ROC/AUC</strong> judge ranking across all thresholds; move the <strong>threshold</strong> to match business cost.</li>
+<li>Fight imbalance with metrics, <code>class_weight</code>, resampling, and thresholding.</li>
+</ul>
 </section>
 
 <section>
-Next: <strong>Module 9 — Evaluation, Cross-Validation & Grid Search</strong>: doing all of this
-without fooling yourself.
+<p>Next: <strong>Module 9 — Evaluation, Cross-Validation & Grid Search</strong>: doing all of this</p>
+<p>without fooling yourself.</p>
 </section>
+    </article>
   </main>
 
-  <footer>
-    <p>© 2026 DS Bridging Bootcamp • <a href="/">Home</a></p>
+  <footer class="foot">
+    <div class="foot-inner">
+      <div class="foot-brand">DS<span class="accent">Bridging</span></div>
+      <div class="foot-copy">&copy; 2026 DS Bridging Bootcamp. All rights reserved.</div>
+    </div>
   </footer>
 
 </body>

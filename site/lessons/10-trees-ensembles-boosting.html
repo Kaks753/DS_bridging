@@ -8,359 +8,395 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>Next: **Module 11 — Unsupervised Learning: Clustering & PCA** — finding structure</title>
+<title>Trees, Ensembles & Boosting — DS Bridging Bootcamp</title>
 
 <link rel="stylesheet" href="/assets/style.css">
 
 <link rel="manifest" href="/manifest.json">
 
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Ctext%20fill='%23111827'%20font-family='Verdana'%20font-size='34'%20text-anchor='middle'%3E%3Ctspan%20x='32'%20y='50'%3EDS%3C/tspan%3E%3C/text%3E%3C/svg%3E">
+
+<meta name="theme-color" content="#111827">
+
 </head>
 
 <body>
 
-  <a class="skip-link" href="#top"><span class="visually-skip">Skip to main content</span></a>
+  <a class="skip-link" href="#content">Skip to main content</a>
 
-  <!-- LESSON HEADER -->
-  <header class="lesson-header">
-    <div class="lesson-nav">
-      <a class="prev" href="<a class="pn prev" href="/lessons/09-evaluation-cv-gridsearch.html">← Evaluation &amp; CV/GridSearch</a>" title="Previous lesson">&laquo; Previous</a>
-      <h1 id="top">Next: **Module 11 — Unsupervised Learning: Clustering & PCA** — finding structure</h1>
-      <a class="next" href="<a class="pn next" href="/lessons/11-clustering-pca.html">Clustering &amp; PCA →</a>" title="Next lesson">Next &raquo;</a>
+  <nav class="nav" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a class="nav-brand" href="/">DS<span class="accent">Bridging</span></a>
+      <div class="nav-actions">
+        <a href="/" class="btn btn-ghost">← Home</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="lesson-hero">
+    <div class="lesson-hero-inner">
+      <p class="lesson-meta">Module 11 · Trees, Ensembles & Boosting</p>
+      <h1 id="content">Trees, Ensembles & Boosting</h1>
     </div>
   </header>
 
   <main class="lesson-content">
-    <section>
-# Module 10 — Decision Trees, Random Forests & Boosting (XGBoost)
+    <nav class="lesson-nav" aria-label="Lesson navigation">
+      <a class="pn prev" href="/lessons/09-evaluation-cv-gridsearch.html">← Evaluation &amp; CV/GridSearch</a>
+      <a class="pn next" href="/lessons/11-clustering-pca.html">Clustering &amp; PCA →</a>
+    </nav>
+    <article class="lesson-body">
+      <section>
+<h1>Module 10 — Decision Trees, Random Forests & Boosting (XGBoost)</h1>
 
-Tree-based models win a huge share of real-world <strong>tabular</strong> problems — including
-your DrivenData water-wells project. They're powerful, need almost no
-preprocessing, and capture non-linearities and feature interactions automatically.
+<p>Tree-based models win a huge share of real-world <strong>tabular</strong> problems — including</p>
+<p>your DrivenData water-wells project. They're powerful, need almost no</p>
+<p>preprocessing, and capture non-linearities and feature interactions automatically.</p>
 
-We'll build the intuition from a single tree all the way up to <em></em>gradient
-boosting**, cover **feature importance** honestly, and finally give the complete
-answer to a question you've met before: *why don't trees need scaling?*
+<p>We'll build the intuition from a single tree all the way up to **gradient</p>
+<p>boosting<strong>, cover </strong>feature importance** honestly, and finally give the complete</p>
+<p>answer to a question you've met before: <em>why don't trees need scaling?</em></p>
 </section>
 
 <section>
-> 🧠 <strong>Analogy</strong> — A decision tree is the game 'Twenty Questions'. Each question ('is tenure under a year?') splits the remaining possibilities into cleaner groups. A forest is asking a whole crowd of slightly-different players and taking a vote; boosting is a relay where each player specifically fixes the previous one's mistakes.
+<blockquote>🧠 <strong>Analogy</strong> — A decision tree is the game 'Twenty Questions'. Each question ('is tenure under a year?') splits the remaining possibilities into cleaner groups. A forest is asking a whole crowd of slightly-different players and taking a vote; boosting is a relay where each player specifically fixes the previous one's mistakes.</blockquote>
 </section>
 
 <section>
-## 10.1 Setup
+<h2>10.1 Setup</h2>
 </section>
 
 <section>
-```python<br>>> train: (400, 6) test: (100, 6)
-<br>```
+<pre><code class="language-python">import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+from sklearn.model_selection import train_test_split, cross_val_score
+from sklearn.tree import DecisionTreeClassifier, plot_tree
+from sklearn.ensemble import RandomForestClassifier, GradientBoostingClassifier
+from sklearn.metrics import f1_score, roc_auc_score
+from sklearn.inspection import permutation_importance
+from xgboost import XGBClassifier
+
+sns.set_theme(style=&quot;whitegrid&quot;)
+df = pd.read_csv(&quot;../data/customers_clean.csv&quot;)
+
+# encode plan as ordered ints — trees are perfectly happy with integer-coded categories
+df[&quot;plan_ord&quot;] = df[&quot;plan&quot;].map({&quot;Basic&quot;: 0, &quot;Standard&quot;: 1, &quot;Premium&quot;: 2})
+features = [&quot;age&quot;, &quot;income&quot;, &quot;tenure_months&quot;, &quot;monthly_spend&quot;, &quot;support_calls&quot;, &quot;plan_ord&quot;]
+X = df[features]; y = df[&quot;churn&quot;]
+X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.2,
+                                          random_state=42, stratify=y)
+print(&quot;train:&quot;, X_tr.shape, &quot;test:&quot;, X_te.shape)</code></pre>
+<div class="output stream"><pre>train: (400, 6) test: (100, 6)
+</pre></div>
 </section>
 
 <section>
-> 📖 <strong>decision tree</strong> = a model that makes predictions via a sequence of yes/no threshold questions
+<blockquote>📖 <strong>decision tree</strong> = a model that makes predictions via a sequence of yes/no threshold questions</blockquote>
 </section>
 
 <section>
-> 📖 <strong>ensemble</strong> = many models combined so the group is better than any single member
+<blockquote>📖 <strong>ensemble</strong> = many models combined so the group is better than any single member</blockquote>
 </section>
 
 <section>
-> 📖 <strong>tabular data</strong> = classic rows-and-columns data (spreadsheets/databases) — trees' home turf
+<blockquote>📖 <strong>tabular data</strong> = classic rows-and-columns data (spreadsheets/databases) — trees' home turf</blockquote>
 </section>
 
 <section>
-## 10.2 A single decision tree — how it thinks
+<h2>10.2 A single decision tree — how it thinks</h2>
 </section>
 
 <section>
-> 🌱 <strong>In plain English</strong>
->
-> A tree asks a chain of yes/no questions about one feature at a time ('is tenure
-> < 12 months?'). Each question splits the data into groups that are <em></em>purer** — more
-> dominated by a single class. It keeps splitting until the groups are clean (or you
-> tell it to stop). The result is a set of human-readable rules.
+<blockquote>🌱 <strong>In plain English</strong>   A tree asks a chain of yes/no questions about one feature at a time ('is tenure < 12 months?'). Each question splits the data into groups that are <strong>purer</strong> — more dominated by a single class. It keeps splitting until the groups are clean (or you tell it to stop). The result is a set of human-readable rules.</blockquote>
 </section>
 
 <section>
-```python<br>>> <Figure size 1400x600 with 1 Axes><br>```
+<pre><code class="language-python">stump = DecisionTreeClassifier(max_depth=3, random_state=42).fit(X_tr, y_tr)
+plt.figure(figsize=(14, 6))
+plot_tree(stump, feature_names=features, class_names=[&quot;stay&quot;, &quot;churn&quot;],
+          filled=True, rounded=True, fontsize=8, impurity=True)
+plt.title(&quot;A shallow decision tree (depth=3) — you can literally read the rules&quot;)
+plt.show()</code></pre>
+<div class="output result"><pre>&lt;Figure size 1400x600 with 1 Axes&gt;</pre></div>
 </section>
 
 <section>
-> 🔤 <strong>Reading the code (line by line)</strong>
->
-> - Each box is a question; follow 'True' left and 'False' right down to a leaf.
-> - 'filled=True' colours boxes by the majority class; darker = purer group.
-> - 'gini' in each box measures impurity — the split is chosen to reduce it the most.
+<blockquote>🔤 <strong>Reading the code (line by line)</strong>   - Each box is a question; follow 'True' left and 'False' right down to a leaf. - 'filled=True' colours boxes by the majority class; darker = purer group. - 'gini' in each box measures impurity — the split is chosen to reduce it the most.</blockquote>
 </section>
 
 <section>
-```python<br>>> Deep tree -> train F1=1.000, test F1=0.585   (big gap = overfit)
-
->> Depth-3   -> train F1=0.601, test F1=0.467   (smaller gap)
-<br>```
+<pre><code class="language-python"># The dark side of a single tree: let it grow unlimited and it MEMORISES the training set
+deep = DecisionTreeClassifier(random_state=42).fit(X_tr, y_tr)   # unlimited depth
+print(f&quot;Deep tree -&gt; train F1={f1_score(y_tr, deep.predict(X_tr)):.3f}, &quot;
+      f&quot;test F1={f1_score(y_te, deep.predict(X_te)):.3f}   (big gap = overfit)&quot;)
+print(f&quot;Depth-3   -&gt; train F1={f1_score(y_tr, stump.predict(X_tr)):.3f}, &quot;
+      f&quot;test F1={f1_score(y_te, stump.predict(X_te)):.3f}   (smaller gap)&quot;)</code></pre>
+<div class="output stream"><pre>Deep tree -&gt; train F1=1.000, test F1=0.585   (big gap = overfit)
+Depth-3   -&gt; train F1=0.601, test F1=0.467   (smaller gap)
+</pre></div>
 </section>
 
 <section>
-> 🎓 <strong>Go deeper</strong>
->
-> A tree chooses each split to maximise the drop in <em></em>Gini impurity** or **entropy**
-> (for classification) or in **variance/MSE** (for regression). Both Gini and entropy
-> just measure 'how mixed is this group?' — 0 means one pure class. The reason a lone
-> deep tree overfits is that with enough splits it can carve out a tiny box around
-> every single training point — perfect on the exam it memorised, lost on anything new.
-> That's high variance, and it's exactly what the ensembles below are designed to cure.
+<blockquote>🎓 <strong>Go deeper</strong>   A tree chooses each split to maximise the drop in <strong>Gini impurity</strong> or <strong>entropy</strong> (for classification) or in <strong>variance/MSE</strong> (for regression). Both Gini and entropy just measure 'how mixed is this group?' — 0 means one pure class. The reason a lone deep tree overfits is that with enough splits it can carve out a tiny box around every single training point — perfect on the exam it memorised, lost on anything new. That's high variance, and it's exactly what the ensembles below are designed to cure.</blockquote>
 </section>
 
 <section>
-> ⚠️ <strong>Watch out</strong> — This is the full answer to 'why don't trees need scaling?' — a tree splits on a
-THRESHOLD of one feature ('income < 50,000?'). Rescaling income just relabels the
-threshold number; the ORDER of the values is unchanged, so the tree finds the same
-splits. Distance and gradient models care about magnitudes; trees care only about
-order. That crisp sentence is a reliable interview point-winner.
+<blockquote>⚠️ <strong>Watch out</strong> — This is the full answer to 'why don't trees need scaling?' — a tree splits on a</blockquote>
+<p>THRESHOLD of one feature ('income < 50,000?'). Rescaling income just relabels the</p>
+<p>threshold number; the ORDER of the values is unchanged, so the tree finds the same</p>
+<p>splits. Distance and gradient models care about magnitudes; trees care only about</p>
+<p>order. That crisp sentence is a reliable interview point-winner.</p>
 </section>
 
 <section>
-> 📖 <strong>Gini impurity</strong> = a 0–0.5 measure of how class-mixed a group is; 0 = perfectly pure
+<blockquote>📖 <strong>Gini impurity</strong> = a 0–0.5 measure of how class-mixed a group is; 0 = perfectly pure</blockquote>
 </section>
 
 <section>
-> 📖 <strong>overfitting (trees)</strong> = a deep tree memorising training rows → great train score, poor test score
+<blockquote>📖 <strong>overfitting (trees)</strong> = a deep tree memorising training rows → great train score, poor test score</blockquote>
 </section>
 
 <section>
-## 10.3 Random Forest — bagging tames the variance
+<h2>10.3 Random Forest — bagging tames the variance</h2>
 </section>
 
 <section>
-> 🌱 <strong>In plain English</strong>
->
-> One tree is jumpy. So grow a whole forest: train many trees, each on a random
-> bootstrap sample of the rows AND a random subset of features at each split, then
-> <em></em>average their votes**. Because each tree overfits in a *different* way, the errors
-> largely cancel out when you average — dramatically cutting variance while keeping
-> the low bias. This is 'bagging' (Bootstrap AGGregating), the wisdom of a diverse crowd.
+<blockquote>🌱 <strong>In plain English</strong>   One tree is jumpy. So grow a whole forest: train many trees, each on a random bootstrap sample of the rows AND a random subset of features at each split, then <strong>average their votes</strong>. Because each tree overfits in a <em>different</em> way, the errors largely cancel out when you average — dramatically cutting variance while keeping the low bias. This is 'bagging' (Bootstrap AGGregating), the wisdom of a diverse crowd.</blockquote>
 </section>
 
 <section>
-```python<br>>> Random Forest -> train F1=0.821, test F1=0.517
-
->> AUC = 0.720
-
->> The train-vs-test gap is far smaller than the single deep tree above.
-<br>```
+<pre><code class="language-python">rf = RandomForestClassifier(n_estimators=300, max_depth=None,
+                            min_samples_leaf=5, class_weight=&quot;balanced&quot;,
+                            random_state=42, n_jobs=-1).fit(X_tr, y_tr)
+rf_pred = rf.predict(X_te)
+print(f&quot;Random Forest -&gt; train F1={f1_score(y_tr, rf.predict(X_tr)):.3f}, &quot;
+      f&quot;test F1={f1_score(y_te, rf_pred):.3f}&quot;)
+print(f&quot;AUC = {roc_auc_score(y_te, rf.predict_proba(X_te)[:, 1]):.3f}&quot;)
+print(&quot;The train-vs-test gap is far smaller than the single deep tree above.&quot;)</code></pre>
+<div class="output stream"><pre>Random Forest -&gt; train F1=0.821, test F1=0.517
+AUC = 0.720
+The train-vs-test gap is far smaller than the single deep tree above.
+</pre></div>
 </section>
 
 <section>
-> ✅ <strong>Takeaway</strong> — Random Forest is the strong, low-fuss baseline you reach for first on tabular data: little tuning, resistant to overfitting, and it just works. Averaging many decorrelated trees is what buys that stability.
+<blockquote>✅ <strong>Takeaway</strong> — Random Forest is the strong, low-fuss baseline you reach for first on tabular data: little tuning, resistant to overfitting, and it just works. Averaging many decorrelated trees is what buys that stability.</blockquote>
 </section>
 
 <section>
-> 📖 <strong>bagging</strong> = training many models on random resamples and averaging them to cut variance
+<blockquote>📖 <strong>bagging</strong> = training many models on random resamples and averaging them to cut variance</blockquote>
 </section>
 
 <section>
-> 📖 <strong>Random Forest</strong> = an ensemble of decision trees, each on random rows and random features, then voted
+<blockquote>📖 <strong>Random Forest</strong> = an ensemble of decision trees, each on random rows and random features, then voted</blockquote>
 </section>
 
 <section>
-> 📖 <strong>bootstrap sample</strong> = a random sample of rows drawn WITH replacement (same size as the original)
+<blockquote>📖 <strong>bootstrap sample</strong> = a random sample of rows drawn WITH replacement (same size as the original)</blockquote>
 </section>
 
 <section>
-## 10.4 Feature importance — what drives predictions (with caveats)
+<h2>10.4 Feature importance — what drives predictions (with caveats)</h2>
 </section>
 
 <section>
-> 🌱 <strong>In plain English</strong>
->
-> A forest can tell you which features it leaned on most, by totting up how much each
-> one reduced impurity across all the trees. Handy for a first look — but treat it
-> with suspicion, because the default 'impurity' importance has real biases.
+<blockquote>🌱 <strong>In plain English</strong>   A forest can tell you which features it leaned on most, by totting up how much each one reduced impurity across all the trees. Handy for a first look — but treat it with suspicion, because the default 'impurity' importance has real biases.</blockquote>
 </section>
 
 <section>
-```python<br>>> <Figure size 700x400 with 1 Axes><br>```
+<pre><code class="language-python">imp = pd.Series(rf.feature_importances_, index=features).sort_values()
+plt.figure(figsize=(7, 4))
+imp.plot(kind=&quot;barh&quot;, color=&quot;teal&quot;)
+plt.title(&quot;Random Forest feature importance (impurity-based)&quot;)
+plt.tight_layout(); plt.show()</code></pre>
+<div class="output result"><pre>&lt;Figure size 700x400 with 1 Axes&gt;</pre></div>
 </section>
 
 <section>
-```python<br>>> Permutation importance (more reliable):
-
->> income          -0.0168
-
->> monthly_spend   -0.0154
-
->> age             -0.0130
-
->> plan_ord         0.0166
-
->> tenure_months    0.0418
-
->> support_calls    0.0646
-
->> dtype: float64
-<br>```
+<pre><code class="language-python"># The more trustworthy method: permutation importance
+# (shuffle one feature, measure how much performance drops)
+perm = permutation_importance(rf, X_te, y_te, n_repeats=10,
+                              random_state=42, scoring=&quot;f1&quot;)
+pi = pd.Series(perm.importances_mean, index=features).sort_values()
+print(&quot;Permutation importance (more reliable):&quot;)
+print(pi.round(4))</code></pre>
+<div class="output stream"><pre>Permutation importance (more reliable):
+income          -0.0168
+monthly_spend   -0.0154
+age             -0.0130
+plan_ord         0.0166
+tenure_months    0.0418
+support_calls    0.0646
+dtype: float64
+</pre></div>
 </section>
 
 <section>
-> 🎓 <strong>Go deeper</strong>
->
-> Two caveats to SAY OUT LOUD about impurity importance: (1) it's biased toward
-> high-cardinality / continuous features (they offer more places to split), and (2) it
-> tells you a feature was <em>used a lot</em>, never the *direction* of its effect. Permutation
-> importance sidesteps bias (1) by directly measuring the performance drop when a
-> feature is scrambled — if breaking a feature barely hurts, the model wasn't really
-> relying on it, whatever the impurity chart claimed.
+<blockquote>🎓 <strong>Go deeper</strong>   Two caveats to SAY OUT LOUD about impurity importance: (1) it's biased toward high-cardinality / continuous features (they offer more places to split), and (2) it tells you a feature was <em>used a lot</em>, never the <em>direction</em> of its effect. Permutation importance sidesteps bias (1) by directly measuring the performance drop when a feature is scrambled — if breaking a feature barely hurts, the model wasn't really relying on it, whatever the impurity chart claimed.</blockquote>
 </section>
 
 <section>
-> 📖 <strong>feature importance</strong> = a score for how much each feature contributed to the model's predictions
+<blockquote>📖 <strong>feature importance</strong> = a score for how much each feature contributed to the model's predictions</blockquote>
 </section>
 
 <section>
-> 📖 <strong>permutation importance</strong> = shuffle one feature and measure the score drop — a bias-resistant importance
+<blockquote>📖 <strong>permutation importance</strong> = shuffle one feature and measure the score drop — a bias-resistant importance</blockquote>
 </section>
 
 <section>
-## 10.5 Boosting — experts who fix each other's mistakes
+<h2>10.5 Boosting — experts who fix each other's mistakes</h2>
 </section>
 
 <section>
-> 🌱 <strong>In plain English</strong>
->
-> Bagging builds trees in PARALLEL and averages them. Boosting builds them in
-> SEQUENCE: each new (deliberately shallow) tree focuses on the rows the current
-> ensemble is getting WRONG. Round after round, the team's errors shrink. This attacks
-> <em></em>bias** and usually delivers the best tabular accuracy — but it can overfit if you
-> let it run unchecked, so it needs more careful tuning than a forest.
+<blockquote>🌱 <strong>In plain English</strong>   Bagging builds trees in PARALLEL and averages them. Boosting builds them in SEQUENCE: each new (deliberately shallow) tree focuses on the rows the current ensemble is getting WRONG. Round after round, the team's errors shrink. This attacks <strong>bias</strong> and usually delivers the best tabular accuracy — but it can overfit if you let it run unchecked, so it needs more careful tuning than a forest.</blockquote>
 </section>
 
 <section>
-> 🧠 <strong>Analogy</strong> — A forest is a hundred independent students answering separately and voting. Boosting is a study group where each student specialises in the exact questions the group keeps missing — so the group's weak spots keep shrinking.
+<blockquote>🧠 <strong>Analogy</strong> — A forest is a hundred independent students answering separately and voting. Boosting is a study group where each student specialises in the exact questions the group keeps missing — so the group's weak spots keep shrinking.</blockquote>
 </section>
 
 <section>
-```python<br>>> sklearn GradientBoosting -> test F1=0.491, AUC=0.720
-<br>>> XGBoost                  -> test F1=0.567, AUC=0.711
-<br>```
+<pre><code class="language-python">gb = GradientBoostingClassifier(n_estimators=200, learning_rate=0.05,
+                                max_depth=3, random_state=42).fit(X_tr, y_tr)
+print(f&quot;sklearn GradientBoosting -&gt; test F1={f1_score(y_te, gb.predict(X_te)):.3f}, &quot;
+      f&quot;AUC={roc_auc_score(y_te, gb.predict_proba(X_te)[:, 1]):.3f}&quot;)
+
+xgb = XGBClassifier(
+    n_estimators=300, learning_rate=0.05, max_depth=4,
+    subsample=0.8, colsample_bytree=0.8, reg_lambda=1.0,
+    eval_metric=&quot;logloss&quot;, random_state=42,
+    scale_pos_weight=(y_tr == 0).sum() / (y_tr == 1).sum(),   # handle imbalance
+)
+xgb.fit(X_tr, y_tr)
+print(f&quot;XGBoost                  -&gt; test F1={f1_score(y_te, xgb.predict(X_te)):.3f}, &quot;
+      f&quot;AUC={roc_auc_score(y_te, xgb.predict_proba(X_te)[:, 1]):.3f}&quot;)</code></pre>
+<div class="output stream"><pre>sklearn GradientBoosting -&gt; test F1=0.491, AUC=0.720
+</pre></div>
+<div class="output stream"><pre>XGBoost                  -&gt; test F1=0.567, AUC=0.711
+</pre></div>
 </section>
 
 <section>
-> 🔤 <strong>Reading the code (line by line)</strong>
->
-> - `learning_rate=0.05` keeps each tree's contribution small; `n_estimators=300`
->   compensates with many small steps — the classic 'low LR + many trees' recipe.
-> - `subsample`/`colsample_bytree` randomly drop rows/columns per tree = built-in
->   regularization; `scale_pos_weight` up-weights the rare churn class for imbalance.
+<blockquote>🔤 <strong>Reading the code (line by line)</strong>   - <code>learning_rate=0.05</code> keeps each tree's contribution small; <code>n_estimators=300</code> compensates with many small steps — the classic 'low LR + many trees' recipe. - <code>subsample</code>/<code>colsample_bytree</code> randomly drop rows/columns per tree = built-in regularization; <code>scale_pos_weight</code> up-weights the rare churn class for imbalance.</blockquote>
 </section>
 
 <section>
-> 🎓 <strong>Go deeper</strong>
->
-> Gradient boosting is literally <em></em>gradient descent in function space**: each tree is a
-> step down the loss surface, fitting the negative gradient (the residual errors) of
-> what the ensemble has predicted so far. XGBoost and LightGBM are fast, regularized,
-> production-grade implementations of this idea — LightGBM is the one you used on the
-> water-wells project. Knowing 'it's gradient descent, but the thing being adjusted is
-> an added tree instead of a weight vector' is the senior-level one-liner.
+<blockquote>🎓 <strong>Go deeper</strong>   Gradient boosting is literally <strong>gradient descent in function space</strong>: each tree is a step down the loss surface, fitting the negative gradient (the residual errors) of what the ensemble has predicted so far. XGBoost and LightGBM are fast, regularized, production-grade implementations of this idea — LightGBM is the one you used on the water-wells project. Knowing 'it's gradient descent, but the thing being adjusted is an added tree instead of a weight vector' is the senior-level one-liner.</blockquote>
 </section>
 
 <section>
-> 🗣️ <strong>Say this in an interview</strong> — Know these XGBoost knobs cold: n_estimators (number of trees), learning_rate η (each
-tree's contribution — smaller generalises better but needs more trees), max_depth
-(3–6 typical for boosting), subsample / colsample_bytree (row/column sampling for
-regularization + speed), reg_lambda / reg_alpha (L2/L1 penalties on leaf weights),
-and scale_pos_weight (up-weight the positive class for imbalance). Tune them with
-RandomizedSearchCV from the Evaluation module — never eyeball them.
+<blockquote>🗣️ <strong>Say this in an interview</strong> — Know these XGBoost knobs cold: n_estimators (number of trees), learning_rate η (each</blockquote>
+<p>tree's contribution — smaller generalises better but needs more trees), max_depth</p>
+<p>(3–6 typical for boosting), subsample / colsample_bytree (row/column sampling for</p>
+<p>regularization + speed), reg_lambda / reg_alpha (L2/L1 penalties on leaf weights),</p>
+<p>and scale_pos_weight (up-weight the positive class for imbalance). Tune them with</p>
+<p>RandomizedSearchCV from the Evaluation module — never eyeball them.</p>
 </section>
 
 <section>
-> 📖 <strong>boosting</strong> = building models sequentially, each correcting the previous ensemble's errors
+<blockquote>📖 <strong>boosting</strong> = building models sequentially, each correcting the previous ensemble's errors</blockquote>
 </section>
 
 <section>
-> 📖 <strong>gradient boosting</strong> = boosting framed as gradient descent, adding a tree that fits the residual errors
+<blockquote>📖 <strong>gradient boosting</strong> = boosting framed as gradient descent, adding a tree that fits the residual errors</blockquote>
 </section>
 
 <section>
-> 📖 <strong>learning rate (η)</strong> = how much each boosting tree contributes; smaller = slower but generalises better
+<blockquote>📖 <strong>learning rate (η)</strong> = how much each boosting tree contributes; smaller = slower but generalises better</blockquote>
 </section>
 
 <section>
-## 10.6 Head-to-head — pick with cross-validation, not vibes
+<h2>10.6 Head-to-head — pick with cross-validation, not vibes</h2>
 </section>
 
 <section>
-```python<br>>>             model  cv_f1_mean  cv_f1_std
-
->> DecisionTree(d=5)       0.461      0.069
-
->>  GradientBoosting       0.458      0.062
-
->>      RandomForest       0.449      0.076
-
->>           XGBoost       0.441      0.077
-<br>```
+<pre><code class="language-python">models = {
+    &quot;DecisionTree(d=5)&quot;: DecisionTreeClassifier(max_depth=5, random_state=42),
+    &quot;RandomForest&quot;:      RandomForestClassifier(n_estimators=300, min_samples_leaf=5,
+                                                random_state=42, n_jobs=-1),
+    &quot;GradientBoosting&quot;:  GradientBoostingClassifier(n_estimators=200, learning_rate=0.05,
+                                                    max_depth=3, random_state=42),
+    &quot;XGBoost&quot;:           XGBClassifier(n_estimators=300, learning_rate=0.05, max_depth=4,
+                                       subsample=0.8, colsample_bytree=0.8,
+                                       eval_metric=&quot;logloss&quot;, random_state=42),
+}
+rows = []
+for name, m in models.items():
+    s = cross_val_score(m, X, y, cv=5, scoring=&quot;f1&quot;, n_jobs=-1)
+    rows.append((name, s.mean(), s.std()))
+res = (pd.DataFrame(rows, columns=[&quot;model&quot;, &quot;cv_f1_mean&quot;, &quot;cv_f1_std&quot;])
+         .sort_values(&quot;cv_f1_mean&quot;, ascending=False))
+print(res.round(3).to_string(index=False))</code></pre>
+<div class="output stream"><pre>            model  cv_f1_mean  cv_f1_std
+DecisionTree(d=5)       0.461      0.069
+ GradientBoosting       0.458      0.062
+     RandomForest       0.449      0.076
+          XGBoost       0.441      0.077
+</pre></div>
 </section>
 
 <section>
-> ✅ <strong>Takeaway</strong> — Never pick a model on a single split or a hunch — rank them by cross-validated mean ± std. The winner here is the one you'd defend, with its uncertainty attached.
+<blockquote>✅ <strong>Takeaway</strong> — Never pick a model on a single split or a hunch — rank them by cross-validated mean ± std. The winner here is the one you'd defend, with its uncertainty attached.</blockquote>
 </section>
 
 <section>
-## 10.7 Bias–variance, summarised on trees
+<h2>10.7 Bias–variance, summarised on trees</h2>
 </section>
 
 <section>
-| Model | Bias | Variance | What it fixes |
-|---|---|---|---|
-| Single deep tree | low | <strong>high</strong> | nothing — it overfits |
-| Random Forest (bagging) | low | <em></em>reduced** | averages many decorrelated trees |
-| Boosting (XGBoost) | **reduced** | low–moderate | sequentially corrects errors |
+<p>| Model | Bias | Variance | What it fixes |</p>
+<p>|---|---|---|---|</p>
+<p>| Single deep tree | low | <strong>high</strong> | nothing — it overfits |</p>
+<p>| Random Forest (bagging) | low | <strong>reduced</strong> | averages many decorrelated trees |</p>
+<p>| Boosting (XGBoost) | <strong>reduced</strong> | low–moderate | sequentially corrects errors |</p>
 </section>
 
 <section>
-> 🎓 <strong>Go deeper</strong>
->
-> The practical decision rule: start with a <em></em>Random Forest** as a strong, low-effort
-> baseline. Move to **XGBoost/LightGBM** when you want to squeeze out maximum accuracy
-> and are willing to tune. Keep a **single shallow tree** whenever you need to *explain*
-> the rules to a stakeholder — interpretability is sometimes worth more than a couple of
-> F1 points.
+<blockquote>🎓 <strong>Go deeper</strong>   The practical decision rule: start with a <strong>Random Forest</strong> as a strong, low-effort baseline. Move to <strong>XGBoost/LightGBM</strong> when you want to squeeze out maximum accuracy and are willing to tune. Keep a <strong>single shallow tree</strong> whenever you need to <em>explain</em> the rules to a stakeholder — interpretability is sometimes worth more than a couple of F1 points.</blockquote>
 </section>
 
 <section>
-## 10.8 Try it yourself
+<h2>10.8 Try it yourself</h2>
 </section>
 
 <section>
-> ✍️ <strong>Try this yourself</strong> — 1. Plot XGBoost test F1 as you raise n_estimators with a small learning_rate. Where
-   does it plateau?
-2. Compare the impurity vs permutation importance rankings — do they disagree, and why?
-3. Set max_depth=1 ('stumps') in boosting. Can such weak learners still combine into a
-   strong model? (Spoiler: yes — that's the whole point of boosting.)
-4. Explain to an interviewer why a Random Forest rarely overfits badly but a single
-   deep tree does.
+<blockquote>✍️ <strong>Try this yourself</strong> — 1. Plot XGBoost test F1 as you raise n_estimators with a small learning_rate. Where</blockquote>
+<p>does it plateau?</p>
+<p>2. Compare the impurity vs permutation importance rankings — do they disagree, and why?</p>
+<p>3. Set max_depth=1 ('stumps') in boosting. Can such weak learners still combine into a</p>
+<p>strong model? (Spoiler: yes — that's the whole point of boosting.)</p>
+<p>4. Explain to an interviewer why a Random Forest rarely overfits badly but a single</p>
+<p>deep tree does.</p>
 </section>
 
 <section>
-## Summary
+<h2>Summary</h2>
 </section>
 
 <section>
-> ✅ <strong>Takeaway</strong> — - A single tree splits to increase purity; alone it <em></em>overfits** (high variance).
-- Trees are **scale-invariant** — they use value *order*, not magnitude.
-- **Random Forest** = bagging → averages diverse trees → cuts variance; the great low-effort baseline.
-- **Boosting / XGBoost** = sequential error-correction → cuts bias → often best on tabular data, but needs tuning.
-- Judge **feature importance** with permutation importance; pick models by **cross-validation**.
+<blockquote>✅ <strong>Takeaway</strong> — - A single tree splits to increase purity; alone it <strong>overfits</strong> (high variance).</blockquote>
+<ul>
+<li>Trees are <strong>scale-invariant</strong> — they use value <em>order</em>, not magnitude.</li>
+<li><strong>Random Forest</strong> = bagging → averages diverse trees → cuts variance; the great low-effort baseline.</li>
+<li><strong>Boosting / XGBoost</strong> = sequential error-correction → cuts bias → often best on tabular data, but needs tuning.</li>
+<li>Judge <strong>feature importance</strong> with permutation importance; pick models by <strong>cross-validation</strong>.</li>
+</ul>
 </section>
 
 <section>
-Next: <strong>Module 11 — Unsupervised Learning: Clustering & PCA</strong> — finding structure
-when there are no labels at all.
+<p>Next: <strong>Module 11 — Unsupervised Learning: Clustering & PCA</strong> — finding structure</p>
+<p>when there are no labels at all.</p>
 </section>
+    </article>
   </main>
 
-  <footer>
-    <p>© 2026 DS Bridging Bootcamp • <a href="/">Home</a></p>
+  <footer class="foot">
+    <div class="foot-inner">
+      <div class="foot-brand">DS<span class="accent">Bridging</span></div>
+      <div class="foot-copy">&copy; 2026 DS Bridging Bootcamp. All rights reserved.</div>
+    </div>
   </footer>
 
 </body>

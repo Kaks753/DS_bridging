@@ -8,450 +8,536 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>Summary</title>
+<title>Probability, Combinatorics & Bayes — DS Bridging Bootcamp</title>
 
 <link rel="stylesheet" href="/assets/style.css">
 
 <link rel="manifest" href="/manifest.json">
 
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Ctext%20fill='%23111827'%20font-family='Verdana'%20font-size='34'%20text-anchor='middle'%3E%3Ctspan%20x='32'%20y='50'%3EDS%3C/tspan%3E%3C/text%3E%3C/svg%3E">
+
+<meta name="theme-color" content="#111827">
+
 </head>
 
 <body>
 
-  <a class="skip-link" href="#top"><span class="visually-skip">Skip to main content</span></a>
+  <a class="skip-link" href="#content">Skip to main content</a>
 
-  <!-- LESSON HEADER -->
-  <header class="lesson-header">
-    <div class="lesson-nav">
-      <a class="prev" href="<a class="pn prev" href="/lessons/15-apis-web-scraping.html">← APIs &amp; Web Scraping</a>" title="Previous lesson">&laquo; Previous</a>
-      <h1 id="top">Summary</h1>
-      <a class="next" href="<a class="pn next" href="/lessons/17-ab-testing-anova-power.html">A/B Testing, ANOVA &amp; Power →</a>" title="Next lesson">Next &raquo;</a>
+  <nav class="nav" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a class="nav-brand" href="/">DS<span class="accent">Bridging</span></a>
+      <div class="nav-actions">
+        <a href="/" class="btn btn-ghost">← Home</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="lesson-hero">
+    <div class="lesson-hero-inner">
+      <p class="lesson-meta">Module 17 · Probability, Combinatorics & Bayes</p>
+      <h1 id="content">Probability, Combinatorics & Bayes</h1>
     </div>
   </header>
 
   <main class="lesson-content">
-    <section>
-# Module 16 — Probability, Combinatorics & Bayes
+    <nav class="lesson-nav" aria-label="Lesson navigation">
+      <a class="pn prev" href="/lessons/15-apis-web-scraping.html">← APIs &amp; Web Scraping</a>
+      <a class="pn next" href="/lessons/17-ab-testing-anova-power.html">A/B Testing, ANOVA &amp; Power →</a>
+    </nav>
+    <article class="lesson-body">
+      <section>
+<h1>Module 16 — Probability, Combinatorics & Bayes</h1>
 
-Probability is the <strong>language of uncertainty</strong> — the foundation under every
-statistical test and every ML model. As a Math grad this is home turf; here we make
-it <em></em>computational and intuitive**, then build up to **Bayes' theorem** and the
-**Naive Bayes classifier** that powers spam filters and sentiment apps.
+<p>Probability is the <strong>language of uncertainty</strong> — the foundation under every</p>
+<p>statistical test and every ML model. As a Math grad this is home turf; here we make</p>
+<p>it <strong>computational and intuitive</strong>, then build up to <strong>Bayes' theorem</strong> and the</p>
+<p><strong>Naive Bayes classifier</strong> that powers spam filters and sentiment apps.</p>
 
-**What you'll be able to do by the end:**
-- Count arrangements the right way (permutations vs combinations).
-- Apply the probability rules without mixing up *exclusive* and *independent*.
-- Update a belief with evidence using **Bayes' theorem** (and explain the famous
-  medical-test paradox out loud).
-- Build a **Naive Bayes** spam classifier — first by hand, then with scikit-learn.
+<p><strong>What you'll be able to do by the end:</strong></p>
+<ul>
+<li>Count arrangements the right way (permutations vs combinations).</li>
+<li>Apply the probability rules without mixing up <em>exclusive</em> and <em>independent</em>.</li>
+<li>Update a belief with evidence using <strong>Bayes' theorem</strong> (and explain the famous</li>
+</ul>
+<p>medical-test paradox out loud).</p>
+<ul>
+<li>Build a <strong>Naive Bayes</strong> spam classifier — first by hand, then with scikit-learn.</li>
+</ul>
 </section>
 
 <section>
-> 🌱 <strong>In plain English</strong>
->
-> Probability is just a number between 0 and 1 that says <em>how sure</em> we are something
-> happens. 0 = "no chance", 1 = "certain", 0.5 = "coin flip".
->
-> Everything else in this module is bookkeeping: **counting** how many ways things can
-> happen, and **updating** our number when new information arrives. That's it. If you
-> can keep a tally and do a little arithmetic, you can do probability.
+<blockquote>🌱 <strong>In plain English</strong>   Probability is just a number between 0 and 1 that says <em>how sure</em> we are something happens. 0 = "no chance", 1 = "certain", 0.5 = "coin flip".   Everything else in this module is bookkeeping: <strong>counting</strong> how many ways things can happen, and <strong>updating</strong> our number when new information arrives. That's it. If you can keep a tally and do a little arithmetic, you can do probability.</blockquote>
 </section>
 
 <section>
-```python<br>>> Tools ready.
-<br>```
+<pre><code class="language-python">import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+from math import factorial, comb, perm
+sns.set_theme(style=&quot;whitegrid&quot;)
+rng = np.random.default_rng(0)
+print(&quot;Tools ready.&quot;)</code></pre>
+<div class="output stream"><pre>Tools ready.
+</pre></div>
 </section>
 
 <section>
-## 16.1 Counting — permutations vs combinations
+<h2>16.1 Counting — permutations vs combinations</h2>
 
-Before we can compute a probability, we often need to count <em>how many outcomes are
-possible</em>. Two words trip everyone up:
+<p>Before we can compute a probability, we often need to count *how many outcomes are</p>
+<p>possible*. Two words trip everyone up:</p>
 </section>
 
 <section>
-> 🧠 <strong>Analogy</strong> — Think of a race with 8 runners.
-- <em></em>Permutation** = handing out **gold, silver, bronze**. Order matters — 1st place
-  is different from 3rd place.
-- **Combination** = picking **3 runners for a random drug test**. Order doesn't
-  matter — the same 3 people is the same group no matter who you name first.
+<blockquote>🧠 <strong>Analogy</strong> — Think of a race with 8 runners.</blockquote>
+<ul>
+<li><strong>Permutation</strong> = handing out <strong>gold, silver, bronze</strong>. Order matters — 1st place</li>
+</ul>
+<p>is different from 3rd place.</p>
+<ul>
+<li><strong>Combination</strong> = picking <strong>3 runners for a random drug test</strong>. Order doesn't</li>
+</ul>
+<p>matter — the same 3 people is the same group no matter who you name first.</p>
 </section>
 
 <section>
-> 📖 <strong>Permutation</strong> = an arrangement where ORDER matters (gold/silver/bronze)
+<blockquote>📖 <strong>Permutation</strong> = an arrangement where ORDER matters (gold/silver/bronze)</blockquote>
 </section>
 
 <section>
-> 📖 <strong>Combination</strong> = a selection where order does NOT matter (a committee of 3)
+<blockquote>📖 <strong>Combination</strong> = a selection where order does NOT matter (a committee of 3)</blockquote>
 </section>
 
 <section>
-The formulas:
+<p>The formulas:</p>
 
-$$ \text{Permutations: } P(n,r) = \frac{n!}{(n-r)!} \qquad
-   \text{Combinations: } C(n,r) = \binom{n}{r} = \frac{n!}{r!\,(n-r)!} $$
+<p>$$ \text{Permutations: } P(n,r) = \frac{n!}{(n-r)!} \qquad</p>
+<p>\text{Combinations: } C(n,r) = \binom{n}{r} = \frac{n!}{r!\,(n-r)!} $$</p>
 
-The only difference is the extra `r!` on the bottom for combinations — it <em>divides
-out</em> the orderings we don't want to count.
+<p>The only difference is the extra <code>r!</code> on the bottom for combinations — it *divides</p>
+<p>out* the orderings we don't want to count.</p>
 </section>
 
 <section>
-```python<br>>> Ways to rank top-3 of 8 runners (order matters): 336
+<pre><code class="language-python">print(&quot;Ways to rank top-3 of 8 runners (order matters):&quot;, perm(8, 3))
+print(&quot;Ways to pick a 3-person committee from 8 (order doesn&#x27;t):&quot;, comb(8, 3))
+print(&quot;Distinct 5-card poker hands from 52:&quot;, comb(52, 5))
 
->> Ways to pick a 3-person committee from 8 (order doesn't): 56
+# Verify by brute force on a small case (proof, not faith)
+import itertools
+items = [&quot;A&quot;, &quot;B&quot;, &quot;C&quot;, &quot;D&quot;]
+print(&quot;\nperm(4,2) =&quot;, perm(4,2), &quot;==&quot;, len(list(itertools.permutations(items, 2))))
+print(&quot;comb(4,2) =&quot;, comb(4,2), &quot;==&quot;, len(list(itertools.combinations(items, 2))))</code></pre>
+<div class="output stream"><pre>Ways to rank top-3 of 8 runners (order matters): 336
+Ways to pick a 3-person committee from 8 (order doesn&#x27;t): 56
+Distinct 5-card poker hands from 52: 2598960
 
->> Distinct 5-card poker hands from 52: 2598960
-
->> 
-
->> perm(4,2) = 12 == 12
-
->> comb(4,2) = 6 == 6
-<br>```
+perm(4,2) = 12 == 12
+comb(4,2) = 6 == 6
+</pre></div>
 </section>
 
 <section>
-> 🔤 <strong>Reading the code (line by line)</strong>
->
-> - `perm(8, 3)` = 336: gold/silver/bronze from 8 runners.
-> - `comb(8, 3)` = 56: a 3-person group from 8. Fewer, because we stopped
->   double-counting the same group in different orders.
-> - `comb(52, 5)` = 2,598,960: every possible poker hand.
-> - The `itertools` lines <em>literally list out</em> every arrangement/selection for 4 items
->   and count them — the counts match the formulas exactly. That's our proof.
+<blockquote>🔤 <strong>Reading the code (line by line)</strong>   - <code>perm(8, 3)</code> = 336: gold/silver/bronze from 8 runners. - <code>comb(8, 3)</code> = 56: a 3-person group from 8. Fewer, because we stopped double-counting the same group in different orders. - <code>comb(52, 5)</code> = 2,598,960: every possible poker hand. - The <code>itertools</code> lines <em>literally list out</em> every arrangement/selection for 4 items and count them — the counts match the formulas exactly. That's our proof.</blockquote>
 </section>
 
 <section>
-### ✏️ Worked example (by hand): a 3-person committee from 8
+<h3>✏️ Worked example (by hand): a 3-person committee from 8</h3>
 
-Let's grind `C(8,3)` on paper so the formula stops being magic.
+<p>Let's grind <code>C(8,3)</code> on paper so the formula stops being magic.</p>
 
-$$ C(8,3) = \frac{8!}{3!\,(8-3)!} = \frac{8!}{3!\,5!} $$
+<p>$$ C(8,3) = \frac{8!}{3!\,(8-3)!} = \frac{8!}{3!\,5!} $$</p>
 
-Expand only what we need (cancel the `5!`):
+<p>Expand only what we need (cancel the <code>5!</code>):</p>
 
-$$ = \frac{8 \times 7 \times 6 \times \cancel{5!}}{(3 \times 2 \times 1)\times \cancel{5!}}
-   = \frac{8 \times 7 \times 6}{6} = \frac{336}{6} = 56 $$
+<p>$$ = \frac{8 \times 7 \times 6 \times \cancel{5!}}{(3 \times 2 \times 1)\times \cancel{5!}}</p>
+<p>= \frac{8 \times 7 \times 6}{6} = \frac{336}{6} = 56 $$</p>
 
-So there are <strong>56</strong> possible committees. Notice the top (`8×7×6 = 336`) is exactly the
-<em>permutation</em> count — and dividing by `3! = 6` removes the orderings. That's the whole
-idea in one line.
+<p>So there are <strong>56</strong> possible committees. Notice the top (<code>8×7×6 = 336</code>) is exactly the</p>
+<p><em>permutation</em> count — and dividing by <code>3! = 6</code> removes the orderings. That's the whole</p>
+<p>idea in one line.</p>
 </section>
 
 <section>
-```python<br>>> top (8x7x6) = 336  == perm(8,3)? True
-
->> bottom (3!) = 6
-
->> C(8,3) = top / bottom = 56  == comb(8,3)? True
-<br>```
+<pre><code class="language-python"># Confirm the by-hand arithmetic step by step
+top = 8 * 7 * 6            # this is perm(8,3)
+bottom = 3 * 2 * 1         # this is 3!
+print(&quot;top (8x7x6) =&quot;, top, &quot; == perm(8,3)?&quot;, top == perm(8, 3))
+print(&quot;bottom (3!) =&quot;, bottom)
+print(&quot;C(8,3) = top / bottom =&quot;, top // bottom, &quot; == comb(8,3)?&quot;, top // bottom == comb(8, 3))</code></pre>
+<div class="output stream"><pre>top (8x7x6) = 336  == perm(8,3)? True
+bottom (3!) = 6
+C(8,3) = top / bottom = 56  == comb(8,3)? True
+</pre></div>
 </section>
 
 <section>
-> ✅ <strong>Takeaway</strong> — Order matters -> permutation; order doesn't -> combination (divide by r! to kill the orderings).
+<blockquote>✅ <strong>Takeaway</strong> — Order matters -> permutation; order doesn't -> combination (divide by r! to kill the orderings).</blockquote>
 </section>
 
 <section>
-> ✍️ <strong>Try this yourself</strong> — Compute C(52,5) by hand as (52x51x50x49x48)/5! and check it equals 2,598,960.
+<blockquote>✍️ <strong>Try this yourself</strong> — Compute C(52,5) by hand as (52x51x50x49x48)/5! and check it equals 2,598,960.</blockquote>
 </section>
 
 <section>
-## 16.2 The probability rules
+<h2>16.2 The probability rules</h2>
 
-Four rules cover almost everything. Don't memorize symbols — learn the <em>stories</em>.
+<p>Four rules cover almost everything. Don't memorize symbols — learn the <em>stories</em>.</p>
 </section>
 
 <section>
-> 🌱 <strong>In plain English</strong>
->
-> - <em></em>Complement**: the chance something *doesn't* happen = 1 minus the chance it does.
->   ("If there's a 30% chance of rain, there's a 70% chance of no rain.")
-> - **Addition** (the word *OR*): chance that A **or** B happens. Add them — but if they
->   can overlap, *subtract the overlap once* so you don't count it twice.
-> - **Multiplication** (the word *AND*): chance that A **and** B both happen. Multiply.
-> - **Conditional** (the word *GIVEN*): chance of A *given* B already happened. It
->   narrows the world down to only the cases where B is true.
+<blockquote>🌱 <strong>In plain English</strong>   - <strong>Complement</strong>: the chance something <em>doesn't</em> happen = 1 minus the chance it does. ("If there's a 30% chance of rain, there's a 70% chance of no rain.") - <strong>Addition</strong> (the word <em>OR</em>): chance that A <strong>or</strong> B happens. Add them — but if they can overlap, <em>subtract the overlap once</em> so you don't count it twice. - <strong>Multiplication</strong> (the word <em>AND</em>): chance that A <strong>and</strong> B both happen. Multiply. - <strong>Conditional</strong> (the word <em>GIVEN</em>): chance of A <em>given</em> B already happened. It narrows the world down to only the cases where B is true.</blockquote>
 </section>
 
 <section>
-The formal versions:
+<p>The formal versions:</p>
 
-- Complement: $P(\text{not }A) = 1 - P(A)$
-- Addition: $P(A \cup B) = P(A) + P(B) - P(A \cap B)$
-- Multiplication: $P(A \cap B) = P(A)\,P(B\mid A)$; if <strong>independent</strong>, $= P(A)\,P(B)$
-- Conditional: $P(A \mid B) = \dfrac{P(A \cap B)}{P(B)}$
+<ul>
+<li>Complement: $P(\text{not }A) = 1 - P(A)$</li>
+<li>Addition: $P(A \cup B) = P(A) + P(B) - P(A \cap B)$</li>
+<li>Multiplication: $P(A \cap B) = P(A)\,P(B\mid A)$; if <strong>independent</strong>, $= P(A)\,P(B)$</li>
+<li>Conditional: $P(A \mid B) = \dfrac{P(A \cap B)}{P(B)}$</li>
+</ul>
 </section>
 
 <section>
-> ⚠️ <strong>Watch out</strong> — <em></em>Mutually exclusive is NOT the same as independent** — the #1 interview trap here.
-- *Mutually exclusive* = they **can't both happen** (rolling a 2 and a 5 on one die).
-  So P(both) = 0.
-- *Independent* = one **doesn't affect** the other (two separate coin flips).
-If two events are mutually exclusive and both possible, they are actually
-*dependent* — knowing one happened tells you the other definitely didn't.
+<blockquote>⚠️ <strong>Watch out</strong> — <strong>Mutually exclusive is NOT the same as independent</strong> — the #1 interview trap here.</blockquote>
+<ul>
+<li><em>Mutually exclusive</em> = they <strong>can't both happen</strong> (rolling a 2 and a 5 on one die).</li>
+</ul>
+<p>So P(both) = 0.</p>
+<ul>
+<li><em>Independent</em> = one <strong>doesn't affect</strong> the other (two separate coin flips).</li>
+</ul>
+<p>If two events are mutually exclusive and both possible, they are actually</p>
+<p><em>dependent</em> — knowing one happened tells you the other definitely didn't.</p>
 </section>
 
 <section>
-```python<br>>> P(even)=0.497  P(>4)=0.333  P(both=6)=0.166
-
->> P(even OR >4): simulated=0.664, formula=0.664
-<br>```
+<pre><code class="language-python"># Simulate a fair die to confirm P(even OR &gt;4) via the addition rule
+rolls = rng.integers(1, 7, size=200_000)
+p_even = np.mean(rolls % 2 == 0)
+p_gt4  = np.mean(rolls &gt; 4)
+p_both = np.mean((rolls % 2 == 0) &amp; (rolls &gt; 4))     # only {6}
+p_union_sim = np.mean((rolls % 2 == 0) | (rolls &gt; 4))
+p_union_formula = p_even + p_gt4 - p_both
+print(f&quot;P(even)={p_even:.3f}  P(&gt;4)={p_gt4:.3f}  P(both=6)={p_both:.3f}&quot;)
+print(f&quot;P(even OR &gt;4): simulated={p_union_sim:.3f}, formula={p_union_formula:.3f}&quot;)</code></pre>
+<div class="output stream"><pre>P(even)=0.497  P(&gt;4)=0.333  P(both=6)=0.166
+P(even OR &gt;4): simulated=0.664, formula=0.664
+</pre></div>
 </section>
 
 <section>
-> 🔤 <strong>Reading the code (line by line)</strong>
->
-> - We roll a die 200,000 times and just count.
-> - `p_even` ~ 0.5 (three of six faces), `p_gt4` ~ 0.333 (faces 5,6).
-> - `p_both` ~ 0.167 = only the <em></em>6** is both even AND >4.
-> - The addition rule says P(even OR >4) = 0.5 + 0.333 - 0.167 = 0.667. The simulation
->   agrees. We subtracted the 6 once because adding the two groups counted it twice.
+<blockquote>🔤 <strong>Reading the code (line by line)</strong>   - We roll a die 200,000 times and just count. - <code>p_even</code> ~ 0.5 (three of six faces), <code>p_gt4</code> ~ 0.333 (faces 5,6). - <code>p_both</code> ~ 0.167 = only the <strong>6</strong> is both even AND >4. - The addition rule says P(even OR >4) = 0.5 + 0.333 - 0.167 = 0.667. The simulation agrees. We subtracted the 6 once because adding the two groups counted it twice.</blockquote>
 </section>
 
 <section>
-### ✏️ Worked example (by hand): P(at least one 6 in 4 rolls)
+<h3>✏️ Worked example (by hand): P(at least one 6 in 4 rolls)</h3>
 
-"At least one" is the classic flag to <strong>use the complement</strong> — it's far easier to
-count the <em>one</em> way it fails (no sixes at all) than the many ways it succeeds.
+<p>"At least one" is the classic flag to <strong>use the complement</strong> — it's far easier to</p>
+<p>count the <em>one</em> way it fails (no sixes at all) than the many ways it succeeds.</p>
 
-Chance a single roll is **not** a six: $\frac{5}{6}$.
-Four independent rolls all miss (multiplication rule for independent events):
+<p>Chance a single roll is <strong>not</strong> a six: $\frac{5}{6}$.</p>
+<p>Four independent rolls all miss (multiplication rule for independent events):</p>
 
-$$ P(\text{no six in 4}) = \left(\frac{5}{6}\right)^4 = \frac{625}{1296} \approx 0.482 $$
+<p>$$ P(\text{no six in 4}) = \left(\frac{5}{6}\right)^4 = \frac{625}{1296} \approx 0.482 $$</p>
 
-Therefore:
+<p>Therefore:</p>
 
-$$ P(\text{at least one six}) = 1 - 0.482 = 0.518 \approx 51.8\% $$
+<p>$$ P(\text{at least one six}) = 1 - 0.482 = 0.518 \approx 51.8\% $$</p>
 
-Slightly better than a coin flip — a famous gambling result (the *Chevalier de Méré*
-problem that helped launch probability theory).
+<p>Slightly better than a coin flip — a famous gambling result (the <em>Chevalier de Méré</em></p>
+<p>problem that helped launch probability theory).</p>
 </section>
 
 <section>
-```python<br>>> P(no six in 4) = (5/6)^4 = 0.4823
+<pre><code class="language-python">p_no_six_one = 5/6
+p_no_six_four = p_no_six_one ** 4
+p_at_least_one = 1 - p_no_six_four
+print(f&quot;P(no six in 4) = (5/6)^4 = {p_no_six_four:.4f}&quot;)
+print(f&quot;P(at least one six) = {p_at_least_one:.4f}&quot;)
 
->> P(at least one six) = 0.5177
-
->> simulated P(at least one six) = 0.5177
-<br>```
+# Verify by simulation
+sims = rng.integers(1, 7, size=(1_000_000, 4))
+got_a_six = (sims == 6).any(axis=1).mean()
+print(f&quot;simulated P(at least one six) = {got_a_six:.4f}&quot;)</code></pre>
+<div class="output stream"><pre>P(no six in 4) = (5/6)^4 = 0.4823
+P(at least one six) = 0.5177
+simulated P(at least one six) = 0.5177
+</pre></div>
 </section>
 
 <section>
-> ✅ <strong>Takeaway</strong> — For 'at least one', flip to the complement: 1 - P(none). Multiply independent misses.
+<blockquote>✅ <strong>Takeaway</strong> — For 'at least one', flip to the complement: 1 - P(none). Multiply independent misses.</blockquote>
 </section>
 
 <section>
-## 16.3 Conditional probability & Bayes' theorem
+<h2>16.3 Conditional probability & Bayes' theorem</h2>
 
-<strong>Conditional probability</strong> narrows the world: $P(A\mid B)$ is "among only the cases
-where B is true, how often is A also true?"
+<p><strong>Conditional probability</strong> narrows the world: $P(A\mid B)$ is "among only the cases</p>
+<p>where B is true, how often is A also true?"</p>
 
-<em></em>Bayes' theorem** lets us *flip* a conditional — go from $P(E\mid H)$ (which we can
-measure) to $P(H\mid E)$ (which we actually want):
+<p><strong>Bayes' theorem</strong> lets us <em>flip</em> a conditional — go from $P(E\mid H)$ (which we can</p>
+<p>measure) to $P(H\mid E)$ (which we actually want):</p>
 
-$$ P(H \mid E) = \frac{P(E \mid H)\, P(H)}{P(E)} $$
+<p>$$ P(H \mid E) = \frac{P(E \mid H)\, P(H)}{P(E)} $$</p>
 </section>
 
 <section>
-> 🌱 <strong>In plain English</strong>
->
-> Bayes is just <em></em>updating a hunch with evidence**, the way a good detective works.
-> - **Prior** `P(H)` = how much you believed the theory *before* seeing the clue.
-> - **Likelihood** `P(E|H)` = how well the theory *explains* the clue.
-> - **Posterior** `P(H|E)` = your updated belief *after* the clue.
-> You start with a guess, see data, and revise. Do it again with the next clue. That's
-> literally how learning works.
+<blockquote>🌱 <strong>In plain English</strong>   Bayes is just <strong>updating a hunch with evidence</strong>, the way a good detective works. - <strong>Prior</strong> <code>P(H)</code> = how much you believed the theory <em>before</em> seeing the clue. - <strong>Likelihood</strong> <code>P(E|H)</code> = how well the theory <em>explains</em> the clue. - <strong>Posterior</strong> <code>P(H|E)</code> = your updated belief <em>after</em> the clue. You start with a guess, see data, and revise. Do it again with the next clue. That's literally how learning works.</blockquote>
 </section>
 
 <section>
-> 📖 <strong>Prior</strong> = your belief BEFORE seeing the evidence
+<blockquote>📖 <strong>Prior</strong> = your belief BEFORE seeing the evidence</blockquote>
 </section>
 
 <section>
-> 📖 <strong>Likelihood</strong> = how well a hypothesis explains the observed evidence
+<blockquote>📖 <strong>Likelihood</strong> = how well a hypothesis explains the observed evidence</blockquote>
 </section>
 
 <section>
-> 📖 <strong>Posterior</strong> = your UPDATED belief after combining prior and evidence
+<blockquote>📖 <strong>Posterior</strong> = your UPDATED belief after combining prior and evidence</blockquote>
 </section>
 
 <section>
-### The medical-test paradox (why base rates matter)
+<h3>The medical-test paradox (why base rates matter)</h3>
 
-A disease affects <strong>1%</strong> of people. A test is <em></em>99% sensitive** ($P(+\mid\text{sick})=0.99$)
-and **95% specific** ($P(-\mid\text{healthy})=0.95$, so a 5% false-positive rate). You
-test **positive**. What's the chance you actually have the disease? Most people
-blurt "99%". The real answer is shockingly lower — because the disease is *rare*.
+<p>A disease affects <strong>1%</strong> of people. A test is <strong>99% sensitive</strong> ($P(+\mid\text{sick})=0.99$)</p>
+<p>and <strong>95% specific</strong> ($P(-\mid\text{healthy})=0.95$, so a 5% false-positive rate). You</p>
+<p>test <strong>positive</strong>. What's the chance you actually have the disease? Most people</p>
+<p>blurt "99%". The real answer is shockingly lower — because the disease is <em>rare</em>.</p>
 </section>
 
 <section>
-### ✏️ Worked example (by hand): the positive test
+<h3>✏️ Worked example (by hand): the positive test</h3>
 
-Imagine <strong>10,000 people</strong> (round numbers make the paradox obvious):
+<p>Imagine <strong>10,000 people</strong> (round numbers make the paradox obvious):</p>
 
-| Group | Count | Test positive | Positives |
-|---|---|---|---|
-| <em></em>Sick** (1%) | 100 | 99% of them | ~**99** |
-| **Healthy** (99%) | 9,900 | 5% of them | ~**495** |
-| **Total positives** | | | **594** |
+<p>| Group | Count | Test positive | Positives |</p>
+<p>|---|---|---|---|</p>
+<p>| <strong>Sick</strong> (1%) | 100 | 99% of them | ~<strong>99</strong> |</p>
+<p>| <strong>Healthy</strong> (99%) | 9,900 | 5% of them | ~<strong>495</strong> |</p>
+<p>| <strong>Total positives</strong> | | | <strong>594</strong> |</p>
 
-Now: of the 594 people who test positive, only **99** are truly sick.
+<p>Now: of the 594 people who test positive, only <strong>99</strong> are truly sick.</p>
 
-$$ P(\text{sick} \mid +) = \frac{99}{594} \approx 0.167 = 16.7\% $$
+<p>$$ P(\text{sick} \mid +) = \frac{99}{594} \approx 0.167 = 16.7\% $$</p>
 
-Even after a positive result from a "99% accurate" test, there's only about a **1-in-6**
-chance you're actually sick — because the 495 *false positives* from the huge healthy
-group swamp the 99 true positives. **Base rates dominate.**
+<p>Even after a positive result from a "99% accurate" test, there's only about a <strong>1-in-6</strong></p>
+<p>chance you're actually sick — because the 495 <em>false positives</em> from the huge healthy</p>
+<p>group swamp the 99 true positives. <strong>Base rates dominate.</strong></p>
 </section>
 
 <section>
-```python<br>>> P(disease | positive) = 0.167  (~17%)
+<pre><code class="language-python">p_disease = 0.01
+p_pos_given_disease = 0.99        # sensitivity
+p_pos_given_healthy = 0.05        # 1 - specificity
 
->> sick & positive   ~ 99
+# Bayes, matching the table above
+num = p_pos_given_disease * p_disease
+den = num + p_pos_given_healthy * (1 - p_disease)
+posterior = num / den
+print(f&quot;P(disease | positive) = {posterior:.3f}  (~{posterior*100:.0f}%)&quot;)
 
->> healthy & positive ~ 495
+# The table version, spelled out on 10,000 people
+sick_pos    = 10000 * p_disease * p_pos_given_disease
+healthy_pos = 10000 * (1 - p_disease) * p_pos_given_healthy
+print(f&quot;sick &amp; positive   ~ {sick_pos:.0f}&quot;)
+print(f&quot;healthy &amp; positive ~ {healthy_pos:.0f}&quot;)
+print(f&quot;P(sick | +) = {sick_pos:.0f}/{sick_pos+healthy_pos:.0f} = {sick_pos/(sick_pos+healthy_pos):.3f}&quot;)
 
->> P(sick | +) = 99/594 = 0.167
-<br>>> 
-
->> simulated P(disease | positive) = 0.167
-<br>```
+# Confirm by simulating 1,000,000 people
+N = 1_000_000
+has = rng.random(N) &lt; p_disease
+tests_pos = np.where(has,
+                     rng.random(N) &lt; p_pos_given_disease,
+                     rng.random(N) &lt; p_pos_given_healthy)
+sim = has[tests_pos].mean()
+print(f&quot;\nsimulated P(disease | positive) = {sim:.3f}&quot;)</code></pre>
+<div class="output stream"><pre>P(disease | positive) = 0.167  (~17%)
+sick &amp; positive   ~ 99
+healthy &amp; positive ~ 495
+P(sick | +) = 99/594 = 0.167
+</pre></div>
+<div class="output stream"><pre>
+simulated P(disease | positive) = 0.167
+</pre></div>
 </section>
 
 <section>
-> 🗣️ <strong>Say this in an interview</strong> — "A 99%-accurate test on a 1%-prevalence disease is still wrong most of the time it
-fires, because false positives from the large healthy majority outnumber true
-positives. That's base-rate neglect — and it's exactly why we track precision and
-recall instead of raw accuracy on imbalanced problems."
+<blockquote>🗣️ <strong>Say this in an interview</strong> — "A 99%-accurate test on a 1%-prevalence disease is still wrong most of the time it</blockquote>
+<p>fires, because false positives from the large healthy majority outnumber true</p>
+<p>positives. That's base-rate neglect — and it's exactly why we track precision and</p>
+<p>recall instead of raw accuracy on imbalanced problems."</p>
 </section>
 
 <section>
-> ✅ <strong>Takeaway</strong> — Bayes turns a prior into a posterior using the likelihood; with rare events, base rates rule.
+<blockquote>✅ <strong>Takeaway</strong> — Bayes turns a prior into a posterior using the likelihood; with rare events, base rates rule.</blockquote>
 </section>
 
 <section>
-## 16.4 Naive Bayes — Bayes turned into a classifier
+<h2>16.4 Naive Bayes — Bayes turned into a classifier</h2>
 
-To classify, we want $P(\text{class}\mid \text{features})$. Bayes gives:
+<p>To classify, we want $P(\text{class}\mid \text{features})$. Bayes gives:</p>
 
-$$ P(y \mid x_1,\dots,x_n) \;\propto\; P(y)\prod_i P(x_i \mid y) $$
+<p>$$ P(y \mid x_1,\dots,x_n) \;\propto\; P(y)\prod_i P(x_i \mid y) $$</p>
 </section>
 
 <section>
-> 🌱 <strong>In plain English</strong>
->
-> "Naive Bayes" sounds intimidating but it's just Bayes with one shortcut: pretend the
-> features don't interact. For spam detection, that means we treat each word as its own
-> independent little clue, multiply all the clues together, and see whether "spam" or
-> "ham" wins. The assumption is technically wrong (words <em>do</em> relate), yet it works
-> astonishingly well for text — and it's fast and needs very little data.
+<blockquote>🌱 <strong>In plain English</strong>   "Naive Bayes" sounds intimidating but it's just Bayes with one shortcut: pretend the features don't interact. For spam detection, that means we treat each word as its own independent little clue, multiply all the clues together, and see whether "spam" or "ham" wins. The assumption is technically wrong (words <em>do</em> relate), yet it works astonishingly well for text — and it's fast and needs very little data.</blockquote>
 </section>
 
 <section>
-> 📖 <strong>Naive Bayes</strong> = a classifier that multiplies per-feature probabilities, pretending features are independent given the class
+<blockquote>📖 <strong>Naive Bayes</strong> = a classifier that multiplies per-feature probabilities, pretending features are independent given the class</blockquote>
 </section>
 
 <section>
-> 📖 <strong>Laplace smoothing</strong> = adding 1 to every count so an unseen word can't zero out the whole prediction
+<blockquote>📖 <strong>Laplace smoothing</strong> = adding 1 to every count so an unseen word can't zero out the whole prediction</blockquote>
 </section>
 
 <section>
-```python<br>>> 'win free money'  -> SPAM
+<pre><code class="language-python"># Naive Bayes FROM SCRATCH on a tiny spam problem (word-presence features)
+docs = [
+    (&quot;win money now&quot;, 1), (&quot;cheap money offer&quot;, 1), (&quot;win free prize&quot;, 1),
+    (&quot;meeting at noon&quot;, 0), (&quot;project deadline today&quot;, 0), (&quot;lunch meeting notes&quot;, 0),
+]  # 1 = spam, 0 = ham
+vocab = sorted(set(w for text, _ in docs for w in text.split()))
 
->> 'project meeting today'  -> HAM
+def word_vector(text):
+    words = set(text.split())
+    return np.array([1 if w in words else 0 for w in vocab])
 
->> 'cheap prize now'  -> SPAM
-<br>```
+X = np.array([word_vector(t) for t, _ in docs])
+y = np.array([lab for _, lab in docs])
+
+p_spam = y.mean(); p_ham = 1 - p_spam
+def likelihoods(cls):
+    subset = X[y == cls]
+    return (subset.sum(0) + 1) / (len(subset) + 2)   # +1/+2 = Laplace smoothing
+
+lik_spam, lik_ham = likelihoods(1), likelihoods(0)
+
+def predict(text):
+    v = word_vector(text)
+    log_spam = np.log(p_spam) + np.sum(np.log(np.where(v==1, lik_spam, 1-lik_spam)))
+    log_ham  = np.log(p_ham)  + np.sum(np.log(np.where(v==1, lik_ham,  1-lik_ham)))
+    return &quot;SPAM&quot; if log_spam &gt; log_ham else &quot;HAM&quot;
+
+for msg in [&quot;win free money&quot;, &quot;project meeting today&quot;, &quot;cheap prize now&quot;]:
+    print(f&quot;&#x27;{msg}&#x27;  -&gt; {predict(msg)}&quot;)</code></pre>
+<div class="output stream"><pre>&#x27;win free money&#x27;  -&gt; SPAM
+&#x27;project meeting today&#x27;  -&gt; HAM
+&#x27;cheap prize now&#x27;  -&gt; SPAM
+</pre></div>
 </section>
 
 <section>
-> 🔤 <strong>Reading the code (line by line)</strong>
->
-> - We build a vocabulary of every word seen, then turn each message into a 0/1 vector
->   ("does this word appear?").
-> - `p_spam` / `p_ham` are the <em></em>priors** — half the training set is spam.
-> - `likelihoods()` counts how often each word shows up in each class, with `+1`
->   smoothing so a word never gets probability 0.
-> - `predict()` adds up **log**-probabilities (logs turn fragile multiplication into
->   stable addition) and picks whichever class scores higher.
-> - Result: spammy words tip messages to SPAM, work words tip them to HAM.
+<blockquote>🔤 <strong>Reading the code (line by line)</strong>   - We build a vocabulary of every word seen, then turn each message into a 0/1 vector ("does this word appear?"). - <code>p_spam</code> / <code>p_ham</code> are the <strong>priors</strong> — half the training set is spam. - <code>likelihoods()</code> counts how often each word shows up in each class, with <code>+1</code> smoothing so a word never gets probability 0. - <code>predict()</code> adds up <strong>log</strong>-probabilities (logs turn fragile multiplication into stable addition) and picks whichever class scores higher. - Result: spammy words tip messages to SPAM, work words tip them to HAM.</blockquote>
 </section>
 
 <section>
-> ⚠️ <strong>Watch out</strong> — Without <em></em>Laplace smoothing** (the `+1`), any word never seen in a class gets
-probability 0 — and a single 0 multiplied into the product zeroes *everything*,
-letting one unseen word veto the whole prediction. Interviewers love to probe this.
+<blockquote>⚠️ <strong>Watch out</strong> — Without <strong>Laplace smoothing</strong> (the <code>+1</code>), any word never seen in a class gets</blockquote>
+<p>probability 0 — and a single 0 multiplied into the product zeroes <em>everything</em>,</p>
+<p>letting one unseen word veto the whole prediction. Interviewers love to probe this.</p>
 </section>
 
 <section>
-```python<br>>> 'win money prize' -> SPAM
+<pre><code class="language-python"># The professional version: same idea, scaled up with scikit-learn
+from sklearn.feature_extraction.text import CountVectorizer
+from sklearn.naive_bayes import MultinomialNB
 
->> 'deadline meeting notes' -> HAM
-<br>```
+texts  = [t for t, _ in docs]
+labels = [l for _, l in docs]
+vec = CountVectorizer()
+Xc = vec.fit_transform(texts)
+model = MultinomialNB().fit(Xc, labels)
+
+tests = [&quot;win money prize&quot;, &quot;deadline meeting notes&quot;]
+for t, p in zip(tests, model.predict(vec.transform(tests))):
+    print(f&quot;&#x27;{t}&#x27; -&gt; {&#x27;SPAM&#x27; if p==1 else &#x27;HAM&#x27;}&quot;)</code></pre>
+<div class="output stream"><pre>&#x27;win money prize&#x27; -&gt; SPAM
+&#x27;deadline meeting notes&#x27; -&gt; HAM
+</pre></div>
 </section>
 
 <section>
-> ✅ <strong>Takeaway</strong> — Naive Bayes multiplies per-word probabilities with a prior; add Laplace smoothing so unseen words can't zero the product.
+<blockquote>✅ <strong>Takeaway</strong> — Naive Bayes multiplies per-word probabilities with a prior; add Laplace smoothing so unseen words can't zero the product.</blockquote>
 </section>
 
 <section>
-## 16.5 Distributions you should name on sight
+<h2>16.5 Distributions you should name on sight</h2>
 
-A <strong>distribution</strong> is the shape describing how likely each value is. Recognizing the
-right one tells you which model and test to reach for.
+<p>A <strong>distribution</strong> is the shape describing how likely each value is. Recognizing the</p>
+<p>right one tells you which model and test to reach for.</p>
 </section>
 
 <section>
-> 🌱 <strong>In plain English</strong>
->
-> - <em></em>Bernoulli / Binomial** — yes/no trials. "Out of 10 emails, how many get clicked?"
-> - **Poisson** — counts of rare events in a window. "How many support calls per hour?"
-> - **Normal (Gaussian)** — the bell curve. Averages of lots of things drift toward it.
-> - **Uniform** — every outcome equally likely (a fair die).
-> - **Exponential** — waiting time until the next event. Right-skewed (long tail).
+<blockquote>🌱 <strong>In plain English</strong>   - <strong>Bernoulli / Binomial</strong> — yes/no trials. "Out of 10 emails, how many get clicked?" - <strong>Poisson</strong> — counts of rare events in a window. "How many support calls per hour?" - <strong>Normal (Gaussian)</strong> — the bell curve. Averages of lots of things drift toward it. - <strong>Uniform</strong> — every outcome equally likely (a fair die). - <strong>Exponential</strong> — waiting time until the next event. Right-skewed (long tail).</blockquote>
 </section>
 
 <section>
-```python<br>>> <Figure size 1300x350 with 3 Axes><br>```
+<pre><code class="language-python">fig, ax = plt.subplots(1, 3, figsize=(13, 3.5))
+sns.histplot(rng.binomial(10, 0.3, 5000), ax=ax[0], discrete=True); ax[0].set_title(&quot;Binomial(10, 0.3)&quot;)
+sns.histplot(rng.poisson(2.0, 5000), ax=ax[1], discrete=True); ax[1].set_title(&quot;Poisson(2)&quot;)
+sns.histplot(rng.exponential(2.0, 5000), ax=ax[2]); ax[2].set_title(&quot;Exponential(2)&quot;)
+plt.tight_layout(); plt.show()</code></pre>
+<div class="output result"><pre>&lt;Figure size 1300x350 with 3 Axes&gt;</pre></div>
 </section>
 
 <section>
-> ✅ <strong>Takeaway</strong> — Match the variable to its distribution (yes/no -> Binomial, rare counts -> Poisson, waiting time -> Exponential) to pick the right test/model.
+<blockquote>✅ <strong>Takeaway</strong> — Match the variable to its distribution (yes/no -> Binomial, rare counts -> Poisson, waiting time -> Exponential) to pick the right test/model.</blockquote>
 </section>
 
 <section>
-## 16.6 Practice
+<h2>16.6 Practice</h2>
 </section>
 
 <section>
-> ✍️ <strong>Try this yourself</strong> — 1. Rework the medical test with <em></em>10%** prevalence. Does the posterior go up or down?
-   Explain via the table (more truly-sick people, so fewer false positives dominate).
-2. Add the word "free" to a ham message in the scratch Naive Bayes — does the
-   prediction flip? Check the `lik_spam` vs `lik_ham` for "free".
-3. In one sentence, explain why "naive" independence is usually wrong but still
-   useful.
+<blockquote>✍️ <strong>Try this yourself</strong> — 1. Rework the medical test with <strong>10%</strong> prevalence. Does the posterior go up or down?</blockquote>
+<p>Explain via the table (more truly-sick people, so fewer false positives dominate).</p>
+<p>2. Add the word "free" to a ham message in the scratch Naive Bayes — does the</p>
+<p>prediction flip? Check the <code>lik_spam</code> vs <code>lik_ham</code> for "free".</p>
+<p>3. In one sentence, explain why "naive" independence is usually wrong but still</p>
+<p>useful.</p>
 </section>
 
 <section>
-## Summary
+<h2>Summary</h2>
 
-- <strong>Permutations</strong> (order matters) vs <em></em>combinations** (order doesn't) — divide by
-  `r!` to remove orderings. Use `math.perm` / `math.comb`.
-- Probability rules: **complement** (1 - P), **addition** (subtract the overlap),
-  **multiplication** (conditional in general). **Mutually exclusive ≠ independent.**
-- For **"at least one"**, use the complement.
-- **Bayes** turns a **prior** into a **posterior** via the **likelihood**; with rare
-  events, **base rates dominate** (medical-test paradox = same logic as imbalanced ML).
-- **Naive Bayes**: $P(y)\prod P(x_i\mid y)$, conditional independence, **Laplace
-  smoothing**; fast, strong text baseline.
-- Recognize Bernoulli/Binomial, Poisson, Normal, Uniform, Exponential on sight.
+<ul>
+<li><strong>Permutations</strong> (order matters) vs <strong>combinations</strong> (order doesn't) — divide by</li>
+</ul>
+<p><code>r!</code> to remove orderings. Use <code>math.perm</code> / <code>math.comb</code>.</p>
+<ul>
+<li>Probability rules: <strong>complement</strong> (1 - P), <strong>addition</strong> (subtract the overlap),</li>
+</ul>
+<p><strong>multiplication</strong> (conditional in general). <strong>Mutually exclusive ≠ independent.</strong></p>
+<ul>
+<li>For <strong>"at least one"</strong>, use the complement.</li>
+<li><strong>Bayes</strong> turns a <strong>prior</strong> into a <strong>posterior</strong> via the <strong>likelihood</strong>; with rare</li>
+</ul>
+<p>events, <strong>base rates dominate</strong> (medical-test paradox = same logic as imbalanced ML).</p>
+<ul>
+<li><strong>Naive Bayes</strong>: $P(y)\prod P(x_i\mid y)$, conditional independence, **Laplace</li>
+</ul>
+<p>smoothing**; fast, strong text baseline.</p>
+<ul>
+<li>Recognize Bernoulli/Binomial, Poisson, Normal, Uniform, Exponential on sight.</li>
+</ul>
 
-Next: **Module 17 — A/B Testing, ANOVA & Statistical Power** (proving what *causes* what).
+<p>Next: <strong>Module 17 — A/B Testing, ANOVA & Statistical Power</strong> (proving what <em>causes</em> what).</p>
 </section>
+    </article>
   </main>
 
-  <footer>
-    <p>© 2026 DS Bridging Bootcamp • <a href="/">Home</a></p>
+  <footer class="foot">
+    <div class="foot-inner">
+      <div class="foot-brand">DS<span class="accent">Bridging</span></div>
+      <div class="foot-copy">&copy; 2026 DS Bridging Bootcamp. All rights reserved.</div>
+    </div>
   </footer>
 
 </body>

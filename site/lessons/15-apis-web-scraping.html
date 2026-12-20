@@ -8,293 +8,340 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>Next: **Module 16 — Probability, Combinatorics & Bayes** — the mathematics of</title>
+<title>APIs & Web Scraping — DS Bridging Bootcamp</title>
 
 <link rel="stylesheet" href="/assets/style.css">
 
 <link rel="manifest" href="/manifest.json">
 
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Ctext%20fill='%23111827'%20font-family='Verdana'%20font-size='34'%20text-anchor='middle'%3E%3Ctspan%20x='32'%20y='50'%3EDS%3C/tspan%3E%3C/text%3E%3C/svg%3E">
+
+<meta name="theme-color" content="#111827">
+
 </head>
 
 <body>
 
-  <a class="skip-link" href="#top"><span class="visually-skip">Skip to main content</span></a>
+  <a class="skip-link" href="#content">Skip to main content</a>
 
-  <!-- LESSON HEADER -->
-  <header class="lesson-header">
-    <div class="lesson-nav">
-      <a class="prev" href="<a class="pn prev" href="/lessons/14-sql-for-data-science.html">← SQL for Data Science</a>" title="Previous lesson">&laquo; Previous</a>
-      <h1 id="top">Next: **Module 16 — Probability, Combinatorics & Bayes** — the mathematics of</h1>
-      <a class="next" href="<a class="pn next" href="/lessons/16-probability-combinatorics-bayes.html">Probability, Combinatorics &amp; Bayes →</a>" title="Next lesson">Next &raquo;</a>
+  <nav class="nav" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a class="nav-brand" href="/">DS<span class="accent">Bridging</span></a>
+      <div class="nav-actions">
+        <a href="/" class="btn btn-ghost">← Home</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="lesson-hero">
+    <div class="lesson-hero-inner">
+      <p class="lesson-meta">Module 16 · APIs & Web Scraping</p>
+      <h1 id="content">APIs & Web Scraping</h1>
     </div>
   </header>
 
   <main class="lesson-content">
-    <section>
-# Module 15 — APIs & Web Scraping: getting data that isn't handed to you
+    <nav class="lesson-nav" aria-label="Lesson navigation">
+      <a class="pn prev" href="/lessons/14-sql-for-data-science.html">← SQL for Data Science</a>
+      <a class="pn next" href="/lessons/16-probability-combinatorics-bayes.html">Probability, Combinatorics &amp; Bayes →</a>
+    </nav>
+    <article class="lesson-body">
+      <section>
+<h1>Module 15 — APIs & Web Scraping: getting data that isn't handed to you</h1>
 
-Real data rarely arrives as a tidy CSV. You fetch it from <strong>APIs</strong> (structured, and
-always the preferred route) or, as a last resort, you <em></em>scrape** it off web pages.
-Your Kenya Economic Pulse project pulled live figures from the World Bank API — this
-module is the foundation under exactly that kind of work.
+<p>Real data rarely arrives as a tidy CSV. You fetch it from <strong>APIs</strong> (structured, and</p>
+<p>always the preferred route) or, as a last resort, you <strong>scrape</strong> it off web pages.</p>
+<p>Your Kenya Economic Pulse project pulled live figures from the World Bank API — this</p>
+<p>module is the foundation under exactly that kind of work.</p>
 </section>
 
 <section>
-> 🧠 <strong>Analogy</strong> — An API is ordering from a restaurant menu: you ask for a specific dish (endpoint) with options (parameters) and the kitchen hands you a neat plated meal (JSON). Web scraping is being let into the kitchen to pick food off the counters yourself — messier, more fragile, and only done when there's no menu.
+<blockquote>🧠 <strong>Analogy</strong> — An API is ordering from a restaurant menu: you ask for a specific dish (endpoint) with options (parameters) and the kitchen hands you a neat plated meal (JSON). Web scraping is being let into the kitchen to pick food off the counters yourself — messier, more fragile, and only done when there's no menu.</blockquote>
 </section>
 
 <section>
-## 15.1 What is an API?
+<h2>15.1 What is an API?</h2>
 </section>
 
 <section>
-> 🌱 <strong>In plain English</strong>
->
-> An API (Application Programming Interface) lets your code ask a server for data. The
-> common web kind is a REST API over HTTP: you send a GET request to read data, the
-> server replies with a status code and usually a JSON body. Query parameters refine
-> what you ask for; headers carry metadata like an API key for authentication.
+<blockquote>🌱 <strong>In plain English</strong>   An API (Application Programming Interface) lets your code ask a server for data. The common web kind is a REST API over HTTP: you send a GET request to read data, the server replies with a status code and usually a JSON body. Query parameters refine what you ask for; headers carry metadata like an API key for authentication.</blockquote>
 </section>
 
 <section>
-The status codes worth memorising:
-- <strong>200</strong> OK · <em></em>201** created
-- **400** bad request · **401 / 403** authentication problem · **404** not found
-- **429** too many requests (you're being rate-limited) · **500** server error
+<p>The status codes worth memorising:</p>
+<ul>
+<li><strong>200</strong> OK · <strong>201</strong> created</li>
+<li><strong>400</strong> bad request · <strong>401 / 403</strong> authentication problem · <strong>404</strong> not found</li>
+<li><strong>429</strong> too many requests (you're being rate-limited) · <strong>500</strong> server error</li>
+</ul>
 </section>
 
 <section>
-```python<br>>> online: True | status: 200
-<br>```
+<pre><code class="language-python">import requests
+import pandas as pd
+
+# We call a real, key-free public API (World Bank), but wrap it so the notebook
+# STILL RUNS if the sandbox has no internet — falling back to a saved sample.
+URL = &quot;https://api.worldbank.org/v2/country/KE/indicator/NY.GDP.MKTP.CD&quot;
+params = {&quot;format&quot;: &quot;json&quot;, &quot;date&quot;: &quot;2015:2020&quot;, &quot;per_page&quot;: 100}
+
+def safe_get(url, params=None, timeout=8):
+    try:
+        r = requests.get(url, params=params, timeout=timeout)
+        r.raise_for_status()          # raises on 4xx/5xx
+        return r.json(), r.status_code, True
+    except Exception as e:
+        print(f&quot;[offline fallback] network call failed ({type(e).__name__}); &quot;
+              f&quot;using embedded sample data.&quot;)
+        return None, None, False
+
+payload, status, online = safe_get(URL, params)
+print(&quot;online:&quot;, online, &quot;| status:&quot;, status)</code></pre>
+<div class="output stream"><pre>online: True | status: 200
+</pre></div>
 </section>
 
 <section>
-> 🔤 <strong>Reading the code (line by line)</strong>
->
-> - `requests.get(url, params=..., timeout=...)` sends the GET; `params` becomes the
->   ?key=value query string automatically.
-> - `r.raise_for_status()` turns any 4xx/5xx into an exception so we notice failures.
-> - The try/except wraps it so a dead network doesn't crash the lesson — production code
->   NEVER assumes the network works.
+<blockquote>🔤 <strong>Reading the code (line by line)</strong>   - <code>requests.get(url, params=..., timeout=...)</code> sends the GET; <code>params</code> becomes the ?key=value query string automatically. - <code>r.raise_for_status()</code> turns any 4xx/5xx into an exception so we notice failures. - The try/except wraps it so a dead network doesn't crash the lesson — production code NEVER assumes the network works.</blockquote>
 </section>
 
 <section>
-```python<br>>> Kenya GDP (current US$) — tidy DataFrame built from a JSON API:
-<br>>>    year       gdp_usd  gdp_usd_bn
+<pre><code class="language-python"># World Bank returns [metadata, data]. Provide a small embedded sample as fallback.
+sample = [
+    {&quot;date&quot;: &quot;2020&quot;, &quot;value&quot;: 100380000000}, {&quot;date&quot;: &quot;2019&quot;, &quot;value&quot;: 100550000000},
+    {&quot;date&quot;: &quot;2018&quot;, &quot;value&quot;: 92210000000},  {&quot;date&quot;: &quot;2017&quot;, &quot;value&quot;: 82040000000},
+    {&quot;date&quot;: &quot;2016&quot;, &quot;value&quot;: 74820000000},  {&quot;date&quot;: &quot;2015&quot;, &quot;value&quot;: 70120000000},
+]
 
->> 0  2015  7.012045e+10        70.1
+if online and isinstance(payload, list) and len(payload) == 2 and payload[1]:
+    records = payload[1]
+    rows = [{&quot;year&quot;: int(d[&quot;date&quot;]), &quot;gdp_usd&quot;: d[&quot;value&quot;]} for d in records
+            if d.get(&quot;value&quot;) is not None]
+else:
+    rows = [{&quot;year&quot;: int(d[&quot;date&quot;]), &quot;gdp_usd&quot;: d[&quot;value&quot;]} for d in sample]
 
->> 1  2016  7.481514e+10        74.8
-
->> 2  2017  8.203651e+10        82.0
-
->> 3  2018  9.220298e+10        92.2
-
->> 4  2019  1.003784e+11       100.4
-
->> 5  2020  1.006575e+11       100.7<br>```
+gdp = pd.DataFrame(rows).sort_values(&quot;year&quot;).reset_index(drop=True)
+gdp[&quot;gdp_usd_bn&quot;] = (gdp[&quot;gdp_usd&quot;] / 1e9).round(1)
+print(&quot;Kenya GDP (current US$) — tidy DataFrame built from a JSON API:&quot;)
+gdp</code></pre>
+<div class="output stream"><pre>Kenya GDP (current US$) — tidy DataFrame built from a JSON API:
+</pre></div>
+<div class="output result"><pre>   year       gdp_usd  gdp_usd_bn
+0  2015  7.012045e+10        70.1
+1  2016  7.481514e+10        74.8
+2  2017  8.203651e+10        82.0
+3  2018  9.220298e+10        92.2
+4  2019  1.003784e+11       100.4
+5  2020  1.006575e+11       100.7</pre></div>
 </section>
 
 <section>
-> ✅ <strong>Takeaway</strong> — The whole API loop: send a GET with params → check the status → parse the JSON → flatten the nested structure into a tidy DataFrame. That's the exact pipeline behind your Economic Pulse dashboard, error-handling included.
+<blockquote>✅ <strong>Takeaway</strong> — The whole API loop: send a GET with params → check the status → parse the JSON → flatten the nested structure into a tidy DataFrame. That's the exact pipeline behind your Economic Pulse dashboard, error-handling included.</blockquote>
 </section>
 
 <section>
-> 📖 <strong>API</strong> = an interface that lets your code request data/actions from a server
+<blockquote>📖 <strong>API</strong> = an interface that lets your code request data/actions from a server</blockquote>
 </section>
 
 <section>
-> 📖 <strong>REST API</strong> = an API over HTTP using GET/POST etc. and usually returning JSON
+<blockquote>📖 <strong>REST API</strong> = an API over HTTP using GET/POST etc. and usually returning JSON</blockquote>
 </section>
 
 <section>
-> 📖 <strong>JSON</strong> = JavaScript Object Notation — the standard nested text format APIs return
+<blockquote>📖 <strong>JSON</strong> = JavaScript Object Notation — the standard nested text format APIs return</blockquote>
 </section>
 
 <section>
-> 📖 <strong>status code</strong> = the number an HTTP server returns saying how the request went (200, 404, 429...)
+<blockquote>📖 <strong>status code</strong> = the number an HTTP server returns saying how the request went (200, 404, 429...)</blockquote>
 </section>
 
 <section>
-## 15.2 Reading API docs — the real skill
+<h2>15.2 Reading API docs — the real skill</h2>
 </section>
 
 <section>
-> 🎓 <strong>Go deeper</strong>
->
-> You'll spend more time reading API docs than writing request code. For any API, hunt
-> down five things: the base URL and endpoints (what's available); the auth method
-> (none / API key in a header / OAuth); the parameters (filters, date ranges, fields);
-> the pagination scheme (how to get page 2, 3, … via per_page / offset / cursor); and
-> the rate limits (requests per minute — exceed them and you get 429s). Master those
-> five and you can consume almost any API in the wild, not just the ones with tutorials.
+<blockquote>🎓 <strong>Go deeper</strong>   You'll spend more time reading API docs than writing request code. For any API, hunt down five things: the base URL and endpoints (what's available); the auth method (none / API key in a header / OAuth); the parameters (filters, date ranges, fields); the pagination scheme (how to get page 2, 3, … via per_page / offset / cursor); and the rate limits (requests per minute — exceed them and you get 429s). Master those five and you can consume almost any API in the wild, not just the ones with tutorials.</blockquote>
 </section>
 
 <section>
-The pattern for an API key + pagination (adapt this shape to any service):
-```python
-headers = {"Authorization": f"Bearer {API_KEY}"}
-all_rows, page = [], 1
-while True:
-    r = requests.get(url, params={"page": page, "per_page": 100}, headers=headers)
-    data = r.json()
-    if not data:
-        break
-    all_rows.extend(data)
-    page += 1
-    time.sleep(0.5)            # be polite: throttle between requests
-```
+<p>The pattern for an API key + pagination (adapt this shape to any service):</p>
+<p><pre><code class="language-python">headers = {&quot;Authorization&quot;: f&quot;Bearer {API_KEY}&quot;}</p>
+<p>all_rows, page = [], 1</p>
+<p>while True:</p>
+<p>r = requests.get(url, params={&quot;page&quot;: page, &quot;per_page&quot;: 100}, headers=headers)</p>
+<p>data = r.json()</p>
+<p>if not data:</p>
+<p>break</p>
+<p>all_rows.extend(data)</p>
+<p>page += 1</p>
+<p>time.sleep(0.5)            # be polite: throttle between requests</code></pre></p>
 </section>
 
 <section>
-> 📖 <strong>endpoint</strong> = a specific URL path of an API that returns a particular resource
+<blockquote>📖 <strong>endpoint</strong> = a specific URL path of an API that returns a particular resource</blockquote>
 </section>
 
 <section>
-> 📖 <strong>pagination</strong> = splitting a large result across pages you fetch one at a time
+<blockquote>📖 <strong>pagination</strong> = splitting a large result across pages you fetch one at a time</blockquote>
 </section>
 
 <section>
-> 📖 <strong>rate limit</strong> = a cap on how many requests you may send per time window
+<blockquote>📖 <strong>rate limit</strong> = a cap on how many requests you may send per time window</blockquote>
 </section>
 
 <section>
-## 15.3 Web scraping with BeautifulSoup
+<h2>15.3 Web scraping with BeautifulSoup</h2>
 </section>
 
 <section>
-> 🌱 <strong>In plain English</strong>
->
-> When a site has no API, you fall back to parsing its HTML. We use a local HTML string
-> here so the lesson runs identically every time, but the parsing code is exactly what
-> you'd run on `requests.get(url).text` from a live page.
+<blockquote>🌱 <strong>In plain English</strong>   When a site has no API, you fall back to parsing its HTML. We use a local HTML string here so the lesson runs identically every time, but the parsing code is exactly what you'd run on <code>requests.get(url).text</code> from a live page.</blockquote>
 </section>
 
 <section>
-```python<br>>> page title (h1): Top Stocks
+<pre><code class="language-python">from bs4 import BeautifulSoup
 
->> the 'Next' link : /page/2
-<br>```
+# Imagine this came from: html = requests.get(url).text
+html = &#x27;&#x27;&#x27;
+&lt;html&gt;&lt;body&gt;
+  &lt;h1&gt;Top Stocks&lt;/h1&gt;
+  &lt;table id=&quot;stocks&quot;&gt;
+    &lt;tr&gt;&lt;th&gt;Ticker&lt;/th&gt;&lt;th&gt;Price&lt;/th&gt;&lt;th&gt;Sector&lt;/th&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td class=&quot;tk&quot;&gt;SCOM&lt;/td&gt;&lt;td class=&quot;pr&quot;&gt;18.50&lt;/td&gt;&lt;td&gt;Telecom&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td class=&quot;tk&quot;&gt;EQTY&lt;/td&gt;&lt;td class=&quot;pr&quot;&gt;45.20&lt;/td&gt;&lt;td&gt;Banking&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td class=&quot;tk&quot;&gt;KCB&lt;/td&gt;&lt;td class=&quot;pr&quot;&gt;38.75&lt;/td&gt;&lt;td&gt;Banking&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td class=&quot;tk&quot;&gt;EABL&lt;/td&gt;&lt;td class=&quot;pr&quot;&gt;155.00&lt;/td&gt;&lt;td&gt;Consumer&lt;/td&gt;&lt;/tr&gt;
+  &lt;/table&gt;
+  &lt;a href=&quot;/page/2&quot;&gt;Next&lt;/a&gt;
+&lt;/body&gt;&lt;/html&gt;
+&#x27;&#x27;&#x27;
+
+soup = BeautifulSoup(html, &quot;html.parser&quot;)
+print(&quot;page title (h1):&quot;, soup.find(&quot;h1&quot;).text)
+print(&quot;the &#x27;Next&#x27; link :&quot;, soup.find(&quot;a&quot;)[&quot;href&quot;])</code></pre>
+<div class="output stream"><pre>page title (h1): Top Stocks
+the &#x27;Next&#x27; link : /page/2
+</pre></div>
 </section>
 
 <section>
-```python<br>>>   ticker   price    sector
+<pre><code class="language-python"># Extract the table into a DataFrame — the core scraping task
+rows = []
+for tr in soup.select(&quot;table#stocks tr&quot;)[1:]:      # [1:] skips the header row
+    cells = tr.find_all(&quot;td&quot;)
+    rows.append({
+        &quot;ticker&quot;: cells[0].text.strip(),
+        &quot;price&quot;:  float(cells[1].text.strip()),
+        &quot;sector&quot;: cells[2].text.strip(),
+    })
 
->> 0   SCOM   18.50   Telecom
+stocks = pd.DataFrame(rows)
+print(stocks)
+print(&quot;\naverage price by sector:&quot;)
+print(stocks.groupby(&quot;sector&quot;)[&quot;price&quot;].mean().round(2))</code></pre>
+<div class="output stream"><pre>  ticker   price    sector
+0   SCOM   18.50   Telecom
+1   EQTY   45.20   Banking
+2    KCB   38.75   Banking
+3   EABL  155.00  Consumer
 
->> 1   EQTY   45.20   Banking
-
->> 2    KCB   38.75   Banking
-
->> 3   EABL  155.00  Consumer
-
->> 
-
->> average price by sector:
-<br>>> sector
-
->> Banking      41.98
-
->> Consumer    155.00
-
->> Telecom      18.50
-
->> Name: price, dtype: float64
-<br>```
+average price by sector:
+</pre></div>
+<div class="output stream"><pre>sector
+Banking      41.98
+Consumer    155.00
+Telecom      18.50
+Name: price, dtype: float64
+</pre></div>
 </section>
 
 <section>
-> 🔤 <strong>Reading the code (line by line)</strong>
->
-> - `soup.find('tag')` grabs the first match; `soup.select('css selector')` uses CSS
->   querying (#id, .class, 'a > b') — often the cleanest way to target elements.
-> - `.text` gets an element's visible text; `element['href']` reads an attribute.
-> - We loop table rows (skipping the header), pull each <td>, and assemble a tidy DataFrame.
+<blockquote>🔤 <strong>Reading the code (line by line)</strong>   - <code>soup.find('tag')</code> grabs the first match; <code>soup.select('css selector')</code> uses CSS querying (#id, .class, 'a > b') — often the cleanest way to target elements. - <code>.text</code> gets an element's visible text; <code>element['href']</code> reads an attribute. - We loop table rows (skipping the header), pull each <td>, and assemble a tidy DataFrame.</blockquote>
 </section>
 
 <section>
-```python<br>>> pd.read_html found 1 table(s):
-<br>>> /home/user/webapp/.pytmp/ipykernel_30694/3545125446.py:2: FutureWarning: Passing literal html to 'read_html' is deprecated and will be removed in a future version. To read from a literal string, wrap it in a 'StringIO' object.
-
->>   tables = pd.read_html(html)          # returns a list of DataFrames
-<br>>>   Ticker   Price    Sector
-
->> 0   SCOM   18.50   Telecom
-
->> 1   EQTY   45.20   Banking
-
->> 2    KCB   38.75   Banking
-
->> 3   EABL  155.00  Consumer<br>```
+<pre><code class="language-python"># Shortcut: pandas can often read HTML tables in ONE line — try this before hand-parsing
+tables = pd.read_html(html)          # returns a list of DataFrames
+print(&quot;pd.read_html found&quot;, len(tables), &quot;table(s):&quot;)
+tables[0]</code></pre>
+<div class="output stream"><pre>pd.read_html found 1 table(s):
+</pre></div>
+<div class="output stream"><pre>/home/user/webapp/.pytmp/ipykernel_30694/3545125446.py:2: FutureWarning: Passing literal html to &#x27;read_html&#x27; is deprecated and will be removed in a future version. To read from a literal string, wrap it in a &#x27;StringIO&#x27; object.
+  tables = pd.read_html(html)          # returns a list of DataFrames
+</pre></div>
+<div class="output result"><pre>  Ticker   Price    Sector
+0   SCOM   18.50   Telecom
+1   EQTY   45.20   Banking
+2    KCB   38.75   Banking
+3   EABL  155.00  Consumer</pre></div>
 </section>
 
 <section>
-> 🎓 <strong>Go deeper</strong>
->
-> Scraping is inherently fragile: it breaks the moment the site changes its HTML, so
-> treat it as a last resort and isolate the parsing so it's easy to fix. Reach for
-> `pd.read_html` first for straightforward tables; drop to BeautifulSoup when you need
-> specific elements, attributes, or messy non-table content. And whatever you extract,
-> the goal is always the same — a clean DataFrame you can model on.
+<blockquote>🎓 <strong>Go deeper</strong>   Scraping is inherently fragile: it breaks the moment the site changes its HTML, so treat it as a last resort and isolate the parsing so it's easy to fix. Reach for <code>pd.read_html</code> first for straightforward tables; drop to BeautifulSoup when you need specific elements, attributes, or messy non-table content. And whatever you extract, the goal is always the same — a clean DataFrame you can model on.</blockquote>
 </section>
 
 <section>
-> 📖 <strong>web scraping</strong> = extracting data by parsing a web page's HTML (when no API exists)
+<blockquote>📖 <strong>web scraping</strong> = extracting data by parsing a web page's HTML (when no API exists)</blockquote>
 </section>
 
 <section>
-> 📖 <strong>BeautifulSoup</strong> = a Python library for navigating and searching HTML/XML
+<blockquote>📖 <strong>BeautifulSoup</strong> = a Python library for navigating and searching HTML/XML</blockquote>
 </section>
 
 <section>
-## 15.4 Scrape ethically and legally
+<h2>15.4 Scrape ethically and legally</h2>
 </section>
 
 <section>
-> ⚠️ <strong>Watch out</strong> — Scraping carelessly can get you IP-banned or into legal trouble. The rules: check the
-site's robots.txt and Terms of Service (some forbid scraping outright); THROTTLE with
-time.sleep() so you never hammer a server; identify yourself with a User-Agent header;
-prefer an official API if one exists; and never scrape personal or copyrighted data
-you have no right to use.
+<blockquote>⚠️ <strong>Watch out</strong> — Scraping carelessly can get you IP-banned or into legal trouble. The rules: check the</blockquote>
+<p>site's robots.txt and Terms of Service (some forbid scraping outright); THROTTLE with</p>
+<p>time.sleep() so you never hammer a server; identify yourself with a User-Agent header;</p>
+<p>prefer an official API if one exists; and never scrape personal or copyrighted data</p>
+<p>you have no right to use.</p>
 </section>
 
 <section>
-> 🗣️ <strong>Say this in an interview</strong> — Say this and you sound responsible, not reckless: 'I always check robots.txt and the
-Terms of Service, prefer an official API when one exists, throttle my requests with a
-delay, set a descriptive User-Agent, and cache results so I never re-hit a server
-unnecessarily.' Ethics awareness is itself a hiring signal for data roles.
+<blockquote>🗣️ <strong>Say this in an interview</strong> — Say this and you sound responsible, not reckless: 'I always check robots.txt and the</blockquote>
+<p>Terms of Service, prefer an official API when one exists, throttle my requests with a</p>
+<p>delay, set a descriptive User-Agent, and cache results so I never re-hit a server</p>
+<p>unnecessarily.' Ethics awareness is itself a hiring signal for data roles.</p>
 </section>
 
 <section>
-## 15.5 Try it yourself
+<h2>15.5 Try it yourself</h2>
 </section>
 
 <section>
-> ✍️ <strong>Try this yourself</strong> — 1. Modify `safe_get` to retry up to 3 times with a short time.sleep on failure.
-2. From the stocks table, scrape only the Banking rows into a DataFrame.
-3. Given `<a href="/page/2">`, write the loop logic to follow pagination (pseudocode fine).
-4. Explain in two sentences when you'd use an API vs scraping, and why the API wins.
+<blockquote>✍️ <strong>Try this yourself</strong> — 1. Modify <code>safe_get</code> to retry up to 3 times with a short time.sleep on failure.</blockquote>
+<p>2. From the stocks table, scrape only the Banking rows into a DataFrame.</p>
+<p>3. Given <code><a href="/page/2"></code>, write the loop logic to follow pagination (pseudocode fine).</p>
+<p>4. Explain in two sentences when you'd use an API vs scraping, and why the API wins.</p>
 </section>
 
 <section>
-## Summary
+<h2>Summary</h2>
 </section>
 
 <section>
-> ✅ <strong>Takeaway</strong> — - APIs return structured <em></em>JSON**; use `requests.get(url, params, headers)`, check **status codes**, and **handle errors**. Mind **auth**, **pagination**, and **rate limits**.
-- **Scrape** only when there's no API; parse with **BeautifulSoup** (`find`, `select`) or `pd.read_html`, then tidy into a DataFrame.
-- Always scrape **ethically and legally**: robots.txt, ToS, throttle, identify, cache.
-- The end goal of either route is the same: a clean DataFrame you can analyse.
+<blockquote>✅ <strong>Takeaway</strong> — - APIs return structured <strong>JSON</strong>; use <code>requests.get(url, params, headers)</code>, check <strong>status codes</strong>, and <strong>handle errors</strong>. Mind <strong>auth</strong>, <strong>pagination</strong>, and <strong>rate limits</strong>.</blockquote>
+<ul>
+<li><strong>Scrape</strong> only when there's no API; parse with <strong>BeautifulSoup</strong> (<code>find</code>, <code>select</code>) or <code>pd.read_html</code>, then tidy into a DataFrame.</li>
+<li>Always scrape <strong>ethically and legally</strong>: robots.txt, ToS, throttle, identify, cache.</li>
+<li>The end goal of either route is the same: a clean DataFrame you can analyse.</li>
+</ul>
 </section>
 
 <section>
-Next: <strong>Module 16 — Probability, Combinatorics & Bayes</strong> — the mathematics of
-uncertainty that underpins every model you've built.
+<p>Next: <strong>Module 16 — Probability, Combinatorics & Bayes</strong> — the mathematics of</p>
+<p>uncertainty that underpins every model you've built.</p>
 </section>
+    </article>
   </main>
 
-  <footer>
-    <p>© 2026 DS Bridging Bootcamp • <a href="/">Home</a></p>
+  <footer class="foot">
+    <div class="foot-inner">
+      <div class="foot-brand">DS<span class="accent">Bridging</span></div>
+      <div class="foot-copy">&copy; 2026 DS Bridging Bootcamp. All rights reserved.</div>
+    </div>
   </footer>
 
 </body>

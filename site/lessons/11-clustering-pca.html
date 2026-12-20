@@ -8,386 +8,450 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>Next: **Module 12 — Neural Networks**, where we stack simple units into models that</title>
+<title>Clustering & PCA — DS Bridging Bootcamp</title>
 
 <link rel="stylesheet" href="/assets/style.css">
 
 <link rel="manifest" href="/manifest.json">
 
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Ctext%20fill='%23111827'%20font-family='Verdana'%20font-size='34'%20text-anchor='middle'%3E%3Ctspan%20x='32'%20y='50'%3EDS%3C/tspan%3E%3C/text%3E%3C/svg%3E">
+
+<meta name="theme-color" content="#111827">
+
 </head>
 
 <body>
 
-  <a class="skip-link" href="#top"><span class="visually-skip">Skip to main content</span></a>
+  <a class="skip-link" href="#content">Skip to main content</a>
 
-  <!-- LESSON HEADER -->
-  <header class="lesson-header">
-    <div class="lesson-nav">
-      <a class="prev" href="<a class="pn prev" href="/lessons/10-trees-ensembles-boosting.html">← Trees, Ensembles &amp; Boosting</a>" title="Previous lesson">&laquo; Previous</a>
-      <h1 id="top">Next: **Module 12 — Neural Networks**, where we stack simple units into models that</h1>
-      <a class="next" href="<a class="pn next" href="/lessons/12-neural-networks-intro.html">Neural Networks Intro →</a>" title="Next lesson">Next &raquo;</a>
+  <nav class="nav" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a class="nav-brand" href="/">DS<span class="accent">Bridging</span></a>
+      <div class="nav-actions">
+        <a href="/" class="btn btn-ghost">← Home</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="lesson-hero">
+    <div class="lesson-hero-inner">
+      <p class="lesson-meta">Module 12 · Clustering & PCA</p>
+      <h1 id="content">Clustering & PCA</h1>
     </div>
   </header>
 
   <main class="lesson-content">
-    <section>
-# Module 11 — Unsupervised Learning: Clustering & PCA
+    <nav class="lesson-nav" aria-label="Lesson navigation">
+      <a class="pn prev" href="/lessons/10-trees-ensembles-boosting.html">← Trees, Ensembles &amp; Boosting</a>
+      <a class="pn next" href="/lessons/12-neural-networks-intro.html">Neural Networks Intro →</a>
+    </nav>
+    <article class="lesson-body">
+      <section>
+<h1>Module 11 — Unsupervised Learning: Clustering & PCA</h1>
 
-Everything so far had an answer key (labels). <strong>Unsupervised learning</strong> has none —
-the algorithm hunts for structure on its own. This powers customer segmentation,
-anomaly detection, and — your NSE project — <em></em>risk clustering of stocks**.
+<p>Everything so far had an answer key (labels). <strong>Unsupervised learning</strong> has none —</p>
+<p>the algorithm hunts for structure on its own. This powers customer segmentation,</p>
+<p>anomaly detection, and — your NSE project — <strong>risk clustering of stocks</strong>.</p>
 
-We'll master **K-Means** (with honest ways to pick the number of clusters), meet
-three other clustering algorithms for when K-Means fails, and then **PCA** for
-squeezing many features into a few — with the linear-algebra intuition your degree
-will enjoy.
+<p>We'll master <strong>K-Means</strong> (with honest ways to pick the number of clusters), meet</p>
+<p>three other clustering algorithms for when K-Means fails, and then <strong>PCA</strong> for</p>
+<p>squeezing many features into a few — with the linear-algebra intuition your degree</p>
+<p>will enjoy.</p>
 </section>
 
 <section>
-> 🧠 <strong>Analogy</strong> — Imagine tipping a box of mixed Lego onto the floor with no instructions. Clustering is grouping the pieces into natural piles (by colour, by size). PCA is realising that although each brick has many attributes, two axes — say 'bigness' and 'redness' — capture most of what makes them differ.
+<blockquote>🧠 <strong>Analogy</strong> — Imagine tipping a box of mixed Lego onto the floor with no instructions. Clustering is grouping the pieces into natural piles (by colour, by size). PCA is realising that although each brick has many attributes, two axes — say 'bigness' and 'redness' — capture most of what makes them differ.</blockquote>
 </section>
 
 <section>
-## 11.1 Setup
+<h2>11.1 Setup</h2>
 </section>
 
 <section>
-```python<br>>> <Figure size 600x500 with 1 Axes><br>```
+<pre><code class="language-python">import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+from sklearn.preprocessing import StandardScaler
+from sklearn.cluster import KMeans, AgglomerativeClustering, DBSCAN
+from sklearn.mixture import GaussianMixture
+from sklearn.metrics import silhouette_score, silhouette_samples
+from sklearn.decomposition import PCA
+from sklearn.model_selection import cross_val_score
+
+sns.set_theme(style=&quot;whitegrid&quot;)
+blobs = pd.read_csv(&quot;../data/blobs_2d.csv&quot;)   # we secretly KNOW there are 3 groups
+plt.figure(figsize=(6, 5))
+plt.scatter(blobs[&quot;x1&quot;], blobs[&quot;x2&quot;], alpha=0.6)
+plt.title(&quot;Raw 2-D data — how many natural groups do YOU see?&quot;)
+plt.show()</code></pre>
+<div class="output result"><pre>&lt;Figure size 600x500 with 1 Axes&gt;</pre></div>
 </section>
 
 <section>
-> 📖 <strong>unsupervised learning</strong> = finding structure in data that has no labels/answer key
+<blockquote>📖 <strong>unsupervised learning</strong> = finding structure in data that has no labels/answer key</blockquote>
 </section>
 
 <section>
-> 📖 <strong>clustering</strong> = grouping points so members of a group are more alike than across groups
+<blockquote>📖 <strong>clustering</strong> = grouping points so members of a group are more alike than across groups</blockquote>
 </section>
 
 <section>
-> 📖 <strong>centroid</strong> = the mean point of a cluster — its centre of gravity
+<blockquote>📖 <strong>centroid</strong> = the mean point of a cluster — its centre of gravity</blockquote>
 </section>
 
 <section>
-## 11.2 K-Means — the algorithm in plain words
+<h2>11.2 K-Means — the algorithm in plain words</h2>
 </section>
 
 <section>
-> 🌱 <strong>In plain English</strong>
->
-> K-Means splits points into <em></em>k** groups, each represented by its **centroid** (the
-> average of its members). The loop is beautifully simple: guess k centre points,
-> assign every dot to its nearest centre, move each centre to the average of the dots
-> it caught, and repeat until nothing moves. It's chasing one goal: make every dot as
-> close as possible to its own centre.
+<blockquote>🌱 <strong>In plain English</strong>   K-Means splits points into <strong>k</strong> groups, each represented by its <strong>centroid</strong> (the average of its members). The loop is beautifully simple: guess k centre points, assign every dot to its nearest centre, move each centre to the average of the dots it caught, and repeat until nothing moves. It's chasing one goal: make every dot as close as possible to its own centre.</blockquote>
 </section>
 
 <section>
-Formally it minimises the <strong>within-cluster sum of squares</strong> (inertia):
+<p>Formally it minimises the <strong>within-cluster sum of squares</strong> (inertia):</p>
 
-$$ \text{minimize} \sum_{j=1}^{k} \sum_{x \in C_j} \| x - \mu_j \|^2 $$
+<p>$$ \text{minimize} \sum_{j=1}^{k} \sum_{x \in C_j} \| x - \mu_j \|^2 $$</p>
 </section>
 
 <section>
-```python<br>>> <Figure size 600x500 with 1 Axes><br>>> inertia (within-cluster sum of squares): 346.1
-<br>```
+<pre><code class="language-python">X = blobs[[&quot;x1&quot;, &quot;x2&quot;]].values
+km = KMeans(n_clusters=3, n_init=10, random_state=42).fit(X)
+labels = km.labels_
+
+plt.figure(figsize=(6, 5))
+plt.scatter(X[:, 0], X[:, 1], c=labels, cmap=&quot;viridis&quot;, alpha=0.6)
+plt.scatter(km.cluster_centers_[:, 0], km.cluster_centers_[:, 1],
+            c=&quot;red&quot;, s=200, marker=&quot;X&quot;, label=&quot;centroids&quot;)
+plt.title(&quot;K-Means (k=3): points coloured by cluster&quot;); plt.legend(); plt.show()
+print(&quot;inertia (within-cluster sum of squares):&quot;, round(km.inertia_, 1))</code></pre>
+<div class="output result"><pre>&lt;Figure size 600x500 with 1 Axes&gt;</pre></div>
+<div class="output stream"><pre>inertia (within-cluster sum of squares): 346.1
+</pre></div>
 </section>
 
 <section>
-> 🔤 <strong>Reading the code (line by line)</strong>
->
-> - `n_init=10` restarts the algorithm 10 times from different seeds and keeps the best
->   — K-Means can land in a bad local optimum from an unlucky start.
-> - Red X's are the final centroids; each colour is a cluster.
-> - Lower inertia = tighter clusters (but it always drops as k rises — see below).
+<blockquote>🔤 <strong>Reading the code (line by line)</strong>   - <code>n_init=10</code> restarts the algorithm 10 times from different seeds and keeps the best — K-Means can land in a bad local optimum from an unlucky start. - Red X's are the final centroids; each colour is a cluster. - Lower inertia = tighter clusters (but it always drops as k rises — see below).</blockquote>
 </section>
 
 <section>
-> 🗣️ <strong>Say this in an interview</strong> — Name K-Means' assumptions and failure modes and you sound senior: it assumes clusters
-are roughly SPHERICAL and SIMILAR in size (it uses straight-line distance to a mean),
-so it struggles with elongated/odd shapes or very different densities — reach for
-DBSCAN or a Gaussian Mixture there. It's sensitive to initialisation (use n_init > 1
-or k-means++), it needs YOU to choose k, and being distance-based it demands scaling.
+<blockquote>🗣️ <strong>Say this in an interview</strong> — Name K-Means' assumptions and failure modes and you sound senior: it assumes clusters</blockquote>
+<p>are roughly SPHERICAL and SIMILAR in size (it uses straight-line distance to a mean),</p>
+<p>so it struggles with elongated/odd shapes or very different densities — reach for</p>
+<p>DBSCAN or a Gaussian Mixture there. It's sensitive to initialisation (use n_init > 1</p>
+<p>or k-means++), it needs YOU to choose k, and being distance-based it demands scaling.</p>
 </section>
 
 <section>
-> 📖 <strong>K-Means</strong> = clustering into k groups by repeatedly assigning to nearest centroid then re-centring
+<blockquote>📖 <strong>K-Means</strong> = clustering into k groups by repeatedly assigning to nearest centroid then re-centring</blockquote>
 </section>
 
 <section>
-> 📖 <strong>inertia</strong> = total squared distance of points to their cluster centroid; K-Means minimises it
+<blockquote>📖 <strong>inertia</strong> = total squared distance of points to their cluster centroid; K-Means minimises it</blockquote>
 </section>
 
 <section>
-## 11.3 Choosing k — the elbow method
+<h2>11.3 Choosing k — the elbow method</h2>
 </section>
 
 <section>
-> 🌱 <strong>In plain English</strong>
->
-> K-Means won't tell you how many clusters exist — you decide. The elbow method plots
-> inertia against k. Inertia always falls as k grows (more centres = tighter fit), but
-> there's usually a k where the improvement suddenly flattens — the 'elbow'. That bend
-> is your best guess at the natural number of groups.
+<blockquote>🌱 <strong>In plain English</strong>   K-Means won't tell you how many clusters exist — you decide. The elbow method plots inertia against k. Inertia always falls as k grows (more centres = tighter fit), but there's usually a k where the improvement suddenly flattens — the 'elbow'. That bend is your best guess at the natural number of groups.</blockquote>
 </section>
 
 <section>
-```python<br>>> <Figure size 700x400 with 1 Axes><br>```
+<pre><code class="language-python">ks = range(1, 10)
+inertias = [KMeans(n_clusters=k, n_init=10, random_state=42).fit(X).inertia_ for k in ks]
+plt.figure(figsize=(7, 4))
+plt.plot(list(ks), inertias, &quot;o-&quot;)
+plt.xlabel(&quot;k&quot;); plt.ylabel(&quot;inertia&quot;); plt.title(&quot;Elbow method (the bend is near k=3)&quot;)
+plt.show()</code></pre>
+<div class="output result"><pre>&lt;Figure size 700x400 with 1 Axes&gt;</pre></div>
 </section>
 
 <section>
-> ⚠️ <strong>Watch out</strong> — The elbow is a GUIDE, not gospel — real data often has a soft, ambiguous bend. Treat it as one piece of evidence and confirm with the silhouette score below.
+<blockquote>⚠️ <strong>Watch out</strong> — The elbow is a GUIDE, not gospel — real data often has a soft, ambiguous bend. Treat it as one piece of evidence and confirm with the silhouette score below.</blockquote>
 </section>
 
 <section>
-## 11.4 Choosing k — the silhouette score (more rigorous)
+<h2>11.4 Choosing k — the silhouette score (more rigorous)</h2>
 </section>
 
 <section>
-> 🌱 <strong>In plain English</strong>
->
-> The silhouette score asks, for each point: 'am I closer to my own cluster-mates than
-> to the nearest OTHER cluster?' It ranges from +1 (snugly inside my cluster) through 0
-> (on the border) to negative (probably in the wrong cluster). Average it over all
-> points and you get a single, honest score for the whole clustering — higher is better.
+<blockquote>🌱 <strong>In plain English</strong>   The silhouette score asks, for each point: 'am I closer to my own cluster-mates than to the nearest OTHER cluster?' It ranges from +1 (snugly inside my cluster) through 0 (on the border) to negative (probably in the wrong cluster). Average it over all points and you get a single, honest score for the whole clustering — higher is better.</blockquote>
 </section>
 
 <section>
-```python<br>>> k=2: silhouette = 0.590
+<pre><code class="language-python">for k in range(2, 7):
+    km_k = KMeans(n_clusters=k, n_init=10, random_state=42).fit(X)
+    print(f&quot;k={k}: silhouette = {silhouette_score(X, km_k.labels_):.3f}&quot;)
+print(&quot;\nHighest silhouette =&gt; best-separated clustering (should favour k=3).&quot;)</code></pre>
+<div class="output stream"><pre>k=2: silhouette = 0.590
+k=3: silhouette = 0.775
+k=4: silhouette = 0.619
+k=5: silhouette = 0.497
+k=6: silhouette = 0.346
 
->> k=3: silhouette = 0.775
-
->> k=4: silhouette = 0.619
-
->> k=5: silhouette = 0.497
-
->> k=6: silhouette = 0.346
-
->> 
-
->> Highest silhouette => best-separated clustering (should favour k=3).
-<br>```
+Highest silhouette =&gt; best-separated clustering (should favour k=3).
+</pre></div>
 </section>
 
 <section>
-> 🎓 <strong>Go deeper</strong>
->
-> Stephen — this is the exact metric you drove from 0.32 to 0.717 on the NSE project.
-> In silhouette terms that's a leap from 'weak, overlapping clusters that barely hang
-> together' (0.32) to 'clearly separated, genuinely meaningful groups' (0.717). Being
-> able to say 'I improved silhouette from 0.32 to 0.717 by scaling and re-choosing k'
-> is a portfolio sentence that lands — it shows you measured cluster QUALITY, not just
-> ran the algorithm.
+<blockquote>🎓 <strong>Go deeper</strong>   Stephen — this is the exact metric you drove from 0.32 to 0.717 on the NSE project. In silhouette terms that's a leap from 'weak, overlapping clusters that barely hang together' (0.32) to 'clearly separated, genuinely meaningful groups' (0.717). Being able to say 'I improved silhouette from 0.32 to 0.717 by scaling and re-choosing k' is a portfolio sentence that lands — it shows you measured cluster QUALITY, not just ran the algorithm.</blockquote>
 </section>
 
 <section>
-```python<br>>> <Figure size 700x450 with 1 Axes><br>```
+<pre><code class="language-python"># Silhouette PLOT: diagnose each cluster&#x27;s quality visually
+k = 3
+km3 = KMeans(n_clusters=k, n_init=10, random_state=42).fit(X)
+sv = silhouette_samples(X, km3.labels_)
+
+plt.figure(figsize=(7, 4.5))
+y_lower = 0
+for i in range(k):
+    vals = np.sort(sv[km3.labels_ == i])
+    y_upper = y_lower + len(vals)
+    plt.fill_betweenx(np.arange(y_lower, y_upper), 0, vals, alpha=0.7)
+    plt.text(-0.05, (y_lower + y_upper) / 2, str(i))
+    y_lower = y_upper
+plt.axvline(silhouette_score(X, km3.labels_), color=&quot;red&quot;, ls=&quot;--&quot;, label=&quot;mean silhouette&quot;)
+plt.xlabel(&quot;silhouette value&quot;); plt.ylabel(&quot;samples (grouped by cluster)&quot;)
+plt.title(&quot;Silhouette plot (wide, positive &#x27;knives&#x27; = good clusters)&quot;)
+plt.legend(); plt.show()</code></pre>
+<div class="output result"><pre>&lt;Figure size 700x450 with 1 Axes&gt;</pre></div>
 </section>
 
 <section>
-> 📖 <strong>silhouette score</strong> = how well each point fits its cluster vs the nearest other, from -1 to +1
+<blockquote>📖 <strong>silhouette score</strong> = how well each point fits its cluster vs the nearest other, from -1 to +1</blockquote>
 </section>
 
 <section>
-## 11.5 The scaling lesson for clustering (real customer data)
+<h2>11.5 The scaling lesson for clustering (real customer data)</h2>
 </section>
 
 <section>
-> ⚠️ <strong>Watch out</strong> — Cluster customers by income (tens of thousands) and support_calls (0–6) WITHOUT
-scaling, and K-Means effectively sees only income — the calls are numerically tiny
-and get ignored. Because clustering is distance-based, you must scale first, or one
-big-range feature quietly runs the whole show.
+<blockquote>⚠️ <strong>Watch out</strong> — Cluster customers by income (tens of thousands) and support_calls (0–6) WITHOUT</blockquote>
+<p>scaling, and K-Means effectively sees only income — the calls are numerically tiny</p>
+<p>and get ignored. Because clustering is distance-based, you must scale first, or one</p>
+<p>big-range feature quietly runs the whole show.</p>
 </section>
 
 <section>
-```python<br>>> <Figure size 1200x450 with 2 Axes><br>>> Unscaled silhouette: 0.624 | Scaled silhouette: 0.627
-<br>```
+<pre><code class="language-python">cust = pd.read_csv(&quot;../data/customers_clean.csv&quot;)
+feat = cust[[&quot;income&quot;, &quot;support_calls&quot;]].dropna().values
+
+lab_raw    = KMeans(n_clusters=3, n_init=10, random_state=42).fit_predict(feat)
+feat_s     = StandardScaler().fit_transform(feat)
+lab_scaled = KMeans(n_clusters=3, n_init=10, random_state=42).fit_predict(feat_s)
+
+fig, ax = plt.subplots(1, 2, figsize=(12, 4.5))
+ax[0].scatter(feat[:, 0], feat[:, 1], c=lab_raw, cmap=&quot;viridis&quot;, alpha=0.6)
+ax[0].set_title(&quot;UNSCALED: clusters split on income only&quot;)
+ax[0].set_xlabel(&quot;income&quot;); ax[0].set_ylabel(&quot;support_calls&quot;)
+ax[1].scatter(feat[:, 0], feat[:, 1], c=lab_scaled, cmap=&quot;viridis&quot;, alpha=0.6)
+ax[1].set_title(&quot;SCALED: both features actually matter&quot;); ax[1].set_xlabel(&quot;income&quot;)
+plt.tight_layout(); plt.show()
+print(&quot;Unscaled silhouette:&quot;, round(silhouette_score(feat,   lab_raw), 3),
+      &quot;| Scaled silhouette:&quot;, round(silhouette_score(feat_s, lab_scaled), 3))</code></pre>
+<div class="output result"><pre>&lt;Figure size 1200x450 with 2 Axes&gt;</pre></div>
+<div class="output stream"><pre>Unscaled silhouette: 0.624 | Scaled silhouette: 0.627
+</pre></div>
 </section>
 
 <section>
-> ✅ <strong>Takeaway</strong> — Left panel slices purely by income (vertical bands); right panel, after scaling, forms real 2-D groups. Same data, same algorithm — scaling was the whole difference.
+<blockquote>✅ <strong>Takeaway</strong> — Left panel slices purely by income (vertical bands); right panel, after scaling, forms real 2-D groups. Same data, same algorithm — scaling was the whole difference.</blockquote>
 </section>
 
 <section>
-## 11.6 Three more clustering algorithms — matching the tool to the shape
+<h2>11.6 Three more clustering algorithms — matching the tool to the shape</h2>
 </section>
 
 <section>
-> 🌱 <strong>In plain English</strong>
->
-> K-Means is not the only game in town, and it's the wrong tool for some data shapes.
-> Three alternatives worth knowing:
-> - <em></em>Agglomerative (hierarchical)** — build a merge-tree; no need to pre-pick k.
-> - **DBSCAN** — density-based; finds arbitrary shapes and flags noise; no k needed.
-> - **Gaussian Mixture (GMM)** — soft, elliptical clusters with membership probabilities.
+<blockquote>🌱 <strong>In plain English</strong>   K-Means is not the only game in town, and it's the wrong tool for some data shapes. Three alternatives worth knowing: - <strong>Agglomerative (hierarchical)</strong> — build a merge-tree; no need to pre-pick k. - <strong>DBSCAN</strong> — density-based; finds arbitrary shapes and flags noise; no k needed. - <strong>Gaussian Mixture (GMM)</strong> — soft, elliptical clusters with membership probabilities.</blockquote>
 </section>
 
 <section>
-```python<br>>> <Figure size 900x400 with 1 Axes><br>```
+<pre><code class="language-python"># Agglomerative: repeatedly merge the two closest clusters, forming a dendrogram
+from scipy.cluster.hierarchy import dendrogram, linkage
+Z = linkage(X, method=&quot;ward&quot;)
+plt.figure(figsize=(9, 4))
+dendrogram(Z, truncate_mode=&quot;level&quot;, p=5, color_threshold=0.7*max(Z[:, 2]))
+plt.title(&quot;Dendrogram (Ward) — the tallest vertical gap suggests 3 clusters&quot;)
+plt.xlabel(&quot;samples (merged bottom-up)&quot;); plt.ylabel(&quot;merge distance&quot;)
+plt.show()</code></pre>
+<div class="output result"><pre>&lt;Figure size 900x400 with 1 Axes&gt;</pre></div>
 </section>
 
 <section>
-> 🔤 <strong>Reading the code (line by line)</strong>
->
-> - The y-axis is the distance at which clusters merge. Find the TALLEST vertical gap
->   that no horizontal line crosses and 'cut' there — that gives the natural k.
-> - `method='ward'` merges the pair that increases within-cluster variance least; it's
->   the go-to linkage and gives compact, K-Means-like clusters.
+<blockquote>🔤 <strong>Reading the code (line by line)</strong>   - The y-axis is the distance at which clusters merge. Find the TALLEST vertical gap that no horizontal line crosses and 'cut' there — that gives the natural k. - <code>method='ward'</code> merges the pair that increases within-cluster variance least; it's the go-to linkage and gives compact, K-Means-like clusters.</blockquote>
 </section>
 
 <section>
-```python<br>>> <Figure size 1200x450 with 2 Axes><br>```
+<pre><code class="language-python"># DBSCAN vs K-Means on two interleaving moons — a shape K-Means CANNOT do
+from sklearn.datasets import make_moons
+Xm, _ = make_moons(n_samples=300, noise=0.06, random_state=42)
+km_m = KMeans(n_clusters=2, n_init=10, random_state=42).fit_predict(Xm)
+db_m = DBSCAN(eps=0.20, min_samples=5).fit_predict(Xm)
+
+fig, ax = plt.subplots(1, 2, figsize=(12, 4.5))
+ax[0].scatter(Xm[:, 0], Xm[:, 1], c=km_m, cmap=&quot;coolwarm&quot;, alpha=0.7)
+ax[0].set_title(&quot;K-Means: splits the moons WRONG (it needs spheres)&quot;)
+ax[1].scatter(Xm[:, 0], Xm[:, 1], c=db_m, cmap=&quot;coolwarm&quot;, alpha=0.7)
+ax[1].set_title(f&quot;DBSCAN: correct shapes; noise points = {(db_m==-1).sum()}&quot;)
+plt.tight_layout(); plt.show()</code></pre>
+<div class="output result"><pre>&lt;Figure size 1200x450 with 2 Axes&gt;</pre></div>
 </section>
 
 <section>
-> 🎓 <strong>Go deeper</strong>
->
-> DBSCAN has two knobs: `eps` (how close counts as 'near') and `min_samples` (how many
-> near-neighbours make a point a dense 'core'). Points are core, border, or noise (−1).
-> That noise label is a gift — automatic outlier detection. Its weakness: it's very
-> sensitive to eps and struggles when clusters have very different densities.
->
-> A <em></em>GMM** goes soft: instead of 'you're in cluster 2', it says 'you're 80% cluster 2,
-> 20% cluster 1', and each cluster can be a stretched/rotated ellipse. It's fit by
-> Expectation-Maximization and you pick the number of components by BIC (lower is
-> better). In fact K-Means is just a GMM with spherical, equal covariances and hard
-> assignments — so GMM is the more general tool when clusters overlap or aren't round.
+<blockquote>🎓 <strong>Go deeper</strong>   DBSCAN has two knobs: <code>eps</code> (how close counts as 'near') and <code>min_samples</code> (how many near-neighbours make a point a dense 'core'). Points are core, border, or noise (−1). That noise label is a gift — automatic outlier detection. Its weakness: it's very sensitive to eps and struggles when clusters have very different densities.   A <strong>GMM</strong> goes soft: instead of 'you're in cluster 2', it says 'you're 80% cluster 2, 20% cluster 1', and each cluster can be a stretched/rotated ellipse. It's fit by Expectation-Maximization and you pick the number of components by BIC (lower is better). In fact K-Means is just a GMM with spherical, equal covariances and hard assignments — so GMM is the more general tool when clusters overlap or aren't round.</blockquote>
 </section>
 
 <section>
-```python<br>>> example soft memberships (first 3 points):
+<pre><code class="language-python">gmm = GaussianMixture(n_components=3, covariance_type=&quot;full&quot;, random_state=42).fit(X)
+proba = gmm.predict_proba(X)     # soft memberships, each row sums to 1
+print(&quot;example soft memberships (first 3 points):&quot;)
+print(np.round(proba[:3], 3))
+bics = [GaussianMixture(n, covariance_type=&quot;full&quot;, random_state=42).fit(X).bic(X) for n in range(1, 7)]
+print(&quot;\nBIC by n_components:&quot;, [round(b) for b in bics], &quot;-&gt; best =&quot;, int(np.argmin(bics)) + 1)</code></pre>
+<div class="output stream"><pre>example soft memberships (first 3 points):
+[[0. 0. 1.]
+ [0. 0. 1.]
+ [0. 0. 1.]]
 
->> [[0. 0. 1.]
-
->>  [0. 0. 1.]
-
->>  [0. 0. 1.]]
-
->> 
-
->> BIC by n_components: [2965, 2491, 2118, 2150, 2179, 2202] -> best = 3
-<br>```
+BIC by n_components: [2965, 2491, 2118, 2150, 2179, 2202] -&gt; best = 3
+</pre></div>
 </section>
 
 <section>
-### Clustering cheat-sheet — match algorithm to cluster shape
-| Algorithm | Needs k? | Cluster shape | Probabilities? | Detects noise? |
-|---|---|---|---|---|
-| <strong>K-Means</strong> | yes | spherical, equal size | no (hard) | no |
-| <em></em>Agglomerative** | cut the tree | flexible (linkage) | no | no |
-| **DBSCAN** | no | **arbitrary** | no | **yes (−1)** |
-| **GMM** | yes | **elliptical** | **yes (soft)** | no |
+<h3>Clustering cheat-sheet — match algorithm to cluster shape</h3>
+<p>| Algorithm | Needs k? | Cluster shape | Probabilities? | Detects noise? |</p>
+<p>|---|---|---|---|---|</p>
+<p>| <strong>K-Means</strong> | yes | spherical, equal size | no (hard) | no |</p>
+<p>| <strong>Agglomerative</strong> | cut the tree | flexible (linkage) | no | no |</p>
+<p>| <strong>DBSCAN</strong> | no | <strong>arbitrary</strong> | no | <strong>yes (−1)</strong> |</p>
+<p>| <strong>GMM</strong> | yes | <strong>elliptical</strong> | <strong>yes (soft)</strong> | no |</p>
 </section>
 
 <section>
-> 📖 <strong>DBSCAN</strong> = density-based clustering: finds arbitrary shapes and labels sparse points as noise
+<blockquote>📖 <strong>DBSCAN</strong> = density-based clustering: finds arbitrary shapes and labels sparse points as noise</blockquote>
 </section>
 
 <section>
-> 📖 <strong>Gaussian Mixture (GMM)</strong> = models data as overlapping Gaussian bells; gives soft, probabilistic memberships
+<blockquote>📖 <strong>Gaussian Mixture (GMM)</strong> = models data as overlapping Gaussian bells; gives soft, probabilistic memberships</blockquote>
 </section>
 
 <section>
-> 📖 <strong>dendrogram</strong> = the merge-tree from hierarchical clustering; cut it at a height to choose k
+<blockquote>📖 <strong>dendrogram</strong> = the merge-tree from hierarchical clustering; cut it at a height to choose k</blockquote>
 </section>
 
 <section>
-## 11.7 PCA — Principal Component Analysis
+<h2>11.7 PCA — Principal Component Analysis</h2>
 </section>
 
 <section>
-> 🌱 <strong>In plain English</strong>
->
-> When data has many feature columns, PCA finds a smaller set of new axes that still
-> capture most of the variation. The first axis (PC1) points along the direction the
-> data spreads out most; PC2 is the next-biggest spread at right angles to PC1; and so
-> on. Keep the first few and you've compressed many columns into a handful with little
-> information lost.
+<blockquote>🌱 <strong>In plain English</strong>   When data has many feature columns, PCA finds a smaller set of new axes that still capture most of the variation. The first axis (PC1) points along the direction the data spreads out most; PC2 is the next-biggest spread at right angles to PC1; and so on. Keep the first few and you've compressed many columns into a handful with little information lost.</blockquote>
 </section>
 
 <section>
-For your linear-algebra background: the principal components are the <strong>eigenvectors
-of the covariance matrix</strong>, and each component's captured variance is its
-<em></em>eigenvalue**. PCA is literally an eigendecomposition wearing a data-science hat.
+<p>For your linear-algebra background: the principal components are the **eigenvectors</p>
+<p>of the covariance matrix**, and each component's captured variance is its</p>
+<p><strong>eigenvalue</strong>. PCA is literally an eigendecomposition wearing a data-science hat.</p>
 </section>
 
 <section>
-> ⚠️ <strong>Watch out</strong> — Always SCALE before PCA. It's variance-based, so an unscaled large-range feature will look like it has the most 'spread' purely because of its units, and hijack PC1.
+<blockquote>⚠️ <strong>Watch out</strong> — Always SCALE before PCA. It's variance-based, so an unscaled large-range feature will look like it has the most 'spread' purely because of its units, and hijack PC1.</blockquote>
 </section>
 
 <section>
-```python<br>>> explained variance ratio per PC: [0.73  0.229 0.037 0.005]
+<pre><code class="language-python">from sklearn.datasets import load_iris
+iris = load_iris()
+Xi = StandardScaler().fit_transform(iris.data)     # 4 features, scaled
 
->> cumulative: [0.73  0.958 0.995 1.   ]
-<br>>> <Figure size 700x400 with 1 Axes><br>```
+pca = PCA().fit(Xi)
+ev = pca.explained_variance_ratio_
+print(&quot;explained variance ratio per PC:&quot;, ev.round(3))
+print(&quot;cumulative:&quot;, ev.cumsum().round(3))
+
+plt.figure(figsize=(7, 4))
+plt.bar(range(1, len(ev)+1), ev, alpha=0.6, label=&quot;individual&quot;)
+plt.plot(range(1, len(ev)+1), ev.cumsum(), &quot;ro-&quot;, label=&quot;cumulative&quot;)
+plt.axhline(0.95, color=&quot;gray&quot;, ls=&quot;--&quot;, label=&quot;95% threshold&quot;)
+plt.xlabel(&quot;principal component&quot;); plt.ylabel(&quot;explained variance ratio&quot;)
+plt.title(&quot;Scree plot: how many PCs to keep?&quot;); plt.legend(); plt.show()</code></pre>
+<div class="output stream"><pre>explained variance ratio per PC: [0.73  0.229 0.037 0.005]
+cumulative: [0.73  0.958 0.995 1.   ]
+</pre></div>
+<div class="output result"><pre>&lt;Figure size 700x400 with 1 Axes&gt;</pre></div>
 </section>
 
 <section>
-> 🔤 <strong>Reading the code (line by line)</strong>
->
-> - `explained_variance_ratio_` is the slice of total variance each PC captures.
-> - The cumulative line crossing ~95% early means the first 2 PCs already hold almost
->   everything: we can turn 4 features into 2 with negligible loss.
+<blockquote>🔤 <strong>Reading the code (line by line)</strong>   - <code>explained_variance_ratio_</code> is the slice of total variance each PC captures. - The cumulative line crossing ~95% early means the first 2 PCs already hold almost everything: we can turn 4 features into 2 with negligible loss.</blockquote>
 </section>
 
 <section>
-```python<br>>> <Figure size 700x500 with 1 Axes><br>```
+<pre><code class="language-python">proj = PCA(n_components=2).fit_transform(Xi)
+plt.figure(figsize=(7, 5))
+for cls, name, c in zip(range(3), iris.target_names, [&quot;navy&quot;, &quot;darkorange&quot;, &quot;green&quot;]):
+    m = iris.target == cls
+    plt.scatter(proj[m, 0], proj[m, 1], label=name, alpha=0.7, color=c)
+plt.xlabel(&quot;PC1&quot;); plt.ylabel(&quot;PC2&quot;)
+plt.title(&quot;Iris squeezed from 4 features to 2 PCs — classes still separate cleanly&quot;)
+plt.legend(); plt.show()</code></pre>
+<div class="output result"><pre>&lt;Figure size 700x500 with 1 Axes&gt;</pre></div>
 </section>
 
 <section>
-> 🎓 <strong>Go deeper</strong>
->
-> The honest caveat: each PC is a LINEAR COMBINATION of the originals
-> ('PC1 = 0.5·petal_length + 0.4·petal_width + …'), so PCs are harder to explain than
-> raw features. Reach for PCA when compression, denoising, or 2-D visualisation matters
-> more than per-feature interpretability. And a supervised cousin, <em></em>LDA (Linear
-> Discriminant Analysis)**, finds axes that maximise CLASS SEPARATION rather than total
-> variance — often better when the downstream job is classification, and it doubles as
-> a fast linear classifier.
+<blockquote>🎓 <strong>Go deeper</strong>   The honest caveat: each PC is a LINEAR COMBINATION of the originals ('PC1 = 0.5·petal_length + 0.4·petal_width + …'), so PCs are harder to explain than raw features. Reach for PCA when compression, denoising, or 2-D visualisation matters more than per-feature interpretability. And a supervised cousin, <strong>LDA (Linear Discriminant Analysis)</strong>, finds axes that maximise CLASS SEPARATION rather than total variance — often better when the downstream job is classification, and it doubles as a fast linear classifier.</blockquote>
 </section>
 
 <section>
-> 📖 <strong>PCA</strong> = re-express data on new orthogonal axes ordered by how much variance each captures
+<blockquote>📖 <strong>PCA</strong> = re-express data on new orthogonal axes ordered by how much variance each captures</blockquote>
 </section>
 
 <section>
-> 📖 <strong>explained variance ratio</strong> = the fraction of total variance a principal component captures
+<blockquote>📖 <strong>explained variance ratio</strong> = the fraction of total variance a principal component captures</blockquote>
 </section>
 
 <section>
-> 📖 <strong>scree plot</strong> = bar/line chart of explained variance per PC, used to decide how many to keep
+<blockquote>📖 <strong>scree plot</strong> = bar/line chart of explained variance per PC, used to decide how many to keep</blockquote>
 </section>
 
 <section>
-## 11.8 Try it yourself
+<h2>11.8 Try it yourself</h2>
 </section>
 
 <section>
-> ✍️ <strong>Try this yourself</strong> — 1. Cluster customers on 4 SCALED features; pick k by silhouette; then profile each
-   cluster (mean of each feature) and give it a business name ('young high-spenders').
-2. Run PCA on those 4 features — how many PCs reach 90% variance?
-3. Reduce to 2 PCs, then K-Means on that projection — does silhouette improve?
-4. Explain why K-Means fails on two concentric rings, and what you'd use instead.
+<blockquote>✍️ <strong>Try this yourself</strong> — 1. Cluster customers on 4 SCALED features; pick k by silhouette; then profile each</blockquote>
+<p>cluster (mean of each feature) and give it a business name ('young high-spenders').</p>
+<p>2. Run PCA on those 4 features — how many PCs reach 90% variance?</p>
+<p>3. Reduce to 2 PCs, then K-Means on that projection — does silhouette improve?</p>
+<p>4. Explain why K-Means fails on two concentric rings, and what you'd use instead.</p>
 </section>
 
 <section>
-## Summary
+<h2>Summary</h2>
 </section>
 
 <section>
-> ✅ <strong>Takeaway</strong> — - <em></em>K-Means** minimises within-cluster variance; assumes spherical, similar-size clusters; needs **scaling** and a chosen **k**.
-- Pick k with the **elbow** (inertia bend) and, more rigorously, the **silhouette** score — the metric behind the NSE 0.32→0.717 win.
-- **Agglomerative** builds a dendrogram (cut to pick k); **DBSCAN** finds arbitrary shapes + noise without k; **GMM** gives soft, elliptical clusters. Match the algorithm to the cluster shape.
-- **PCA** re-expresses data on max-variance orthogonal axes (eigenvectors of covariance); keep the top PCs for compression/denoising/plots. **Scale first.**
+<blockquote>✅ <strong>Takeaway</strong> — - <strong>K-Means</strong> minimises within-cluster variance; assumes spherical, similar-size clusters; needs <strong>scaling</strong> and a chosen <strong>k</strong>.</blockquote>
+<ul>
+<li>Pick k with the <strong>elbow</strong> (inertia bend) and, more rigorously, the <strong>silhouette</strong> score — the metric behind the NSE 0.32→0.717 win.</li>
+<li><strong>Agglomerative</strong> builds a dendrogram (cut to pick k); <strong>DBSCAN</strong> finds arbitrary shapes + noise without k; <strong>GMM</strong> gives soft, elliptical clusters. Match the algorithm to the cluster shape.</li>
+<li><strong>PCA</strong> re-expresses data on max-variance orthogonal axes (eigenvectors of covariance); keep the top PCs for compression/denoising/plots. <strong>Scale first.</strong></li>
+</ul>
 </section>
 
 <section>
-Next: <strong>Module 12 — Neural Networks</strong>, where we stack simple units into models that
-learn their own features.
+<p>Next: <strong>Module 12 — Neural Networks</strong>, where we stack simple units into models that</p>
+<p>learn their own features.</p>
 </section>
+    </article>
   </main>
 
-  <footer>
-    <p>© 2026 DS Bridging Bootcamp • <a href="/">Home</a></p>
+  <footer class="foot">
+    <div class="foot-inner">
+      <div class="foot-brand">DS<span class="accent">Bridging</span></div>
+      <div class="foot-copy">&copy; 2026 DS Bridging Bootcamp. All rights reserved.</div>
+    </div>
   </footer>
 
 </body>

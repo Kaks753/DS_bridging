@@ -69,16 +69,86 @@ def write_html(path, content):
 def slug_for(stem):
     return re.sub(r"[^a-z0-9]+", "-", stem.lower()).strip("-")
 
-def md_to_html(md_text):
-    """Very lightweight Markdown → HTML converter for notebook cells."""
-    html_text = md_text
-    html_text = html_text.replace("**", "<strong>", 1)
-    html_text = html_text.replace("**", "</strong>", 1)
-    html_text = html_text.replace("*", "<em>", 1)
-    html_text = html_text.replace("*", "</em>", 1)
-    return html_text
+import re
 
-def parse_notebook(path):
+def md_to_html(md_text):
+    """Lightweight Markdown → HTML converter for notebook cells.
+
+    Handles headings, bold, italic, inline code, fenced code blocks,
+    blockquotes and unordered lists. Escapes everything else so raw
+    markdown never leaks into the page.
+    """
+    text = md_text.strip()
+
+    def fence_block(match):
+        lang = match.group(1) or ""
+        code = match.group(2)
+        return f'<pre><code class="language-{html.escape(lang)}">{html.escape(code).rstrip()}</code></pre>'
+
+    text = re.sub(r"```(\w+)?\n(.*?)\n```", fence_block, text, flags=re.S)
+
+    lines = text.split("\n")
+    out = []
+    blockquote_buffer = []
+    in_ul = False
+
+    def flush_blockquote():
+        nonlocal blockquote_buffer
+        if blockquote_buffer:
+            inner = " ".join(c for c in blockquote_buffer if c)
+            out.append(f"<blockquote>{inline(inner)}</blockquote>")
+            blockquote_buffer = []
+
+    def flush_ul():
+        nonlocal in_ul
+        if in_ul:
+            out.append("</ul>")
+            in_ul = False
+
+    def inline(s):
+        s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
+        s = re.sub(r"\*(.+?)\*", r"<em>\1</em>", s)
+        s = re.sub(r"`(.+?)`", r"<code>\1</code>", s)
+        return s
+
+    for line in lines:
+        stripped = line.strip()
+        if stripped.startswith(">"):
+            flush_ul()
+            content = stripped[1:].strip()
+            blockquote_buffer.append(content if content else " ")
+            continue
+        flush_blockquote()
+
+        m = re.match(r"^(#{1,6})\s+(.+)$", stripped)
+        if m:
+            flush_ul()
+            level = len(m.group(1))
+            out.append(f"<h{level}>{inline(m.group(2))}</h{level}>")
+            continue
+
+        m = re.match(r"^-\s+(.+)$", stripped)
+        if m:
+            if not in_ul:
+                out.append("<ul>")
+                in_ul = True
+            out.append(f"<li>{inline(m.group(1))}</li>")
+            continue
+
+        flush_ul()
+
+        if stripped == "":
+            out.append("")
+            continue
+
+        out.append(f"<p>{inline(stripped)}</p>")
+
+    flush_blockquote()
+    flush_ul()
+
+    return "\n".join(out)
+
+def parse_notebook(path, label=None):
     """Parse a notebook and return (title, body_html, raw_text)."""
     import json as _json
     with open(path, encoding="utf-8") as f:
@@ -97,33 +167,31 @@ def parse_notebook(path):
             body_parts.append(f"<section>\n{html_source}\n</section>")
             text_parts.append(source)
         elif cell_type == "code":
+            code = "".join(cell.get("source", []))
+            escaped_code = html.escape(code).rstrip()
+            parts = [f'<pre><code class="language-python">{escaped_code}</code></pre>']
             outputs = cell.get("outputs", [])
-            code_lines = cell.get("source", [])
-            output_parts = []
             for out in outputs:
-                if out.get("output_type") == "stream":
-                    texts = out.get("text", [])
-                    output_parts.append(
-                        ">> " + "\n>> ".join([str(l) for l in texts])
+                otype = out.get("output_type")
+                if otype == "stream":
+                    out_text = "".join(out.get("text", []))
+                    parts.append(f'<div class="output stream"><pre>{html.escape(out_text)}</pre></div>')
+                elif otype in ("execute_result", "display_data"):
+                    out_text = "".join(out.get("data", {}).get("text/plain", []))
+                    parts.append(f'<div class="output result"><pre>{html.escape(out_text)}</pre></div>')
+                elif otype == "error":
+                    ename = out.get("ename", "Error")
+                    evalue = out.get("evalue", "")
+                    tb = "\n".join(out.get("traceback", []))
+                    parts.append(
+                        f'<div class="output error"><pre>{html.escape(ename + ": " + evalue + "\n" + tb)}</pre></div>'
                     )
-                elif out.get("output_type") in ("execute_result", "display_data"):
-                    texts = out.get("data", {}).get("text/plain", [])
-                    output_parts.append(
-                        ">> " + "\n>> ".join([str(l) for l in texts])
-                    )
-            if code_lines:
-                output_parts.insert(0, "```python")
-                output_parts.append("```")
-            body_parts.append(f"<section>\n{'<br>'.join(output_parts)}\n</section>")
+            body_parts.append(f"<section>\n" + "\n".join(parts) + "\n</section>")
             text_parts.append("```python\n" + source + "\n```")
 
-    for cell in nb.get("cells", []):
-        if cell.get("cell_type") == "markdown":
-            first_line = "".join(cell.get("source", [])).split("\n")[0]
-            if first_line and not first_line.startswith("["):
-                title = first_line.replace("#", "").strip()
-
-    if not title:
+    if label:
+        title = label
+    else:
         title = path.stem.replace("_", " ").title()
 
     body = "\n\n".join(body_parts)
@@ -391,33 +459,53 @@ LESSON_HTML = """<!DOCTYPE html>
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>{title}</title>
+<title>{title} — DS Bridging Bootcamp</title>
 
 <link rel="stylesheet" href="/assets/style.css">
 
 <link rel="manifest" href="/manifest.json">
 
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Ctext%20fill='%23111827'%20font-family='Verdana'%20font-size='34'%20text-anchor='middle'%3E%3Ctspan%20x='32'%20y='50'%3EDS%3C/tspan%3E%3C/text%3E%3C/svg%3E">
+
+<meta name="theme-color" content="#111827">
+
 </head>
 
 <body>
 
-  <a class="skip-link" href="#top"><span class="visually-skip">Skip to main content</span></a>
+  <a class="skip-link" href="#content">Skip to main content</a>
 
-  <!-- LESSON HEADER -->
-  <header class="lesson-header">
-    <div class="lesson-nav">
-      <a class="prev" href="{prev_link}" title="Previous lesson">&laquo; Previous</a>
-      <h1 id="top">{title}</h1>
-      <a class="next" href="{next_link}" title="Next lesson">Next &raquo;</a>
+  <nav class="nav" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a class="nav-brand" href="/">DS<span class="accent">Bridging</span></a>
+      <div class="nav-actions">
+        <a href="/" class="btn btn-ghost">← Home</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="lesson-hero">
+    <div class="lesson-hero-inner">
+      <p class="lesson-meta">Module {module_num} · {label}</p>
+      <h1 id="content">{title}</h1>
     </div>
   </header>
 
   <main class="lesson-content">
-    {body}
+    <nav class="lesson-nav" aria-label="Lesson navigation">
+      {prev_link}
+      {next_link}
+    </nav>
+    <article class="lesson-body">
+      {body}
+    </article>
   </main>
 
-  <footer>
-    <p>© 2026 DS Bridging Bootcamp • <a href="/">Home</a></p>
+  <footer class="foot">
+    <div class="foot-inner">
+      <div class="foot-brand">DS<span class="accent">Bridging</span></div>
+      <div class="foot-copy">&copy; 2026 DS Bridging Bootcamp. All rights reserved.</div>
+    </div>
   </footer>
 
 </body>
@@ -1003,7 +1091,7 @@ def build():
 
     for idx, (stem, label, emoji) in enumerate(present):
         path = NOTEBOKS / f"{stem}.ipynb"
-        title, body, text = parse_notebook(path)
+        title, body, text = parse_notebook(path, label)
         slug = slug_for(stem)
         module_num = str(idx + 1)
 
@@ -1018,7 +1106,8 @@ def build():
 
         # Render lesson HTML
         content = LESSON_HTML.format(title=title, body=body,
-                                     prev_link=prev_link, next_link=next_link)
+                                     prev_link=prev_link, next_link=next_link,
+                                     module_num=module_num, label=label)
         write_html(LESSONS / f"{slug}.html", content)
 
     # 4. Build special pages

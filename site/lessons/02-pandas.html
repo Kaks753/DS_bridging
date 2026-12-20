@@ -8,808 +8,646 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>Summary — your pandas fluency checklist</title>
+<title>Pandas — DS Bridging Bootcamp</title>
 
 <link rel="stylesheet" href="/assets/style.css">
 
 <link rel="manifest" href="/manifest.json">
 
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Ctext%20fill='%23111827'%20font-family='Verdana'%20font-size='34'%20text-anchor='middle'%3E%3Ctspan%20x='32'%20y='50'%3EDS%3C/tspan%3E%3C/text%3E%3C/svg%3E">
+
+<meta name="theme-color" content="#111827">
+
 </head>
 
 <body>
 
-  <a class="skip-link" href="#top"><span class="visually-skip">Skip to main content</span></a>
+  <a class="skip-link" href="#content">Skip to main content</a>
 
-  <!-- LESSON HEADER -->
-  <header class="lesson-header">
-    <div class="lesson-nav">
-      <a class="prev" href="<a class="pn prev" href="/lessons/01-numpy.html">← NumPy</a>" title="Previous lesson">&laquo; Previous</a>
-      <h1 id="top">Summary — your pandas fluency checklist</h1>
-      <a class="next" href="<a class="pn next" href="/lessons/03-data-cleaning.html">Data Cleaning →</a>" title="Next lesson">Next &raquo;</a>
+  <nav class="nav" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a class="nav-brand" href="/">DS<span class="accent">Bridging</span></a>
+      <div class="nav-actions">
+        <a href="/" class="btn btn-ghost">← Home</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="lesson-hero">
+    <div class="lesson-hero-inner">
+      <p class="lesson-meta">Module 3 · Pandas</p>
+      <h1 id="content">Pandas</h1>
     </div>
   </header>
 
   <main class="lesson-content">
-    <section>
-# Module 2 — Pandas: Spreadsheets in Python
+    <nav class="lesson-nav" aria-label="Lesson navigation">
+      <a class="pn prev" href="/lessons/01-numpy.html">← NumPy</a>
+      <a class="pn next" href="/lessons/03-data-cleaning.html">Data Cleaning →</a>
+    </nav>
+    <article class="lesson-body">
+      <section>
+<h1>Module 2 — Pandas: Spreadsheets in Python</h1>
 
-<strong>Pandas</strong> is where a data scientist spends most of the day. If NumPy (Module 1) is
-fast maths on numbers, <em></em>pandas is a smart spreadsheet you control with code** — with
-named columns, mixed types (text *and* numbers), and one-line tools for filtering,
-grouping, joining, and reshaping tables. Get fluent here and cleaning + exploring
-data feels easy; stay shaky and everything is a fight. So we go slow and clear.
+<p><strong>Pandas</strong> is where a data scientist spends most of the day. If NumPy (Module 1) is</p>
+<p>fast maths on numbers, <strong>pandas is a smart spreadsheet you control with code</strong> — with</p>
+<p>named columns, mixed types (text <em>and</em> numbers), and one-line tools for filtering,</p>
+<p>grouping, joining, and reshaping tables. Get fluent here and cleaning + exploring</p>
+<p>data feels easy; stay shaky and everything is a fight. So we go slow and clear.</p>
 
-By the end you'll comfortably do, and *explain*:
-- the two objects: **Series** (one column) and **DataFrame** (a whole table)
-- the **index** (row labels) and why it matters
-- **selecting** columns/rows with `.loc` and `.iloc`
-- **filtering** rows with conditions
-- **creating** new columns (the fast, vectorized way)
-- **groupby** (the split–apply–combine pattern — the heart of analysis)
-- **merge** (joining tables) and **pivot/melt** (reshaping)
+<p>By the end you'll comfortably do, and <em>explain</em>:</p>
+<ul>
+<li>the two objects: <strong>Series</strong> (one column) and <strong>DataFrame</strong> (a whole table)</li>
+<li>the <strong>index</strong> (row labels) and why it matters</li>
+<li><strong>selecting</strong> columns/rows with <code>.loc</code> and <code>.iloc</code></li>
+<li><strong>filtering</strong> rows with conditions</li>
+<li><strong>creating</strong> new columns (the fast, vectorized way)</li>
+<li><strong>groupby</strong> (the split–apply–combine pattern — the heart of analysis)</li>
+<li><strong>merge</strong> (joining tables) and <strong>pivot/melt</strong> (reshaping)</li>
+</ul>
 
-> Rhythm as always: 🌱 plain English → 🔤 code line-by-line → 🎓 go deeper → ✅ takeaway.
+<blockquote>Rhythm as always: 🌱 plain English → 🔤 code line-by-line → 🎓 go deeper → ✅ takeaway.</blockquote>
 </section>
 
 <section>
-## 2.1 The two objects: Series and DataFrame
+<h2>2.1 The two objects: Series and DataFrame</h2>
 </section>
 
 <section>
-> 🌱 <strong>In plain English</strong>
->
-> Two words you'll hear forever:
-> - A <em></em>Series** is **one column** of data — a list of values, each with a **label**
->   (the index) down the side.
-> - A **DataFrame** is a **whole table** — many Series (columns) stacked side by side,
->   sharing the same row labels.
->
-> Analogy: a Series is a **single column** in Excel; a DataFrame is the **entire
-> sheet**. The **index** is like the row numbers on the left of Excel — but in pandas
-> those labels can be anything (names, dates), and pandas uses them to *line data up
-> automatically*.
->
-> We import pandas as `pd` (the universal nickname), and NumPy as `np`.
+<blockquote>🌱 <strong>In plain English</strong>   Two words you'll hear forever: - A <strong>Series</strong> is <strong>one column</strong> of data — a list of values, each with a <strong>label</strong> (the index) down the side. - A <strong>DataFrame</strong> is a <strong>whole table</strong> — many Series (columns) stacked side by side, sharing the same row labels.   Analogy: a Series is a <strong>single column</strong> in Excel; a DataFrame is the <strong>entire sheet</strong>. The <strong>index</strong> is like the row numbers on the left of Excel — but in pandas those labels can be anything (names, dates), and pandas uses them to <em>line data up automatically</em>.   We import pandas as <code>pd</code> (the universal nickname), and NumPy as <code>np</code>.</blockquote>
 </section>
 
 <section>
-```python<br>>> a    10
+<pre><code class="language-python">import numpy as np
+import pandas as pd
 
->> b    20
+# A Series: three scores, labelled a/b/c
+s = pd.Series([10, 20, 30], index=[&quot;a&quot;, &quot;b&quot;, &quot;c&quot;], name=&quot;score&quot;)
+print(s)
+print(&quot;\nthe labels (index):&quot;, list(s.index))
+print(&quot;the raw values    :&quot;, s.values, &quot;  &lt;- a NumPy array underneath&quot;)</code></pre>
+<div class="output stream"><pre>a    10
+b    20
+c    30
+Name: score, dtype: int64
 
->> c    30
-
->> Name: score, dtype: int64
-
->> 
-
->> the labels (index): ['a', 'b', 'c']
-
->> the raw values    : [10 20 30]   <- a NumPy array underneath
-<br>```
+the labels (index): [&#x27;a&#x27;, &#x27;b&#x27;, &#x27;c&#x27;]
+the raw values    : [10 20 30]   &lt;- a NumPy array underneath
+</pre></div>
 </section>
 
 <section>
-> 🔤 <strong>Reading the code (line by line)</strong>
->
-> - `pd.Series([10,20,30], index=[...], name="score")` → make one column: values
->   `10,20,30`, row-labels `a,b,c`, and a column name `score`.
-> - `s.index` → the row labels. `s.values` → the plain numbers (a NumPy array — pandas
->   is built <em>on</em> NumPy, so Module 1 wasn't wasted!).
+<blockquote>🔤 <strong>Reading the code (line by line)</strong>   - <code>pd.Series([10,20,30], index=[...], name="score")</code> → make one column: values <code>10,20,30</code>, row-labels <code>a,b,c</code>, and a column name <code>score</code>. - <code>s.index</code> → the row labels. <code>s.values</code> → the plain numbers (a NumPy array — pandas is built <em>on</em> NumPy, so Module 1 wasn't wasted!).</blockquote>
 </section>
 
 <section>
-```python<br>>> a     NaN
-
->> b    12.0
-
->> c    23.0
-
->> d     NaN
-
->> dtype: float64
-<br>```
+<pre><code class="language-python"># &#x27;Automatic alignment&#x27;: maths lines up by LABEL, not by position.
+s1 = pd.Series({&quot;a&quot;: 1, &quot;b&quot;: 2, &quot;c&quot;: 3})
+s2 = pd.Series({&quot;b&quot;: 10, &quot;c&quot;: 20, &quot;d&quot;: 30})
+print(s1 + s2)     # only b and c exist in BOTH -&gt; a and d become NaN</code></pre>
+<div class="output stream"><pre>a     NaN
+b    12.0
+c    23.0
+d     NaN
+dtype: float64
+</pre></div>
 </section>
 
 <section>
-> 🔤 <strong>Reading the code (line by line)</strong>
->
-> - `s1 + s2` → pandas matches labels: `b` (2+10=12) and `c` (3+20=23) add up. But `a`
->   is only in `s1` and `d` only in `s2`, so there's nothing to add → the result is
->   `NaN` ("Not a Number" = missing).
+<blockquote>🔤 <strong>Reading the code (line by line)</strong>   - <code>s1 + s2</code> → pandas matches labels: <code>b</code> (2+10=12) and <code>c</code> (3+20=23) add up. But <code>a</code> is only in <code>s1</code> and <code>d</code> only in <code>s2</code>, so there's nothing to add → the result is <code>NaN</code> ("Not a Number" = missing).</blockquote>
 </section>
 
 <section>
-> ⚠️ <strong>Watch out</strong> — Unexpected `NaN`s after combining data usually mean the <em></em>labels didn't match**. This is the #1 surprise from pandas' auto-alignment — helpful when you want it, confusing when you don't.
+<blockquote>⚠️ <strong>Watch out</strong> — Unexpected <code>NaN</code>s after combining data usually mean the <strong>labels didn't match</strong>. This is the #1 surprise from pandas' auto-alignment — helpful when you want it, confusing when you don't.</blockquote>
 </section>
 
 <section>
-> 📖 <strong>Series</strong> = one labelled column of data
+<blockquote>📖 <strong>Series</strong> = one labelled column of data</blockquote>
 </section>
 
 <section>
-> 📖 <strong>DataFrame</strong> = a table: many columns (Series) sharing one row index
+<blockquote>📖 <strong>DataFrame</strong> = a table: many columns (Series) sharing one row index</blockquote>
 </section>
 
 <section>
-> 📖 <strong>index</strong> = the row labels of a Series/DataFrame
+<blockquote>📖 <strong>index</strong> = the row labels of a Series/DataFrame</blockquote>
 </section>
 
 <section>
-> 📖 <strong>NaN</strong> = 'Not a Number' — pandas' marker for a missing value
+<blockquote>📖 <strong>NaN</strong> = 'Not a Number' — pandas' marker for a missing value</blockquote>
 </section>
 
 <section>
-> ✅ <strong>Takeaway</strong> — A Series is one labelled column; a DataFrame is a full table; pandas lines data up by index label.
+<blockquote>✅ <strong>Takeaway</strong> — A Series is one labelled column; a DataFrame is a full table; pandas lines data up by index label.</blockquote>
 </section>
 
 <section>
-## 2.2 Loading a real (messy) dataset & first look
+<h2>2.2 Loading a real (messy) dataset & first look</h2>
 </section>
 
 <section>
-> 🌱 <strong>In plain English</strong>
->
-> Almost always your data lives in a <em></em>CSV file** (comma-separated values — a plain-text
-> spreadsheet). `pd.read_csv` loads it into a DataFrame in one line.
->
-> The **first thing** any pro does with a new dataset is *look at it* three ways:
-> `.head()` (peek at rows), `.info()` (columns, types, missing counts), and
-> `.describe()` (number summaries). We planted mess in this file on purpose — let's see
-> if the summaries reveal it.
+<blockquote>🌱 <strong>In plain English</strong>   Almost always your data lives in a <strong>CSV file</strong> (comma-separated values — a plain-text spreadsheet). <code>pd.read_csv</code> loads it into a DataFrame in one line.   The <strong>first thing</strong> any pro does with a new dataset is <em>look at it</em> three ways: <code>.head()</code> (peek at rows), <code>.info()</code> (columns, types, missing counts), and <code>.describe()</code> (number summaries). We planted mess in this file on purpose — let's see if the summaries reveal it.</blockquote>
 </section>
 
 <section>
-```python<br>>> shape (rows, columns): (508, 9)
-<br>>>    customer_id   age      income     city     plan  tenure_months  \
-
->> 0            1  38.0  5000000.00   Kisumu    Basic             14   
-
->> 1            2  25.0    76695.05   Nakuru    Basic             46   
-
->> 2            3   NaN    34209.54  Nairobi    Basic             29   
-
->> 3            4  44.0    23126.82  Mombasa  Premium             25   
-
->> 4            5  18.0    11133.74  NAIROBI    Basic             50   
-
->> 
+<pre><code class="language-python">df = pd.read_csv(&quot;../data/customers.csv&quot;)   # load the CSV into a DataFrame
+print(&quot;shape (rows, columns):&quot;, df.shape)
+df.head()                                    # show the first 5 rows</code></pre>
+<div class="output stream"><pre>shape (rows, columns): (508, 9)
+</pre></div>
+<div class="output result"><pre>   customer_id   age      income     city     plan  tenure_months  \
+0            1  38.0  5000000.00   Kisumu    Basic             14   
+1            2  25.0    76695.05   Nakuru    Basic             46   
+2            3   NaN    34209.54  Nairobi    Basic             29   
+3            4  44.0    23126.82  Mombasa  Premium             25   
+4            5  18.0    11133.74  NAIROBI    Basic             50   
 
->>    monthly_spend  support_calls  churn  
-
->> 0         186.65              1      0  
-
->> 1          76.83              1      0  
-
->> 2          37.36              1      1  
-
->> 3          23.34              0      0  
-
->> 4          12.17              4      1  <br>```
+   monthly_spend  support_calls  churn  
+0         186.65              1      0  
+1          76.83              1      0  
+2          37.36              1      1  
+3          23.34              0      0  
+4          12.17              4      1  </pre></div>
 </section>
 
 <section>
-```python<br>>> <class 'pandas.core.frame.DataFrame'>
-
->> RangeIndex: 508 entries, 0 to 507
-
->> Data columns (total 9 columns):
-
->>  #   Column         Non-Null Count  Dtype  
-
->> ---  ------         --------------  -----  
-
->>  0   customer_id    508 non-null    int64  
-
->>  1   age            488 non-null    float64
-
->>  2   income         485 non-null    float64
-
->>  3   city           508 non-null    object 
-
->>  4   plan           508 non-null    object 
-
->>  5   tenure_months  508 non-null    int64  
-
->>  6   monthly_spend  508 non-null    float64
-
->>  7   support_calls  508 non-null    int64  
-
->>  8   churn          508 non-null    int64  
-
->> dtypes: float64(3), int64(4), object(2)
-
->> memory usage: 35.8+ KB
-<br>```
+<pre><code class="language-python">df.info()      # each column&#x27;s type + how many non-missing values it has</code></pre>
+<div class="output stream"><pre>&lt;class &#x27;pandas.core.frame.DataFrame&#x27;&gt;
+RangeIndex: 508 entries, 0 to 507
+Data columns (total 9 columns):
+ #   Column         Non-Null Count  Dtype  
+---  ------         --------------  -----  
+ 0   customer_id    508 non-null    int64  
+ 1   age            488 non-null    float64
+ 2   income         485 non-null    float64
+ 3   city           508 non-null    object 
+ 4   plan           508 non-null    object 
+ 5   tenure_months  508 non-null    int64  
+ 6   monthly_spend  508 non-null    float64
+ 7   support_calls  508 non-null    int64  
+ 8   churn          508 non-null    int64  
+dtypes: float64(3), int64(4), object(2)
+memory usage: 35.8+ KB
+</pre></div>
 </section>
 
 <section>
-```python<br>>>        customer_id         age        income  tenure_months  monthly_spend  \
-
->> count   508.000000  488.000000  4.850000e+02     508.000000     508.000000   
-
->> mean    250.631890   35.016393  6.464815e+04      34.931102      68.869941   
-
->> std     145.013243    9.407921  2.263545e+05      20.444401      46.850177   
-
->> min       1.000000   18.000000  7.909290e+03       1.000000       5.840000   
-
->> 25%     124.750000   28.000000  3.420954e+04      17.000000      38.317500   
-
->> 50%     251.500000   35.000000  4.930228e+04      33.000000      56.575000   
-
->> 75%     375.250000   41.000000  6.723779e+04      53.000000      85.825000   
-
->> max     500.000000   64.000000  5.000000e+06      71.000000     427.550000   
+<pre><code class="language-python">df.describe()  # count/mean/std/min/quartiles/max for NUMERIC columns</code></pre>
+<div class="output result"><pre>       customer_id         age        income  tenure_months  monthly_spend  \
+count   508.000000  488.000000  4.850000e+02     508.000000     508.000000   
+mean    250.631890   35.016393  6.464815e+04      34.931102      68.869941   
+std     145.013243    9.407921  2.263545e+05      20.444401      46.850177   
+min       1.000000   18.000000  7.909290e+03       1.000000       5.840000   
+25%     124.750000   28.000000  3.420954e+04      17.000000      38.317500   
+50%     251.500000   35.000000  4.930228e+04      33.000000      56.575000   
+75%     375.250000   41.000000  6.723779e+04      53.000000      85.825000   
+max     500.000000   64.000000  5.000000e+06      71.000000     427.550000   
 
->> 
-
->>        support_calls       churn  
-
->> count     508.000000  508.000000  
-
->> mean        1.484252    0.316929  
-
->> std         1.258403    0.465738  
-
->> min         0.000000    0.000000  
-
->> 25%         1.000000    0.000000  
-
->> 50%         1.000000    0.000000  
-
->> 75%         2.000000    1.000000  
-
->> max         7.000000    1.000000  <br>```
+       support_calls       churn  
+count     508.000000  508.000000  
+mean        1.484252    0.316929  
+std         1.258403    0.465738  
+min         0.000000    0.000000  
+25%         1.000000    0.000000  
+50%         1.000000    0.000000  
+75%         2.000000    1.000000  
+max         7.000000    1.000000  </pre></div>
 </section>
 
 <section>
-> 🔤 <strong>Reading the code (line by line)</strong>
->
-> - `pd.read_csv("../data/customers.csv")` → read the file (the `../` means "go up one
->   folder from `notebooks/` to find the `data/` folder").
-> - `df.shape` → `(rows, columns)`.
-> - `df.head()` → first 5 rows — a quick eyeball.
-> - `df.info()` → lists every column, its type, and its non-missing count. If a column
->   shows fewer non-null values than the row count, it has <em></em>missing data**.
-> - `df.describe()` → summary numbers. Compare the `max` to the `75%` value: if `max`
->   is wildly bigger, you likely have an **outlier**.
+<blockquote>🔤 <strong>Reading the code (line by line)</strong>   - <code>pd.read_csv("../data/customers.csv")</code> → read the file (the <code>../</code> means "go up one folder from <code>notebooks/</code> to find the <code>data/</code> folder"). - <code>df.shape</code> → <code>(rows, columns)</code>. - <code>df.head()</code> → first 5 rows — a quick eyeball. - <code>df.info()</code> → lists every column, its type, and its non-missing count. If a column shows fewer non-null values than the row count, it has <strong>missing data</strong>. - <code>df.describe()</code> → summary numbers. Compare the <code>max</code> to the <code>75%</code> value: if <code>max</code> is wildly bigger, you likely have an <strong>outlier</strong>.</blockquote>
 </section>
 
 <section>
-> 🎓 <strong>Go deeper</strong>
->
-> Reading these summaries is a <em>skill</em>, not a formality. Here `income` will show fewer
-> non-null values than the total rows (missing data), and its `max` will dwarf the 75%
-> quartile (that planted outlier of 5,000,000). You just *diagnosed two data problems
-> without any charts* — purely by letting the summaries talk. That habit is what
-> separates people who "know pandas" from people who *understand data*.
+<blockquote>🎓 <strong>Go deeper</strong>   Reading these summaries is a <em>skill</em>, not a formality. Here <code>income</code> will show fewer non-null values than the total rows (missing data), and its <code>max</code> will dwarf the 75% quartile (that planted outlier of 5,000,000). You just <em>diagnosed two data problems without any charts</em> — purely by letting the summaries talk. That habit is what separates people who "know pandas" from people who <em>understand data</em>.</blockquote>
 </section>
 
 <section>
-> ✅ <strong>Takeaway</strong> — On any new dataset, always run `.head()`, `.info()`, `.describe()` first — they reveal missingness, wrong types, and outliers instantly.
+<blockquote>✅ <strong>Takeaway</strong> — On any new dataset, always run <code>.head()</code>, <code>.info()</code>, <code>.describe()</code> first — they reveal missingness, wrong types, and outliers instantly.</blockquote>
 </section>
 
 <section>
-## 2.3 Selecting columns and rows — `.loc` vs `.iloc`
+<h2>2.3 Selecting columns and rows — <code>.loc</code> vs <code>.iloc</code></h2>
 </section>
 
 <section>
-> 🌱 <strong>In plain English</strong>
->
-> Two ways to grab a slice of a table, and beginners mix them up:
-> - <em></em>`.loc`** selects by **label** (the *name* of a row/column).
-> - **`.iloc`** selects by **integer position** (the *number*, starting at 0 — like
->   Module 0's list indexing).
->
-> Memory hook: **`.loc` = Label**, **`.iloc` = Integer** (the `i` is for integer). Also:
-> `df["age"]` gives one column (a Series); `df[["age","city"]]` (a *list* inside) gives
-> a smaller DataFrame.
+<blockquote>🌱 <strong>In plain English</strong>   Two ways to grab a slice of a table, and beginners mix them up: - <strong><code>.loc</code></strong> selects by <strong>label</strong> (the <em>name</em> of a row/column). - <strong><code>.iloc</code></strong> selects by <strong>integer position</strong> (the <em>number</em>, starting at 0 — like Module 0's list indexing).   Memory hook: <strong><code>.loc</code> = Label</strong>, <strong><code>.iloc</code> = Integer</strong> (the <code>i</code> is for integer). Also: <code>df["age"]</code> gives one column (a Series); <code>df[["age","city"]]</code> (a <em>list</em> inside) gives a smaller DataFrame.</blockquote>
 </section>
 
 <section>
-```python<br>>> <class 'pandas.core.series.Series'>
-
->> <class 'pandas.core.frame.DataFrame'>
-
->> 
-
->> .loc  row label 0, chosen columns:
-
->> age       38.0
-
->> plan     Basic
-
->> churn        0
+<pre><code class="language-python">print(type(df[&quot;age&quot;]))            # one column -&gt; a Series
+print(type(df[[&quot;age&quot;, &quot;city&quot;]]))  # a list of columns -&gt; a DataFrame
 
->> Name: 0, dtype: object
+# .loc = by label:
+print(&quot;\n.loc  row label 0, chosen columns:&quot;)
+print(df.loc[0, [&quot;age&quot;, &quot;plan&quot;, &quot;churn&quot;]])
 
->> 
+# .iloc = by position:
+print(&quot;\n.iloc  first 3 rows, first 3 columns:&quot;)
+print(df.iloc[0:3, 0:3])</code></pre>
+<div class="output stream"><pre>&lt;class &#x27;pandas.core.series.Series&#x27;&gt;
+&lt;class &#x27;pandas.core.frame.DataFrame&#x27;&gt;
 
->> .iloc  first 3 rows, first 3 columns:
+.loc  row label 0, chosen columns:
+age       38.0
+plan     Basic
+churn        0
+Name: 0, dtype: object
 
->>    customer_id   age      income
-
->> 0            1  38.0  5000000.00
-
->> 1            2  25.0    76695.05
-
->> 2            3   NaN    34209.54
-<br>```
+.iloc  first 3 rows, first 3 columns:
+   customer_id   age      income
+0            1  38.0  5000000.00
+1            2  25.0    76695.05
+2            3   NaN    34209.54
+</pre></div>
 </section>
 
 <section>
-> 🔤 <strong>Reading the code (line by line)</strong>
->
-> - `df["age"]` → the `age` column as a Series.
-> - `df[["age","city"]]` → the double brackets pass a <em>list</em> of column names → a
->   2-column DataFrame.
-> - `df.loc[0, ["age","plan","churn"]]` → by **label**: row labelled `0`, and those
->   three named columns.
-> - `df.iloc[0:3, 0:3]` → by **position**: rows 0,1,2 and columns 0,1,2 (the `3` stop
->   is excluded, as with NumPy/lists).
+<blockquote>🔤 <strong>Reading the code (line by line)</strong>   - <code>df["age"]</code> → the <code>age</code> column as a Series. - <code>df[["age","city"]]</code> → the double brackets pass a <em>list</em> of column names → a 2-column DataFrame. - <code>df.loc[0, ["age","plan","churn"]]</code> → by <strong>label</strong>: row labelled <code>0</code>, and those three named columns. - <code>df.iloc[0:3, 0:3]</code> → by <strong>position</strong>: rows 0,1,2 and columns 0,1,2 (the <code>3</code> stop is excluded, as with NumPy/lists).</blockquote>
 </section>
 
 <section>
-> ⚠️ <strong>Watch out</strong> — Avoid <em></em>chained indexing** like `df[df.age > 30]["income"] = 0`. It quietly edits a *temporary copy* (the `SettingWithCopyWarning`) and your change may vanish. Always write it as ONE `.loc`: `df.loc[df.age > 30, "income"] = 0`.
+<blockquote>⚠️ <strong>Watch out</strong> — Avoid <strong>chained indexing</strong> like <code>df[df.age > 30]["income"] = 0</code>. It quietly edits a <em>temporary copy</em> (the <code>SettingWithCopyWarning</code>) and your change may vanish. Always write it as ONE <code>.loc</code>: <code>df.loc[df.age > 30, "income"] = 0</code>.</blockquote>
 </section>
 
 <section>
-> 📖 <strong>.loc</strong> = select rows/columns by their label (name)
+<blockquote>📖 <strong>.loc</strong> = select rows/columns by their label (name)</blockquote>
 </section>
 
 <section>
-> 📖 <strong>.iloc</strong> = select rows/columns by integer position (starting at 0)
+<blockquote>📖 <strong>.iloc</strong> = select rows/columns by integer position (starting at 0)</blockquote>
 </section>
 
 <section>
-> ✅ <strong>Takeaway</strong> — `.loc` = by label, `.iloc` = by position; make assignments through a single `.loc[...]`.
+<blockquote>✅ <strong>Takeaway</strong> — <code>.loc</code> = by label, <code>.iloc</code> = by position; make assignments through a single <code>.loc[...]</code>.</blockquote>
 </section>
 
 <section>
-## 2.4 Filtering rows with conditions
+<h2>2.4 Filtering rows with conditions</h2>
 </section>
 
 <section>
-> 🌱 <strong>In plain English</strong>
->
-> Filtering = "keep only the rows that match a rule". It's the same <em></em>boolean mask**
-> idea from NumPy (Module 1.5): write a condition, pandas checks it for every row and
-> returns True/False, then you keep the True rows.
->
-> Example rule: *"only Premium customers"* → `df[df["plan"] == "Premium"]`.
+<blockquote>🌱 <strong>In plain English</strong>   Filtering = "keep only the rows that match a rule". It's the same <strong>boolean mask</strong> idea from NumPy (Module 1.5): write a condition, pandas checks it for every row and returns True/False, then you keep the True rows.   Example rule: <em>"only Premium customers"</em> → <code>df[df["plan"] == "Premium"]</code>.</blockquote>
 </section>
 
 <section>
-```python<br>>> Premium customers: 95
+<pre><code class="language-python">premium = df[df[&quot;plan&quot;] == &quot;Premium&quot;]        # keep rows where plan is Premium
+print(&quot;Premium customers:&quot;, len(premium))
 
->> High-risk (>=3 calls AND <12 months): 10
+# Two rules at once: use &amp; (and), | (or), ~ (not), each in parentheses
+high_risk = df[(df[&quot;support_calls&quot;] &gt;= 3) &amp; (df[&quot;tenure_months&quot;] &lt; 12)]
+print(&quot;High-risk (&gt;=3 calls AND &lt;12 months):&quot;, len(high_risk))
 
->> Mombasa (after tidying the text): 102
-<br>```
+# &#x27;isin&#x27; checks membership in a list of allowed values
+coastal = df[df[&quot;city&quot;].str.strip().str.title().isin([&quot;Mombasa&quot;])]
+print(&quot;Mombasa (after tidying the text):&quot;, len(coastal))</code></pre>
+<div class="output stream"><pre>Premium customers: 95
+High-risk (&gt;=3 calls AND &lt;12 months): 10
+Mombasa (after tidying the text): 102
+</pre></div>
 </section>
 
 <section>
-> 🔤 <strong>Reading the code (line by line)</strong>
->
-> - `df["plan"] == "Premium"` → a True/False for every row; `df[...]` keeps the Trues.
-> - `(A) & (B)` → both rules must hold; note the parentheses (required!) and `&` for
->   "and" (not the word `and`), exactly like NumPy.
-> - `.str.strip().str.title()` → clean the text first: `.str.strip()` removes stray
->   spaces, `.str.title()` fixes capitalisation, so `" mombasa "` matches `"Mombasa"`.
-> - `.isin([...])` → keep rows whose value is in the given list.
+<blockquote>🔤 <strong>Reading the code (line by line)</strong>   - <code>df["plan"] == "Premium"</code> → a True/False for every row; <code>df[...]</code> keeps the Trues. - <code>(A) & (B)</code> → both rules must hold; note the parentheses (required!) and <code>&</code> for "and" (not the word <code>and</code>), exactly like NumPy. - <code>.str.strip().str.title()</code> → clean the text first: <code>.str.strip()</code> removes stray spaces, <code>.str.title()</code> fixes capitalisation, so <code>" mombasa "</code> matches <code>"Mombasa"</code>. - <code>.isin([...])</code> → keep rows whose value is in the given list.</blockquote>
 </section>
 
 <section>
-> ✅ <strong>Takeaway</strong> — Filter with a boolean condition inside `df[...]`; combine rules with `&`, `|`, `~` and parentheses.
+<blockquote>✅ <strong>Takeaway</strong> — Filter with a boolean condition inside <code>df[...]</code>; combine rules with <code>&</code>, <code>|</code>, <code>~</code> and parentheses.</blockquote>
 </section>
 
 <section>
-> ✍️ <strong>Try this yourself</strong> — Keep customers who are on `Basic` <em></em>or** have `support_calls == 0`, and print how many.
+<blockquote>✍️ <strong>Try this yourself</strong> — Keep customers who are on <code>Basic</code> <strong>or</strong> have <code>support_calls == 0</code>, and print how many.</blockquote>
 </section>
 
 <section>
-## 2.5 Creating new columns — the fast (vectorized) way
+<h2>2.5 Creating new columns — the fast (vectorized) way</h2>
 </section>
 
 <section>
-> 🌱 <strong>In plain English</strong>
->
-> You'll constantly build new columns from existing ones (e.g. spend-per-month). Do it
-> the <em></em>vectorized** way — an expression on whole columns — which is fast and clean.
-> Only fall back to a slow row-by-row `.apply` when a rule truly can't be written as a
-> column expression.
->
-> Three everyday tools:
-> - plain arithmetic on columns → `df["a"] / df["b"]`
-> - `np.where(condition, x, y)` → "if condition then x else y", for the whole column
-> - `.map(dictionary)` → translate categories into numbers/labels
+<blockquote>🌱 <strong>In plain English</strong>   You'll constantly build new columns from existing ones (e.g. spend-per-month). Do it the <strong>vectorized</strong> way — an expression on whole columns — which is fast and clean. Only fall back to a slow row-by-row <code>.apply</code> when a rule truly can't be written as a column expression.   Three everyday tools: - plain arithmetic on columns → <code>df["a"] / df["b"]</code> - <code>np.where(condition, x, y)</code> → "if condition then x else y", for the whole column - <code>.map(dictionary)</code> → translate categories into numbers/labels</blockquote>
 </section>
 
 <section>
-```python<br>>>    monthly_spend  tenure_months  spend_per_month_ratio  support_calls  \
-
->> 0         186.65             14              12.443333              1   
-
->> 1          76.83             46               1.634681              1   
-
->> 2          37.36             29               1.245333              1   
-
->> 3          23.34             25               0.897692              0   
+<pre><code class="language-python"># 1) arithmetic on whole columns (vectorized)
+df[&quot;spend_per_month_ratio&quot;] = df[&quot;monthly_spend&quot;] / (df[&quot;tenure_months&quot;] + 1)
 
->> 4          12.17             50               0.238627              4   
+# 2) a conditional column with NO loop: if calls&gt;=3 -&gt; &#x27;high&#x27; else &#x27;normal&#x27;
+df[&quot;risk_flag&quot;] = np.where(df[&quot;support_calls&quot;] &gt;= 3, &quot;high&quot;, &quot;normal&quot;)
 
->> 
+# 3) translate plan text -&gt; a rank number with a dictionary
+plan_rank = {&quot;Basic&quot;: 0, &quot;Standard&quot;: 1, &quot;Premium&quot;: 2}
+df[&quot;plan_rank&quot;] = df[&quot;plan&quot;].map(plan_rank)
 
->>   risk_flag     plan  plan_rank  
+df[[&quot;monthly_spend&quot;, &quot;tenure_months&quot;, &quot;spend_per_month_ratio&quot;,
+    &quot;support_calls&quot;, &quot;risk_flag&quot;, &quot;plan&quot;, &quot;plan_rank&quot;]].head()</code></pre>
+<div class="output result"><pre>   monthly_spend  tenure_months  spend_per_month_ratio  support_calls  \
+0         186.65             14              12.443333              1   
+1          76.83             46               1.634681              1   
+2          37.36             29               1.245333              1   
+3          23.34             25               0.897692              0   
+4          12.17             50               0.238627              4   
 
->> 0    normal    Basic          0  
-
->> 1    normal    Basic          0  
-
->> 2    normal    Basic          0  
-
->> 3    normal  Premium          2  
-
->> 4      high    Basic          0  <br>```
+  risk_flag     plan  plan_rank  
+0    normal    Basic          0  
+1    normal    Basic          0  
+2    normal    Basic          0  
+3    normal  Premium          2  
+4      high    Basic          0  </pre></div>
 </section>
 
 <section>
-> 🔤 <strong>Reading the code (line by line)</strong>
->
-> - `df["monthly_spend"] / (df["tenure_months"] + 1)` → divides the two columns
->   element-by-element (the `+1` avoids dividing by zero for brand-new customers).
-> - `np.where(df["support_calls"] >= 3, "high", "normal")` → for each row: if calls ≥ 3
->   put "high", else "normal" — all at once, no loop.
-> - `df["plan"].map(plan_rank)` → look each plan up in the dictionary and swap in its
->   number (Basic→0, etc.).
+<blockquote>🔤 <strong>Reading the code (line by line)</strong>   - <code>df["monthly_spend"] / (df["tenure_months"] + 1)</code> → divides the two columns element-by-element (the <code>+1</code> avoids dividing by zero for brand-new customers). - <code>np.where(df["support_calls"] >= 3, "high", "normal")</code> → for each row: if calls ≥ 3 put "high", else "normal" — all at once, no loop. - <code>df["plan"].map(plan_rank)</code> → look each plan up in the dictionary and swap in its number (Basic→0, etc.).</blockquote>
 </section>
 
 <section>
-> 🎓 <strong>Go deeper</strong>
->
-> Why avoid `.apply` with a Python function when you can? Because `.apply` runs your
-> function <em></em>row by row in slow Python**, while vectorized ops and `np.where`/`.map`
-> run in fast compiled code — often 10–100x quicker on big data. Reserve `.apply` for
-> genuinely awkward logic that spans several columns with no clean vectorized form:
+<blockquote>🎓 <strong>Go deeper</strong>   Why avoid <code>.apply</code> with a Python function when you can? Because <code>.apply</code> runs your function <strong>row by row in slow Python</strong>, while vectorized ops and <code>np.where</code>/<code>.map</code> run in fast compiled code — often 10–100x quicker on big data. Reserve <code>.apply</code> for genuinely awkward logic that spans several columns with no clean vectorized form:</blockquote>
 </section>
 
 <section>
-```python<br>>> segment
-
->> standard         396
-
->> at_risk           92
-
->> loyal_premium     20
+<pre><code class="language-python"># A rule that mixes columns awkwardly -&gt; .apply on each row (axis=1) is justified.
+def segment(row):
+    if row[&quot;plan&quot;] == &quot;Premium&quot; and row[&quot;support_calls&quot;] == 0:
+        return &quot;loyal_premium&quot;
+    if row[&quot;support_calls&quot;] &gt;= 3:
+        return &quot;at_risk&quot;
+    return &quot;standard&quot;
 
->> Name: count, dtype: int64
-<br>```
+df[&quot;segment&quot;] = df.apply(segment, axis=1)   # axis=1 =&gt; feed one ROW at a time
+print(df[&quot;segment&quot;].value_counts())          # count how many in each segment</code></pre>
+<div class="output stream"><pre>segment
+standard         396
+at_risk           92
+loyal_premium     20
+Name: count, dtype: int64
+</pre></div>
 </section>
 
 <section>
-> 📖 <strong>vectorized (pandas)</strong> = operating on whole columns at once (fast) instead of looping rows with .apply (slow)
+<blockquote>📖 <strong>vectorized (pandas)</strong> = operating on whole columns at once (fast) instead of looping rows with .apply (slow)</blockquote>
 </section>
 
 <section>
-> 📖 <strong>np.where</strong> = a vectorized if/else: np.where(condition, value_if_true, value_if_false)
+<blockquote>📖 <strong>np.where</strong> = a vectorized if/else: np.where(condition, value_if_true, value_if_false)</blockquote>
 </section>
 
 <section>
-> ✅ <strong>Takeaway</strong> — Build columns with vectorized maths, `np.where`, and `.map`; use `.apply(axis=1)` only for awkward multi-column rules.
+<blockquote>✅ <strong>Takeaway</strong> — Build columns with vectorized maths, <code>np.where</code>, and <code>.map</code>; use <code>.apply(axis=1)</code> only for awkward multi-column rules.</blockquote>
 </section>
 
 <section>
-## 2.6 GroupBy — split, apply, combine (the heart of analysis)
+<h2>2.6 GroupBy — split, apply, combine (the heart of analysis)</h2>
 </section>
 
 <section>
-> 🌱 <strong>In plain English</strong>
->
-> <em></em>GroupBy** answers questions like *"what's the average spend **per plan**?"* or
-> *"the churn rate **per city**?"*. It works in three steps, called
-> **split–apply–combine**:
-> 1. **Split** the rows into groups (one per plan).
-> 2. **Apply** a calculation to each group (e.g. average).
-> 3. **Combine** the answers into a small result table.
->
-> Analogy: sort a pile of receipts into stacks by shop (split), total each stack
-> (apply), then write the totals in a summary (combine).
+<blockquote>🌱 <strong>In plain English</strong>   <strong>GroupBy</strong> answers questions like <em>"what's the average spend <strong>per plan</strong>?"</em> or <em>"the churn rate <strong>per city</strong>?"</em>. It works in three steps, called <strong>split–apply–combine</strong>: 1. <strong>Split</strong> the rows into groups (one per plan). 2. <strong>Apply</strong> a calculation to each group (e.g. average). 3. <strong>Combine</strong> the answers into a small result table.   Analogy: sort a pile of receipts into stacks by shop (split), total each stack (apply), then write the totals in a summary (combine).</blockquote>
 </section>
 
 <section>
-```python<br>>>           customers  avg_spend  churn_rate
-
->> plan                                      
-
->> Basic           252     68.167       0.409
-
->> Premium          95     63.584       0.242
-
->> Standard        161     73.089       0.217<br>```
+<pre><code class="language-python">summary = (
+    df.groupby(&quot;plan&quot;)                              # 1) split rows by plan
+      .agg(customers=(&quot;customer_id&quot;, &quot;count&quot;),      # 2) apply: count customers,
+           avg_spend=(&quot;monthly_spend&quot;, &quot;mean&quot;),     #           average spend,
+           churn_rate=(&quot;churn&quot;, &quot;mean&quot;))            #           average churn
+      .sort_values(&quot;churn_rate&quot;, ascending=False)   # 3) combine + sort
+)
+summary.round(3)</code></pre>
+<div class="output result"><pre>          customers  avg_spend  churn_rate
+plan                                      
+Basic           252     68.167       0.409
+Premium          95     63.584       0.242
+Standard        161     73.089       0.217</pre></div>
 </section>
 
 <section>
-> 🔤 <strong>Reading the code (line by line)</strong>
->
-> - `df.groupby("plan")` → make one group per distinct plan.
-> - `.agg(name=(column, function))` → for each group compute: `count` of customer_id,
->   `mean` of monthly_spend, `mean` of churn. Each line names the output column.
-> - `.sort_values("churn_rate", ascending=False)` → show worst-churn plan first.
+<blockquote>🔤 <strong>Reading the code (line by line)</strong>   - <code>df.groupby("plan")</code> → make one group per distinct plan. - <code>.agg(name=(column, function))</code> → for each group compute: <code>count</code> of customer_id, <code>mean</code> of monthly_spend, <code>mean</code> of churn. Each line names the output column. - <code>.sort_values("churn_rate", ascending=False)</code> → show worst-churn plan first.</blockquote>
 </section>
 
 <section>
-> 🎓 <strong>Go deeper</strong>
->
-> A trick worth memorising: <em></em>the mean of a 0/1 column is a rate/proportion.** `churn`
-> is 1 for churned, 0 for stayed, so `mean(churn)` = the fraction who churned = the
-> **churn rate**. This lets you compute "% who did X" with a plain `mean`. You can also
-> group by *two* keys for a cross-table:
+<blockquote>🎓 <strong>Go deeper</strong>   A trick worth memorising: <strong>the mean of a 0/1 column is a rate/proportion.</strong> <code>churn</code> is 1 for churned, 0 for stayed, so <code>mean(churn)</code> = the fraction who churned = the <strong>churn rate</strong>. This lets you compute "% who did X" with a plain <code>mean</code>. You can also group by <em>two</em> keys for a cross-table:</blockquote>
 </section>
 
 <section>
-```python<br>>> risk_flag   high  normal
-
->> plan                    
-
->> Basic      0.653   0.350
-
->> Premium    0.400   0.212
-
->> Standard   0.357   0.188<br>```
+<pre><code class="language-python"># churn rate broken down by plan AND risk_flag -&gt; a tidy cross-table
+two_way = df.groupby([&quot;plan&quot;, &quot;risk_flag&quot;])[&quot;churn&quot;].mean().unstack().round(3)
+two_way</code></pre>
+<div class="output result"><pre>risk_flag   high  normal
+plan                    
+Basic      0.653   0.350
+Premium    0.400   0.212
+Standard   0.357   0.188</pre></div>
 </section>
 
 <section>
-> 📖 <strong>groupby</strong> = split rows into groups, apply a calculation to each, combine the results
+<blockquote>📖 <strong>groupby</strong> = split rows into groups, apply a calculation to each, combine the results</blockquote>
 </section>
 
 <section>
-> ✅ <strong>Takeaway</strong> — GroupBy = split–apply–combine; and the mean of a 0/1 column is that event's rate.
+<blockquote>✅ <strong>Takeaway</strong> — GroupBy = split–apply–combine; and the mean of a 0/1 column is that event's rate.</blockquote>
 </section>
 
 <section>
-> ✍️ <strong>Try this yourself</strong> — Group by `city` and compute the <em></em>average income** per city; sort highest first.
+<blockquote>✍️ <strong>Try this yourself</strong> — Group by <code>city</code> and compute the <strong>average income</strong> per city; sort highest first.</blockquote>
 </section>
 
 <section>
-## 2.7 Joining tables with `merge`
+<h2>2.7 Joining tables with <code>merge</code></h2>
 </section>
 
 <section>
-> 🌱 <strong>In plain English</strong>
->
-> Real projects have <em></em>several** tables that you stitch together on a shared column (a
-> "key"). `merge` is pandas' version of joining. Two questions to always ask:
-> 1. **On which key** do the tables match? (here: `city`)
-> 2. **Which join type**? The common ones:
->    - **inner** — keep only rows whose key exists in *both* tables.
->    - **left** — keep *all* left-table rows; fill missing right-side values with NaN.
->
-> Analogy: `merge` is looking up extra info in a second address book by matching names.
+<blockquote>🌱 <strong>In plain English</strong>   Real projects have <strong>several</strong> tables that you stitch together on a shared column (a "key"). <code>merge</code> is pandas' version of joining. Two questions to always ask: 1. <strong>On which key</strong> do the tables match? (here: <code>city</code>) 2. <strong>Which join type</strong>? The common ones: - <strong>inner</strong> — keep only rows whose key exists in <em>both</em> tables. - <strong>left</strong> — keep <em>all</em> left-table rows; fill missing right-side values with NaN.   Analogy: <code>merge</code> is looking up extra info in a second address book by matching names.</blockquote>
 </section>
 
 <section>
-```python<br>>> rows before: 508  | rows after left-merge: 508
-<br>>>        city  discount_pct
-
->> 13  Eldoret             7
-
->> 0    Kisumu             6
+<pre><code class="language-python"># a small lookup table: a discount for each city
+discounts = pd.DataFrame({
+    &quot;city&quot;: [&quot;Nairobi&quot;, &quot;Mombasa&quot;, &quot;Kisumu&quot;, &quot;Nakuru&quot;, &quot;Eldoret&quot;],
+    &quot;discount_pct&quot;: [5, 8, 6, 4, 7],
+})
 
->> 3   Mombasa             8
+df[&quot;city&quot;] = df[&quot;city&quot;].str.strip().str.title()   # tidy keys so they match
 
->> 2   Nairobi             5
-
->> 1    Nakuru             4<br>```
+merged = df.merge(discounts, on=&quot;city&quot;, how=&quot;left&quot;)
+print(&quot;rows before:&quot;, len(df), &quot; | rows after left-merge:&quot;, len(merged))
+merged[[&quot;city&quot;, &quot;discount_pct&quot;]].drop_duplicates().sort_values(&quot;city&quot;)</code></pre>
+<div class="output stream"><pre>rows before: 508  | rows after left-merge: 508
+</pre></div>
+<div class="output result"><pre>       city  discount_pct
+13  Eldoret             7
+0    Kisumu             6
+3   Mombasa             8
+2   Nairobi             5
+1    Nakuru             4</pre></div>
 </section>
 
 <section>
-> 🔤 <strong>Reading the code (line by line)</strong>
->
-> - `df.merge(discounts, on="city", how="left")` → attach `discount_pct` to each
->   customer by matching on `city`; `how="left"` keeps every customer even if a city
->   had no discount listed (those get NaN).
-> - We tidy `city` text first so `" nairobi "` matches `"Nairobi"` in the lookup.
-> - We print `len()` before and after as a sanity check.
+<blockquote>🔤 <strong>Reading the code (line by line)</strong>   - <code>df.merge(discounts, on="city", how="left")</code> → attach <code>discount_pct</code> to each customer by matching on <code>city</code>; <code>how="left"</code> keeps every customer even if a city had no discount listed (those get NaN). - We tidy <code>city</code> text first so <code>" nairobi "</code> matches <code>"Nairobi"</code> in the lookup. - We print <code>len()</code> before and after as a sanity check.</blockquote>
 </section>
 
 <section>
-> ⚠️ <strong>Watch out</strong> — A `left` merge should <em></em>not** change your row count — UNLESS the right table has duplicate keys, which makes rows *multiply*. Always compare `len()` before and after a merge; it catches a whole class of silent bugs.
+<blockquote>⚠️ <strong>Watch out</strong> — A <code>left</code> merge should <strong>not</strong> change your row count — UNLESS the right table has duplicate keys, which makes rows <em>multiply</em>. Always compare <code>len()</code> before and after a merge; it catches a whole class of silent bugs.</blockquote>
 </section>
 
 <section>
-> 📖 <strong>merge / join</strong> = combine two tables by matching a shared key column
+<blockquote>📖 <strong>merge / join</strong> = combine two tables by matching a shared key column</blockquote>
 </section>
 
 <section>
-> ✅ <strong>Takeaway</strong> — Pick the key and the join type (inner vs left), then verify the row count didn't change unexpectedly.
+<blockquote>✅ <strong>Takeaway</strong> — Pick the key and the join type (inner vs left), then verify the row count didn't change unexpectedly.</blockquote>
 </section>
 
 <section>
-## 2.8 Reshaping: wide ↔ long (pivot / melt)
+<h2>2.8 Reshaping: wide ↔ long (pivot / melt)</h2>
 </section>
 
 <section>
-> 🌱 <strong>In plain English</strong>
->
-> The same data can be laid out two ways:
-> - <em></em>Wide**: one row per thing, many columns — nice for a human to read in a report.
-> - **Long ('tidy')**: one row per observation — what charts and models prefer.
->
-> `pivot_table` turns long → wide (and can average along the way); `melt` turns wide →
-> long. You'll flip between them a lot.
+<blockquote>🌱 <strong>In plain English</strong>   The same data can be laid out two ways: - <strong>Wide</strong>: one row per thing, many columns — nice for a human to read in a report. - <strong>Long ('tidy')</strong>: one row per observation — what charts and models prefer.   <code>pivot_table</code> turns long → wide (and can average along the way); <code>melt</code> turns wide → long. You'll flip between them a lot.</blockquote>
 </section>
 
 <section>
-```python<br>>> WIDE (avg spend, plan x risk):
-
->> risk_flag  high  normal
-
->> plan                   
-
->> Basic      64.3    69.1
+<pre><code class="language-python"># WIDE: average spend, plan as rows, risk_flag as columns
+wide = df.pivot_table(index=&quot;plan&quot;, columns=&quot;risk_flag&quot;,
+                      values=&quot;monthly_spend&quot;, aggfunc=&quot;mean&quot;).round(1)
+print(&quot;WIDE (avg spend, plan x risk):&quot;)
+print(wide)
 
->> Premium    68.7    62.6
+# LONG: unpivot it back to one-row-per-observation
+long = wide.reset_index().melt(id_vars=&quot;plan&quot;,
+                               var_name=&quot;risk_flag&quot;, value_name=&quot;avg_spend&quot;)
+print(&quot;\nLONG (tidy) form:&quot;)
+print(long)</code></pre>
+<div class="output stream"><pre>WIDE (avg spend, plan x risk):
+risk_flag  high  normal
+plan                   
+Basic      64.3    69.1
+Premium    68.7    62.6
+Standard   69.2    73.9
 
->> Standard   69.2    73.9
-
->> 
-
->> LONG (tidy) form:
-
->>        plan risk_flag  avg_spend
-
->> 0     Basic      high       64.3
-
->> 1   Premium      high       68.7
-
->> 2  Standard      high       69.2
-
->> 3     Basic    normal       69.1
-
->> 4   Premium    normal       62.6
-
->> 5  Standard    normal       73.9
-<br>```
+LONG (tidy) form:
+       plan risk_flag  avg_spend
+0     Basic      high       64.3
+1   Premium      high       68.7
+2  Standard      high       69.2
+3     Basic    normal       69.1
+4   Premium    normal       62.6
+5  Standard    normal       73.9
+</pre></div>
 </section>
 
 <section>
-> 🔤 <strong>Reading the code (line by line)</strong>
->
-> - `pivot_table(index="plan", columns="risk_flag", values="monthly_spend",
->   aggfunc="mean")` → build a grid: one row per plan, one column per risk level, each
->   cell = average spend for that combo.
-> - `melt(id_vars="plan", ...)` → collapse those risk columns back into two tidy
->   columns: `risk_flag` (which one) and `avg_spend` (the value).
+<blockquote>🔤 <strong>Reading the code (line by line)</strong>   - <code>pivot_table(index="plan", columns="risk_flag", values="monthly_spend", aggfunc="mean")</code> → build a grid: one row per plan, one column per risk level, each cell = average spend for that combo. - <code>melt(id_vars="plan", ...)</code> → collapse those risk columns back into two tidy columns: <code>risk_flag</code> (which one) and <code>avg_spend</code> (the value).</blockquote>
 </section>
 
 <section>
-> 📖 <strong>pivot_table</strong> = reshape long → wide (rows×columns grid), optionally aggregating
+<blockquote>📖 <strong>pivot_table</strong> = reshape long → wide (rows×columns grid), optionally aggregating</blockquote>
 </section>
 
 <section>
-> 📖 <strong>melt</strong> = reshape wide → long (one row per observation, the 'tidy' shape)
+<blockquote>📖 <strong>melt</strong> = reshape wide → long (one row per observation, the 'tidy' shape)</blockquote>
 </section>
 
 <section>
-> ✅ <strong>Takeaway</strong> — `pivot_table` = long→wide (report-friendly); `melt` = wide→long (chart/model-friendly).
+<blockquote>✅ <strong>Takeaway</strong> — <code>pivot_table</code> = long→wide (report-friendly); <code>melt</code> = wide→long (chart/model-friendly).</blockquote>
 </section>
 
 <section>
-## 2.9 Quick wins: sorting, top-N, value counts
+<h2>2.9 Quick wins: sorting, top-N, value counts</h2>
 </section>
 
 <section>
-> 🌱 <strong>In plain English</strong>
->
-> A few tiny commands you'll reach for daily: `nlargest` (top rows by a column),
-> `sort_values` (order a table), and `value_counts` (how many of each category — the
-> fastest way to understand a text column).
+<blockquote>🌱 <strong>In plain English</strong>   A few tiny commands you'll reach for daily: <code>nlargest</code> (top rows by a column), <code>sort_values</code> (order a table), and <code>value_counts</code> (how many of each category — the fastest way to understand a text column).</blockquote>
 </section>
 
 <section>
-```python<br>>> Top 5 spenders:
-
->>      customer_id      plan  monthly_spend
-
->> 346          347  Standard         427.55
-
->> 53            54  Standard         244.80
-
->> 6              7     Basic         242.23
-
->> 253          254     Basic         237.17
+<pre><code class="language-python">print(&quot;Top 5 spenders:&quot;)
+print(df.nlargest(5, &quot;monthly_spend&quot;)[[&quot;customer_id&quot;, &quot;plan&quot;, &quot;monthly_spend&quot;]])
 
->> 150          151   Premium         236.80
+print(&quot;\nCity distribution (as proportions):&quot;)
+print(df[&quot;city&quot;].value_counts(normalize=True).round(3))</code></pre>
+<div class="output stream"><pre>Top 5 spenders:
+     customer_id      plan  monthly_spend
+346          347  Standard         427.55
+53            54  Standard         244.80
+6              7     Basic         242.23
+253          254     Basic         237.17
+150          151   Premium         236.80
 
->> 
-
->> City distribution (as proportions):
-
->> city
-
->> Nairobi    0.413
-
->> Mombasa    0.201
-
->> Nakuru     0.144
-
->> Kisumu     0.138
-
->> Eldoret    0.104
-
->> Name: proportion, dtype: float64
-<br>```
+City distribution (as proportions):
+city
+Nairobi    0.413
+Mombasa    0.201
+Nakuru     0.144
+Kisumu     0.138
+Eldoret    0.104
+Name: proportion, dtype: float64
+</pre></div>
 </section>
 
 <section>
-> 🔤 <strong>Reading the code (line by line)</strong>
->
-> - `df.nlargest(5, "monthly_spend")` → the 5 rows with the highest spend.
-> - `df["city"].value_counts()` → count rows per city; `normalize=True` turns counts
->   into proportions (fractions that sum to 1).
+<blockquote>🔤 <strong>Reading the code (line by line)</strong>   - <code>df.nlargest(5, "monthly_spend")</code> → the 5 rows with the highest spend. - <code>df["city"].value_counts()</code> → count rows per city; <code>normalize=True</code> turns counts into proportions (fractions that sum to 1).</blockquote>
 </section>
 
 <section>
-> ✅ <strong>Takeaway</strong> — `value_counts()` is the quickest way to understand a categorical column; `nlargest`/`sort_values` order your data.
+<blockquote>✅ <strong>Takeaway</strong> — <code>value_counts()</code> is the quickest way to understand a categorical column; <code>nlargest</code>/<code>sort_values</code> order your data.</blockquote>
 </section>
 
 <section>
-## 2.10 Practice (do these before Module 3)
+<h2>2.10 Practice (do these before Module 3)</h2>
 
-1. Average <strong>income per city</strong>, ignoring missing values — which city is highest?
-   (Hint: `df.groupby("city")["income"].mean()`.)
-2. Add a column `is_loyal` = 1 if `tenure_months > 36` else 0, the <em></em>vectorized** way.
-3. Make a pivot table of **churn rate by city × plan** — which cell is worst?
-4. In your own words, explain `.loc` vs `.iloc`, and why chained assignment is risky.
+<p>1. Average <strong>income per city</strong>, ignoring missing values — which city is highest?</p>
+<p>(Hint: <code>df.groupby("city")["income"].mean()</code>.)</p>
+<p>2. Add a column <code>is_loyal</code> = 1 if <code>tenure_months > 36</code> else 0, the <strong>vectorized</strong> way.</p>
+<p>3. Make a pivot table of <strong>churn rate by city × plan</strong> — which cell is worst?</p>
+<p>4. In your own words, explain <code>.loc</code> vs <code>.iloc</code>, and why chained assignment is risky.</p>
 </section>
 
 <section>
-```python<br>>> city
-
->> Kisumu     128162.0
-
->> Eldoret     57459.0
-
->> Nakuru      54736.0
-
->> Nairobi     54104.0
-
->> Mombasa     53486.0
-
->> Name: income, dtype: float64
-
->> 
+<pre><code class="language-python"># Scratch space — try first, then check.
+print(df.groupby(&quot;city&quot;)[&quot;income&quot;].mean().round(0).sort_values(ascending=False))
+df[&quot;is_loyal&quot;] = (df[&quot;tenure_months&quot;] &gt; 36).astype(int)
+print(&quot;\nloyal customers:&quot;, df[&quot;is_loyal&quot;].sum())</code></pre>
+<div class="output stream"><pre>city
+Kisumu     128162.0
+Eldoret     57459.0
+Nakuru      54736.0
+Nairobi     54104.0
+Mombasa     53486.0
+Name: income, dtype: float64
 
->> loyal customers: 232
-<br>```
+loyal customers: 232
+</pre></div>
 </section>
 
 <section>
-> 🗣️ <strong>Say this in an interview</strong> — "Pandas is my daily driver. A DataFrame is labelled columns that auto-align on the
-index. I select with .loc (labels) and .iloc (positions), filter with boolean masks,
-build columns vectorized rather than with .apply, and I think in split–apply–combine
-for groupby. On merges I always sanity-check the row count before and after."
+<blockquote>🗣️ <strong>Say this in an interview</strong> — "Pandas is my daily driver. A DataFrame is labelled columns that auto-align on the</blockquote>
+<p>index. I select with .loc (labels) and .iloc (positions), filter with boolean masks,</p>
+<p>build columns vectorized rather than with .apply, and I think in split–apply–combine</p>
+<p>for groupby. On merges I always sanity-check the row count before and after."</p>
 </section>
 
 <section>
-## Summary — your pandas fluency checklist
+<h2>Summary — your pandas fluency checklist</h2>
 
-- <strong>Series</strong> = one labelled column; <em></em>DataFrame** = a table; the **index aligns** data.
-- First moves on any dataset: **`.head()`, `.info()`, `.describe()`**.
-- **`.loc`** = labels, **`.iloc`** = positions; assign through a single `.loc`.
-- **Filter** with boolean masks (`&`, `|`, `~`, parentheses).
-- Build columns **vectorized** / `np.where` / `.map`; `.apply` only when forced.
-- **GroupBy = split–apply–combine**; mean of a 0/1 column = a rate.
-- Choose the right **merge** and **check row counts**.
-- **pivot_table** = long→wide, **melt** = wide→long.
+<ul>
+<li><strong>Series</strong> = one labelled column; <strong>DataFrame</strong> = a table; the <strong>index aligns</strong> data.</li>
+<li>First moves on any dataset: <strong><code>.head()</code>, <code>.info()</code>, <code>.describe()</code></strong>.</li>
+<li><strong><code>.loc</code></strong> = labels, <strong><code>.iloc</code></strong> = positions; assign through a single <code>.loc</code>.</li>
+<li><strong>Filter</strong> with boolean masks (<code>&</code>, <code>|</code>, <code>~</code>, parentheses).</li>
+<li>Build columns <strong>vectorized</strong> / <code>np.where</code> / <code>.map</code>; <code>.apply</code> only when forced.</li>
+<li><strong>GroupBy = split–apply–combine</strong>; mean of a 0/1 column = a rate.</li>
+<li>Choose the right <strong>merge</strong> and <strong>check row counts</strong>.</li>
+<li><strong>pivot_table</strong> = long→wide, <strong>melt</strong> = wide→long.</li>
+</ul>
 
-Next: **Module 3 — Data Cleaning**, where we fix every problem in this messy dataset.
+<p>Next: <strong>Module 3 — Data Cleaning</strong>, where we fix every problem in this messy dataset.</p>
 </section>
+    </article>
   </main>
 
-  <footer>
-    <p>© 2026 DS Bridging Bootcamp • <a href="/">Home</a></p>
+  <footer class="foot">
+    <div class="foot-inner">
+      <div class="foot-brand">DS<span class="accent">Bridging</span></div>
+      <div class="foot-copy">&copy; 2026 DS Bridging Bootcamp. All rights reserved.</div>
+    </div>
   </footer>
 
 </body>

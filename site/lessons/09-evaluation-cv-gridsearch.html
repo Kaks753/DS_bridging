@@ -8,332 +8,388 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>Next: **Module 10 — Trees, Ensembles & Boosting** (Random Forest, Gradient</title>
+<title>Evaluation & CV/GridSearch — DS Bridging Bootcamp</title>
 
 <link rel="stylesheet" href="/assets/style.css">
 
 <link rel="manifest" href="/manifest.json">
 
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Ctext%20fill='%23111827'%20font-family='Verdana'%20font-size='34'%20text-anchor='middle'%3E%3Ctspan%20x='32'%20y='50'%3EDS%3C/tspan%3E%3C/text%3E%3C/svg%3E">
+
+<meta name="theme-color" content="#111827">
+
 </head>
 
 <body>
 
-  <a class="skip-link" href="#top"><span class="visually-skip">Skip to main content</span></a>
+  <a class="skip-link" href="#content">Skip to main content</a>
 
-  <!-- LESSON HEADER -->
-  <header class="lesson-header">
-    <div class="lesson-nav">
-      <a class="prev" href="<a class="pn prev" href="/lessons/08-classification-knn.html">← Classification (KNN)</a>" title="Previous lesson">&laquo; Previous</a>
-      <h1 id="top">Next: **Module 10 — Trees, Ensembles & Boosting** (Random Forest, Gradient</h1>
-      <a class="next" href="<a class="pn next" href="/lessons/10-trees-ensembles-boosting.html">Trees, Ensembles &amp; Boosting →</a>" title="Next lesson">Next &raquo;</a>
+  <nav class="nav" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a class="nav-brand" href="/">DS<span class="accent">Bridging</span></a>
+      <div class="nav-actions">
+        <a href="/" class="btn btn-ghost">← Home</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="lesson-hero">
+    <div class="lesson-hero-inner">
+      <p class="lesson-meta">Module 10 · Evaluation & CV/GridSearch</p>
+      <h1 id="content">Evaluation & CV/GridSearch</h1>
     </div>
   </header>
 
   <main class="lesson-content">
-    <section>
-# Module 9 — Evaluation, Cross-Validation, Pipelines & Grid Search
+    <nav class="lesson-nav" aria-label="Lesson navigation">
+      <a class="pn prev" href="/lessons/08-classification-knn.html">← Classification (KNN)</a>
+      <a class="pn next" href="/lessons/10-trees-ensembles-boosting.html">Trees, Ensembles &amp; Boosting →</a>
+    </nav>
+    <article class="lesson-body">
+      <section>
+<h1>Module 9 — Evaluation, Cross-Validation, Pipelines & Grid Search</h1>
 
-This is the module that quietly separates hobbyists from professionals. Anyone can
-call `.fit()` and print a number. The pro question is harder: <strong>"How do I know this
-number is real — and not just luck, or leakage that will vanish the moment the model
-meets new data?"</strong>
+<p>This is the module that quietly separates hobbyists from professionals. Anyone can</p>
+<p>call <code>.fit()</code> and print a number. The pro question is harder: **"How do I know this</p>
+<p>number is real — and not just luck, or leakage that will vanish the moment the model</p>
+<p>meets new data?"**</p>
 
-The answer is a discipline: honest splitting, <em></em>cross-validation**, **Pipelines**
-that make leakage impossible, and principled **hyperparameter tuning**. Master this
-and you'll trust your own results — and be able to defend them.
+<p>The answer is a discipline: honest splitting, <strong>cross-validation</strong>, <strong>Pipelines</strong></p>
+<p>that make leakage impossible, and principled <strong>hyperparameter tuning</strong>. Master this</p>
+<p>and you'll trust your own results — and be able to defend them.</p>
 </section>
 
 <section>
-> 🧠 <strong>Analogy</strong> — Testing a model on the same data it trained on is like grading students with the exact exam they studied — everyone looks brilliant, and you learn nothing about who can handle a NEW question. Cross-validation is giving fresh exams, over and over.
+<blockquote>🧠 <strong>Analogy</strong> — Testing a model on the same data it trained on is like grading students with the exact exam they studied — everyone looks brilliant, and you learn nothing about who can handle a NEW question. Cross-validation is giving fresh exams, over and over.</blockquote>
 </section>
 
 <section>
-## 9.1 Setup
+<h2>9.1 Setup</h2>
 </section>
 
 <section>
-```python<br>>> loaded: (500, 16)
-<br>```
+<pre><code class="language-python">import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+from sklearn.model_selection import (train_test_split, cross_val_score,
+                                     StratifiedKFold, GridSearchCV,
+                                     RandomizedSearchCV, validation_curve,
+                                     learning_curve)
+from sklearn.pipeline import Pipeline
+from sklearn.compose import ColumnTransformer
+from sklearn.preprocessing import StandardScaler, OneHotEncoder
+from sklearn.impute import SimpleImputer
+from sklearn.linear_model import LogisticRegression
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.metrics import f1_score
+
+sns.set_theme(style=&quot;whitegrid&quot;)
+df = pd.read_csv(&quot;../data/customers_clean.csv&quot;)
+print(&quot;loaded:&quot;, df.shape)</code></pre>
+<div class="output stream"><pre>loaded: (500, 16)
+</pre></div>
 </section>
 
 <section>
-## 9.2 Why one split isn't enough
+<h2>9.2 Why one split isn't enough</h2>
 </section>
 
 <section>
-> 🌱 <strong>In plain English</strong>
->
-> A single train/test split gives you exactly ONE noisy number. Change the random
-> seed and the score jiggles — sometimes by a lot. Worse: if you keep peeking at the
-> <em>test</em> set to decide which model or setting is best, you slowly leak its secrets
-> into your choices, and your final number becomes an optimistic lie.
+<blockquote>🌱 <strong>In plain English</strong>   A single train/test split gives you exactly ONE noisy number. Change the random seed and the score jiggles — sometimes by a lot. Worse: if you keep peeking at the <em>test</em> set to decide which model or setting is best, you slowly leak its secrets into your choices, and your final number becomes an optimistic lie.</blockquote>
 </section>
 
 <section>
-The disciplined three-way setup:
-- <strong>Train</strong> — fit the model's parameters.
-- <em></em>Validation** — tune settings and compare models.
-- **Test** — touched exactly **once**, at the very end, for an honest final score.
+<p>The disciplined three-way setup:</p>
+<ul>
+<li><strong>Train</strong> — fit the model's parameters.</li>
+<li><strong>Validation</strong> — tune settings and compare models.</li>
+<li><strong>Test</strong> — touched exactly <strong>once</strong>, at the very end, for an honest final score.</li>
+</ul>
 
-Cross-validation replaces the fragile train/validation part with something far
-more stable.
+<p>Cross-validation replaces the fragile train/validation part with something far</p>
+<p>more stable.</p>
 </section>
 
 <section>
-> 📖 <strong>validation set</strong> = data used to tune/compare models — separate from the final test set
+<blockquote>📖 <strong>validation set</strong> = data used to tune/compare models — separate from the final test set</blockquote>
 </section>
 
 <section>
-> 📖 <strong>data leakage</strong> = when information from outside the training fold sneaks in and inflates the score
+<blockquote>📖 <strong>data leakage</strong> = when information from outside the training fold sneaks in and inflates the score</blockquote>
 </section>
 
 <section>
-## 9.3 k-Fold Cross-Validation — a stable, honest estimate
+<h2>9.3 k-Fold Cross-Validation — a stable, honest estimate</h2>
 </section>
 
 <section>
-> 🌱 <strong>In plain English</strong>
->
-> Split the training data into k equal chunks ('folds'). Train on k−1 of them,
-> validate on the one left out, then rotate so every chunk gets its turn as the
-> validator. Average the k scores. Now every row has been used for validation exactly
-> once, and you get a mean AND a spread — a far more trustworthy picture than a single
-> split. For classification, use <em></em>StratifiedKFold** so each fold keeps the same
-> class balance.
+<blockquote>🌱 <strong>In plain English</strong>   Split the training data into k equal chunks ('folds'). Train on k−1 of them, validate on the one left out, then rotate so every chunk gets its turn as the validator. Average the k scores. Now every row has been used for validation exactly once, and you get a mean AND a spread — a far more trustworthy picture than a single split. For classification, use <strong>StratifiedKFold</strong> so each fold keeps the same class balance.</blockquote>
 </section>
 
 <section>
-```python<br>>> F1 per fold: [0.576 0.542 0.557 0.655 0.594]
+<pre><code class="language-python">features_num = [&quot;age&quot;, &quot;income&quot;, &quot;tenure_months&quot;, &quot;monthly_spend&quot;, &quot;support_calls&quot;]
+X = df[features_num]; y = df[&quot;churn&quot;]
+X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.2,
+                                          random_state=42, stratify=y)
 
->> CV F1 = 0.585 ± 0.039
-<br>```
+model = LogisticRegression(max_iter=1000, class_weight=&quot;balanced&quot;)
+cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
+scores = cross_val_score(model, X_tr, y_tr, cv=cv, scoring=&quot;f1&quot;)
+print(&quot;F1 per fold:&quot;, np.round(scores, 3))
+print(f&quot;CV F1 = {scores.mean():.3f} ± {scores.std():.3f}&quot;)</code></pre>
+<div class="output stream"><pre>F1 per fold: [0.576 0.542 0.557 0.655 0.594]
+CV F1 = 0.585 ± 0.039
+</pre></div>
 </section>
 
 <section>
-> 🔤 <strong>Reading the code (line by line)</strong>
->
-> - `StratifiedKFold(n_splits=5, shuffle=True, random_state=42)` makes 5 balanced,
->   shuffled, reproducible folds.
-> - `cross_val_score(...)` runs the fit/score loop 5 times and hands back the 5 scores.
-> - We report the MEAN (typical performance) and the STD (how much it wobbles).
+<blockquote>🔤 <strong>Reading the code (line by line)</strong>   - <code>StratifiedKFold(n_splits=5, shuffle=True, random_state=42)</code> makes 5 balanced, shuffled, reproducible folds. - <code>cross_val_score(...)</code> runs the fit/score loop 5 times and hands back the 5 scores. - We report the MEAN (typical performance) and the STD (how much it wobbles).</blockquote>
 </section>
 
 <section>
-> ✅ <strong>Takeaway</strong> — Report performance as mean ± std across folds — never a single number. A large std is itself a finding: it means an unstable model or too little data.
+<blockquote>✅ <strong>Takeaway</strong> — Report performance as mean ± std across folds — never a single number. A large std is itself a finding: it means an unstable model or too little data.</blockquote>
 </section>
 
 <section>
-> 🎓 <strong>Go deeper</strong>
->
-> Stephen — this is exactly the '80.02% CV accuracy, ±0.29%' line from your DrivenData
-> result. The 80.02% is the fold MEAN; the ±0.29% is the fold STD. You were already
-> speaking the professional language; now you know precisely what each half means and
-> why quoting both is what earns trust on a leaderboard writeup or in an interview.
+<blockquote>🎓 <strong>Go deeper</strong>   Stephen — this is exactly the '80.02% CV accuracy, ±0.29%' line from your DrivenData result. The 80.02% is the fold MEAN; the ±0.29% is the fold STD. You were already speaking the professional language; now you know precisely what each half means and why quoting both is what earns trust on a leaderboard writeup or in an interview.</blockquote>
 </section>
 
 <section>
-> 📖 <strong>k-fold cross-validation</strong> = rotate which fold is held out k times, then average the scores
+<blockquote>📖 <strong>k-fold cross-validation</strong> = rotate which fold is held out k times, then average the scores</blockquote>
 </section>
 
 <section>
-> 📖 <strong>StratifiedKFold</strong> = k-fold that keeps each class's proportion the same in every fold
+<blockquote>📖 <strong>StratifiedKFold</strong> = k-fold that keeps each class's proportion the same in every fold</blockquote>
 </section>
 
 <section>
-## 9.4 Pipelines — make leakage structurally impossible
+<h2>9.4 Pipelines — make leakage structurally impossible</h2>
 </section>
 
 <section>
-> 🌱 <strong>In plain English</strong>
->
-> Here's the trap that catches almost everyone: if you scale or impute using the WHOLE
-> dataset before cross-validating, the validation folds have already peeked at their
-> own statistics — that's leakage, and your CV score is inflated. A <em></em>Pipeline** fixes
-> this by bundling preprocessing + model into one object, so every transform is
-> re-fit on the training fold ONLY, automatically, on every fold.
+<blockquote>🌱 <strong>In plain English</strong>   Here's the trap that catches almost everyone: if you scale or impute using the WHOLE dataset before cross-validating, the validation folds have already peeked at their own statistics — that's leakage, and your CV score is inflated. A <strong>Pipeline</strong> fixes this by bundling preprocessing + model into one object, so every transform is re-fit on the training fold ONLY, automatically, on every fold.</blockquote>
 </section>
 
 <section>
-> 🧠 <strong>Analogy</strong> — A Pipeline is a sealed assembly line: raw data goes in one end, a prediction comes out the other, and each station (impute → scale → encode → model) only ever calibrates itself on the training material passing through it — never on the test items. You physically can't leak.
+<blockquote>🧠 <strong>Analogy</strong> — A Pipeline is a sealed assembly line: raw data goes in one end, a prediction comes out the other, and each station (impute → scale → encode → model) only ever calibrates itself on the training material passing through it — never on the test items. You physically can't leak.</blockquote>
 </section>
 
 <section>
-```python<br>>> Test F1 (full pipeline): 0.575
-<br>```
+<pre><code class="language-python">num_features = [&quot;age&quot;, &quot;income&quot;, &quot;tenure_months&quot;, &quot;monthly_spend&quot;, &quot;support_calls&quot;]
+cat_features = [&quot;city&quot;, &quot;plan&quot;]
+
+X = df[num_features + cat_features]
+y = df[&quot;churn&quot;]
+X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.2,
+                                          random_state=42, stratify=y)
+
+numeric = Pipeline([
+    (&quot;impute&quot;, SimpleImputer(strategy=&quot;median&quot;)),
+    (&quot;scale&quot;,  StandardScaler()),
+])
+categorical = Pipeline([
+    (&quot;impute&quot;, SimpleImputer(strategy=&quot;most_frequent&quot;)),
+    (&quot;onehot&quot;, OneHotEncoder(handle_unknown=&quot;ignore&quot;)),
+])
+preprocess = ColumnTransformer([
+    (&quot;num&quot;, numeric,     num_features),
+    (&quot;cat&quot;, categorical, cat_features),
+])
+
+clf = Pipeline([
+    (&quot;prep&quot;,  preprocess),
+    (&quot;model&quot;, LogisticRegression(max_iter=1000, class_weight=&quot;balanced&quot;)),
+])
+
+clf.fit(X_tr, y_tr)
+print(&quot;Test F1 (full pipeline):&quot;, round(f1_score(y_te, clf.predict(X_te)), 3))</code></pre>
+<div class="output stream"><pre>Test F1 (full pipeline): 0.575
+</pre></div>
 </section>
 
 <section>
-> 🔤 <strong>Reading the code (line by line)</strong>
->
-> - `ColumnTransformer` routes numeric columns through impute→scale and categorical
->   columns through impute→one-hot — different treatment for different column types.
-> - Wrapping it all in one `Pipeline` means `.fit` calibrates every step on train only,
->   and `.predict` reuses those exact fitted transforms. One object, zero leakage.
+<blockquote>🔤 <strong>Reading the code (line by line)</strong>   - <code>ColumnTransformer</code> routes numeric columns through impute→scale and categorical columns through impute→one-hot — different treatment for different column types. - Wrapping it all in one <code>Pipeline</code> means <code>.fit</code> calibrates every step on train only, and <code>.predict</code> reuses those exact fitted transforms. One object, zero leakage.</blockquote>
 </section>
 
 <section>
-> 🗣️ <strong>Say this in an interview</strong> — Say this almost verbatim and interviewers relax: 'I wrap preprocessing and the model
-in a single scikit-learn Pipeline with a ColumnTransformer. That guarantees every
-transform is fit on the training folds only — so leakage is structurally impossible —
-and the whole thing deploys as one reusable object.'
+<blockquote>🗣️ <strong>Say this in an interview</strong> — Say this almost verbatim and interviewers relax: 'I wrap preprocessing and the model</blockquote>
+<p>in a single scikit-learn Pipeline with a ColumnTransformer. That guarantees every</p>
+<p>transform is fit on the training folds only — so leakage is structurally impossible —</p>
+<p>and the whole thing deploys as one reusable object.'</p>
 </section>
 
 <section>
-> 📖 <strong>Pipeline</strong> = an object chaining preprocessing steps + a model so they fit/predict together
+<blockquote>📖 <strong>Pipeline</strong> = an object chaining preprocessing steps + a model so they fit/predict together</blockquote>
 </section>
 
 <section>
-> 📖 <strong>ColumnTransformer</strong> = applies different preprocessing to different groups of columns
+<blockquote>📖 <strong>ColumnTransformer</strong> = applies different preprocessing to different groups of columns</blockquote>
 </section>
 
 <section>
-## 9.5 GridSearchCV — tuning settings the right way
+<h2>9.5 GridSearchCV — tuning settings the right way</h2>
 </section>
 
 <section>
-> 🌱 <strong>In plain English</strong>
->
-> Two words people mix up: a <em></em>parameter** is learned FROM the data (like a regression
-> coefficient); a **hyperparameter** is a knob YOU set BEFORE training (like k in KNN,
-> or C in logistic regression, or a tree's depth). GridSearch tries every combination
-> of hyperparameters you list, scores each with cross-validation, and reports the
-> best — all without ever touching the test set.
+<blockquote>🌱 <strong>In plain English</strong>   Two words people mix up: a <strong>parameter</strong> is learned FROM the data (like a regression coefficient); a <strong>hyperparameter</strong> is a knob YOU set BEFORE training (like k in KNN, or C in logistic regression, or a tree's depth). GridSearch tries every combination of hyperparameters you list, scores each with cross-validation, and reports the best — all without ever touching the test set.</blockquote>
 </section>
 
 <section>
-```python<br>>> best params: {'model__C': 100, 'model__penalty': 'l2'}
+<pre><code class="language-python">param_grid = {
+    &quot;model__C&quot;: [0.01, 0.1, 1, 10, 100],       # inverse regularization strength
+    &quot;model__penalty&quot;: [&quot;l2&quot;],
+}
+grid = GridSearchCV(clf, param_grid, cv=5, scoring=&quot;f1&quot;, n_jobs=-1)
+grid.fit(X_tr, y_tr)
 
->> best CV F1 : 0.571
-
->> test F1    : 0.592
-<br>```
+print(&quot;best params:&quot;, grid.best_params_)
+print(&quot;best CV F1 :&quot;, round(grid.best_score_, 3))
+print(&quot;test F1    :&quot;, round(f1_score(y_te, grid.predict(X_te)), 3))</code></pre>
+<div class="output stream"><pre>best params: {&#x27;model__C&#x27;: 100, &#x27;model__penalty&#x27;: &#x27;l2&#x27;}
+best CV F1 : 0.571
+test F1    : 0.592
+</pre></div>
 </section>
 
 <section>
-> 🔤 <strong>Reading the code (line by line)</strong>
->
-> - The `model__C` syntax means '<pipeline step name>__<that step's parameter>' — it
->   reaches inside the pipeline to tune the model's C.
-> - GridSearchCV cross-validates EVERY combination, keeps the best, and refits it on
->   all of the training data. `n_jobs=-1` uses all CPU cores.
+<blockquote>🔤 <strong>Reading the code (line by line)</strong>   - The <code>model__C</code> syntax means '<pipeline step name>__<that step's parameter>' — it reaches inside the pipeline to tune the model's C. - GridSearchCV cross-validates EVERY combination, keeps the best, and refits it on all of the training data. <code>n_jobs=-1</code> uses all CPU cores.</blockquote>
 </section>
 
 <section>
-> 🌱 <strong>In plain English</strong>
->
-> When the grid gets big, exhaustive search explodes combinatorially.
-> <em></em>RandomizedSearchCV** samples a fixed number of random combinations instead — often
-> landing on a near-best setting for a fraction of the cost. Prefer it for many-knob
-> models like Random Forest or XGBoost.
+<blockquote>🌱 <strong>In plain English</strong>   When the grid gets big, exhaustive search explodes combinatorially. <strong>RandomizedSearchCV</strong> samples a fixed number of random combinations instead — often landing on a near-best setting for a fraction of the cost. Prefer it for many-knob models like Random Forest or XGBoost.</blockquote>
 </section>
 
 <section>
-```python<br>>> best params: {'model__max_depth': 12, 'model__min_samples_leaf': 9, 'model__n_estimators': 152}
-
->> best CV F1 : 0.55
-
->> test F1    : 0.5
-<br>```
+<pre><code class="language-python">from scipy.stats import randint
+rf_pipe = Pipeline([(&quot;prep&quot;, preprocess),
+                    (&quot;model&quot;, RandomForestClassifier(random_state=42,
+                                                     class_weight=&quot;balanced&quot;))])
+rf_dist = {
+    &quot;model__n_estimators&quot;:    randint(100, 400),
+    &quot;model__max_depth&quot;:       randint(3, 15),
+    &quot;model__min_samples_leaf&quot;: randint(1, 20),
+}
+rand = RandomizedSearchCV(rf_pipe, rf_dist, n_iter=15, cv=5,
+                          scoring=&quot;f1&quot;, random_state=42, n_jobs=-1)
+rand.fit(X_tr, y_tr)
+print(&quot;best params:&quot;, rand.best_params_)
+print(&quot;best CV F1 :&quot;, round(rand.best_score_, 3))
+print(&quot;test F1    :&quot;, round(f1_score(y_te, rand.predict(X_te)), 3))</code></pre>
+<div class="output stream"><pre>best params: {&#x27;model__max_depth&#x27;: 12, &#x27;model__min_samples_leaf&#x27;: 9, &#x27;model__n_estimators&#x27;: 152}
+best CV F1 : 0.55
+test F1    : 0.5
+</pre></div>
 </section>
 
 <section>
-> 📖 <strong>hyperparameter</strong> = a setting you choose before training (k, C, tree depth) — not learned from data
+<blockquote>📖 <strong>hyperparameter</strong> = a setting you choose before training (k, C, tree depth) — not learned from data</blockquote>
 </section>
 
 <section>
-> 📖 <strong>GridSearchCV</strong> = tries every hyperparameter combination, scoring each by cross-validation
+<blockquote>📖 <strong>GridSearchCV</strong> = tries every hyperparameter combination, scoring each by cross-validation</blockquote>
 </section>
 
 <section>
-> 📖 <strong>RandomizedSearchCV</strong> = samples random hyperparameter combinations — cheaper when the grid is huge
+<blockquote>📖 <strong>RandomizedSearchCV</strong> = samples random hyperparameter combinations — cheaper when the grid is huge</blockquote>
 </section>
 
 <section>
-## 9.6 Overfitting vs underfitting — see it with curves
+<h2>9.6 Overfitting vs underfitting — see it with curves</h2>
 </section>
 
 <section>
-> 🌱 <strong>In plain English</strong>
->
-> Two failure modes, and you can literally see each one:
-> - <em></em>Underfitting (high bias)** — model too simple; it's mediocre on BOTH train and
->   validation.
-> - **Overfitting (high variance)** — model too complex; brilliant on train, poor on
->   validation, because it memorised noise.
->
-> A **validation curve** varies one hyperparameter; a **learning curve** varies the
-> amount of training data.
+<blockquote>🌱 <strong>In plain English</strong>   Two failure modes, and you can literally see each one: - <strong>Underfitting (high bias)</strong> — model too simple; it's mediocre on BOTH train and validation. - <strong>Overfitting (high variance)</strong> — model too complex; brilliant on train, poor on validation, because it memorised noise.   A <strong>validation curve</strong> varies one hyperparameter; a <strong>learning curve</strong> varies the amount of training data.</blockquote>
 </section>
 
 <section>
-```python<br>>> <Figure size 700x400 with 1 Axes><br>```
+<pre><code class="language-python"># Validation curve over Random Forest depth (numeric-only for a clean view)
+Xn = df[num_features].fillna(df[num_features].median())
+depths = [1, 2, 3, 5, 8, 12, 20, None]
+depth_vals = [d if d is not None else 25 for d in depths]
+train_sc, val_sc = validation_curve(
+    RandomForestClassifier(n_estimators=150, random_state=42),
+    Xn, y, param_name=&quot;max_depth&quot;,
+    param_range=[d if d is not None else None for d in depths],
+    cv=5, scoring=&quot;f1&quot;, n_jobs=-1)
+
+plt.figure(figsize=(7, 4))
+plt.plot(depth_vals, train_sc.mean(1), &quot;o-&quot;, label=&quot;train F1&quot;)
+plt.plot(depth_vals, val_sc.mean(1),   &quot;o-&quot;, label=&quot;validation F1&quot;)
+plt.xlabel(&quot;max_depth&quot;); plt.ylabel(&quot;F1&quot;)
+plt.title(&quot;Validation curve: the widening gap IS overfitting&quot;); plt.legend(); plt.show()</code></pre>
+<div class="output result"><pre>&lt;Figure size 700x400 with 1 Axes&gt;</pre></div>
 </section>
 
 <section>
-```python<br>>> <Figure size 700x400 with 1 Axes><br>```
+<pre><code class="language-python"># Learning curve: would MORE data actually help?
+sizes, tr_sc, va_sc = learning_curve(
+    LogisticRegression(max_iter=1000, class_weight=&quot;balanced&quot;),
+    Xn, y, cv=5, scoring=&quot;f1&quot;,
+    train_sizes=np.linspace(0.1, 1.0, 6), n_jobs=-1)
+plt.figure(figsize=(7, 4))
+plt.plot(sizes, tr_sc.mean(1), &quot;o-&quot;, label=&quot;train&quot;)
+plt.plot(sizes, va_sc.mean(1), &quot;o-&quot;, label=&quot;validation&quot;)
+plt.xlabel(&quot;training examples&quot;); plt.ylabel(&quot;F1&quot;)
+plt.title(&quot;Learning curve: converged lines =&gt; more data won&#x27;t help much&quot;)
+plt.legend(); plt.show()</code></pre>
+<div class="output result"><pre>&lt;Figure size 700x400 with 1 Axes&gt;</pre></div>
 </section>
 
 <section>
-> 🔤 <strong>Reading the code (line by line)</strong>
->
-> - Validation curve: as depth grows, TRAIN F1 keeps climbing while VALIDATION plateaus
->   then dips — that growing gap is overfitting made visible.
-> - Learning curve: if the two lines have converged, collecting more data won't help; if
->   validation is still rising at the right edge, more data probably will.
+<blockquote>🔤 <strong>Reading the code (line by line)</strong>   - Validation curve: as depth grows, TRAIN F1 keeps climbing while VALIDATION plateaus then dips — that growing gap is overfitting made visible. - Learning curve: if the two lines have converged, collecting more data won't help; if validation is still rising at the right edge, more data probably will.</blockquote>
 </section>
 
 <section>
-> 🎓 <strong>Go deeper</strong>
->
-> How to ACT on the curves — this is the payoff:
-> - Big train-vs-validation gap → overfitting → simplify the model, add regularization,
->   or get more data.
-> - Both scores low and close together → underfitting → add features or use a more
->   flexible model.
-> - Validation still climbing as data grows → go collect more data, it's worth it.
-> Reading these two plots turns 'my model is bad' into a specific, fundable next action.
+<blockquote>🎓 <strong>Go deeper</strong>   How to ACT on the curves — this is the payoff: - Big train-vs-validation gap → overfitting → simplify the model, add regularization, or get more data. - Both scores low and close together → underfitting → add features or use a more flexible model. - Validation still climbing as data grows → go collect more data, it's worth it. Reading these two plots turns 'my model is bad' into a specific, fundable next action.</blockquote>
 </section>
 
 <section>
-> 📖 <strong>underfitting</strong> = model too simple: poor on both training and validation data (high bias)
+<blockquote>📖 <strong>underfitting</strong> = model too simple: poor on both training and validation data (high bias)</blockquote>
 </section>
 
 <section>
-> 📖 <strong>overfitting</strong> = model too complex: great on training, poor on new data (high variance)
+<blockquote>📖 <strong>overfitting</strong> = model too complex: great on training, poor on new data (high variance)</blockquote>
 </section>
 
 <section>
-## 9.7 Try it yourself
+<h2>9.7 Try it yourself</h2>
 </section>
 
 <section>
-> ✍️ <strong>Try this yourself</strong> — 1. Change `scoring` to 'roc_auc' in the CV and grid search. Do the best params change?
-2. Add the imputer strategy to the grid (`num__impute__strategy: ['median','mean']`).
-   Which wins?
-3. Shrink the training set to 20% and re-plot the learning curve. What happens to the gap?
-4. Give one crisp example each of a parameter vs a hyperparameter.
+<blockquote>✍️ <strong>Try this yourself</strong> — 1. Change <code>scoring</code> to 'roc_auc' in the CV and grid search. Do the best params change?</blockquote>
+<p>2. Add the imputer strategy to the grid (<code>num__impute__strategy: ['median','mean']</code>).</p>
+<p>Which wins?</p>
+<p>3. Shrink the training set to 20% and re-plot the learning curve. What happens to the gap?</p>
+<p>4. Give one crisp example each of a parameter vs a hyperparameter.</p>
 </section>
 
 <section>
-## Summary
+<h2>Summary</h2>
 </section>
 
 <section>
-> ✅ <strong>Takeaway</strong> — - One split is noisy; <em></em>k-fold CV** gives **mean ± std** — always report both.
-- **StratifiedKFold** preserves class balance for classification.
-- **Pipelines + ColumnTransformer** fold preprocessing into the model → leakage-proof and deployable.
-- **GridSearchCV** (exhaustive) / **RandomizedSearchCV** (sampled) tune hyperparameters with CV, never the test set.
-- Diagnose **bias/variance** with **validation** and **learning** curves, then act on what they show.
+<blockquote>✅ <strong>Takeaway</strong> — - One split is noisy; <strong>k-fold CV</strong> gives <strong>mean ± std</strong> — always report both.</blockquote>
+<ul>
+<li><strong>StratifiedKFold</strong> preserves class balance for classification.</li>
+<li><strong>Pipelines + ColumnTransformer</strong> fold preprocessing into the model → leakage-proof and deployable.</li>
+<li><strong>GridSearchCV</strong> (exhaustive) / <strong>RandomizedSearchCV</strong> (sampled) tune hyperparameters with CV, never the test set.</li>
+<li>Diagnose <strong>bias/variance</strong> with <strong>validation</strong> and <strong>learning</strong> curves, then act on what they show.</li>
+</ul>
 </section>
 
 <section>
-Next: <strong>Module 10 — Trees, Ensembles & Boosting</strong> (Random Forest, Gradient
-Boosting, XGBoost) — the models that win most tabular competitions.
+<p>Next: <strong>Module 10 — Trees, Ensembles & Boosting</strong> (Random Forest, Gradient</p>
+<p>Boosting, XGBoost) — the models that win most tabular competitions.</p>
 </section>
+    </article>
   </main>
 
-  <footer>
-    <p>© 2026 DS Bridging Bootcamp • <a href="/">Home</a></p>
+  <footer class="foot">
+    <div class="foot-inner">
+      <div class="foot-brand">DS<span class="accent">Bridging</span></div>
+      <div class="foot-copy">&copy; 2026 DS Bridging Bootcamp. All rights reserved.</div>
+    </div>
   </footer>
 
 </body>

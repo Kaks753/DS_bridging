@@ -8,535 +8,556 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>Summary</title>
+<title>AWS Deployment & MLOps — DS Bridging Bootcamp</title>
 
 <link rel="stylesheet" href="/assets/style.css">
 
 <link rel="manifest" href="/manifest.json">
 
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Ctext%20fill='%23111827'%20font-family='Verdana'%20font-size='34'%20text-anchor='middle'%3E%3Ctspan%20x='32'%20y='50'%3EDS%3C/tspan%3E%3C/text%3E%3C/svg%3E">
+
+<meta name="theme-color" content="#111827">
+
 </head>
 
 <body>
 
-  <a class="skip-link" href="#top"><span class="visually-skip">Skip to main content</span></a>
+  <a class="skip-link" href="#content">Skip to main content</a>
 
-  <!-- LESSON HEADER -->
-  <header class="lesson-header">
-    <div class="lesson-nav">
-      <a class="prev" href="<a class="pn prev" href="/lessons/22-bigdata-spark.html">← Big Data &amp; Apache Spark</a>" title="Previous lesson">&laquo; Previous</a>
-      <h1 id="top">Summary</h1>
-      <a class="next" href="" title="Next lesson">Next &raquo;</a>
+  <nav class="nav" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a class="nav-brand" href="/">DS<span class="accent">Bridging</span></a>
+      <div class="nav-actions">
+        <a href="/" class="btn btn-ghost">← Home</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="lesson-hero">
+    <div class="lesson-hero-inner">
+      <p class="lesson-meta">Module 24 · AWS Deployment & MLOps</p>
+      <h1 id="content">AWS Deployment & MLOps</h1>
     </div>
   </header>
 
   <main class="lesson-content">
-    <section>
-# Module 23 — Deployment & MLOps (getting the model OUT of the notebook)
+    <nav class="lesson-nav" aria-label="Lesson navigation">
+      <a class="pn prev" href="/lessons/22-bigdata-spark.html">← Big Data &amp; Apache Spark</a>
+      
+    </nav>
+    <article class="lesson-body">
+      <section>
+<h1>Module 23 — Deployment & MLOps (getting the model OUT of the notebook)</h1>
 
-A model that lives only in a notebook creates <strong>zero</strong> business value. This final
-module closes the last mile: <em></em>serialize -> serve -> containerize -> deploy ->
-monitor**. We build a *real, runnable* local prediction service and explain exactly how
-each piece maps onto AWS — the cloud you'll most likely meet in interviews.
+<p>A model that lives only in a notebook creates <strong>zero</strong> business value. This final</p>
+<p>module closes the last mile: **serialize -> serve -> containerize -> deploy -></p>
+<p>monitor<em>*. We build a </em>real, runnable* local prediction service and explain exactly how</p>
+<p>each piece maps onto AWS — the cloud you'll most likely meet in interviews.</p>
 
-**What you'll be able to do by the end:**
-- **Persist** a trained model with `joblib` (and why to deploy the whole Pipeline).
-- Wrap it in a **prediction API** (Flask/FastAPI shape) and call it locally.
-- Read a real **Dockerfile** and know why containers matter.
-- Speak the **AWS map**: S3, EC2, Lambda, ECR, SageMaker, API Gateway.
-- Explain **MLOps**: reproducibility, CI/CD, monitoring, and **data/concept drift**.
+<p><strong>What you'll be able to do by the end:</strong></p>
+<ul>
+<li><strong>Persist</strong> a trained model with <code>joblib</code> (and why to deploy the whole Pipeline).</li>
+<li>Wrap it in a <strong>prediction API</strong> (Flask/FastAPI shape) and call it locally.</li>
+<li>Read a real <strong>Dockerfile</strong> and know why containers matter.</li>
+<li>Speak the <strong>AWS map</strong>: S3, EC2, Lambda, ECR, SageMaker, API Gateway.</li>
+<li>Explain <strong>MLOps</strong>: reproducibility, CI/CD, monitoring, and <strong>data/concept drift</strong>.</li>
+</ul>
 </section>
 
 <section>
-> 🌱 <strong>In plain English</strong>
->
-> So far you've built models. This module is about <em>shipping</em> them — turning a trained
-> model into a live service other apps can call, running 24/7 in the cloud. The journey
-> has four plain steps: (1) **save** the model to a file, (2) put it behind a little web
-> **API** so anything can ask it for predictions, (3) pack it in a **container** so it
-> runs the same everywhere, and (4) **watch** it in production because models quietly go
-> stale as the world changes. That last-mile skill is what separates "I can train a model"
-> from "I can run one in production".
+<blockquote>🌱 <strong>In plain English</strong>   So far you've built models. This module is about <em>shipping</em> them — turning a trained model into a live service other apps can call, running 24/7 in the cloud. The journey has four plain steps: (1) <strong>save</strong> the model to a file, (2) put it behind a little web <strong>API</strong> so anything can ask it for predictions, (3) pack it in a <strong>container</strong> so it runs the same everywhere, and (4) <strong>watch</strong> it in production because models quietly go stale as the world changes. That last-mile skill is what separates "I can train a model" from "I can run one in production".</blockquote>
 </section>
 
 <section>
-> No AWS account or network is needed: we run the serving logic <strong>locally</strong> so every
-> cell executes, then annotate precisely what changes in the cloud.
+<blockquote>No AWS account or network is needed: we run the serving logic <strong>locally</strong> so every cell executes, then annotate precisely what changes in the cloud.</blockquote>
 </section>
 
 <section>
-```python<br>>> artifact dir: /home/user/webapp/.pytmp/m23_u5j8q9he
-<br>```
+<pre><code class="language-python">import os, json, tempfile, numpy as np, pandas as pd
+import joblib
+from sklearn.datasets import make_classification
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import train_test_split
+
+ARTIFACTS = tempfile.mkdtemp(prefix=&quot;m23_&quot;)
+print(&quot;artifact dir:&quot;, ARTIFACTS)</code></pre>
+<div class="output stream"><pre>artifact dir: /home/user/webapp/.pytmp/m23_u5j8q9he
+</pre></div>
 </section>
 
 <section>
-## 23.1 Train something worth deploying (a full Pipeline)
+<h2>23.1 Train something worth deploying (a full Pipeline)</h2>
 </section>
 
 <section>
-> ⚠️ <strong>Watch out</strong> — Deploy the <em></em>whole Pipeline** (preprocessing + model), never just the estimator. If you
-ship only the model, you must re-implement scaling/encoding at serving time — and any
-tiny mismatch causes **training/serving skew**, a top source of silent production bugs.
-The Pipeline guarantees the exact same transforms run in production as in training.
+<blockquote>⚠️ <strong>Watch out</strong> — Deploy the <strong>whole Pipeline</strong> (preprocessing + model), never just the estimator. If you</blockquote>
+<p>ship only the model, you must re-implement scaling/encoding at serving time — and any</p>
+<p>tiny mismatch causes <strong>training/serving skew</strong>, a top source of silent production bugs.</p>
+<p>The Pipeline guarantees the exact same transforms run in production as in training.</p>
 </section>
 
 <section>
-> 📖 <strong>Training/serving skew</strong> = when preprocessing in production differs from training, quietly corrupting predictions
+<blockquote>📖 <strong>Training/serving skew</strong> = when preprocessing in production differs from training, quietly corrupting predictions</blockquote>
 </section>
 
 <section>
-```python<br>>> test accuracy: 0.925
-<br>```
+<pre><code class="language-python">X, y = make_classification(n_samples=1000, n_features=5, n_informative=3,
+                           random_state=42)
+feat_names = [f&quot;f{i}&quot; for i in range(5)]
+X = pd.DataFrame(X, columns=feat_names)
+X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.2, random_state=42)
+
+model = Pipeline([
+    (&quot;scaler&quot;, StandardScaler()),           # preprocessing travels WITH the model
+    (&quot;clf&quot;, LogisticRegression(max_iter=1000)),
+]).fit(X_tr, y_tr)
+
+print(&quot;test accuracy:&quot;, round(model.score(X_te, y_te), 3))</code></pre>
+<div class="output stream"><pre>test accuracy: 0.925
+</pre></div>
 </section>
 
 <section>
-> ✅ <strong>Takeaway</strong> — Deploy the whole Pipeline (preprocessing + model) so production applies the exact same transforms as training.
+<blockquote>✅ <strong>Takeaway</strong> — Deploy the whole Pipeline (preprocessing + model) so production applies the exact same transforms as training.</blockquote>
 </section>
 
 <section>
-## 23.2 Serialize the model — `joblib` (the sklearn standard)
+<h2>23.2 Serialize the model — <code>joblib</code> (the sklearn standard)</h2>
 
-Serialization saves the fitted object to disk so a <em>different</em> process (the API server)
-can load it without retraining. `joblib` beats raw `pickle` for scikit-learn because it
-stores large NumPy arrays far more efficiently.
+<p>Serialization saves the fitted object to disk so a <em>different</em> process (the API server)</p>
+<p>can load it without retraining. <code>joblib</code> beats raw <code>pickle</code> for scikit-learn because it</p>
+<p>stores large NumPy arrays far more efficiently.</p>
 </section>
 
 <section>
-> 🧠 <strong>Analogy</strong> — Serializing is like <em></em>freezing a cooked meal**. You did the hard work (training) once;
-freezing (`joblib.dump`) lets you reheat it later (`joblib.load`) in a totally different
-kitchen (the server) without cooking from scratch. Save the *recipe card* next to it
-(metadata: versions, feature list) so anyone can reheat it correctly.
+<blockquote>🧠 <strong>Analogy</strong> — Serializing is like <strong>freezing a cooked meal</strong>. You did the hard work (training) once;</blockquote>
+<p>freezing (<code>joblib.dump</code>) lets you reheat it later (<code>joblib.load</code>) in a totally different</p>
+<p>kitchen (the server) without cooking from scratch. Save the <em>recipe card</em> next to it</p>
+<p>(metadata: versions, feature list) so anyone can reheat it correctly.</p>
 </section>
 
 <section>
-> 📖 <strong>Serialization</strong> = saving a trained object to a file so another process can reload it without retraining
+<blockquote>📖 <strong>Serialization</strong> = saving a trained object to a file so another process can reload it without retraining</blockquote>
 </section>
 
 <section>
-```python<br>>> saved: churn_model_v1.joblib (1761 bytes)
+<pre><code class="language-python">model_path = os.path.join(ARTIFACTS, &quot;churn_model_v1.joblib&quot;)
+joblib.dump(model, model_path)
+print(&quot;saved:&quot;, os.path.basename(model_path), f&quot;({os.path.getsize(model_path)} bytes)&quot;)
 
->> reloaded model predicts: [0, 1, 0, 1, 1]
+# A fresh process would load it exactly like this:
+loaded = joblib.load(model_path)
+print(&quot;reloaded model predicts:&quot;, loaded.predict(X_te.iloc[:5]).tolist())
 
->> 
+# Save metadata alongside the model (crucial for reproducibility &amp; drift checks):
+import sklearn
+metadata = {
+    &quot;model_version&quot;: &quot;v1&quot;,
+    &quot;features&quot;: feat_names,
+    &quot;sklearn_version&quot;: sklearn.__version__,
+    &quot;train_rows&quot;: int(len(X_tr)),
+    &quot;test_accuracy&quot;: round(float(model.score(X_te, y_te)), 4),
+    &quot;train_feature_means&quot;: X_tr.mean().round(4).to_dict(),  # baseline for drift
+}
+json.dump(metadata, open(os.path.join(ARTIFACTS, &quot;metadata.json&quot;), &quot;w&quot;), indent=2)
+print(&quot;\nmetadata.json:&quot;); print(json.dumps(metadata, indent=2)[:400], &quot;...&quot;)</code></pre>
+<div class="output stream"><pre>saved: churn_model_v1.joblib (1761 bytes)
+reloaded model predicts: [0, 1, 0, 1, 1]
 
->> metadata.json:
-
->> {
-
->>   "model_version": "v1",
-
->>   "features": [
-
->>     "f0",
-
->>     "f1",
-
->>     "f2",
-
->>     "f3",
-
->>     "f4"
-
->>   ],
-
->>   "sklearn_version": "1.6.1",
-
->>   "train_rows": 800,
-
->>   "test_accuracy": 0.925,
-
->>   "train_feature_means": {
-
->>     "f0": 0.1889,
-
->>     "f1": -0.0086,
-
->>     "f2": 0.4649,
-
->>     "f3": -0.5327,
-
->>     "f4": 0.8238
-
->>   }
-
->> } ...
-<br>```
+metadata.json:
+{
+  &quot;model_version&quot;: &quot;v1&quot;,
+  &quot;features&quot;: [
+    &quot;f0&quot;,
+    &quot;f1&quot;,
+    &quot;f2&quot;,
+    &quot;f3&quot;,
+    &quot;f4&quot;
+  ],
+  &quot;sklearn_version&quot;: &quot;1.6.1&quot;,
+  &quot;train_rows&quot;: 800,
+  &quot;test_accuracy&quot;: 0.925,
+  &quot;train_feature_means&quot;: {
+    &quot;f0&quot;: 0.1889,
+    &quot;f1&quot;: -0.0086,
+    &quot;f2&quot;: 0.4649,
+    &quot;f3&quot;: -0.5327,
+    &quot;f4&quot;: 0.8238
+  }
+} ...
+</pre></div>
 </section>
 
 <section>
-> 🔤 <strong>Reading the code (line by line)</strong>
->
-> - `joblib.dump(model, path)` freezes the fitted Pipeline to a file.
-> - `joblib.load(path)` reloads it in a fresh process and it predicts immediately — no
->   retraining.
-> - We also save `metadata.json`: model version, feature list, library version, and the
->   <em></em>training feature means** — the baseline we'll later compare against to detect drift.
+<blockquote>🔤 <strong>Reading the code (line by line)</strong>   - <code>joblib.dump(model, path)</code> freezes the fitted Pipeline to a file. - <code>joblib.load(path)</code> reloads it in a fresh process and it predicts immediately — no retraining. - We also save <code>metadata.json</code>: model version, feature list, library version, and the <strong>training feature means</strong> — the baseline we'll later compare against to detect drift.</blockquote>
 </section>
 
 <section>
-> ⚠️ <strong>Watch out</strong> — Only ever `joblib.load` files you <em></em>trust** — deserialization can execute arbitrary
-code, so a malicious artifact is a security hole. And a model is only reproducible with
-a **matching scikit-learn version**, which is why we log it in the metadata.
+<blockquote>⚠️ <strong>Watch out</strong> — Only ever <code>joblib.load</code> files you <strong>trust</strong> — deserialization can execute arbitrary</blockquote>
+<p>code, so a malicious artifact is a security hole. And a model is only reproducible with</p>
+<p>a <strong>matching scikit-learn version</strong>, which is why we log it in the metadata.</p>
 </section>
 
 <section>
-> ✅ <strong>Takeaway</strong> — Save the fitted Pipeline with joblib + a metadata file (versions, features, baseline stats) for reproducibility and drift checks.
+<blockquote>✅ <strong>Takeaway</strong> — Save the fitted Pipeline with joblib + a metadata file (versions, features, baseline stats) for reproducibility and drift checks.</blockquote>
 </section>
 
 <section>
-## 23.3 Wrap it in a prediction API (Flask / FastAPI shape)
+<h2>23.3 Wrap it in a prediction API (Flask / FastAPI shape)</h2>
 
-A model server exposes an HTTP <strong>endpoint</strong> (e.g. `POST /predict`) that accepts JSON
-features and returns a JSON prediction. Here's the real Flask app you'd deploy — we
-write it to a file so you can read it, then <em></em>run its core logic inline** so this
-notebook executes without a running server.
+<p>A model server exposes an HTTP <strong>endpoint</strong> (e.g. <code>POST /predict</code>) that accepts JSON</p>
+<p>features and returns a JSON prediction. Here's the real Flask app you'd deploy — we</p>
+<p>write it to a file so you can read it, then <strong>run its core logic inline</strong> so this</p>
+<p>notebook executes without a running server.</p>
 </section>
 
 <section>
-> 🧠 <strong>Analogy</strong> — An API is a <em></em>restaurant order window**. The kitchen (your model) stays hidden; the
-window (`/predict`) takes a written order (JSON features) and hands back a dish (the
-prediction JSON). Callers never touch the kitchen — they just use the window. That clean
-separation is why any app, in any language, can use your model over HTTP.
+<blockquote>🧠 <strong>Analogy</strong> — An API is a <strong>restaurant order window</strong>. The kitchen (your model) stays hidden; the</blockquote>
+<p>window (<code>/predict</code>) takes a written order (JSON features) and hands back a dish (the</p>
+<p>prediction JSON). Callers never touch the kitchen — they just use the window. That clean</p>
+<p>separation is why any app, in any language, can use your model over HTTP.</p>
 </section>
 
 <section>
-> 📖 <strong>API endpoint</strong> = a URL (like POST /predict) that accepts a request and returns a response
+<blockquote>📖 <strong>API endpoint</strong> = a URL (like POST /predict) that accepts a request and returns a response</blockquote>
 </section>
 
 <section>
-```python<br>>> # app.py  -- a minimal model-serving API (Flask)
+<pre><code class="language-python">app_code = &#x27;&#x27;&#x27;\
+# app.py  -- a minimal model-serving API (Flask)
+import joblib, pandas as pd
+from flask import Flask, request, jsonify
 
->> import joblib, pandas as pd
+app = Flask(__name__)
+MODEL = joblib.load(&quot;churn_model_v1.joblib&quot;)   # load ONCE at startup, not per request
+FEATURES = [&quot;f0&quot;, &quot;f1&quot;, &quot;f2&quot;, &quot;f3&quot;, &quot;f4&quot;]
 
->> from flask import Flask, request, jsonify
+@app.route(&quot;/health&quot;)                          # liveness probe for load balancers
+def health():
+    return jsonify(status=&quot;ok&quot;)
 
->> 
+@app.route(&quot;/predict&quot;, methods=[&quot;POST&quot;])
+def predict():
+    payload = request.get_json()               # {&quot;f0&quot;:..., ..., &quot;f4&quot;:...}
+    X = pd.DataFrame([payload])[FEATURES]       # order features consistently
+    proba = float(MODEL.predict_proba(X)[0, 1])
+    return jsonify(prediction=int(proba &gt;= 0.5), probability=round(proba, 4))
 
->> app = Flask(__name__)
+if __name__ == &quot;__main__&quot;:
+    app.run(host=&quot;0.0.0.0&quot;, port=8080)         # 0.0.0.0 so it&#x27;s reachable in a container
+&#x27;&#x27;&#x27;
+open(os.path.join(ARTIFACTS, &quot;app.py&quot;), &quot;w&quot;).write(app_code)
+print(app_code)</code></pre>
+<div class="output stream"><pre># app.py  -- a minimal model-serving API (Flask)
+import joblib, pandas as pd
+from flask import Flask, request, jsonify
 
->> MODEL = joblib.load("churn_model_v1.joblib")   # load ONCE at startup, not per request
+app = Flask(__name__)
+MODEL = joblib.load(&quot;churn_model_v1.joblib&quot;)   # load ONCE at startup, not per request
+FEATURES = [&quot;f0&quot;, &quot;f1&quot;, &quot;f2&quot;, &quot;f3&quot;, &quot;f4&quot;]
 
->> FEATURES = ["f0", "f1", "f2", "f3", "f4"]
+@app.route(&quot;/health&quot;)                          # liveness probe for load balancers
+def health():
+    return jsonify(status=&quot;ok&quot;)
 
->> 
+@app.route(&quot;/predict&quot;, methods=[&quot;POST&quot;])
+def predict():
+    payload = request.get_json()               # {&quot;f0&quot;:..., ..., &quot;f4&quot;:...}
+    X = pd.DataFrame([payload])[FEATURES]       # order features consistently
+    proba = float(MODEL.predict_proba(X)[0, 1])
+    return jsonify(prediction=int(proba &gt;= 0.5), probability=round(proba, 4))
 
->> @app.route("/health")                          # liveness probe for load balancers
+if __name__ == &quot;__main__&quot;:
+    app.run(host=&quot;0.0.0.0&quot;, port=8080)         # 0.0.0.0 so it&#x27;s reachable in a container
 
->> def health():
-
->>     return jsonify(status="ok")
-
->> 
-
->> @app.route("/predict", methods=["POST"])
-
->> def predict():
-
->>     payload = request.get_json()               # {"f0":..., ..., "f4":...}
-
->>     X = pd.DataFrame([payload])[FEATURES]       # order features consistently
-
->>     proba = float(MODEL.predict_proba(X)[0, 1])
-
->>     return jsonify(prediction=int(proba >= 0.5), probability=round(proba, 4))
-
->> 
-
->> if __name__ == "__main__":
-
->>     app.run(host="0.0.0.0", port=8080)         # 0.0.0.0 so it's reachable in a container
-
->> 
-<br>```
+</pre></div>
 </section>
 
 <section>
-> 🔤 <strong>Reading the code (line by line)</strong>
->
-> - `MODEL = joblib.load(...)` runs <em></em>once at startup**, not per request — loading on
->   every call would be painfully slow.
-> - `/health` is a tiny endpoint load balancers ping to check the server is alive.
-> - `/predict` reads JSON features, arranges them in the right column order, gets a
->   probability, and returns a clean JSON verdict. That's the whole serving contract.
+<blockquote>🔤 <strong>Reading the code (line by line)</strong>   - <code>MODEL = joblib.load(...)</code> runs <strong>once at startup</strong>, not per request — loading on every call would be painfully slow. - <code>/health</code> is a tiny endpoint load balancers ping to check the server is alive. - <code>/predict</code> reads JSON features, arranges them in the right column order, gets a probability, and returns a clean JSON verdict. That's the whole serving contract.</blockquote>
 </section>
 
 <section>
-```python<br>>> REQUEST  JSON: {"f0": -0.10911311558082241, "f1": -0.6011592913187642, "f2": -0.038835767718248926, "f3": -0.9586056446824868, "f4": 1.2203243010303995}
+<pre><code class="language-python"># Run the SAME logic inline (no server needed) to prove the request/response cycle:
+def predict_endpoint(payload: dict, model, features):
+    &quot;Exactly what the Flask /predict route does, callable in-process.&quot;
+    X = pd.DataFrame([payload])[features]
+    proba = float(model.predict_proba(X)[0, 1])
+    return {&quot;prediction&quot;: int(proba &gt;= 0.5), &quot;probability&quot;: round(proba, 4)}
 
->> RESPONSE JSON: {"prediction": 0, "probability": 0.0907}
-<br>```
+incoming_json = {f: float(v) for f, v in zip(feat_names, X_te.iloc[0])}
+print(&quot;REQUEST  JSON:&quot;, json.dumps(incoming_json))
+print(&quot;RESPONSE JSON:&quot;, json.dumps(predict_endpoint(incoming_json, loaded, feat_names)))</code></pre>
+<div class="output stream"><pre>REQUEST  JSON: {&quot;f0&quot;: -0.10911311558082241, &quot;f1&quot;: -0.6011592913187642, &quot;f2&quot;: -0.038835767718248926, &quot;f3&quot;: -0.9586056446824868, &quot;f4&quot;: 1.2203243010303995}
+RESPONSE JSON: {&quot;prediction&quot;: 0, &quot;probability&quot;: 0.0907}
+</pre></div>
 </section>
 
 <section>
-> 🎓 <strong>Go deeper</strong>
->
-> <em></em>FastAPI vs Flask:** FastAPI adds automatic request **validation** (via Pydantic),
-> async support, and auto-generated interactive docs — increasingly the default for ML
-> APIs. Same shape: load the model once at startup, define `/predict`, return JSON. For
-> heavy traffic you run it behind **gunicorn/uvicorn** with multiple worker processes so
-> requests are handled in parallel.
+<blockquote>🎓 <strong>Go deeper</strong>   <strong>FastAPI vs Flask:</strong> FastAPI adds automatic request <strong>validation</strong> (via Pydantic), async support, and auto-generated interactive docs — increasingly the default for ML APIs. Same shape: load the model once at startup, define <code>/predict</code>, return JSON. For heavy traffic you run it behind <strong>gunicorn/uvicorn</strong> with multiple worker processes so requests are handled in parallel.</blockquote>
 </section>
 
 <section>
-> ✅ <strong>Takeaway</strong> — A prediction API loads the model once, exposes POST /predict (+ /health), and returns JSON -- any app can then call your model over HTTP.
+<blockquote>✅ <strong>Takeaway</strong> — A prediction API loads the model once, exposes POST /predict (+ /health), and returns JSON -- any app can then call your model over HTTP.</blockquote>
 </section>
 
 <section>
-## 23.4 Docker — "it works on my machine" for everyone
+<h2>23.4 Docker — "it works on my machine" for everyone</h2>
 
-A <strong>container</strong> packages your code + libraries + runtime into one portable image, so it
-runs identically on your laptop, a teammate's, and AWS. This kills dependency hell — the
-#1 deployment headache.
+<p>A <strong>container</strong> packages your code + libraries + runtime into one portable image, so it</p>
+<p>runs identically on your laptop, a teammate's, and AWS. This kills dependency hell — the</p>
+<p>#1 deployment headache.</p>
 </section>
 
 <section>
-> 🧠 <strong>Analogy</strong> — A container is a <em></em>shipping container** for software. Before standardized containers,
-loading a ship was chaos — every cargo was a different shape. Standardize the box and
-any crane, truck, or ship handles it identically. Docker does that for code: whatever's
-inside, the "box" runs the same on every machine.
+<blockquote>🧠 <strong>Analogy</strong> — A container is a <strong>shipping container</strong> for software. Before standardized containers,</blockquote>
+<p>loading a ship was chaos — every cargo was a different shape. Standardize the box and</p>
+<p>any crane, truck, or ship handles it identically. Docker does that for code: whatever's</p>
+<p>inside, the "box" runs the same on every machine.</p>
 </section>
 
 <section>
-> 📖 <strong>Container</strong> = a portable box bundling your code + libraries + runtime so it runs identically everywhere
+<blockquote>📖 <strong>Container</strong> = a portable box bundling your code + libraries + runtime so it runs identically everywhere</blockquote>
 </section>
 
 <section>
-> 📖 <strong>Dockerfile</strong> = a recipe listing the steps to build a container image
+<blockquote>📖 <strong>Dockerfile</strong> = a recipe listing the steps to build a container image</blockquote>
 </section>
 
 <section>
-```python<br>>> # Dockerfile
+<pre><code class="language-python">dockerfile = &#x27;&#x27;&#x27;\
+# Dockerfile
+FROM python:3.11-slim                 # small, official base image
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt   # install deps
+COPY app.py churn_model_v1.joblib .   # code + the model artifact
+EXPOSE 8080
+CMD [&quot;gunicorn&quot;, &quot;-b&quot;, &quot;0.0.0.0:8080&quot;, &quot;-w&quot;, &quot;2&quot;, &quot;app:app&quot;]  # production server
+&#x27;&#x27;&#x27;
+open(os.path.join(ARTIFACTS, &quot;Dockerfile&quot;), &quot;w&quot;).write(dockerfile)
+print(dockerfile)
+print(&quot;Build &amp; run locally:&quot;)
+print(&quot;  docker build -t churn-api .&quot;)
+print(&quot;  docker run -p 8080:8080 churn-api&quot;)
+print(&quot;  curl -X POST localhost:8080/predict -H &#x27;Content-Type: application/json&#x27; \\\\&quot;)
+print(&quot;       -d &#x27;{\&quot;f0\&quot;:0.1,\&quot;f1\&quot;:-0.3,\&quot;f2\&quot;:1.2,\&quot;f3\&quot;:0.0,\&quot;f4\&quot;:-1.1}&#x27;&quot;)</code></pre>
+<div class="output stream"><pre># Dockerfile
+FROM python:3.11-slim                 # small, official base image
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt   # install deps
+COPY app.py churn_model_v1.joblib .   # code + the model artifact
+EXPOSE 8080
+CMD [&quot;gunicorn&quot;, &quot;-b&quot;, &quot;0.0.0.0:8080&quot;, &quot;-w&quot;, &quot;2&quot;, &quot;app:app&quot;]  # production server
 
->> FROM python:3.11-slim                 # small, official base image
-
->> WORKDIR /app
-
->> COPY requirements.txt .
-
->> RUN pip install --no-cache-dir -r requirements.txt   # install deps
-
->> COPY app.py churn_model_v1.joblib .   # code + the model artifact
-
->> EXPOSE 8080
-
->> CMD ["gunicorn", "-b", "0.0.0.0:8080", "-w", "2", "app:app"]  # production server
-
->> 
-
->> Build & run locally:
-
->>   docker build -t churn-api .
-
->>   docker run -p 8080:8080 churn-api
-
->>   curl -X POST localhost:8080/predict -H 'Content-Type: application/json' \\
-
->>        -d '{"f0":0.1,"f1":-0.3,"f2":1.2,"f3":0.0,"f4":-1.1}'
-<br>```
+Build &amp; run locally:
+  docker build -t churn-api .
+  docker run -p 8080:8080 churn-api
+  curl -X POST localhost:8080/predict -H &#x27;Content-Type: application/json&#x27; \\
+       -d &#x27;{&quot;f0&quot;:0.1,&quot;f1&quot;:-0.3,&quot;f2&quot;:1.2,&quot;f3&quot;:0.0,&quot;f4&quot;:-1.1}&#x27;
+</pre></div>
 </section>
 
 <section>
-> 🔤 <strong>Reading the code (line by line)</strong>
->
-> - `FROM python:3.11-slim` starts from a lean official Python image.
-> - `COPY requirements.txt` + `RUN pip install` bakes in the exact libraries.
-> - `COPY app.py churn_model_v1.joblib` bundles the code <em>and</em> the frozen model.
-> - `EXPOSE 8080` + `CMD gunicorn ...` launch a production server when the container runs.
-> - `docker run -p 8080:8080` maps the container's port 8080 to your machine's 8080 so you
->   can `curl` it. That image now runs identically on AWS.
+<blockquote>🔤 <strong>Reading the code (line by line)</strong>   - <code>FROM python:3.11-slim</code> starts from a lean official Python image. - <code>COPY requirements.txt</code> + <code>RUN pip install</code> bakes in the exact libraries. - <code>COPY app.py churn_model_v1.joblib</code> bundles the code <em>and</em> the frozen model. - <code>EXPOSE 8080</code> + <code>CMD gunicorn ...</code> launch a production server when the container runs. - <code>docker run -p 8080:8080</code> maps the container's port 8080 to your machine's 8080 so you can <code>curl</code> it. That image now runs identically on AWS.</blockquote>
 </section>
 
 <section>
-> ✅ <strong>Takeaway</strong> — Docker packages code + libs + model into one image that runs identically on your laptop and in the cloud -- no more dependency hell.
+<blockquote>✅ <strong>Takeaway</strong> — Docker packages code + libs + model into one image that runs identically on your laptop and in the cloud -- no more dependency hell.</blockquote>
 </section>
 
 <section>
-## 23.5 The AWS map — what each service is <em>for</em>
+<h2>23.5 The AWS map — what each service is <em>for</em></h2>
 
-You don't need to memorize AWS, but you must speak the vocabulary. The essentials for a
-data scientist:
+<p>You don't need to memorize AWS, but you must speak the vocabulary. The essentials for a</p>
+<p>data scientist:</p>
 
-| Service | One-line purpose | DS use |
-|---|---|---|
-| <strong>S3</strong> | object storage (buckets) | store datasets, model artifacts, logs |
-| **EC2** | virtual servers | run training / a persistent API host |
-| **ECR** | Docker image registry | push your container image before deploy |
-| **Lambda** | run code with **no server** (event-driven) | cheap, bursty predictions |
-| **API Gateway** | managed HTTP front door | expose Lambda/containers as an API |
-| **SageMaker** | end-to-end managed ML | train, host **endpoints**, monitor, autoscale |
-| **ECS / Fargate** | run containers (serverless) | host the Docker API without managing EC2 |
-| **IAM** | permissions & roles | who/what can access which resource (security) |
-| **CloudWatch** | logs & metrics | monitor latency, errors, custom drift metrics |
+<p>| Service | One-line purpose | DS use |</p>
+<p>|---|---|---|</p>
+<p>| <strong>S3</strong> | object storage (buckets) | store datasets, model artifacts, logs |</p>
+<p>| <strong>EC2</strong> | virtual servers | run training / a persistent API host |</p>
+<p>| <strong>ECR</strong> | Docker image registry | push your container image before deploy |</p>
+<p>| <strong>Lambda</strong> | run code with <strong>no server</strong> (event-driven) | cheap, bursty predictions |</p>
+<p>| <strong>API Gateway</strong> | managed HTTP front door | expose Lambda/containers as an API |</p>
+<p>| <strong>SageMaker</strong> | end-to-end managed ML | train, host <strong>endpoints</strong>, monitor, autoscale |</p>
+<p>| <strong>ECS / Fargate</strong> | run containers (serverless) | host the Docker API without managing EC2 |</p>
+<p>| <strong>IAM</strong> | permissions & roles | who/what can access which resource (security) |</p>
+<p>| <strong>CloudWatch</strong> | logs & metrics | monitor latency, errors, custom drift metrics |</p>
 </section>
 
 <section>
-> 🌱 <strong>In plain English</strong>
->
-> Three common ways to deploy — pick by traffic and how much ops work you want:
-> 1. <em></em>Container path**: Docker image -> push to **ECR** -> run on **ECS/Fargate** ->
->    front with **API Gateway**. Maximum control.
-> 2. **Managed path**: **SageMaker** — `model.deploy()` gives a scalable HTTPS endpoint
->    with monitoring built in. Least ops work.
-> 3. **Serverless path**: small model -> **Lambda** + **API Gateway**. Pay per request,
->    scales to zero. Great for spiky, low-volume workloads.
+<blockquote>🌱 <strong>In plain English</strong>   Three common ways to deploy — pick by traffic and how much ops work you want: 1. <strong>Container path</strong>: Docker image -> push to <strong>ECR</strong> -> run on <strong>ECS/Fargate</strong> -> front with <strong>API Gateway</strong>. Maximum control. 2. <strong>Managed path</strong>: <strong>SageMaker</strong> — <code>model.deploy()</code> gives a scalable HTTPS endpoint with monitoring built in. Least ops work. 3. <strong>Serverless path</strong>: small model -> <strong>Lambda</strong> + <strong>API Gateway</strong>. Pay per request, scales to zero. Great for spiky, low-volume workloads.</blockquote>
 </section>
 
 <section>
-```python<br>>> Typical S3 layout for model artifacts:
+<pre><code class="language-python"># Illustrate the S3 artifact convention (paths only -- no real upload/network).
+bucket = &quot;s3://my-ml-artifacts&quot;
+print(&quot;Typical S3 layout for model artifacts:&quot;)
+for p in [&quot;models/churn/v1/churn_model_v1.joblib&quot;,
+          &quot;models/churn/v1/metadata.json&quot;,
+          &quot;data/raw/customers_2024-08.parquet&quot;,
+          &quot;logs/predictions/2024-08-24/*.jsonl&quot;]:
+    print(&quot; &quot;, f&quot;{bucket}/{p}&quot;)
+print(&quot;\n# boto3 (the AWS SDK) upload -- pattern only:&quot;)
+print(&quot;import boto3; boto3.client(&#x27;s3&#x27;).upload_file(&quot;)
+print(&quot;    &#x27;churn_model_v1.joblib&#x27;, &#x27;my-ml-artifacts&#x27;,&quot;)
+print(&quot;    &#x27;models/churn/v1/churn_model_v1.joblib&#x27;)&quot;)</code></pre>
+<div class="output stream"><pre>Typical S3 layout for model artifacts:
+  s3://my-ml-artifacts/models/churn/v1/churn_model_v1.joblib
+  s3://my-ml-artifacts/models/churn/v1/metadata.json
+  s3://my-ml-artifacts/data/raw/customers_2024-08.parquet
+  s3://my-ml-artifacts/logs/predictions/2024-08-24/*.jsonl
 
->>   s3://my-ml-artifacts/models/churn/v1/churn_model_v1.joblib
-
->>   s3://my-ml-artifacts/models/churn/v1/metadata.json
-
->>   s3://my-ml-artifacts/data/raw/customers_2024-08.parquet
-
->>   s3://my-ml-artifacts/logs/predictions/2024-08-24/*.jsonl
-
->> 
-
->> # boto3 (the AWS SDK) upload -- pattern only:
-
->> import boto3; boto3.client('s3').upload_file(
-
->>     'churn_model_v1.joblib', 'my-ml-artifacts',
-
->>     'models/churn/v1/churn_model_v1.joblib')
-<br>```
+# boto3 (the AWS SDK) upload -- pattern only:
+import boto3; boto3.client(&#x27;s3&#x27;).upload_file(
+    &#x27;churn_model_v1.joblib&#x27;, &#x27;my-ml-artifacts&#x27;,
+    &#x27;models/churn/v1/churn_model_v1.joblib&#x27;)
+</pre></div>
 </section>
 
 <section>
-> ✅ <strong>Takeaway</strong> — Know the AWS map: S3 (storage), EC2/ECS/Fargate (compute), ECR (images), Lambda+API Gateway (serverless), SageMaker (managed endpoints).
+<blockquote>✅ <strong>Takeaway</strong> — Know the AWS map: S3 (storage), EC2/ECS/Fargate (compute), ECR (images), Lambda+API Gateway (serverless), SageMaker (managed endpoints).</blockquote>
 </section>
 
 <section>
-## 23.6 MLOps — keeping a deployed model <em>healthy</em>
+<h2>23.6 MLOps — keeping a deployed model <em>healthy</em></h2>
 
-Deployment isn't the finish line; models <strong>decay</strong> as the world changes. MLOps is the
-discipline of running ML reliably.
+<p>Deployment isn't the finish line; models <strong>decay</strong> as the world changes. MLOps is the</p>
+<p>discipline of running ML reliably.</p>
 </section>
 
 <section>
-> 🌱 <strong>In plain English</strong>
->
-> Think of a deployed model like a car: shipping it is just driving off the lot. It needs
-> ongoing care — MLOps is that maintenance. Four pillars:
-> - <em></em>Reproducibility**: pin versions, seed randomness, version data + models so anyone
->   can rebuild the exact model.
-> - **CI/CD**: automated tests + retraining + deploy on every change.
-> - **Monitoring**: watch latency, errors, and prediction quality once true labels arrive.
-> - **Drift detection**: catch the world changing under your model (the big one).
+<blockquote>🌱 <strong>In plain English</strong>   Think of a deployed model like a car: shipping it is just driving off the lot. It needs ongoing care — MLOps is that maintenance. Four pillars: - <strong>Reproducibility</strong>: pin versions, seed randomness, version data + models so anyone can rebuild the exact model. - <strong>CI/CD</strong>: automated tests + retraining + deploy on every change. - <strong>Monitoring</strong>: watch latency, errors, and prediction quality once true labels arrive. - <strong>Drift detection</strong>: catch the world changing under your model (the big one).</blockquote>
 </section>
 
 <section>
-> 📖 <strong>MLOps</strong> = the practice of deploying, monitoring and maintaining ML models reliably in production
+<blockquote>📖 <strong>MLOps</strong> = the practice of deploying, monitoring and maintaining ML models reliably in production</blockquote>
 </section>
 
 <section>
-> 📖 <strong>Data (covariate) drift</strong> = the input distribution shifts -- the model sees inputs unlike its training data
+<blockquote>📖 <strong>Data (covariate) drift</strong> = the input distribution shifts -- the model sees inputs unlike its training data</blockquote>
 </section>
 
 <section>
-> 📖 <strong>Concept drift</strong> = the input-to-target relationship changes -- the same inputs now mean something different
+<blockquote>📖 <strong>Concept drift</strong> = the input-to-target relationship changes -- the same inputs now mean something different</blockquote>
 </section>
 
 <section>
-> 🧠 <strong>Analogy</strong> — <em></em>Data drift** vs **concept drift**, plainly: imagine predicting ice-cream sales from
-temperature. *Data drift* = your city suddenly gets way hotter summers (the *inputs*
-shifted). *Concept drift* = a new health craze means people now buy less ice cream even
-on hot days (the *rule linking* temperature to sales changed). Both hurt the model, but
-you fix them differently — so you name them separately.
+<blockquote>🧠 <strong>Analogy</strong> — <strong>Data drift</strong> vs <strong>concept drift</strong>, plainly: imagine predicting ice-cream sales from</blockquote>
+<p>temperature. <em>Data drift</em> = your city suddenly gets way hotter summers (the <em>inputs</em></p>
+<p>shifted). <em>Concept drift</em> = a new health craze means people now buy less ice cream even</p>
+<p>on hot days (the <em>rule linking</em> temperature to sales changed). Both hurt the model, but</p>
+<p>you fix them differently — so you name them separately.</p>
 </section>
 
 <section>
-```python<br>>>     train_mean  live_mean  abs_shift  ALERT
+<pre><code class="language-python"># Simple data-drift check: compare live feature means to the training baseline.
+baseline = pd.Series(metadata[&quot;train_feature_means&quot;])
 
->> f0      0.1889     2.2217     2.0328   True
+# Simulate a month of live traffic that has DRIFTED on f0 and f2:
+rng = np.random.default_rng(0)
+live = X_te.copy()
+live[&quot;f0&quot;] = live[&quot;f0&quot;] + 2.0     # a real shift
+live[&quot;f2&quot;] = live[&quot;f2&quot;] * 1.8     # scale change
 
->> f1     -0.0086     0.0818     0.0904  False
+live_means = live.mean()
+drift = pd.DataFrame({
+    &quot;train_mean&quot;: baseline,
+    &quot;live_mean&quot;: live_means.round(4),
+    &quot;abs_shift&quot;: (live_means - baseline).abs().round(4),
+})
+drift[&quot;ALERT&quot;] = drift[&quot;abs_shift&quot;] &gt; 0.5     # simple threshold rule
+print(drift)
+print(&quot;\nFeatures flagged for drift:&quot;,
+      drift.index[drift[&quot;ALERT&quot;]].tolist(),
+      &quot;-&gt; investigate / consider retraining.&quot;)</code></pre>
+<div class="output stream"><pre>    train_mean  live_mean  abs_shift  ALERT
+f0      0.1889     2.2217     2.0328   True
+f1     -0.0086     0.0818     0.0904  False
+f2      0.4649     0.9915     0.5266   True
+f3     -0.5327    -0.3784     0.1543  False
+f4      0.8238     0.7028     0.1210  False
 
->> f2      0.4649     0.9915     0.5266   True
-
->> f3     -0.5327    -0.3784     0.1543  False
-
->> f4      0.8238     0.7028     0.1210  False
-
->> 
-
->> Features flagged for drift: ['f0', 'f2'] -> investigate / consider retraining.
-<br>```
+Features flagged for drift: [&#x27;f0&#x27;, &#x27;f2&#x27;] -&gt; investigate / consider retraining.
+</pre></div>
 </section>
 
 <section>
-> 🔤 <strong>Reading the code (line by line)</strong>
->
-> - We compare each feature's <em></em>live** mean to the **training baseline** we saved in the
->   metadata.
-> - `abs_shift` is how far each feature has moved; a simple threshold flags big movers.
-> - Here `f0` and `f2` (which we deliberately shifted) get flagged — the signal to
->   investigate and possibly retrain. Real tools use statistical tests, but this *is* the
->   idea.
+<blockquote>🔤 <strong>Reading the code (line by line)</strong>   - We compare each feature's <strong>live</strong> mean to the <strong>training baseline</strong> we saved in the metadata. - <code>abs_shift</code> is how far each feature has moved; a simple threshold flags big movers. - Here <code>f0</code> and <code>f2</code> (which we deliberately shifted) get flagged — the signal to investigate and possibly retrain. Real tools use statistical tests, but this <em>is</em> the idea.</blockquote>
 </section>
 
 <section>
-> 🎓 <strong>Go deeper</strong>
->
-> Production-grade tools — `evidently`, `whylogs`, or SageMaker <em></em>Model Monitor** — do
-> this with proper statistical tests (PSI, KS-test) and dashboards. But the *concept* is
-> exactly the comparison above: live stats vs a saved baseline. Interviewers care far more
-> that you understand **why** monitoring exists than that you can name a specific library.
+<blockquote>🎓 <strong>Go deeper</strong>   Production-grade tools — <code>evidently</code>, <code>whylogs</code>, or SageMaker <strong>Model Monitor</strong> — do this with proper statistical tests (PSI, KS-test) and dashboards. But the <em>concept</em> is exactly the comparison above: live stats vs a saved baseline. Interviewers care far more that you understand <strong>why</strong> monitoring exists than that you can name a specific library.</blockquote>
 </section>
 
 <section>
-> 🗣️ <strong>Say this in an interview</strong> — "Shipping the model is the start, not the end. I serialize the full pipeline, serve it
-behind a versioned API in a container, and monitor input drift against a saved training
-baseline plus live accuracy once labels land — retraining when drift or performance
-degradation crosses a threshold."
+<blockquote>🗣️ <strong>Say this in an interview</strong> — "Shipping the model is the start, not the end. I serialize the full pipeline, serve it</blockquote>
+<p>behind a versioned API in a container, and monitor input drift against a saved training</p>
+<p>baseline plus live accuracy once labels land — retraining when drift or performance</p>
+<p>degradation crosses a threshold."</p>
 </section>
 
 <section>
-> ✅ <strong>Takeaway</strong> — MLOps = reproducibility + CI/CD + monitoring + drift detection; a deployed model is a living system that decays and must be watched.
+<blockquote>✅ <strong>Takeaway</strong> — MLOps = reproducibility + CI/CD + monitoring + drift detection; a deployed model is a living system that decays and must be watched.</blockquote>
 </section>
 
 <section>
-```python<br>>> cleaned up temporary artifacts.
-<br>```
+<pre><code class="language-python">import shutil
+shutil.rmtree(ARTIFACTS, ignore_errors=True)
+print(&quot;cleaned up temporary artifacts.&quot;)</code></pre>
+<div class="output stream"><pre>cleaned up temporary artifacts.
+</pre></div>
 </section>
 
 <section>
-## 23.7 Practice
+<h2>23.7 Practice</h2>
 </section>
 
 <section>
-> ✍️ <strong>Try this yourself</strong> — 1. Re-serialize the model as `v2` after retraining; how would you roll back to `v1` in
-   production if `v2` underperforms?
-2. Convert the Flask app to <em></em>FastAPI** with a Pydantic model validating the 5 features
-   are floats.
-3. Write the `docker build` / `docker run` commands and explain what `-p 8080:8080` does.
-4. Describe one realistic **data drift** and one **concept drift** scenario for the churn
-   model, and how you'd detect each.
-5. Which AWS path (container / SageMaker / Lambda) fits: (a) 5 requests/day, (b) steady
-   1000 req/s, (c) a team already on SageMaker? Justify each.
+<blockquote>✍️ <strong>Try this yourself</strong> — 1. Re-serialize the model as <code>v2</code> after retraining; how would you roll back to <code>v1</code> in</blockquote>
+<p>production if <code>v2</code> underperforms?</p>
+<p>2. Convert the Flask app to <strong>FastAPI</strong> with a Pydantic model validating the 5 features</p>
+<p>are floats.</p>
+<p>3. Write the <code>docker build</code> / <code>docker run</code> commands and explain what <code>-p 8080:8080</code> does.</p>
+<p>4. Describe one realistic <strong>data drift</strong> and one <strong>concept drift</strong> scenario for the churn</p>
+<p>model, and how you'd detect each.</p>
+<p>5. Which AWS path (container / SageMaker / Lambda) fits: (a) 5 requests/day, (b) steady</p>
+<p>1000 req/s, (c) a team already on SageMaker? Justify each.</p>
 </section>
 
 <section>
-## Summary
+<h2>Summary</h2>
 
-- Deploy the <strong>whole Pipeline</strong>; serialize with <em></em>joblib** + save **metadata**
-  (versions, feature baseline) for reproducibility and drift checks.
-- Serve via a **`/predict` API** (Flask/FastAPI): load model once, return JSON.
-- **Docker** makes it portable; the same image runs on your laptop and AWS.
-- **AWS map:** S3 (storage), EC2/ECS/Fargate (compute), ECR (images), Lambda+API Gateway
-  (serverless), **SageMaker** (managed endpoints), IAM (access), CloudWatch (monitoring).
-- **MLOps** = reproducibility + CI/CD + monitoring + **drift detection** (data vs
-  concept). A model is a *living* system, not a one-off artifact.
+<ul>
+<li>Deploy the <strong>whole Pipeline</strong>; serialize with <strong>joblib</strong> + save <strong>metadata</strong></li>
+</ul>
+<p>(versions, feature baseline) for reproducibility and drift checks.</p>
+<ul>
+<li>Serve via a <strong><code>/predict</code> API</strong> (Flask/FastAPI): load model once, return JSON.</li>
+<li><strong>Docker</strong> makes it portable; the same image runs on your laptop and AWS.</li>
+<li><strong>AWS map:</strong> S3 (storage), EC2/ECS/Fargate (compute), ECR (images), Lambda+API Gateway</li>
+</ul>
+<p>(serverless), <strong>SageMaker</strong> (managed endpoints), IAM (access), CloudWatch (monitoring).</p>
+<ul>
+<li><strong>MLOps</strong> = reproducibility + CI/CD + monitoring + <strong>drift detection</strong> (data vs</li>
+</ul>
+<p>concept). A model is a <em>living</em> system, not a one-off artifact.</p>
 
-**This completes the bootcamp.** You can now take an idea from messy CSV -> cleaned data
--> model -> *deployed, monitored service* — and explain every step. That end-to-end
-story is exactly what turns interviews into offers. Congratulations, Stephen — go build!
+<p><strong>This completes the bootcamp.</strong> You can now take an idea from messy CSV -> cleaned data</p>
+<p>-> model -> <em>deployed, monitored service</em> — and explain every step. That end-to-end</p>
+<p>story is exactly what turns interviews into offers. Congratulations, Stephen — go build!</p>
 </section>
+    </article>
   </main>
 
-  <footer>
-    <p>© 2026 DS Bridging Bootcamp • <a href="/">Home</a></p>
+  <footer class="foot">
+    <div class="foot-inner">
+      <div class="foot-brand">DS<span class="accent">Bridging</span></div>
+      <div class="foot-copy">&copy; 2026 DS Bridging Bootcamp. All rights reserved.</div>
+    </div>
   </footer>
 
 </body>

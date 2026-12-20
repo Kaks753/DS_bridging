@@ -8,286 +8,347 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>Next: **Module 13 — Job Readiness & Interview Prep** — turning all this knowledge</title>
+<title>Neural Networks Intro — DS Bridging Bootcamp</title>
 
 <link rel="stylesheet" href="/assets/style.css">
 
 <link rel="manifest" href="/manifest.json">
 
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Ctext%20fill='%23111827'%20font-family='Verdana'%20font-size='34'%20text-anchor='middle'%3E%3Ctspan%20x='32'%20y='50'%3EDS%3C/tspan%3E%3C/text%3E%3C/svg%3E">
+
+<meta name="theme-color" content="#111827">
+
 </head>
 
 <body>
 
-  <a class="skip-link" href="#top"><span class="visually-skip">Skip to main content</span></a>
+  <a class="skip-link" href="#content">Skip to main content</a>
 
-  <!-- LESSON HEADER -->
-  <header class="lesson-header">
-    <div class="lesson-nav">
-      <a class="prev" href="<a class="pn prev" href="/lessons/11-clustering-pca.html">← Clustering &amp; PCA</a>" title="Previous lesson">&laquo; Previous</a>
-      <h1 id="top">Next: **Module 13 — Job Readiness & Interview Prep** — turning all this knowledge</h1>
-      <a class="next" href="<a class="pn next" href="/lessons/13-job-readiness-interview-prep.html">Job Readiness &amp; Interview Prep →</a>" title="Next lesson">Next &raquo;</a>
+  <nav class="nav" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a class="nav-brand" href="/">DS<span class="accent">Bridging</span></a>
+      <div class="nav-actions">
+        <a href="/" class="btn btn-ghost">← Home</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="lesson-hero">
+    <div class="lesson-hero-inner">
+      <p class="lesson-meta">Module 13 · Neural Networks Intro</p>
+      <h1 id="content">Neural Networks Intro</h1>
     </div>
   </header>
 
   <main class="lesson-content">
-    <section>
-# Module 12 — Neural Networks: from a single neuron to a trained net
+    <nav class="lesson-nav" aria-label="Lesson navigation">
+      <a class="pn prev" href="/lessons/11-clustering-pca.html">← Clustering &amp; PCA</a>
+      <a class="pn next" href="/lessons/13-job-readiness-interview-prep.html">Job Readiness &amp; Interview Prep →</a>
+    </nav>
+    <article class="lesson-body">
+      <section>
+<h1>Module 12 — Neural Networks: from a single neuron to a trained net</h1>
 
-'Neural network' sounds like a force field. It isn't. A neural net is just
-<strong>logistic regression, stacked and repeated</strong>, with one clever trick for training it
-(<em></em>backpropagation**). Everything you learned about weighted sums, sigmoids, and
-gradient descent carries straight over.
+<p>'Neural network' sounds like a force field. It isn't. A neural net is just</p>
+<p><strong>logistic regression, stacked and repeated</strong>, with one clever trick for training it</p>
+<p>(<strong>backpropagation</strong>). Everything you learned about weighted sums, sigmoids, and</p>
+<p>gradient descent carries straight over.</p>
 
-To make it concrete rather than mystical, we'll build a tiny network **from scratch
-in NumPy** — so you literally watch the forward and backward passes happen — then
-switch to scikit-learn's `MLPClassifier` for the professional version.
+<p>To make it concrete rather than mystical, we'll build a tiny network **from scratch</p>
+<p>in NumPy** — so you literally watch the forward and backward passes happen — then</p>
+<p>switch to scikit-learn's <code>MLPClassifier</code> for the professional version.</p>
 </section>
 
 <section>
-> 🧠 <strong>Analogy</strong> — A neuron is a tiny committee member: it listens to several inputs, weighs each by how much it trusts them, adds its own bias, then gives a yes/no-ish opinion. A neural network is committees feeding into committees — each layer forms opinions that the next layer reasons about, until the final vote comes out.
+<blockquote>🧠 <strong>Analogy</strong> — A neuron is a tiny committee member: it listens to several inputs, weighs each by how much it trusts them, adds its own bias, then gives a yes/no-ish opinion. A neural network is committees feeding into committees — each layer forms opinions that the next layer reasons about, until the final vote comes out.</blockquote>
 </section>
 
 <section>
-## 12.1 Setup
+<h2>12.1 Setup</h2>
 </section>
 
 <section>
-```python<br>>> ready
-<br>```
+<pre><code class="language-python">import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+sns.set_theme(style=&quot;whitegrid&quot;)
+rng = np.random.default_rng(0)
+print(&quot;ready&quot;)</code></pre>
+<div class="output stream"><pre>ready
+</pre></div>
 </section>
 
 <section>
-> 📖 <strong>neuron</strong> = a unit that computes a weighted sum of inputs + bias, then an activation
+<blockquote>📖 <strong>neuron</strong> = a unit that computes a weighted sum of inputs + bias, then an activation</blockquote>
 </section>
 
 <section>
-> 📖 <strong>activation function</strong> = the non-linear squashing applied to a neuron's weighted sum
+<blockquote>📖 <strong>activation function</strong> = the non-linear squashing applied to a neuron's weighted sum</blockquote>
 </section>
 
 <section>
-> 📖 <strong>layer</strong> = a group of neurons that all read the same inputs and feed the next group
+<blockquote>📖 <strong>layer</strong> = a group of neurons that all read the same inputs and feed the next group</blockquote>
 </section>
 
 <section>
-## 12.2 A single neuron
+<h2>12.2 A single neuron</h2>
 </section>
 
 <section>
-> 🌱 <strong>In plain English</strong>
->
-> A neuron does two steps. First: z = w·x + b — a weighted sum of the inputs plus a
-> bias. That's identical to linear regression. Second: it passes z through an
-> <em></em>activation function** that bends the output. If that activation is the sigmoid,
-> a single neuron IS logistic regression — you've already built one. Stacking many of
-> them in layers is where the extra power comes from.
+<blockquote>🌱 <strong>In plain English</strong>   A neuron does two steps. First: z = w·x + b — a weighted sum of the inputs plus a bias. That's identical to linear regression. Second: it passes z through an <strong>activation function</strong> that bends the output. If that activation is the sigmoid, a single neuron IS logistic regression — you've already built one. Stacking many of them in layers is where the extra power comes from.</blockquote>
 </section>
 
 <section>
-```python<br>>> <Figure size 1300x350 with 3 Axes><br>```
+<pre><code class="language-python">def sigmoid(z): return 1 / (1 + np.exp(-z))
+def relu(z):    return np.maximum(0, z)
+def tanh(z):    return np.tanh(z)
+
+z = np.linspace(-6, 6, 200)
+fig, ax = plt.subplots(1, 3, figsize=(13, 3.5))
+for a, f, name in zip(ax, [sigmoid, tanh, relu], [&quot;sigmoid&quot;, &quot;tanh&quot;, &quot;relu&quot;]):
+    a.plot(z, f(z)); a.set_title(name); a.axhline(0, color=&quot;gray&quot;, lw=0.5)
+plt.suptitle(&quot;Activation functions: the non-linearity that makes depth worthwhile&quot;, y=1.03)
+plt.tight_layout(); plt.show()</code></pre>
+<div class="output result"><pre>&lt;Figure size 1300x350 with 3 Axes&gt;</pre></div>
 </section>
 
 <section>
-> 🔤 <strong>Reading the code (line by line)</strong>
->
-> - sigmoid squashes to (0,1) — good for probabilities; tanh to (-1,1) — zero-centred.
-> - ReLU just zeroes out negatives and passes positives through — cheap and the modern
->   default for hidden layers.
+<blockquote>🔤 <strong>Reading the code (line by line)</strong>   - sigmoid squashes to (0,1) — good for probabilities; tanh to (-1,1) — zero-centred. - ReLU just zeroes out negatives and passes positives through — cheap and the modern default for hidden layers.</blockquote>
 </section>
 
 <section>
-> 🎓 <strong>Go deeper</strong>
->
-> Why are non-linear activations ESSENTIAL, not optional? Because a stack of purely
-> linear layers collapses into a single linear layer — a line composed with a line is
-> still a line. No matter how deep, without non-linearity you could only ever fit a
-> flat plane. The activation is what lets the network BEND its decision boundaries and,
-> in principle, approximate almost any function (the 'universal approximation' idea).
-> Depth without non-linearity is theatre.
+<blockquote>🎓 <strong>Go deeper</strong>   Why are non-linear activations ESSENTIAL, not optional? Because a stack of purely linear layers collapses into a single linear layer — a line composed with a line is still a line. No matter how deep, without non-linearity you could only ever fit a flat plane. The activation is what lets the network BEND its decision boundaries and, in principle, approximate almost any function (the 'universal approximation' idea). Depth without non-linearity is theatre.</blockquote>
 </section>
 
 <section>
-> 📖 <strong>ReLU</strong> = activation that outputs max(0, z); the standard choice for hidden layers
+<blockquote>📖 <strong>ReLU</strong> = activation that outputs max(0, z); the standard choice for hidden layers</blockquote>
 </section>
 
 <section>
-> 📖 <strong>bias</strong> = a per-neuron constant added to the weighted sum, shifting the activation
+<blockquote>📖 <strong>bias</strong> = a per-neuron constant added to the weighted sum, shifting the activation</blockquote>
 </section>
 
 <section>
-## 12.3 A network from scratch — learning XOR
+<h2>12.3 A network from scratch — learning XOR</h2>
 </section>
 
 <section>
-> 🌱 <strong>In plain English</strong>
->
-> XOR ('exactly one input is 1') is the classic problem a single linear model CANNOT
-> solve — you can't separate its classes with one straight line. A tiny two-layer
-> network can. We'll code the forward pass, the loss, and backpropagation by hand, then
-> train it and watch it crack XOR. Seeing this once demystifies all of deep learning.
+<blockquote>🌱 <strong>In plain English</strong>   XOR ('exactly one input is 1') is the classic problem a single linear model CANNOT solve — you can't separate its classes with one straight line. A tiny two-layer network can. We'll code the forward pass, the loss, and backpropagation by hand, then train it and watch it crack XOR. Seeing this once demystifies all of deep learning.</blockquote>
 </section>
 
 <section>
-```python<br>>> Learned XOR predictions (rounded): [0. 1. 1. 0.]
+<pre><code class="language-python"># XOR truth table
+X = np.array([[0, 0], [0, 1], [1, 0], [1, 1]], dtype=float)
+y = np.array([[0], [1], [1], [0]], dtype=float)
 
->> Targets                          : [0. 1. 1. 0.]
-<br>```
+# Network shape: 2 inputs -&gt; 4 hidden (tanh) -&gt; 1 output (sigmoid)
+def init(n_in, n_hidden, n_out, seed=1):
+    r = np.random.default_rng(seed)
+    return {&quot;W1&quot;: r.normal(0, 1, (n_in, n_hidden)), &quot;b1&quot;: np.zeros((1, n_hidden)),
+            &quot;W2&quot;: r.normal(0, 1, (n_hidden, n_out)), &quot;b2&quot;: np.zeros((1, n_out))}
+
+def forward(p, X):
+    z1 = X @ p[&quot;W1&quot;] + p[&quot;b1&quot;]; a1 = np.tanh(z1)      # hidden layer
+    z2 = a1 @ p[&quot;W2&quot;] + p[&quot;b2&quot;]; a2 = sigmoid(z2)     # output probability
+    return a2, (X, z1, a1, z2, a2)
+
+def bce(y, yhat, eps=1e-9):                            # binary cross-entropy loss
+    return -np.mean(y*np.log(yhat+eps) + (1-y)*np.log(1-yhat+eps))
+
+def backward(p, cache, y):                            # backprop = chain rule, layer by layer
+    X, z1, a1, z2, a2 = cache; m = X.shape[0]
+    dz2 = (a2 - y) / m
+    dW2 = a1.T @ dz2; db2 = dz2.sum(0, keepdims=True)
+    dz1 = (dz2 @ p[&quot;W2&quot;].T) * (1 - np.tanh(z1)**2)     # tanh derivative
+    dW1 = X.T @ dz1; db1 = dz1.sum(0, keepdims=True)
+    return {&quot;W1&quot;: dW1, &quot;b1&quot;: db1, &quot;W2&quot;: dW2, &quot;b2&quot;: db2}
+
+params, lr, losses = init(2, 4, 1), 0.5, []
+for epoch in range(5000):
+    yhat, cache = forward(params, X)
+    losses.append(bce(y, yhat))
+    grads = backward(params, cache, y)
+    for k in params:                                  # gradient-descent step
+        params[k] -= lr * grads[k]
+
+final, _ = forward(params, X)
+print(&quot;Learned XOR predictions (rounded):&quot;, final.round(2).ravel())
+print(&quot;Targets                          :&quot;, y.ravel())</code></pre>
+<div class="output stream"><pre>Learned XOR predictions (rounded): [0. 1. 1. 0.]
+Targets                          : [0. 1. 1. 0.]
+</pre></div>
 </section>
 
 <section>
-> 🔤 <strong>Reading the code (line by line)</strong>
->
-> - `forward` pushes inputs through hidden (tanh) then output (sigmoid) to a prediction.
-> - `backward` applies the chain rule to find how each weight contributed to the error
->   (its gradient); `dz2 = a2 - y` is the tidy sigmoid+BCE shortcut.
-> - The loop repeats forward → loss → backward → nudge-weights 5000 times. By the end
->   the net outputs ~0,1,1,0 — it solved the 'impossible for one line' problem.
+<blockquote>🔤 <strong>Reading the code (line by line)</strong>   - <code>forward</code> pushes inputs through hidden (tanh) then output (sigmoid) to a prediction. - <code>backward</code> applies the chain rule to find how each weight contributed to the error (its gradient); <code>dz2 = a2 - y</code> is the tidy sigmoid+BCE shortcut. - The loop repeats forward → loss → backward → nudge-weights 5000 times. By the end the net outputs ~0,1,1,0 — it solved the 'impossible for one line' problem.</blockquote>
 </section>
 
 <section>
-```python<br>>> <Figure size 700x400 with 1 Axes><br>>> final loss: 0.0009  (started at 0.6712)
-<br>```
+<pre><code class="language-python">plt.figure(figsize=(7, 4))
+plt.plot(losses)
+plt.xlabel(&quot;epoch&quot;); plt.ylabel(&quot;loss (binary cross-entropy)&quot;)
+plt.title(&quot;Training loss falls as the net learns XOR&quot;); plt.show()
+print(f&quot;final loss: {losses[-1]:.4f}  (started at {losses[0]:.4f})&quot;)</code></pre>
+<div class="output result"><pre>&lt;Figure size 700x400 with 1 Axes&gt;</pre></div>
+<div class="output stream"><pre>final loss: 0.0009  (started at 0.6712)
+</pre></div>
 </section>
 
 <section>
-> ✅ <strong>Takeaway</strong> — The whole of deep learning — from this toy net to GPT — is FIVE steps on repeat:
-(1) forward pass to a prediction, (2) measure the loss, (3) backprop the error via
-the chain rule to get gradients, (4) nudge every weight against its gradient scaled
-by the learning rate, (5) repeat for many epochs. That's it. Everything else is scale.
+<blockquote>✅ <strong>Takeaway</strong> — The whole of deep learning — from this toy net to GPT — is FIVE steps on repeat:</blockquote>
+<p>(1) forward pass to a prediction, (2) measure the loss, (3) backprop the error via</p>
+<p>the chain rule to get gradients, (4) nudge every weight against its gradient scaled</p>
+<p>by the learning rate, (5) repeat for many epochs. That's it. Everything else is scale.</p>
 </section>
 
 <section>
-> 📖 <strong>forward pass</strong> = pushing inputs through the layers to produce a prediction
+<blockquote>📖 <strong>forward pass</strong> = pushing inputs through the layers to produce a prediction</blockquote>
 </section>
 
 <section>
-> 📖 <strong>backpropagation</strong> = using the chain rule to compute each weight's contribution to the error
+<blockquote>📖 <strong>backpropagation</strong> = using the chain rule to compute each weight's contribution to the error</blockquote>
 </section>
 
 <section>
-> 📖 <strong>epoch</strong> = one full pass over the training data
+<blockquote>📖 <strong>epoch</strong> = one full pass over the training data</blockquote>
 </section>
 
 <section>
-> 📖 <strong>learning rate</strong> = how big a step gradient descent takes each update; the key training knob
+<blockquote>📖 <strong>learning rate</strong> = how big a step gradient descent takes each update; the key training knob</blockquote>
 </section>
 
 <section>
-## 12.4 The same thing, professionally — MLPClassifier
+<h2>12.4 The same thing, professionally — MLPClassifier</h2>
 </section>
 
 <section>
-> 🌱 <strong>In plain English</strong>
->
-> You won't hand-code backprop at work — a library does it. Here's a real network on
-> the churn data using scikit-learn's MLPClassifier. Every concept maps one-to-one to
-> the toy net: hidden layers, activation, learning rate, epochs.
+<blockquote>🌱 <strong>In plain English</strong>   You won't hand-code backprop at work — a library does it. Here's a real network on the churn data using scikit-learn's MLPClassifier. Every concept maps one-to-one to the toy net: hidden layers, activation, learning rate, epochs.</blockquote>
 </section>
 
 <section>
-```python<br>>> test AUC: 0.718
+<pre><code class="language-python">from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from sklearn.neural_network import MLPClassifier
+from sklearn.metrics import classification_report, roc_auc_score
 
->>               precision    recall  f1-score   support
+df = pd.read_csv(&quot;../data/customers_clean.csv&quot;)
+feats = [&quot;age&quot;, &quot;income&quot;, &quot;tenure_months&quot;, &quot;monthly_spend&quot;, &quot;support_calls&quot;]
+X = df[feats]; y = df[&quot;churn&quot;]
+X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.25, random_state=42, stratify=y)
 
->> 
+# Scaling is ESSENTIAL for neural nets — gradient descent misbehaves on unscaled inputs
+sc = StandardScaler().fit(X_tr)
+X_tr_s, X_te_s = sc.transform(X_tr), sc.transform(X_te)
 
->>         stay       0.76      0.90      0.82        86
+mlp = MLPClassifier(hidden_layer_sizes=(16, 8), activation=&quot;relu&quot;,
+                    alpha=1e-3, max_iter=800, random_state=42)
+mlp.fit(X_tr_s, y_tr)
+print(&quot;test AUC:&quot;, round(roc_auc_score(y_te, mlp.predict_proba(X_te_s)[:, 1]), 3))
+print(classification_report(y_te, mlp.predict(X_te_s), target_names=[&quot;stay&quot;, &quot;churn&quot;]))</code></pre>
+<div class="output stream"><pre>test AUC: 0.718
+              precision    recall  f1-score   support
 
->>        churn       0.62      0.38      0.48        39
+        stay       0.76      0.90      0.82        86
+       churn       0.62      0.38      0.48        39
 
->> 
+    accuracy                           0.74       125
+   macro avg       0.69      0.64      0.65       125
+weighted avg       0.72      0.74      0.72       125
 
->>     accuracy                           0.74       125
-
->>    macro avg       0.69      0.64      0.65       125
-
->> weighted avg       0.72      0.74      0.72       125
-
->> 
-<br>>> /usr/local/lib/python3.13/site-packages/sklearn/neural_network/_multilayer_perceptron.py:691: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (800) reached and the optimization hasn't converged yet.
-
->>   warnings.warn(
-<br>```
+</pre></div>
+<div class="output stream"><pre>/usr/local/lib/python3.13/site-packages/sklearn/neural_network/_multilayer_perceptron.py:691: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (800) reached and the optimization hasn&#x27;t converged yet.
+  warnings.warn(
+</pre></div>
 </section>
 
 <section>
-```python<br>>> <Figure size 700x400 with 1 Axes><br>```
+<pre><code class="language-python">plt.figure(figsize=(7, 4))
+plt.plot(mlp.loss_curve_)
+plt.xlabel(&quot;iteration&quot;); plt.ylabel(&quot;training loss&quot;)
+plt.title(&quot;MLP training loss curve (the library ran our five-step loop for us)&quot;); plt.show()</code></pre>
+<div class="output result"><pre>&lt;Figure size 700x400 with 1 Axes&gt;</pre></div>
 </section>
 
 <section>
-> ⚠️ <strong>Watch out</strong> — Always SCALE the inputs to a neural net. Gradient descent takes steps proportional to feature magnitude, so an unscaled big-range feature causes wild, unstable steps and slow or failed training. This is the same scaling lesson from earlier modules — it just matters even more here.
+<blockquote>⚠️ <strong>Watch out</strong> — Always SCALE the inputs to a neural net. Gradient descent takes steps proportional to feature magnitude, so an unscaled big-range feature causes wild, unstable steps and slow or failed training. This is the same scaling lesson from earlier modules — it just matters even more here.</blockquote>
 </section>
 
 <section>
-## 12.5 Key hyperparameters (interview-ready)
+<h2>12.5 Key hyperparameters (interview-ready)</h2>
 </section>
 
 <section>
-> 🗣️ <strong>Say this in an interview</strong> — The knobs an interviewer expects you to name:
-- Architecture (hidden_layer_sizes): width & depth = model capacity.
-- Activation: ReLU is the modern default (fast, avoids vanishing gradients);
-  softmax on the OUTPUT for multi-class.
-- Learning rate: the single most important knob — too high diverges/oscillates, too
-  low crawls.
-- Epochs + early stopping: train until validation loss stops improving, then stop to
-  avoid overfitting.
-- Regularization: alpha (L2 penalty), dropout (in deep-learning libraries), more data.
-- Optimizer: Adam (adaptive) is the usual default over plain SGD.
+<blockquote>🗣️ <strong>Say this in an interview</strong> — The knobs an interviewer expects you to name:</blockquote>
+<ul>
+<li>Architecture (hidden_layer_sizes): width & depth = model capacity.</li>
+<li>Activation: ReLU is the modern default (fast, avoids vanishing gradients);</li>
+</ul>
+<p>softmax on the OUTPUT for multi-class.</p>
+<ul>
+<li>Learning rate: the single most important knob — too high diverges/oscillates, too</li>
+</ul>
+<p>low crawls.</p>
+<ul>
+<li>Epochs + early stopping: train until validation loss stops improving, then stop to</li>
+</ul>
+<p>avoid overfitting.</p>
+<ul>
+<li>Regularization: alpha (L2 penalty), dropout (in deep-learning libraries), more data.</li>
+<li>Optimizer: Adam (adaptive) is the usual default over plain SGD.</li>
+</ul>
 </section>
 
 <section>
-## 12.6 When to actually use deep learning
+<h2>12.6 When to actually use deep learning</h2>
 </section>
 
 <section>
-> 🎓 <strong>Go deeper</strong>
->
-> The honest, senior take — and interviewers respect honesty here:
-> - For most TABULAR business data, classical ML (Random Forest / XGBoost) is usually
->   as good or BETTER than a neural net, while being faster and more interpretable.
->   Your water-wells and churn problems live squarely here.
-> - Deep learning earns its keep on UNSTRUCTURED data at scale: images (CNNs),
->   text/sequences (Transformers), audio — and when you have lots of data and compute.
->
-> Saying 'I'd start with XGBoost on tabular data and only reach for a neural net when
-> the data type or scale demands it' signals maturity, not a gap in knowledge.
+<blockquote>🎓 <strong>Go deeper</strong>   The honest, senior take — and interviewers respect honesty here: - For most TABULAR business data, classical ML (Random Forest / XGBoost) is usually as good or BETTER than a neural net, while being faster and more interpretable. Your water-wells and churn problems live squarely here. - Deep learning earns its keep on UNSTRUCTURED data at scale: images (CNNs), text/sequences (Transformers), audio — and when you have lots of data and compute.   Saying 'I'd start with XGBoost on tabular data and only reach for a neural net when the data type or scale demands it' signals maturity, not a gap in knowledge.</blockquote>
 </section>
 
 <section>
-> ✅ <strong>Takeaway</strong> — A neural net is not automatically 'the advanced/better' choice. On a spreadsheet of customers, a gradient-boosted tree will usually beat it. Match the tool to the data: nets for images/text/audio, trees for tables.
+<blockquote>✅ <strong>Takeaway</strong> — A neural net is not automatically 'the advanced/better' choice. On a spreadsheet of customers, a gradient-boosted tree will usually beat it. Match the tool to the data: nets for images/text/audio, trees for tables.</blockquote>
 </section>
 
 <section>
-## 12.7 Try it yourself
+<h2>12.7 Try it yourself</h2>
 </section>
 
 <section>
-> ✍️ <strong>Try this yourself</strong> — 1. In the from-scratch net, drop the hidden layer to 1 unit. Can it still learn XOR?
-   Why not? (Hint: how many lines does it take to carve XOR?)
-2. Set the learning rate to 5.0, then to 0.01 — describe the loss curve in each case.
-3. On the churn MLP, try hidden_layer_sizes=(64,64,64). Does test AUC improve, or does
-   it start to overfit?
-4. Explain backpropagation to an interviewer in exactly three sentences.
+<blockquote>✍️ <strong>Try this yourself</strong> — 1. In the from-scratch net, drop the hidden layer to 1 unit. Can it still learn XOR?</blockquote>
+<p>Why not? (Hint: how many lines does it take to carve XOR?)</p>
+<p>2. Set the learning rate to 5.0, then to 0.01 — describe the loss curve in each case.</p>
+<p>3. On the churn MLP, try hidden_layer_sizes=(64,64,64). Does test AUC improve, or does</p>
+<p>it start to overfit?</p>
+<p>4. Explain backpropagation to an interviewer in exactly three sentences.</p>
 </section>
 
 <section>
-## Summary
+<h2>Summary</h2>
 </section>
 
 <section>
-> ✅ <strong>Takeaway</strong> — - A neuron = weighted sum + <em></em>non-linear activation**; a sigmoid neuron *is* logistic regression. Non-linearity is what makes depth meaningful.
-- Training = **forward → loss → backprop (chain rule) → gradient-descent update**, repeated over epochs — the same loop from XOR to LLMs.
-- **Always scale** inputs; tune **learning rate**, architecture, and regularization; use **early stopping**.
-- **Classical ML usually wins on tabular data**; deep learning shines on images, text, and large unstructured datasets.
+<blockquote>✅ <strong>Takeaway</strong> — - A neuron = weighted sum + <strong>non-linear activation</strong>; a sigmoid neuron <em>is</em> logistic regression. Non-linearity is what makes depth meaningful.</blockquote>
+<ul>
+<li>Training = <strong>forward → loss → backprop (chain rule) → gradient-descent update</strong>, repeated over epochs — the same loop from XOR to LLMs.</li>
+<li><strong>Always scale</strong> inputs; tune <strong>learning rate</strong>, architecture, and regularization; use <strong>early stopping</strong>.</li>
+<li><strong>Classical ML usually wins on tabular data</strong>; deep learning shines on images, text, and large unstructured datasets.</li>
+</ul>
 </section>
 
 <section>
-Next: <strong>Module 13 — Job Readiness & Interview Prep</strong> — turning all this knowledge
-into offers.
+<p>Next: <strong>Module 13 — Job Readiness & Interview Prep</strong> — turning all this knowledge</p>
+<p>into offers.</p>
 </section>
+    </article>
   </main>
 
-  <footer>
-    <p>© 2026 DS Bridging Bootcamp • <a href="/">Home</a></p>
+  <footer class="foot">
+    <div class="foot-inner">
+      <div class="foot-brand">DS<span class="accent">Bridging</span></div>
+      <div class="foot-copy">&copy; 2026 DS Bridging Bootcamp. All rights reserved.</div>
+    </div>
   </footer>
 
 </body>

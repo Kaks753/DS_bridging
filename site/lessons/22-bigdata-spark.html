@@ -8,500 +8,522 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>Summary</title>
+<title>Big Data & Apache Spark — DS Bridging Bootcamp</title>
 
 <link rel="stylesheet" href="/assets/style.css">
 
 <link rel="manifest" href="/manifest.json">
 
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Ctext%20fill='%23111827'%20font-family='Verdana'%20font-size='34'%20text-anchor='middle'%3E%3Ctspan%20x='32'%20y='50'%3EDS%3C/tspan%3E%3C/text%3E%3C/svg%3E">
+
+<meta name="theme-color" content="#111827">
+
 </head>
 
 <body>
 
-  <a class="skip-link" href="#top"><span class="visually-skip">Skip to main content</span></a>
+  <a class="skip-link" href="#content">Skip to main content</a>
 
-  <!-- LESSON HEADER -->
-  <header class="lesson-header">
-    <div class="lesson-nav">
-      <a class="prev" href="<a class="pn prev" href="/lessons/21-bash-git.html">← Bash &amp; Git for Data Science</a>" title="Previous lesson">&laquo; Previous</a>
-      <h1 id="top">Summary</h1>
-      <a class="next" href="<a class="pn next" href="/lessons/23-aws-deployment-mlops.html">AWS Deployment &amp; MLOps →</a>" title="Next lesson">Next &raquo;</a>
+  <nav class="nav" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a class="nav-brand" href="/">DS<span class="accent">Bridging</span></a>
+      <div class="nav-actions">
+        <a href="/" class="btn btn-ghost">← Home</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="lesson-hero">
+    <div class="lesson-hero-inner">
+      <p class="lesson-meta">Module 23 · Big Data & Apache Spark</p>
+      <h1 id="content">Big Data & Apache Spark</h1>
     </div>
   </header>
 
   <main class="lesson-content">
-    <section>
-# Module 22 — Big Data & Apache Spark (PySpark)
+    <nav class="lesson-nav" aria-label="Lesson navigation">
+      <a class="pn prev" href="/lessons/21-bash-git.html">← Bash &amp; Git for Data Science</a>
+      <a class="pn next" href="/lessons/23-aws-deployment-mlops.html">AWS Deployment &amp; MLOps →</a>
+    </nav>
+    <article class="lesson-body">
+      <section>
+<h1>Module 22 — Big Data & Apache Spark (PySpark)</h1>
 
-When a dataset no longer fits in one machine's RAM, pandas stops working and you reach
-for a <strong>distributed</strong> engine. <em></em>Apache Spark** is the industry standard. This module
-teaches *why* big-data tools exist, the mental model (lazy, distributed, partitioned),
-and the **PySpark DataFrame API** — which deliberately mirrors pandas and SQL so your
-existing skills transfer.
+<p>When a dataset no longer fits in one machine's RAM, pandas stops working and you reach</p>
+<p>for a <strong>distributed</strong> engine. <strong>Apache Spark</strong> is the industry standard. This module</p>
+<p>teaches <em>why</em> big-data tools exist, the mental model (lazy, distributed, partitioned),</p>
+<p>and the <strong>PySpark DataFrame API</strong> — which deliberately mirrors pandas and SQL so your</p>
+<p>existing skills transfer.</p>
 
-**What you'll be able to do by the end:**
-- Explain vertical vs horizontal scaling and why Spark exists.
-- Use Spark's core ideas: DataFrame, partitions, lazy evaluation,
-  transformations vs actions.
-- Do real work in PySpark: select/filter, `groupBy`, joins, window functions, SQL.
-- Judge when Spark is *overkill* (most jobs fit on one big machine!).
+<p><strong>What you'll be able to do by the end:</strong></p>
+<ul>
+<li>Explain vertical vs horizontal scaling and why Spark exists.</li>
+<li>Use Spark's core ideas: DataFrame, partitions, lazy evaluation,</li>
+</ul>
+<p>transformations vs actions.</p>
+<ul>
+<li>Do real work in PySpark: select/filter, <code>groupBy</code>, joins, window functions, SQL.</li>
+<li>Judge when Spark is <em>overkill</em> (most jobs fit on one big machine!).</li>
+</ul>
 </section>
 
 <section>
-> 🌱 <strong>In plain English</strong>
->
-> "Big data" just means the data is too big for one computer's memory. Two fixes: buy a
-> <em>bigger</em> computer (only goes so far), or split the work across *many* computers working
-> at once. Spark is the manager that coordinates that team of computers — chopping the
-> data into pieces, handing a piece to each worker, and gluing the results back together.
-> The good news: the Spark code looks almost exactly like pandas and SQL you already know.
+<blockquote>🌱 <strong>In plain English</strong>   "Big data" just means the data is too big for one computer's memory. Two fixes: buy a <em>bigger</em> computer (only goes so far), or split the work across <em>many</em> computers working at once. Spark is the manager that coordinates that team of computers — chopping the data into pieces, handing a piece to each worker, and gluing the results back together. The good news: the Spark code looks almost exactly like pandas and SQL you already know.</blockquote>
 </section>
 
 <section>
-> <strong>Honesty note:</strong> this notebook runs Spark in <em></em>local mode** (one JVM pretending to
-> be a cluster) so every cell executes and you see real output. The *code is identical*
-> on a 500-node cluster — you'd only change the `master` URL and read from S3/HDFS. If
-> Spark can't start here, the notebook automatically falls back to a pandas illustration
-> so it still runs.
+<blockquote><strong>Honesty note:</strong> this notebook runs Spark in <strong>local mode</strong> (one JVM pretending to be a cluster) so every cell executes and you see real output. The <em>code is identical</em> on a 500-node cluster — you'd only change the <code>master</code> URL and read from S3/HDFS. If Spark can't start here, the notebook automatically falls back to a pandas illustration so it still runs.</blockquote>
 </section>
 
 <section>
-## 22.1 Why "big data" tools exist — two ways to scale
+<h2>22.1 Why "big data" tools exist — two ways to scale</h2>
 </section>
 
 <section>
-> 🧠 <strong>Analogy</strong> — You need to move a mountain of sand. <em></em>Scaling up** = buy one gigantic truck — fast to
-organize, but there's a limit to how big a truck you can buy, and the biggest ones cost
-a fortune. **Scaling out** = hire 100 people with wheelbarrows working in parallel —
-cheaper and almost unlimited, but now you need a *foreman* to divide the work and
-combine it. Spark is that foreman for data.
+<blockquote>🧠 <strong>Analogy</strong> — You need to move a mountain of sand. <strong>Scaling up</strong> = buy one gigantic truck — fast to</blockquote>
+<p>organize, but there's a limit to how big a truck you can buy, and the biggest ones cost</p>
+<p>a fortune. <strong>Scaling out</strong> = hire 100 people with wheelbarrows working in parallel —</p>
+<p>cheaper and almost unlimited, but now you need a <em>foreman</em> to divide the work and</p>
+<p>combine it. Spark is that foreman for data.</p>
 </section>
 
 <section>
-> 📖 <strong>Vertical scaling (scale up)</strong> = buy a bigger single machine (more RAM/CPU); simple but has a hard ceiling
+<blockquote>📖 <strong>Vertical scaling (scale up)</strong> = buy a bigger single machine (more RAM/CPU); simple but has a hard ceiling</blockquote>
 </section>
 
 <section>
-> 📖 <strong>Horizontal scaling (scale out)</strong> = split work across many machines running in parallel; cheaper and near-unlimited
+<blockquote>📖 <strong>Horizontal scaling (scale out)</strong> = split work across many machines running in parallel; cheaper and near-unlimited</blockquote>
 </section>
 
 <section>
-> 📖 <strong>Partition</strong> = a chunk of the data that one worker processes; parallelism = many partitions at once
+<blockquote>📖 <strong>Partition</strong> = a chunk of the data that one worker processes; parallelism = many partitions at once</blockquote>
 </section>
 
 <section>
-> 🎓 <strong>Go deeper</strong>
->
-> Spark keeps data <em></em>partitioned** across the cluster's memory and runs the same operation
-> on every partition in parallel, then combines the results. The core trick is *bringing
-> the computation to the data, in parallel*, rather than pulling all the data to one place.
-> That's why it can chew through terabytes that would never fit in a single machine's RAM.
+<blockquote>🎓 <strong>Go deeper</strong>   Spark keeps data <strong>partitioned</strong> across the cluster's memory and runs the same operation on every partition in parallel, then combines the results. The core trick is <em>bringing the computation to the data, in parallel</em>, rather than pulling all the data to one place. That's why it can chew through terabytes that would never fit in a single machine's RAM.</blockquote>
 </section>
 
 <section>
-> ✅ <strong>Takeaway</strong> — Scale up = bigger box (limited); scale out = many boxes in parallel (Spark). Spark partitions data and computes on each chunk simultaneously.
+<blockquote>✅ <strong>Takeaway</strong> — Scale up = bigger box (limited); scale out = many boxes in parallel (Spark). Spark partitions data and computes on each chunk simultaneously.</blockquote>
 </section>
 
 <section>
-## 22.2 Spark's mental model (the concepts interviewers probe)
+<h2>22.2 Spark's mental model (the concepts interviewers probe)</h2>
 </section>
 
 <section>
-> 🌱 <strong>In plain English</strong>
->
-> - <em></em>Driver + Executors**: the *driver* is you/your program planning the work; the
->   *executors* are the workers doing it in parallel.
-> - **DataFrame**: a distributed table with named columns — the modern API, and it looks
->   just like pandas.
-> - **Lazy evaluation**: this is the big one. When you write `filter`, `select`,
->   `groupBy`, Spark doesn't *do* anything yet — it just writes down the recipe. Only when
->   you call an **action** (`show`, `count`, `collect`, `write`) does it actually cook.
+<blockquote>🌱 <strong>In plain English</strong>   - <strong>Driver + Executors</strong>: the <em>driver</em> is you/your program planning the work; the <em>executors</em> are the workers doing it in parallel. - <strong>DataFrame</strong>: a distributed table with named columns — the modern API, and it looks just like pandas. - <strong>Lazy evaluation</strong>: this is the big one. When you write <code>filter</code>, <code>select</code>, <code>groupBy</code>, Spark doesn't <em>do</em> anything yet — it just writes down the recipe. Only when you call an <strong>action</strong> (<code>show</code>, <code>count</code>, <code>collect</code>, <code>write</code>) does it actually cook.</blockquote>
 </section>
 
 <section>
-> 📖 <strong>Transformation</strong> = a lazy operation (select/filter/groupBy) that adds a step to the plan but doesn't run yet
+<blockquote>📖 <strong>Transformation</strong> = a lazy operation (select/filter/groupBy) that adds a step to the plan but doesn't run yet</blockquote>
 </section>
 
 <section>
-> 📖 <strong>Action</strong> = an eager operation (show/count/collect/write) that forces Spark to actually execute the plan
+<blockquote>📖 <strong>Action</strong> = an eager operation (show/count/collect/write) that forces Spark to actually execute the plan</blockquote>
 </section>
 
 <section>
-> 📖 <strong>Lazy evaluation</strong> = building up a plan without running it, so Spark can optimize the whole chain before executing
+<blockquote>📖 <strong>Lazy evaluation</strong> = building up a plan without running it, so Spark can optimize the whole chain before executing</blockquote>
 </section>
 
 <section>
-> 🗣️ <strong>Say this in an interview</strong> — "Transformations are lazy and return a new DataFrame; actions are eager and force
-computation. Spark builds a DAG of transformations and only executes when an action is
-called — which lets it optimize the whole chain and avoid wasted work."
+<blockquote>🗣️ <strong>Say this in an interview</strong> — "Transformations are lazy and return a new DataFrame; actions are eager and force</blockquote>
+<p>computation. Spark builds a DAG of transformations and only executes when an action is</p>
+<p>called — which lets it optimize the whole chain and avoid wasted work."</p>
 </section>
 
 <section>
-```python<br>>> WARNING: Using incubator modules: jdk.incubator.vector
-<br>>> Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
-
->> 26/08/31 11:34:14 WARN Utils: Your hostname, sandbox.local, resolves to a loopback address: 127.0.1.1, but we couldn't find any external IP address!
-
->> 26/08/31 11:34:14 WARN Utils: Set SPARK_LOCAL_IP if you need to bind to another address
-<br>>> Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
-
->> Setting default log level to "WARN".
-
->> To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
-<br>>> 26/08/31 11:34:16 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
-<br>>> Spark version: 4.2.0
-
->> default parallelism (cores): 2
-<br>```
+<pre><code class="language-python"># Try to start a real local Spark session. Fall back to pandas if unavailable.
+SPARK_OK = False
+try:
+    from pyspark.sql import SparkSession, functions as F, Window
+    spark = (SparkSession.builder
+             .master(&quot;local[2]&quot;)                 # 2 local &#x27;executors&#x27;
+             .appName(&quot;bootcamp-m22&quot;)
+             .config(&quot;spark.ui.enabled&quot;, &quot;false&quot;)
+             .config(&quot;spark.sql.shuffle.partitions&quot;, &quot;4&quot;)
+             .getOrCreate())
+    spark.sparkContext.setLogLevel(&quot;ERROR&quot;)
+    SPARK_OK = True
+    print(&quot;Spark version:&quot;, spark.version)
+    print(&quot;default parallelism (cores):&quot;, spark.sparkContext.defaultParallelism)
+except Exception as e:
+    print(&quot;Spark unavailable, using pandas fallback. Reason:&quot;, type(e).__name__)</code></pre>
+<div class="output stream"><pre>WARNING: Using incubator modules: jdk.incubator.vector
+</pre></div>
+<div class="output stream"><pre>Using Spark&#x27;s default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/08/31 11:34:14 WARN Utils: Your hostname, sandbox.local, resolves to a loopback address: 127.0.1.1, but we couldn&#x27;t find any external IP address!
+26/08/31 11:34:14 WARN Utils: Set SPARK_LOCAL_IP if you need to bind to another address
+</pre></div>
+<div class="output stream"><pre>Using Spark&#x27;s default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to &quot;WARN&quot;.
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+</pre></div>
+<div class="output stream"><pre>26/08/31 11:34:16 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+</pre></div>
+<div class="output stream"><pre>Spark version: 4.2.0
+default parallelism (cores): 2
+</pre></div>
 </section>
 
 <section>
-## 22.3 Create a Spark DataFrame & inspect it
+<h2>22.3 Create a Spark DataFrame & inspect it</h2>
 
-The API feels like pandas + SQL. Notice `show()` is an <strong>action</strong> — that's the line
-that actually runs the job.
+<p>The API feels like pandas + SQL. Notice <code>show()</code> is an <strong>action</strong> — that's the line</p>
+<p>that actually runs the job.</p>
 </section>
 
 <section>
-```python<br>>> root
+<pre><code class="language-python">if SPARK_OK:
+    data = [
+        (&quot;Ann&quot;,  &quot;Nairobi&quot;,  &quot;Premium&quot;,  92000, 3),
+        (&quot;Ben&quot;,  &quot;Nairobi&quot;,  &quot;Basic&quot;,    41000, 0),
+        (&quot;Cara&quot;, &quot;Mombasa&quot;,  &quot;Standard&quot;, 55000, 5),
+        (&quot;Dan&quot;,  &quot;Mombasa&quot;,  &quot;Premium&quot;,  120000, 1),
+        (&quot;Eve&quot;,  &quot;Kisumu&quot;,   &quot;Basic&quot;,    38000, 6),
+        (&quot;Fay&quot;,  &quot;Nairobi&quot;,  &quot;Standard&quot;, 60000, 2),
+    ]
+    cols = [&quot;name&quot;, &quot;city&quot;, &quot;plan&quot;, &quot;income&quot;, &quot;support_calls&quot;]
+    sdf = spark.createDataFrame(data, cols)
+    sdf.printSchema()
+    sdf.show()
+    print(&quot;num partitions:&quot;, sdf.rdd.getNumPartitions())
+else:
+    import pandas as pd
+    sdf = pd.DataFrame([
+        (&quot;Ann&quot;,&quot;Nairobi&quot;,&quot;Premium&quot;,92000,3),(&quot;Ben&quot;,&quot;Nairobi&quot;,&quot;Basic&quot;,41000,0),
+        (&quot;Cara&quot;,&quot;Mombasa&quot;,&quot;Standard&quot;,55000,5),(&quot;Dan&quot;,&quot;Mombasa&quot;,&quot;Premium&quot;,120000,1),
+        (&quot;Eve&quot;,&quot;Kisumu&quot;,&quot;Basic&quot;,38000,6),(&quot;Fay&quot;,&quot;Nairobi&quot;,&quot;Standard&quot;,60000,2)],
+        columns=[&quot;name&quot;,&quot;city&quot;,&quot;plan&quot;,&quot;income&quot;,&quot;support_calls&quot;])
+    print(sdf)</code></pre>
+<div class="output stream"><pre>root
+ |-- name: string (nullable = true)
+ |-- city: string (nullable = true)
+ |-- plan: string (nullable = true)
+ |-- income: long (nullable = true)
+ |-- support_calls: long (nullable = true)
 
->>  |-- name: string (nullable = true)
+</pre></div>
+<div class="output stream"><pre>[Stage 0:&gt;                                                          (0 + 1) / 1]</pre></div>
+<div class="output stream"><pre>                                                                                </pre></div>
+<div class="output stream"><pre>+----+-------+--------+------+-------------+
+|name|   city|    plan|income|support_calls|
++----+-------+--------+------+-------------+
+| Ann|Nairobi| Premium| 92000|            3|
+| Ben|Nairobi|   Basic| 41000|            0|
+|Cara|Mombasa|Standard| 55000|            5|
+| Dan|Mombasa| Premium|120000|            1|
+| Eve| Kisumu|   Basic| 38000|            6|
+| Fay|Nairobi|Standard| 60000|            2|
++----+-------+--------+------+-------------+
 
->>  |-- city: string (nullable = true)
-
->>  |-- plan: string (nullable = true)
-
->>  |-- income: long (nullable = true)
-
->>  |-- support_calls: long (nullable = true)
-
->> 
-<br>>> 
->> [Stage 0:>                                                          (0 + 1) / 1]<br>>> 
->>                                                                                 <br>>> +----+-------+--------+------+-------------+
-
->> |name|   city|    plan|income|support_calls|
-
->> +----+-------+--------+------+-------------+
-
->> | Ann|Nairobi| Premium| 92000|            3|
-
->> | Ben|Nairobi|   Basic| 41000|            0|
-
->> |Cara|Mombasa|Standard| 55000|            5|
-
->> | Dan|Mombasa| Premium|120000|            1|
-
->> | Eve| Kisumu|   Basic| 38000|            6|
-
->> | Fay|Nairobi|Standard| 60000|            2|
-
->> +----+-------+--------+------+-------------+
-
->> 
-
->> num partitions: 2
-<br>```
+num partitions: 2
+</pre></div>
 </section>
 
 <section>
-> 🔤 <strong>Reading the code (line by line)</strong>
->
-> - `createDataFrame(data, cols)` builds a distributed table from rows + column names.
-> - `printSchema()` shows the column types (like `df.dtypes` in pandas).
-> - `show()` is the <em></em>action** that triggers the job and prints the table.
-> - `getNumPartitions()` reveals how many chunks the data is split into — that's how much
->   parallelism is available.
+<blockquote>🔤 <strong>Reading the code (line by line)</strong>   - <code>createDataFrame(data, cols)</code> builds a distributed table from rows + column names. - <code>printSchema()</code> shows the column types (like <code>df.dtypes</code> in pandas). - <code>show()</code> is the <strong>action</strong> that triggers the job and prints the table. - <code>getNumPartitions()</code> reveals how many chunks the data is split into — that's how much parallelism is available.</blockquote>
 </section>
 
 <section>
-## 22.4 select / filter / withColumn — transformations (lazy)
+<h2>22.4 select / filter / withColumn — transformations (lazy)</h2>
 
-Everything here is a <strong>transformation</strong> — no computation happens until the `show()`
-action fires.
+<p>Everything here is a <strong>transformation</strong> — no computation happens until the <code>show()</code></p>
+<p>action fires.</p>
 </section>
 
 <section>
-```python<br>>> +----+-------+--------+--------+
+<pre><code class="language-python">if SPARK_OK:
+    result = (sdf
+              .filter(F.col(&quot;income&quot;) &gt; 50000)             # WHERE
+              .withColumn(&quot;income_k&quot;, F.round(F.col(&quot;income&quot;)/1000, 1))  # new col
+              .select(&quot;name&quot;, &quot;city&quot;, &quot;plan&quot;, &quot;income_k&quot;)) # projection
+    result.show()   # &lt;-- ACTION: this is what triggers the job
+else:
+    r = sdf[sdf.income &gt; 50000].copy()
+    r[&quot;income_k&quot;] = (r[&quot;income&quot;]/1000).round(1)
+    print(r[[&quot;name&quot;,&quot;city&quot;,&quot;plan&quot;,&quot;income_k&quot;]])</code></pre>
+<div class="output stream"><pre>+----+-------+--------+--------+
+|name|   city|    plan|income_k|
++----+-------+--------+--------+
+| Ann|Nairobi| Premium|    92.0|
+|Cara|Mombasa|Standard|    55.0|
+| Dan|Mombasa| Premium|   120.0|
+| Fay|Nairobi|Standard|    60.0|
++----+-------+--------+--------+
 
->> |name|   city|    plan|income_k|
-
->> +----+-------+--------+--------+
-
->> | Ann|Nairobi| Premium|    92.0|
-
->> |Cara|Mombasa|Standard|    55.0|
-
->> | Dan|Mombasa| Premium|   120.0|
-
->> | Fay|Nairobi|Standard|    60.0|
-
->> +----+-------+--------+--------+
-
->> 
-<br>```
+</pre></div>
 </section>
 
 <section>
-> 🔤 <strong>Reading the code (line by line)</strong>
->
-> - `filter` = SQL's WHERE (keep rows where income > 50000).
-> - `withColumn` adds a computed column (income in thousands).
-> - `select` picks the columns to keep.
-> - All three are lazy — Spark just records them. The final `show()` is the action that
->   runs the whole chain at once.
+<blockquote>🔤 <strong>Reading the code (line by line)</strong>   - <code>filter</code> = SQL's WHERE (keep rows where income > 50000). - <code>withColumn</code> adds a computed column (income in thousands). - <code>select</code> picks the columns to keep. - All three are lazy — Spark just records them. The final <code>show()</code> is the action that runs the whole chain at once.</blockquote>
 </section>
 
 <section>
-> ✅ <strong>Takeaway</strong> — select/filter/withColumn are lazy transformations; nothing computes until an action like show() runs the recorded plan.
+<blockquote>✅ <strong>Takeaway</strong> — select/filter/withColumn are lazy transformations; nothing computes until an action like show() runs the recorded plan.</blockquote>
 </section>
 
 <section>
-## 22.5 groupBy + aggregate — distributed split-apply-combine
+<h2>22.5 groupBy + aggregate — distributed split-apply-combine</h2>
 
-`groupBy().agg()` is the distributed version of pandas `groupby`.
+<p><code>groupBy().agg()</code> is the distributed version of pandas <code>groupby</code>.</p>
 </section>
 
 <section>
-> 🧠 <strong>Analogy</strong> — To count customers per city across 100 machines, Spark first has to make sure all the
-"Nairobi" rows end up on the <em>same</em> worker before counting — that reshuffling of rows
-across the network is called a **shuffle**, and it's the slow, expensive part of big-data
-jobs. Half of Spark tuning is just "how do I do fewer shuffles?"
+<blockquote>🧠 <strong>Analogy</strong> — To count customers per city across 100 machines, Spark first has to make sure all the</blockquote>
+<p>"Nairobi" rows end up on the <em>same</em> worker before counting — that reshuffling of rows</p>
+<p>across the network is called a <strong>shuffle</strong>, and it's the slow, expensive part of big-data</p>
+<p>jobs. Half of Spark tuning is just "how do I do fewer shuffles?"</p>
 </section>
 
 <section>
-> 📖 <strong>Shuffle</strong> = moving rows across machines so each group's rows land together; the expensive part of a distributed job
+<blockquote>📖 <strong>Shuffle</strong> = moving rows across machines so each group's rows land together; the expensive part of a distributed job</blockquote>
 </section>
 
 <section>
-```python<br>>> +-------+---------+----------+---------+
+<pre><code class="language-python">if SPARK_OK:
+    (sdf.groupBy(&quot;city&quot;)
+        .agg(F.count(&quot;*&quot;).alias(&quot;customers&quot;),
+             F.round(F.avg(&quot;income&quot;), 0).alias(&quot;avg_income&quot;),
+             F.max(&quot;support_calls&quot;).alias(&quot;max_calls&quot;))
+        .orderBy(F.col(&quot;customers&quot;).desc())
+        .show())
+else:
+    g = (sdf.groupby(&quot;city&quot;)
+            .agg(customers=(&quot;name&quot;,&quot;count&quot;),
+                 avg_income=(&quot;income&quot;,&quot;mean&quot;),
+                 max_calls=(&quot;support_calls&quot;,&quot;max&quot;))
+            .sort_values(&quot;customers&quot;, ascending=False))
+    print(g.round(0))</code></pre>
+<div class="output stream"><pre>+-------+---------+----------+---------+
+|   city|customers|avg_income|max_calls|
++-------+---------+----------+---------+
+|Nairobi|        3|   64333.0|        3|
+|Mombasa|        2|   87500.0|        5|
+| Kisumu|        1|   38000.0|        6|
++-------+---------+----------+---------+
 
->> |   city|customers|avg_income|max_calls|
-
->> +-------+---------+----------+---------+
-
->> |Nairobi|        3|   64333.0|        3|
-
->> |Mombasa|        2|   87500.0|        5|
-
->> | Kisumu|        1|   38000.0|        6|
-
->> +-------+---------+----------+---------+
-
->> 
-<br>```
+</pre></div>
 </section>
 
 <section>
-> ✅ <strong>Takeaway</strong> — groupBy().agg() is distributed split-apply-combine; it triggers a shuffle, so minimizing shuffles is core to Spark performance.
+<blockquote>✅ <strong>Takeaway</strong> — groupBy().agg() is distributed split-apply-combine; it triggers a shuffle, so minimizing shuffles is core to Spark performance.</blockquote>
 </section>
 
 <section>
-## 22.6 Joins & window functions
+<h2>22.6 Joins & window functions</h2>
 
-These work just like SQL. A <strong>window function</strong> computes across a group <em>without
-collapsing rows</em> — e.g. rank customers by income *within* each city.
+<p>These work just like SQL. A <strong>window function</strong> computes across a group *without</p>
+<p>collapsing rows<em> — e.g. rank customers by income </em>within* each city.</p>
 </section>
 
 <section>
-```python<br>>> 
->> [Stage 11:>                                                         (0 + 1) / 1]<br>>> 
->> [Stage 15:>                                                         (0 + 1) / 1]<br>>> 
->> [Stage 15:==========================================================(1 + 0) / 1]
->> 
->>                                                                                 <br>>> +----+-------+--------+------+-----------+-------------------+
+<pre><code class="language-python">if SPARK_OK:
+    plans = spark.createDataFrame(
+        [(&quot;Basic&quot;, 10), (&quot;Standard&quot;, 25), (&quot;Premium&quot;, 60)],
+        [&quot;plan&quot;, &quot;monthly_fee&quot;])
 
->> |name|   city|    plan|income|monthly_fee|income_rank_in_city|
+    joined = sdf.join(plans, on=&quot;plan&quot;, how=&quot;left&quot;)   # enrich with plan fee
 
->> +----+-------+--------+------+-----------+-------------------+
+    w = Window.partitionBy(&quot;city&quot;).orderBy(F.col(&quot;income&quot;).desc())
+    ranked = joined.withColumn(&quot;income_rank_in_city&quot;, F.rank().over(w))
+    ranked.select(&quot;name&quot;,&quot;city&quot;,&quot;plan&quot;,&quot;income&quot;,&quot;monthly_fee&quot;,
+                  &quot;income_rank_in_city&quot;).orderBy(&quot;city&quot;,&quot;income_rank_in_city&quot;).show()
+else:
+    plans = {&quot;Basic&quot;:10,&quot;Standard&quot;:25,&quot;Premium&quot;:60}
+    j = sdf.copy(); j[&quot;monthly_fee&quot;] = j[&quot;plan&quot;].map(plans)
+    j[&quot;income_rank_in_city&quot;] = (j.groupby(&quot;city&quot;)[&quot;income&quot;]
+                                 .rank(ascending=False, method=&quot;min&quot;).astype(int))
+    print(j.sort_values([&quot;city&quot;,&quot;income_rank_in_city&quot;])
+            [[&quot;name&quot;,&quot;city&quot;,&quot;plan&quot;,&quot;income&quot;,&quot;monthly_fee&quot;,&quot;income_rank_in_city&quot;]])</code></pre>
+<div class="output stream"><pre>[Stage 11:&gt;                                                         (0 + 1) / 1]</pre></div>
+<div class="output stream"><pre>[Stage 15:&gt;                                                         (0 + 1) / 1]</pre></div>
+<div class="output stream"><pre>[Stage 15:==========================================================(1 + 0) / 1]                                                                                </pre></div>
+<div class="output stream"><pre>+----+-------+--------+------+-----------+-------------------+
+|name|   city|    plan|income|monthly_fee|income_rank_in_city|
++----+-------+--------+------+-----------+-------------------+
+| Eve| Kisumu|   Basic| 38000|         10|                  1|
+| Dan|Mombasa| Premium|120000|         60|                  1|
+|Cara|Mombasa|Standard| 55000|         25|                  2|
+| Ann|Nairobi| Premium| 92000|         60|                  1|
+| Fay|Nairobi|Standard| 60000|         25|                  2|
+| Ben|Nairobi|   Basic| 41000|         10|                  3|
++----+-------+--------+------+-----------+-------------------+
 
->> | Eve| Kisumu|   Basic| 38000|         10|                  1|
-
->> | Dan|Mombasa| Premium|120000|         60|                  1|
-
->> |Cara|Mombasa|Standard| 55000|         25|                  2|
-
->> | Ann|Nairobi| Premium| 92000|         60|                  1|
-
->> | Fay|Nairobi|Standard| 60000|         25|                  2|
-
->> | Ben|Nairobi|   Basic| 41000|         10|                  3|
-
->> +----+-------+--------+------+-----------+-------------------+
-
->> 
-<br>```
+</pre></div>
 </section>
 
 <section>
-> 🔤 <strong>Reading the code (line by line)</strong>
->
-> - `join(plans, on="plan", how="left")` enriches each customer with their plan's fee —
->   identical idea to a SQL LEFT JOIN.
-> - `Window.partitionBy("city").orderBy(income desc)` defines "within each city, ordered
->   by income"; `F.rank().over(w)` then ranks customers <em>inside</em> their city without
->   merging rows. Your SQL window-function knowledge transfers directly.
+<blockquote>🔤 <strong>Reading the code (line by line)</strong>   - <code>join(plans, on="plan", how="left")</code> enriches each customer with their plan's fee — identical idea to a SQL LEFT JOIN. - <code>Window.partitionBy("city").orderBy(income desc)</code> defines "within each city, ordered by income"; <code>F.rank().over(w)</code> then ranks customers <em>inside</em> their city without merging rows. Your SQL window-function knowledge transfers directly.</blockquote>
 </section>
 
 <section>
-## 22.7 Spark SQL — write plain SQL over a DataFrame
+<h2>22.7 Spark SQL — write plain SQL over a DataFrame</h2>
 
-Register the DataFrame as a temp view and query it with SQL. Many teams do 90% of their
-Spark work this way — your SQL transfers directly to petabytes.
+<p>Register the DataFrame as a temp view and query it with SQL. Many teams do 90% of their</p>
+<p>Spark work this way — your SQL transfers directly to petabytes.</p>
 </section>
 
 <section>
-```python<br>>> 
->> [Stage 16:>                                                         (0 + 2) / 2]<br>>> 
->> [Stage 16:=============================>                            (1 + 1) / 2]<br>>> 
->> [Stage 18:>                                                         (0 + 0) / 1]
->> 
->> [Stage 18:>                                                         (0 + 1) / 1]<br>>> +--------+---+----------+
+<pre><code class="language-python">if SPARK_OK:
+    sdf.createOrReplaceTempView(&quot;customers&quot;)
+    spark.sql(&#x27;&#x27;&#x27;
+        SELECT plan,
+               COUNT(*)            AS n,
+               ROUND(AVG(income))  AS avg_income
+        FROM customers
+        GROUP BY plan
+        ORDER BY avg_income DESC
+    &#x27;&#x27;&#x27;).show()
+else:
+    print(sdf.groupby(&quot;plan&quot;)
+             .agg(n=(&quot;name&quot;,&quot;count&quot;), avg_income=(&quot;income&quot;,&quot;mean&quot;))
+             .sort_values(&quot;avg_income&quot;, ascending=False).round(0))</code></pre>
+<div class="output stream"><pre>[Stage 16:&gt;                                                         (0 + 2) / 2]</pre></div>
+<div class="output stream"><pre>[Stage 16:=============================&gt;                            (1 + 1) / 2]</pre></div>
+<div class="output stream"><pre>[Stage 18:&gt;                                                         (0 + 0) / 1][Stage 18:&gt;                                                         (0 + 1) / 1]</pre></div>
+<div class="output stream"><pre>+--------+---+----------+
+|    plan|  n|avg_income|
++--------+---+----------+
+| Premium|  2|  106000.0|
+|Standard|  2|   57500.0|
+|   Basic|  2|   39500.0|
++--------+---+----------+
 
->> |    plan|  n|avg_income|
-
->> +--------+---+----------+
-
->> | Premium|  2|  106000.0|
-
->> |Standard|  2|   57500.0|
-
->> |   Basic|  2|   39500.0|
-
->> +--------+---+----------+
-
->> 
-<br>>> 
->>                                                                                 <br>```
+</pre></div>
+<div class="output stream"><pre>                                                                                </pre></div>
 </section>
 
 <section>
-> ✅ <strong>Takeaway</strong> — createOrReplaceTempView + spark.sql lets you run ordinary SQL at petabyte scale -- your SQL skills carry straight over.
+<blockquote>✅ <strong>Takeaway</strong> — createOrReplaceTempView + spark.sql lets you run ordinary SQL at petabyte scale -- your SQL skills carry straight over.</blockquote>
 </section>
 
 <section>
-## 22.8 Lazy evaluation, made visible with `explain()`
+<h2>22.8 Lazy evaluation, made visible with <code>explain()</code></h2>
 
-`explain()` prints the plan Spark will run. Because transformations are lazy, Spark sees
-the <em>whole</em> chain and optimizes it (e.g. pushing filters down to read less data). That's
-why you chain transformations and call an action once, rather than forcing computation
-repeatedly.
+<p><code>explain()</code> prints the plan Spark will run. Because transformations are lazy, Spark sees</p>
+<p>the <em>whole</em> chain and optimizes it (e.g. pushing filters down to read less data). That's</p>
+<p>why you chain transformations and call an action once, rather than forcing computation</p>
+<p>repeatedly.</p>
 </section>
 
 <section>
-```python<br>>> == Physical Plan ==
+<pre><code class="language-python">if SPARK_OK:
+    plan = (sdf.filter(F.col(&quot;income&quot;) &gt; 40000)
+               .groupBy(&quot;city&quot;).count())
+    plan.explain()          # shows the optimized physical plan (still lazy!)
+    print(&quot;\n--- now the ACTION runs it ---&quot;)
+    plan.show()
+else:
+    print(&quot;(explain() is Spark-specific; pandas is eager so there is no plan.)&quot;)</code></pre>
+<div class="output stream"><pre>== Physical Plan ==
+AdaptiveSparkPlan isFinalPlan=false
++- HashAggregate(keys=[city#1], functions=[count(1)])
+   +- Exchange hashpartitioning(city#1, 4), ENSURE_REQUIREMENTS, [plan_id=403]
+      +- HashAggregate(keys=[city#1], functions=[partial_count(1)])
+         +- Project [city#1]
+            +- Filter (isnotnull(income#3L) AND (income#3L &gt; 40000))
+               +- Scan ExistingRDD[name#0,city#1,plan#2,income#3L,support_calls#4L]
 
->> AdaptiveSparkPlan isFinalPlan=false
 
->> +- HashAggregate(keys=[city#1], functions=[count(1)])
 
->>    +- Exchange hashpartitioning(city#1, 4), ENSURE_REQUIREMENTS, [plan_id=403]
+--- now the ACTION runs it ---
+</pre></div>
+<div class="output stream"><pre>[Stage 19:&gt;                                                         (0 + 2) / 2]</pre></div>
+<div class="output stream"><pre>[Stage 19:=============================&gt;                            (1 + 1) / 2]</pre></div>
+<div class="output stream"><pre>[Stage 19:==========================================================(2 + 0) / 2]</pre></div>
+<div class="output stream"><pre>+-------+-----+
+|   city|count|
++-------+-----+
+|Nairobi|    3|
+|Mombasa|    2|
++-------+-----+
 
->>       +- HashAggregate(keys=[city#1], functions=[partial_count(1)])
-
->>          +- Project [city#1]
-
->>             +- Filter (isnotnull(income#3L) AND (income#3L > 40000))
-
->>                +- Scan ExistingRDD[name#0,city#1,plan#2,income#3L,support_calls#4L]
-
->> 
-
->> 
-
->> 
-
->> --- now the ACTION runs it ---
-<br>>> 
->> [Stage 19:>                                                         (0 + 2) / 2]<br>>> 
->> [Stage 19:=============================>                            (1 + 1) / 2]<br>>> 
->> [Stage 19:==========================================================(2 + 0) / 2]<br>>> +-------+-----+
-
->> |   city|count|
-
->> +-------+-----+
-
->> |Nairobi|    3|
-
->> |Mombasa|    2|
-
->> +-------+-----+
-
->> 
-<br>>> 
->>                                                                                 <br>```
+</pre></div>
+<div class="output stream"><pre>                                                                                </pre></div>
 </section>
 
 <section>
-> ⚠️ <strong>Watch out</strong> — Calling an action (like .count()) repeatedly in a loop re-runs the whole plan each time. Chain transformations and act once, or .cache() a reused DataFrame.
+<blockquote>⚠️ <strong>Watch out</strong> — Calling an action (like .count()) repeatedly in a loop re-runs the whole plan each time. Chain transformations and act once, or .cache() a reused DataFrame.</blockquote>
 </section>
 
 <section>
-```python<br>>> Spark session stopped.
-<br>```
+<pre><code class="language-python"># Always release cluster resources when done.
+if SPARK_OK:
+    spark.stop()
+    print(&quot;Spark session stopped.&quot;)</code></pre>
+<div class="output stream"><pre>Spark session stopped.
+</pre></div>
 </section>
 
 <section>
-## 22.9 When NOT to use Spark (senior judgment)
+<h2>22.9 When NOT to use Spark (senior judgment)</h2>
 </section>
 
 <section>
-> 🌱 <strong>In plain English</strong>
->
-> Spark isn't free — starting the cluster, shuffling data, and packaging it up all add
-> overhead. If your data fits comfortably in one machine's RAM (roughly < 10-50 GB),
-> plain pandas — or the faster <em></em>Polars** / **DuckDB** — will beat Spark and be simpler.
-> Reach for Spark only when data genuinely won't fit on one machine, you're already on a
-> cluster (Databricks/EMR), or you need distributed ML/streaming.
+<blockquote>🌱 <strong>In plain English</strong>   Spark isn't free — starting the cluster, shuffling data, and packaging it up all add overhead. If your data fits comfortably in one machine's RAM (roughly < 10-50 GB), plain pandas — or the faster <strong>Polars</strong> / <strong>DuckDB</strong> — will beat Spark and be simpler. Reach for Spark only when data genuinely won't fit on one machine, you're already on a cluster (Databricks/EMR), or you need distributed ML/streaming.</blockquote>
 </section>
 
 <section>
-> 📖 <strong>DuckDB / Polars</strong> = modern single-machine engines that often outrun Spark up to ~100 GB with far less setup
+<blockquote>📖 <strong>DuckDB / Polars</strong> = modern single-machine engines that often outrun Spark up to ~100 GB with far less setup</blockquote>
 </section>
 
 <section>
-> 🗣️ <strong>Say this in an interview</strong> — "Big data isn't about using Spark — it's about <em>when</em> you need to scale out. I reach for
-Spark once data won't fit on one machine or I'm already on a cluster; below that,
-DuckDB/Polars are faster and simpler. Picking the right tool beats picking the trendiest."
+<blockquote>🗣️ <strong>Say this in an interview</strong> — "Big data isn't about using Spark — it's about <em>when</em> you need to scale out. I reach for</blockquote>
+<p>Spark once data won't fit on one machine or I'm already on a cluster; below that,</p>
+<p>DuckDB/Polars are faster and simpler. Picking the right tool beats picking the trendiest."</p>
 </section>
 
 <section>
-> ✅ <strong>Takeaway</strong> — Don't over-reach: below single-machine memory, pandas/DuckDB/Polars win; use Spark only when you truly must scale out.
+<blockquote>✅ <strong>Takeaway</strong> — Don't over-reach: below single-machine memory, pandas/DuckDB/Polars win; use Spark only when you truly must scale out.</blockquote>
 </section>
 
 <section>
-## 22.10 Practice
+<h2>22.10 Practice</h2>
 </section>
 
 <section>
-> ✍️ <strong>Try this yourself</strong> — 1. Add a `withColumn` that flags high-risk customers (`support_calls >= 4`), then
-   `groupBy` city to count them. Which parts were transformations vs the action?
-2. Rewrite the 22.5 aggregation as Spark SQL.
-3. Explain why calling `.count()` three times in a loop is slow, and how `.cache()` or
-   restructuring helps.
-4. Given a 5 GB CSV, argue for or against Spark vs DuckDB. What would you ask first?
+<blockquote>✍️ <strong>Try this yourself</strong> — 1. Add a <code>withColumn</code> that flags high-risk customers (<code>support_calls >= 4</code>), then</blockquote>
+<p><code>groupBy</code> city to count them. Which parts were transformations vs the action?</p>
+<p>2. Rewrite the 22.5 aggregation as Spark SQL.</p>
+<p>3. Explain why calling <code>.count()</code> three times in a loop is slow, and how <code>.cache()</code> or</p>
+<p>restructuring helps.</p>
+<p>4. Given a 5 GB CSV, argue for or against Spark vs DuckDB. What would you ask first?</p>
 </section>
 
 <section>
-## Summary
+<h2>Summary</h2>
 
-- <strong>Scale up</strong> (bigger box) vs <em></em>scale out** (many boxes); Spark is for scaling out.
-- Spark data is **partitioned** and processed in parallel by **executors** under a
-  **driver**.
-- **DataFrame API** ~ pandas + SQL; prefer it over raw RDDs.
-- **Lazy**: transformations build a plan; **actions** (`show/count/collect/write`)
-  trigger execution — chain transformations, act once. Watch out for **shuffles**.
-- `groupBy`, joins, window functions, and **Spark SQL** mirror what you already know —
-  your skills transfer to any scale.
-- **Don't over-reach**: below single-machine memory, pandas/DuckDB/Polars win.
+<ul>
+<li><strong>Scale up</strong> (bigger box) vs <strong>scale out</strong> (many boxes); Spark is for scaling out.</li>
+<li>Spark data is <strong>partitioned</strong> and processed in parallel by <strong>executors</strong> under a</li>
+</ul>
+<p><strong>driver</strong>.</p>
+<ul>
+<li><strong>DataFrame API</strong> ~ pandas + SQL; prefer it over raw RDDs.</li>
+<li><strong>Lazy</strong>: transformations build a plan; <strong>actions</strong> (<code>show/count/collect/write</code>)</li>
+</ul>
+<p>trigger execution — chain transformations, act once. Watch out for <strong>shuffles</strong>.</p>
+<ul>
+<li><code>groupBy</code>, joins, window functions, and <strong>Spark SQL</strong> mirror what you already know —</li>
+</ul>
+<p>your skills transfer to any scale.</p>
+<ul>
+<li><strong>Don't over-reach</strong>: below single-machine memory, pandas/DuckDB/Polars win.</li>
+</ul>
 
-Next: **Module 23 — AWS Deployment & MLOps** (getting a model out of the notebook and
-into production).
+<p>Next: <strong>Module 23 — AWS Deployment & MLOps</strong> (getting a model out of the notebook and</p>
+<p>into production).</p>
 </section>
+    </article>
   </main>
 
-  <footer>
-    <p>© 2026 DS Bridging Bootcamp • <a href="/">Home</a></p>
+  <footer class="foot">
+    <div class="foot-inner">
+      <div class="foot-brand">DS<span class="accent">Bridging</span></div>
+      <div class="foot-copy">&copy; 2026 DS Bridging Bootcamp. All rights reserved.</div>
+    </div>
   </footer>
 
 </body>
