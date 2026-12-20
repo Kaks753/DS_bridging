@@ -5,39 +5,80 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Glossary — 242 Data Science Terms — DS Bridging Bootcamp</title>
 <meta name="description" content="Every data science term used in the DS Bridging Bootcamp, explained in plain English. Search or browse A–Z.">
-<link rel="canonical" href="https://ds-bridging-git-main-kaks-projects-9849c6b4.vercel.app/glossary.html">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="DS Bridging Bootcamp">
-<meta property="og:title" content="Glossary — 242 Data Science Terms">
-<meta property="og:description" content="Every data science term used in the bootcamp, explained in plain English.">
-<meta property="og:url" content="https://ds-bridging-git-main-kaks-projects-9849c6b4.vercel.app/glossary.html">
-<meta property="og:image" content="https://ds-bridging-git-main-kaks-projects-9849c6b4.vercel.app/assets/og-cover.png">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='9' y='12' width='3.2' height='26' rx='1.4' fill='%237c5cff'/%3E%3Crect x='35.8' y='7' width='3.2' height='31' rx='1.4' fill='%234dd0e1'/%3E%3Cpath d='M4 34 L44 27' stroke='%237c5cff' stroke-width='3.2' stroke-linecap='round'/%3E%3Cpath d='M10.6 13 C18 26, 30 22, 37.4 8.5' stroke='%234dd0e1' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="/assets/style.css">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='9' y='12' width='3.2' height='26' rx='1.4' fill='%237c5cff'/%3E%3Crect x='35.8' y='7' width='3.2' height='31' rx='1.4' fill='%234dd0e1'/%3E%3Cpath d='M4 34 L44 27' stroke='%237c5cff' stroke-width='3.2' stroke-linecap='round'/%3E%3Cpath d='M10.6 13 C18 26, 30 22, 37.4 8.5' stroke='%234dd0e1' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#7c5cff">
+<meta name="robots" content="index, follow">
 </head>
-<body data-page="glossary">
-<nav class="toolnav">
-  <a class="tn-brand" href="/index.html"><svg class="logo" width="26" height="26" viewBox="0 0 48 48" fill="none" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#7c5cff"/><stop offset="1" stop-color="#4dd0e1"/></linearGradient></defs><rect x="9" y="12" width="3.2" height="26" rx="1.4" fill="url(#lg)"/><rect x="35.8" y="7" width="3.2" height="31" rx="1.4" fill="url(#lg)"/><path d="M4 34 L44 27" stroke="url(#lg)" stroke-width="3.2" stroke-linecap="round"/><path d="M10.6 13 C18 26, 30 22, 37.4 8.5" stroke="url(#lg)" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg> DS Bridging</a>
-  <div class="tn-right">
-    <a href="/flashcards.html">Flashcards</a>
-    <a href="/interview.html">Interview</a>
+<body>
+  <a class="skip-link" href="#content">Skip to main content</a>
+  <div id="read-progress"></div>
+
+  <nav class="nav" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a class="nav-brand" href="/"><svg class="logo-mark" width="28" height="28" viewBox="0 0 48 48" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="lg" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#7c5cff"/><stop offset="1" stop-color="#4dd0e1"/></linearGradient></defs><rect x="9" y="12" width="3.2" height="26" rx="1.4" fill="url(#lg)"/><rect x="35.8" y="7" width="3.2" height="31" rx="1.4" fill="url(#lg)"/><path d="M4 34 L44 27" stroke="url(#lg)" stroke-width="3.2" stroke-linecap="round"/><path d="M10.6 13 C18 26, 30 22, 37.4 8.5" stroke="url(#lg)" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>DS<span class="accent">Bridging</span></a>
+
+      <div class="nav-links">
+        <a class="nav-link" href="/lessons/0-absolute-basics-python.html">Lessons</a>
+        <a class="nav-link" href="/projects.html">Projects</a>
+        <a class="nav-link" href="/interview.html">Interview Sim</a>
+        <a class="nav-link" href="/flashcards.html">Flashcards</a>
+        <a class="nav-link" href="/certificate.html">Certificate</a>
+        <a class="nav-link is-active" href="/glossary.html">Glossary</a>
+      </div>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">🌓</button>
+        <a href="/lessons/0-absolute-basics-python.html" class="btn btn-primary btn-sm">Start Learning</a>
+      </div>
+
+      <button class="nav-menu" id="menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+    </div>
+  </nav>
+
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="/lessons/0-absolute-basics-python.html">Lessons</a>
     <a href="/projects.html">Projects</a>
-    <a href="/index.html#roadmap">Curriculum</a>
+    <a href="/interview.html">Interview Sim</a>
+    <a href="/flashcards.html">Flashcards</a>
+    <a href="/certificate.html">Certificate</a>
+    <a href="/glossary.html">Glossary</a>
+    <a href="/lessons/0-absolute-basics-python.html" class="mobile-cta">Start Learning</a>
   </div>
-</nav>
-<main class="glo-wrap">
-  <div class="glo-head">
-    <h1>📖 Glossary</h1>
-    <p>Every term the bootcamp uses, in plain English. Hover terms inside any lesson for a quick definition.</p>
-  </div>
-  <div class="glo-toolbar no-print">
-    <input id="glo-search" type="search" placeholder="Search terms & definitions… (e.g. bootstrap, leakage, AUC)" aria-label="Search glossary" autocomplete="off">
-    <span class="glo-count" id="glo-count"></span>
-  </div>
-  <div class="glo-alphas no-print" id="glo-alphas" aria-label="Filter by letter"></div>
-  <div id="glo-list" aria-live="polite"></div>
-</main>
-<script src="/assets/app.js"></script>
-<script src="/assets/tools.js"></script>
+
+  <header class="tool-hero">
+    <h1 id="content">📖 Glossary</h1>
+    <p>242 data science terms, explained in plain English. Search or browse A–Z.</p>
+  </header>
+
+  <main class="tool-wrap">
+    <div class="glo-toolbar">
+      <input id="glo-search" type="search" placeholder="Search terms &amp; definitions… (e.g. bootstrap, leakage, AUC)" aria-label="Search glossary" autocomplete="off">
+      <span class="glo-count" id="glo-count"></span>
+    </div>
+    <div class="glo-alphas" id="glo-alphas" aria-label="Filter by letter"></div>
+    <div class="glo-list" id="glo-list" aria-live="polite"></div>
+  </main>
+
+  <footer class="foot">
+    <div class="foot-inner">
+      <div class="foot-top">
+        <div class="foot-brand"><svg class="logo-mark" width="28" height="28" viewBox="0 0 48 48" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="lg2" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#7c5cff"/><stop offset="1" stop-color="#4dd0e1"/></linearGradient></defs><rect x="9" y="12" width="3.2" height="26" rx="1.4" fill="url(#lg2)"/><rect x="35.8" y="7" width="3.2" height="31" rx="1.4" fill="url(#lg2)"/><path d="M4 34 L44 27" stroke="url(#lg2)" stroke-width="3.2" stroke-linecap="round"/><path d="M10.6 13 C18 26, 30 22, 37.4 8.5" stroke="url(#lg2)" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>DS<span class="accent">Bridging</span></div>
+        <p class="foot-tag">A free, self-paced path from zero to job-ready data scientist — 24 modules, real messy data, interview-grade talking points.</p>
+      </div>
+      <div class="foot-links">
+        <a href="/lessons/0-absolute-basics-python.html">Start Learning</a>
+        <a href="/projects.html">Capstone Projects</a>
+        <a href="/interview.html">Interview Sim</a>
+        <a href="/flashcards.html">Flashcards</a>
+        <a href="/certificate.html">Certificate</a>
+        <a href="/glossary.html">Glossary</a>
+      </div>
+      <div class="foot-copy">&copy; 2026 DS Bridging Bootcamp. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script src="/assets/app.js"></script>
 </body>
 </html>

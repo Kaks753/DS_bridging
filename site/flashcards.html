@@ -1,80 +1,89 @@
 <!DOCTYPE html>
-
 <html lang="en">
-
 <head>
-
 <meta charset="utf-8">
-
 <meta name="viewport" content="width=device-width, initial-scale=1">
-
-<title>DS Bridging Bootcamp Glossary Flashcards</title>
-
+<title>Glossary Flashcards — DS Bridging Bootcamp</title>
+<meta name="description" content="Flip through spaced-repetition flashcards covering every key data science concept — free, no signup.">
 <link rel="stylesheet" href="/assets/style.css">
-
 <link rel="manifest" href="/manifest.json">
-
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='9' y='12' width='3.2' height='26' rx='1.4' fill='%237c5cff'/%3E%3Crect x='35.8' y='7' width='3.2' height='31' rx='1.4' fill='%234dd0e1'/%3E%3Cpath d='M4 34 L44 27' stroke='%237c5cff' stroke-width='3.2' stroke-linecap='round'/%3E%3Cpath d='M10.6 13 C18 26, 30 22, 37.4 8.5' stroke='%234dd0e1' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#7c5cff">
-
-<style>
-
-body.fc-page { background:var(--bg); color:var(--ink); }
-
-.fc-page .hide-on-print { display:block; }
-
-.fc-toolbar { display:flex;gap:10px;justify-content:space-between;align-items:center;padding:16px;background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10 }
-
-.fc-count { font-size:12px;color:var(--muted) }
-
-.fc-deck { max-width:720px;margin:30px auto;padding:0 20px }
-
-.fc-card {
-  background:var(--panel2);border:1px solid var(--line);border-radius:16px;
-  height:260px;display:flex;flex-direction:column;position:relative;
-  perspective:1000px;cursor:pointer;margin-bottom:20px;
-}
-
-.fc-front { flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center; }
-
-.fc-back { padding:24px;display:flex;flex-direction:column;gap:12px; }
-
-.fc-question { font-size:1.4rem;font-weight:600;color:var(--ink); }
-
-.fc-answer { font-size:1.1rem;color:var(--muted); }
-
-.fc-toolbar .fc-count { margin:0; }
-
-.fc-toolbar .fc-deck-nav { display:flex;gap:8px; }
-
-.fc-nav-btn { background:var(--brand);color:#fff;border:none;border-radius:4px;padding:6px 12px;cursor:pointer;font-size:0.85rem; }
-
-.fc-nav-btn:hover { background:var(--brand-hover); }*/
-
-</style>
-
+<meta name="robots" content="index, follow">
 </head>
+<body>
+  <a class="skip-link" href="#content">Skip to main content</a>
+  <div id="read-progress"></div>
 
-<body class="fc-page">
+  <nav class="nav" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a class="nav-brand" href="/"><svg class="logo-mark" width="28" height="28" viewBox="0 0 48 48" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="lg" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#7c5cff"/><stop offset="1" stop-color="#4dd0e1"/></linearGradient></defs><rect x="9" y="12" width="3.2" height="26" rx="1.4" fill="url(#lg)"/><rect x="35.8" y="7" width="3.2" height="31" rx="1.4" fill="url(#lg)"/><path d="M4 34 L44 27" stroke="url(#lg)" stroke-width="3.2" stroke-linecap="round"/><path d="M10.6 13 C18 26, 30 22, 37.4 8.5" stroke="url(#lg)" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>DS<span class="accent">Bridging</span></a>
 
-  <a class="skip-link" href="#top"><span class="visually-skip">Skip to main content</span></a>
-
-  <nav>
-    <div class="fc-toolbar">
-      <span class="fc-count">0 / 0</span>
-      <div class="fc-deck-nav">
-        <button class="fc-nav-btn">←</button>
-        <button class="fc-nav-btn">→</button>
+      <div class="nav-links">
+        <a class="nav-link" href="/lessons/0-absolute-basics-python.html">Lessons</a>
+        <a class="nav-link" href="/projects.html">Projects</a>
+        <a class="nav-link" href="/interview.html">Interview Sim</a>
+        <a class="nav-link is-active" href="/flashcards.html">Flashcards</a>
+        <a class="nav-link" href="/certificate.html">Certificate</a>
+        <a class="nav-link" href="/glossary.html">Glossary</a>
       </div>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">🌓</button>
+        <a href="/lessons/0-absolute-basics-python.html" class="btn btn-primary btn-sm">Start Learning</a>
+      </div>
+
+      <button class="nav-menu" id="menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
     </div>
-      <a class="topnav-user" id="topnav-user">Guest</a>
-</nav>
+  </nav>
 
-  <h1 id="top">Glossary Flashcards</h1>
-
-  <div class="fc-deck">
-    <!-- flashcards rendered by app.js -->
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="/lessons/0-absolute-basics-python.html">Lessons</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/interview.html">Interview Sim</a>
+    <a href="/flashcards.html">Flashcards</a>
+    <a href="/certificate.html">Certificate</a>
+    <a href="/glossary.html">Glossary</a>
+    <a href="/lessons/0-absolute-basics-python.html" class="mobile-cta">Start Learning</a>
   </div>
 
-</body>
+  <header class="tool-hero">
+    <h1 id="content">🃏 Concept Flashcards</h1>
+    <p>Tap a card to flip it. Use the arrow keys or buttons to move through the deck.</p>
+  </header>
 
+  <div class="tool-wrap">
+    <div class="deck-toolbar">
+      <span class="deck-count" id="fc-count">0 / 0</span>
+      <div class="deck-nav">
+        <button class="nav-btn" id="fc-prev" type="button" aria-label="Previous card">←</button>
+        <button class="nav-btn text" id="fc-shuffle" type="button">🔀 Shuffle</button>
+        <button class="nav-btn" id="fc-next" type="button" aria-label="Next card">→</button>
+      </div>
+    </div>
+    <div id="fc-deck"><!-- flashcards rendered by app.js --></div>
+  </div>
+
+  <script src="/assets/quiz-data.js"></script>
+  <footer class="foot">
+    <div class="foot-inner">
+      <div class="foot-top">
+        <div class="foot-brand"><svg class="logo-mark" width="28" height="28" viewBox="0 0 48 48" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="lg" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#7c5cff"/><stop offset="1" stop-color="#4dd0e1"/></linearGradient></defs><rect x="9" y="12" width="3.2" height="26" rx="1.4" fill="url(#lg)"/><rect x="35.8" y="7" width="3.2" height="31" rx="1.4" fill="url(#lg)"/><path d="M4 34 L44 27" stroke="url(#lg)" stroke-width="3.2" stroke-linecap="round"/><path d="M10.6 13 C18 26, 30 22, 37.4 8.5" stroke="url(#lg)" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>DS<span class="accent">Bridging</span></div>
+        <p class="foot-tag">A free, self-paced path from zero to job-ready data scientist — 24 modules, real messy data, interview-grade talking points.</p>
+      </div>
+      <div class="foot-links">
+        <a href="/lessons/0-absolute-basics-python.html">Start Learning</a>
+        <a href="/projects.html">Capstone Projects</a>
+        <a href="/interview.html">Interview Sim</a>
+        <a href="/flashcards.html">Flashcards</a>
+        <a href="/certificate.html">Certificate</a>
+        <a href="/glossary.html">Glossary</a>
+      </div>
+      <div class="foot-copy">&copy; 2026 DS Bridging Bootcamp. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script src="/assets/app.js"></script>
+
+</body>
 </html>

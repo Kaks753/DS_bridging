@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ds-bridging.bootcamp/sitemap.xml
+Sitemap: https://ds-bridging-bootcamp.vercel.app/sitemap.xml

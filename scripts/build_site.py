@@ -1,8 +1,13 @@
 """build_site.py — Static-site generator for the DS Bridging Bootcamp.
 
 Reads notebooks/*.ipynb, generates lesson pages + index + sitemap/robots +
-Phase 4: RSS changelog, PWA manifest/service worker, Guest topnav,
-WCAG AA accessibility (skip links, id="top" anchors, focus styles, reduced-motion).
+RSS changelog, PWA manifest/service worker, WCAG AA accessibility
+(skip links, id="top" anchors, focus styles, reduced-motion).
+
+Design system v2: every generated page shares one nav/footer component,
+the bridge-logo brand identity, and the design tokens in assets/style.css.
+Hand-authored pages that live only in site/ (glossary.html, 404.html) are
+NOT touched by this script but follow the same system.
 
 All strings are pure UTF-8 — no mojibake.
 """
@@ -29,13 +34,37 @@ SITE = ROOT / (os.environ.get("SITE_OUT") or "site")
 ASSETS = SITE / "assets"
 LESSONS = SITE / "lessons"
 
+BRAND_COLOR = "#7c5cff"
+
+# Bridge-logo mark as inline SVG (reused for nav brand + favicon source).
+LOGO_SVG_INLINE = (
+    '<svg class="logo-mark" width="28" height="28" viewBox="0 0 48 48" fill="none" '
+    'aria-hidden="true" xmlns="http://www.w3.org/2000/svg">'
+    '<defs><linearGradient id="lg" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">'
+    '<stop stop-color="#7c5cff"/><stop offset="1" stop-color="#4dd0e1"/></linearGradient></defs>'
+    '<rect x="9" y="12" width="3.2" height="26" rx="1.4" fill="url(#lg)"/>'
+    '<rect x="35.8" y="7" width="3.2" height="31" rx="1.4" fill="url(#lg)"/>'
+    '<path d="M4 34 L44 27" stroke="url(#lg)" stroke-width="3.2" stroke-linecap="round"/>'
+    '<path d="M10.6 13 C18 26, 30 22, 37.4 8.5" stroke="url(#lg)" stroke-width="2.2" fill="none" stroke-linecap="round"/>'
+    '</svg>'
+)
+
+FAVICON_HREF = (
+    "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E"
+    "%3Crect x='9' y='12' width='3.2' height='26' rx='1.4' fill='%237c5cff'/%3E"
+    "%3Crect x='35.8' y='7' width='3.2' height='31' rx='1.4' fill='%234dd0e1'/%3E"
+    "%3Cpath d='M4 34 L44 27' stroke='%237c5cff' stroke-width='3.2' stroke-linecap='round'/%3E"
+    "%3Cpath d='M10.6 13 C18 26, 30 22, 37.4 8.5' stroke='%234dd0e1' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E"
+    "%3C/svg%3E"
+)
+
 # Modules definition
 MODULES = [
-    ("0_absolute_basics_python", "Absolute Basics Python", "🅰"),
+    ("0_absolute_basics_python", "Absolute Basics Python", "🐣"),
     ("01_numpy", "NumPy", "🔢"),
-    ("02_pandas", "Pandas", "📊"),
+    ("02_pandas", "Pandas", "🐼"),
     ("03_data_cleaning", "Data Cleaning", "🧹"),
-    ("04_eda_visualization", "EDA & Visualization", "📈"),
+    ("04_eda_visualization", "EDA & Visualization", "📊"),
     ("05_statistics_probability", "Statistics & Probability", "📘"),
     ("06_feature_engineering_scaling", "Feature Engineering & Scaling", "⚙️"),
     ("07_regression", "Regression", "📉"),
@@ -45,12 +74,12 @@ MODULES = [
     ("11_clustering_pca", "Clustering & PCA", "🌀"),
     ("12_neural_networks_intro", "Neural Networks Intro", "🧠"),
     ("13_job_readiness_interview_prep", "Job Readiness & Interview Prep", "💼"),
-    ("14_sql_for_data_science", "SQL for Data Science", "🅂"),
+    ("14_sql_for_data_science", "SQL for Data Science", "🗄️"),
     ("15_apis_web_scraping", "APIs & Web Scraping", "🌐"),
     ("16_probability_combinatorics_bayes", "Probability, Combinatorics & Bayes", "🎯"),
-    ("17_ab_testing_anova_power", "A/B Testing, ANOVA & Power", "📊"),
+    ("17_ab_testing_anova_power", "A/B Testing, ANOVA & Power", "🧪"),
     ("18_oop_linear_algebra_calculus", "OOP, Linear Algebra & Calculus", "⚛️"),
-    ("19_time_series", "Time Series & Forecasting", "📉"),
+    ("19_time_series", "Time Series & Forecasting", "📈"),
     ("20_nlp_recommendation_systems", "NLP & Recommendation Systems", "💬"),
     ("21_bash_git", "Bash & Git for Data Science", "🐚"),
     ("22_bigdata_spark", "Big Data & Apache Spark", "⚡"),
@@ -68,8 +97,6 @@ def write_html(path, content):
 
 def slug_for(stem):
     return re.sub(r"[^a-z0-9]+", "-", stem.lower()).strip("-")
-
-import re
 
 def md_to_html(md_text):
     """Lightweight Markdown → HTML converter for notebook cells.
@@ -200,652 +227,497 @@ def parse_notebook(path, label=None):
 
 
 # ---------------------------------------------------------------------------
-# Page templates (WCAG AA–compliant, with skip links & id="top" anchors)
+# Shared chrome: nav + footer + mobile menu (used by every generated page)
 # ---------------------------------------------------------------------------
 
-# Index HTML — built separately below (avoids triple-nesting in class body)
-INDEX_HTML_PARTS = [
-    '<!DOCTYPE html>',
-    '<html lang="en">',
-    '',
-    '<head>',
-    '',
-    '<meta charset="utf-8">',
-    '',
-    '<meta name="viewport" content="width=device-width, initial-scale=1">',
-    '',
-    '<title>DS Bridging Bootcamp — Free Data Science Training</title>',
-    '',
-    '<link rel="stylesheet" href="/assets/style.css">',
-    '',
-    '<link rel="manifest" href="/manifest.json">',
-    '',
-    '<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=\'http://www.w3.org/2000/svg\'%20viewBox=\'0%200%2064%2064\'%3E%3Ctext%20fill=\'%23111827\'%20font-family=\'Verdana\'%20font-size=\'34\'%20text-anchor=\'middle\'%3E%3Ctspan%20x=\'32\'%20y=\'50\'%3EDS%3C/tspan%3E%3C/text%3E%3C/svg%3E">',
-    '',
-    '<meta name="theme-color" content="#111827">',
-    '',
-    '<meta name="description" content="Free, self-paced data science bootcamp. 24 lessons from Python basics to MLOps, hands-on notebooks, capstone projects, and a printable certificate.">',
-    '',
-    '<meta name="robots" content="index, follow">',
-    '',
-    '</head>',
-    '',
-    '<body>',
-    '',
-    '  <a class="skip-link" href="#start">Skip to main content</a>',
-    '',
-    '  <nav class="nav" aria-label="Main navigation">',
-    '    <div class="nav-inner">',
-    '      <a class="nav-brand" href="/">DS<span class="accent">Bridging</span></a>',
-    '',
-    '      <div class="nav-links">',
-    '        <a class="nav-link" href="/lessons/0-absolute-basics-python.html">Lessons</a>',
-    '        <a class="nav-link" href="/projects.html">Projects</a>',
-    '        <a class="nav-link" href="/interview.html">Interview Sim</a>',
-    '        <a class="nav-link" href="/certificate.html">Certificate</a>',
-    '        <a class="nav-link" href="/glossary.html">Glossary</a>',
-    '      </div>',
-    '',
-    '      <div class="nav-actions">',
-    '        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">🌓</button>',
-    '        <a href="/lessons/0-absolute-basics-python.html" class="btn btn-primary btn-large">Start Learning</a>',
-    '      </div>',
-    '',
-    '      <button class="nav-menu" id="menu-toggle" aria-label="Open menu">☰</button>',
-    '    </div>',
-    '  </nav>',
-    '',
-    '  <header class="landing-hero" id="start">',
-    '    <div class="landing-hero-inner">',
-    '      <div class="landing-eyebrow"><span class="dot" aria-hidden="true"></span>Free · Self-paced · No signup</div>',
-    '',
-    '      <h1>Bridge the gap.<br>From zero to job-ready data scientist.</h1>',
-    '',
-    '      <p class="landing-lead">A structured 24-lesson path covering Python, NumPy, Pandas, statistics, machine learning, deep learning, NLP, time series, and MLOps. Every lesson ships with hands-on notebooks. Finish with capstone projects and a printable certificate — completely free.</p>',
-    '',
-    '      <div class="landing-actions">',
-    '        <a href="/lessons/0-absolute-basics-python.html" class="btn btn-primary btn-large">Start with Lesson 1 →</a>',
-    '        <a href="/projects.html" class="btn btn-ghost btn-large">Browse Capstone Projects</a>',
-    '      </div>',
-    '    </div>',
-    '  </header>',
-    '',
-    '  <main>',
-    '',
-    '    <section class="features section" id="features">',
-    '      <div class="section-head">',
-    '        <div class="eyebrow">Curriculum</div>',
-    '        <h2>What you\'ll master</h2>',
-    '        <p>Twenty-four carefully sequenced modules. Start from absolute basics and finish at production MLOps.</p>',
-    '      </div>',
-    '',
-    '      <div class="grid">',
-    '        <article class="card curriculum-card reveal">',
-    '          <div class="num">01 · Foundations</div>',
-    '          <h3>Python &amp; Data Foundations</h3>',
-    '          <p>Absolute basics, NumPy, and Pandas — clean data from day one.</p>',
-    '          <a href="/lessons/0-absolute-basics-python.html" class="go">Begin →<span aria-hidden="true">→</span></a>',
-    '        </article>',
-    '        <article class="card curriculum-card reveal">',
-    '          <div class="num">02 · Analysis</div>',
-    '          <h3>Cleaning &amp; EDA</h3>',
-    '          <p>Wrangle messy data and explore it with Matplotlib, Seaborn, and Plotly.</p>',
-    '          <a href="/lessons/03-data-cleaning.html" class="go">Begin →<span aria-hidden="true">→</span></a>',
-    '        </article>',
-    '        <article class="card curriculum-card reveal">',
-    '          <div class="num">03 · Modeling</div>',
-    '          <h3>Machine Learning</h3>',
-    '          <p>Regression, classification, KNN, trees, ensembles, and model evaluation.</p>',
-    '          <a href="/lessons/07-regression.html" class="go">Begin →<span aria-hidden="true">→</span></a>',
-    '        </article>',
-    '        <article class="card curriculum-card reveal">',
-    '          <div class="num">04 · Depth</div>',
-    '          <h3>Deep Learning &amp; NLP</h3>',
-    '          <p>Neural networks, embeddings, transformers, and recommendation systems.</p>',
-    '          <a href="/lessons/12-neural-networks-intro.html" class="go">Begin →<span aria-hidden="true">→</span></a>',
-    '        </article>',
-    '        <article class="card curriculum-card reveal">',
-    '          <div class="num">05 · Engineering</div>',
-    '          <h3>Statistics &amp; Probability</h3>',
-    '          <p>Distributions, hypothesis testing, A/B testing, ANOVA, and Bayes.</p>',
-    '          <a href="/lessons/05-statistics-probability.html" class="go">Begin →<span aria-hidden="true">→</span></a>',
-    '        </article>',
-    '        <article class="card curriculum-card reveal">',
-    '          <div class="num">06 · Production</div>',
-    '          <h3>MLOps &amp; Deployment</h3>',
-    '          <p>Bash, Git, Apache Spark, and AWS deployment for real-world pipelines.</p>',
-    '          <a href="/lessons/23-aws-deployment-mlops.html" class="go">Begin →<span aria-hidden="true">→</span></a>',
-    '        </article>',
-    '      </div>',
-    '    </section>',
-    '',
-    '    <section class="lesson-strip section-sm" id="sample">',
-    '      <div class="section-head">',
-    '        <div class="eyebrow">Try a lesson</div>',
-    '        <h2>Sample lessons</h2>',
-    '        <p>Pick any module and start coding immediately. No setup required.</p>',
-    '      </div>',
-    '',
-    '      <div class="strip reveal">',
-    '        <div class="lesson-card-strip reveal">',
-    '          <div class="num">0 · Foundations</div>',
-    '          <h3>Absolute Basics Python</h3>',
-    '          <p>Variables, types, control flow, functions — your first lines of code.</p>',
-    '          <span class="badge">Beginner</span>',
-    '        </div>',
-    '        <div class="lesson-card-strip reveal">',
-    '          <div class="num">1 · NumPy</div>',
-    '          <h3>Vector Computing</h3>',
-    '          <p>Arrays, broadcasting, linear algebra — the engine behind every Python data stack.</p>',
-    '          <span class="badge">Beginner</span>',
-    '        </div>',
-    '        <div class="lesson-card-strip reveal">',
-    '          <div class="num">2 · Pandas</div>',
-    '          <h3>Data Wrangling</h3>',
-    '          <p>DataFrames, grouping, merging, and time series — clean real-world datasets.</p>',
-    '          <span class="badge">Beginner</span>',
-    '        </div>',
-    '        <div class="lesson-card-strip reveal">',
-    '          <div class="num">4 · EDA</div>',
-    '          <h3>Exploratory Data Analysis</h3>',
-    '          <p>Univariate and bivariate analysis, distributions, correlation, insight reports.</p>',
-    '          <span class="badge">Beginner</span>',
-    '        </div>',
-    '        <div class="lesson-card-strip reveal">',
-    '          <div class="num">7 · Regression</div>',
-    '          <h3>Predictive Modeling</h3>',
-    '          <p>Linear regression, feature scaling, regularization, model diagnostics.</p>',
-    '          <span class="badge">Intermediate</span>',
-    '        </div>',
-    '        <div class="lesson-card-strip reveal">',
-    '          <div class="num">12 · Neural Nets</div>',
-    '          <h3>Deep Learning Intro</h3>',
-    '          <p>Perceptrons, backprop, Keras-style networks, and your first trained model.</p>',
-    '          <span class="badge">Intermediate</span>',
-    '        </div>',
-    '      </div>',
-    '      <div class="scroll-hint">Swipe · scroll horizontally</div>',
-    '    </section>',
-    '',
-    '    <section class="projects section" id="projects">',
-    '      <div class="section-head">',
-    '        <div class="eyebrow">Capstone</div>',
-    '        <h2>Build a portfolio</h2>',
-    '        <p>Five end-to-end projects to showcase to employers — churn prediction, forecasting, NLP, housing prices, and GitHub analytics.</p>',
-    '      </div>',
-    '',
-    '      <div class="grid">',
-    '        <article class="card proj-card reveal">',
-    '          <h3>Customer Churn Prediction</h3>',
-    '          <p class="tags">Python · Pandas · Logistic Regression</p>',
-    '          <p>Predict which customers are likely to churn, with feature engineering and hyperparameter tuning — 87% accuracy.</p>',
-    '        </article>',
-    '        <article class="card proj-card reveal">',
-    '          <h3>Sales Forecasting</h3>',
-    '          <p class="tags">Time Series · ARIMA · Prophet</p>',
-    '          <p>Quarterly sales forecasts with ARIMA and Prophet, 15% MAPE improvement over baseline.</p>',
-    '        </article>',
-    '        <article class="card proj-card reveal">',
-    '          <h3>Sentiment Analysis (NLP)</h3>',
-    '          <p class="tags">NLP · Transformers · DistilBERT</p>',
-    '          <p>Product review sentiment classification with fine-tuned DistilBERT — 92% accuracy.</p>',
-    '        </article>',
-    '        <article class="card proj-card reveal">',
-    '          <h3>Housing Price Predictor</h3>',
-    '          <p class="tags">Regression · XGBoost · Cross-Validation</p>',
-    '          <p>Median house values with advanced feature engineering and tuned XGBoost.</p>',
-    '        </article>',
-    '        <article class="card proj-card reveal">',
-    '          <h3>GitHub Analytics Dashboard</h3>',
-    '          <p class="tags">Python · GitHub API · Plotly</p>',
-    '          <p>Dashboard scraping the GitHub API to visualize contributor activity and repository health.</p>',
-    '        </article>',
-    '      </div>',
-    '    </section>',
-    '',
-    '    <section class="lesson-index section" id="all-lessons">',
-    '      <div class="section-head">',
-    '        <div class="eyebrow">Curriculum</div>',
-    '        <h2>All 24 lessons</h2>',
-    '        <p>The complete path, in order.</p>',
-    '      </div>',
-    '',
-    '      <ol class="lesson-list reveal">',
-    ]
-
-INDEX_HTML_FOOTER = [
-    '      </ol>',
-    '    </section>',
-    '',
-    '  </main>',
-    '',
-    '  <footer class="foot">',
-    '    <div class="foot-inner">',
-    '      <div class="foot-brand">DS<span class="accent">Bridging</span></div>',
-    '      <div class="foot-links">',
-    '        <a href="/lessons/0-absolute-basics-python.html">Start Learning</a>',
-    '        <a href="/projects.html">Capstone Projects</a>',
-    '        <a href="/interview.html">Interview Sim</a>',
-    '        <a href="/certificate.html">Certificate</a>',
-    '        <a href="/glossary.html">Glossary</a>',
-    '        <a href="/flashcards.html">Flashcards</a>',
-    '      </div>',
-    '      <div class="foot-copy">&copy; 2026 DS Bridging Bootcamp. All rights reserved.</div>',
-    '    </div>',
-    '  </footer>',
-    '',
-    '  <div class="mobile-menu" id="mobile-menu">',
-    '    <a href="/lessons/0-absolute-basics-python.html">Lessons</a>',
-    '    <a href="/projects.html">Projects</a>',
-    '    <a href="/interview.html">Interview Sim</a>',
-    '    <a href="/certificate.html">Certificate</a>',
-    '    <a href="/glossary.html">Glossary</a>',
-    '    <a href="/flashcards.html">Flashcards</a>',
-    '    <a href="/" class="mobile-cta">Start Learning</a>',
-    '  </div>',
-    '',
-    '  <script src="/assets/app.js"></script>',
-    '',
-    '</body>',
-    '',
-    '</html>',
+NAV_ITEMS = [
+    ("/lessons/0-absolute-basics-python.html", "Lessons"),
+    ("/projects.html", "Projects"),
+    ("/interview.html", "Interview Sim"),
+    ("/flashcards.html", "Flashcards"),
+    ("/certificate.html", "Certificate"),
+    ("/glossary.html", "Glossary"),
 ]
 
-
-def build_index_html(lesson_items_text):
-    """Build index.html from parts + lesson items."""
-    lines = INDEX_HTML_PARTS + [lesson_items_text] + INDEX_HTML_FOOTER
-    return "\n".join(lines)
+FIRST_LESSON = "/lessons/0-absolute-basics-python.html"
 
 
-# Lesson HTML template (single-level, no nested triple quotes)
-LESSON_HTML = """<!DOCTYPE html>
-
-<html lang="en">
-
-<head>
-
-<meta charset="utf-8">
-
-<meta name="viewport" content="width=device-width, initial-scale=1">
-
-<title>{title} — DS Bridging Bootcamp</title>
-
-<link rel="stylesheet" href="/assets/style.css">
-
-<link rel="manifest" href="/manifest.json">
-
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Ctext%20fill='%23111827'%20font-family='Verdana'%20font-size='34'%20text-anchor='middle'%3E%3Ctspan%20x='32'%20y='50'%3EDS%3C/tspan%3E%3C/text%3E%3C/svg%3E">
-
-<meta name="theme-color" content="#111827">
-
-</head>
-
-<body>
-
-  <a class="skip-link" href="#content">Skip to main content</a>
+def render_nav(active=None):
+    links = []
+    for href, label in NAV_ITEMS:
+        cls = "nav-link" + (" is-active" if href == active else "")
+        links.append(f'        <a class="{cls}" href="{href}">{label}</a>')
+    links_html = "\n".join(links)
+    return f'''  <a class="skip-link" href="#content">Skip to main content</a>
+  <div id="read-progress"></div>
 
   <nav class="nav" aria-label="Main navigation">
     <div class="nav-inner">
-      <a class="nav-brand" href="/">DS<span class="accent">Bridging</span></a>
-      <div class="nav-actions">
-        <a href="/" class="btn btn-ghost">← Home</a>
+      <a class="nav-brand" href="/">{LOGO_SVG_INLINE}DS<span class="accent">Bridging</span></a>
+
+      <div class="nav-links">
+{links_html}
       </div>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">🌓</button>
+        <a href="{FIRST_LESSON}" class="btn btn-primary btn-sm">Start Learning</a>
+      </div>
+
+      <button class="nav-menu" id="menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
     </div>
   </nav>
-
-  <header class="lesson-hero">
-    <div class="lesson-hero-inner">
-      <p class="lesson-meta">Module {module_num} · {label}</p>
-      <h1 id="content">{title}</h1>
-    </div>
-  </header>
-
-  <main class="lesson-content">
-    <nav class="lesson-nav" aria-label="Lesson navigation">
-      {prev_link}
-      {next_link}
-    </nav>
-    <article class="lesson-body">
-      {body}
-    </article>
-  </main>
-
-  <footer class="foot">
-    <div class="foot-inner">
-      <div class="foot-brand">DS<span class="accent">Bridging</span></div>
-      <div class="foot-copy">&copy; 2026 DS Bridging Bootcamp. All rights reserved.</div>
-    </div>
-  </footer>
 
   <div class="mobile-menu" id="mobile-menu">
     <a href="/lessons/0-absolute-basics-python.html">Lessons</a>
     <a href="/projects.html">Projects</a>
     <a href="/interview.html">Interview Sim</a>
+    <a href="/flashcards.html">Flashcards</a>
     <a href="/certificate.html">Certificate</a>
     <a href="/glossary.html">Glossary</a>
-    <a href="/flashcards.html">Flashcards</a>
-    <a href="/" class="mobile-cta">Start Learning</a>
-  </div>
-
-</body>
-
-</html>"""
-
-
-# Certificate HTML template
-CERT_HTML = """<!DOCTYPE html>
-
-<html lang="en">
-
-<head>
-
-<meta charset="utf-8">
-
-<meta name="viewport" content="width=device-width, initial-scale=1">
-
-<title>DS Bridging Bootcamp Completion Certificate</title>
-
-<link rel="stylesheet" href="/assets/style.css">
-
-<link rel="manifest" href="/manifest.json">
-
-<meta name="theme-color" content="#7c5cff">
-
-<style>
-
-@page { size: A4 landscape; margin: 1cm; }
-
-body.cert-page { background:#f6f7fb; color:#121426; font-family:'Georgia',serif; }
-
-.cert-page .hide-on-print { display:none; }
-
-@media print {
-  body.cert-page { background:#fff; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
-  .cert-page .hide-on-print { display:none; }
-}
-
-.cert-frame {
-  max-width:1000px;margin:40px auto;padding:40px;background:#fff;
-  border:3px solid var(--brand);border-radius:20px;box-shadow:0 20px 60px rgba(0,0,0,.15);position:relative;overflow:hidden;
-}
-
-.cert-frame::after{content:"";position:absolute;width:100%;height:100%;background:linear-gradient(135deg,transparent 40%,rgba(0,0,0,.1) 100%);top:0;left:0;pointer-events:none;}
-
-.cert-header{text-align:center;padding-bottom:30px;border-bottom:1px solid var(--line);margin-bottom:30px;}
-
-.cert-title{font-size:2.5rem;font-weight:700;color:var(--brand);margin-bottom:10px;}
-
-.cert-institution{font-size:1.2rem;color:var(--muted);}
-
-.cert-issued{margin-top:40px;padding-top:30px;border-top:1px solid var(--line);font-size:1.1rem;color:var(--mixed);}
-
-.brand-badge{width:120px;height:120px;margin:0 auto 30px;background:var(--brand);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:4rem;font-weight:bold;color:#fff;}
-
-/* ---------- accessibility: visible keyboard focus ---------- */
-a:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
-
-/* ---------- reduce motion ---------- */
-@media (prefers-reduced-motion: reduce){
-  *,*::before,*::after{animation-duration:0.01ms !important;transition-duration:0.01ms !important}
-}
-
-</style>
-
-</head>
-
-<body class="cert-page">
-
-  <a class="skip-link" href="#top"><span class="visually-skip">Skip to main content</span></a>
-
-  <nav>
-    <div class="cert-topnav">
-      <a class="topnav-user" id="topnav-user">Guest</a>
-    </div>
-  </nav>
-
-  <div class="cert-frame">
-    <div class="cert-header">
-      <h1 id="top">Certificate of Completion</h1>
-      <div class="brand-badge">DS</div>
-    </div>
-    <div class="cert-body">
-      <p class="cert-institution">Data Science Bridging Bootcamp</p>
-      <p class="cert-issued" id="cert-date">Issued on December 19, 2026</p>
-      <p class="cert-name" style="font-size:1.5rem;text-align:center;margin:30px 0;display:none;"><span id="cert-name">[Name]</span></p>
-      <button class="cta ghost" id="name-input-btn" style="display:block;margin:20px auto;padding:12px 24px;font-size:1rem;">Enter Your Name for Certificate</button>
-      <p class="hide-on-print cert-instructions" style="text-align:center;color:var(--muted);margin:40px 0;">Enter your name above, then click print to download your personalized certificate.</p>
-    </div>
-  </div>
-
-</body>
-
-</html>"""
-
-
-# Flashcards HTML template
-FC_HTML = """<!DOCTYPE html>
-
-<html lang="en">
-
-<head>
-
-<meta charset="utf-8">
-
-<meta name="viewport" content="width=device-width, initial-scale=1">
-
-<title>DS Bridging Bootcamp Glossary Flashcards</title>
-
-<link rel="stylesheet" href="/assets/style.css">
-
-<link rel="manifest" href="/manifest.json">
-
-<meta name="theme-color" content="#7c5cff">
-
-<style>
-
-body.fc-page { background:var(--bg); color:var(--ink); }
-
-.fc-page .hide-on-print { display:block; }
-
-.fc-toolbar { display:flex;gap:10px;justify-content:space-between;align-items:center;padding:16px;background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10 }
-
-.fc-count { font-size:12px;color:var(--muted) }
-
-.fc-deck { max-width:720px;margin:30px auto;padding:0 20px }
-
-.fc-card {
-  background:var(--panel2);border:1px solid var(--line);border-radius:16px;
-  height:260px;display:flex;flex-direction:column;position:relative;
-  perspective:1000px;cursor:pointer;margin-bottom:20px;
-}
-
-.fc-front { flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center; }
-
-.fc-back { padding:24px;display:flex;flex-direction:column;gap:12px; }
-
-.fc-question { font-size:1.4rem;font-weight:600;color:var(--ink); }
-
-.fc-answer { font-size:1.1rem;color:var(--muted); }
-
-.fc-toolbar .fc-count { margin:0; }
-
-.fc-toolbar .fc-deck-nav { display:flex;gap:8px; }
-
-.fc-nav-btn { background:var(--brand);color:#fff;border:none;border-radius:4px;padding:6px 12px;cursor:pointer;font-size:0.85rem; }
-
-.fc-nav-btn:hover { background:var(--brand-hover); }*/
-
-</style>
-
-</head>
-
-<body class="fc-page">
-
-  <a class="skip-link" href="#top"><span class="visually-skip">Skip to main content</span></a>
-
-  <nav>
-    <div class="fc-toolbar">
-      <span class="fc-count">0 / 0</span>
-      <div class="fc-deck-nav">
-        <button class="fc-nav-btn">←</button>
-        <button class="fc-nav-btn">→</button>
+    <a href="{FIRST_LESSON}" class="mobile-cta">Start Learning</a>
+  </div>'''
+
+
+FOOTER_HTML = f'''  <footer class="foot">
+    <div class="foot-inner">
+      <div class="foot-top">
+        <div class="foot-brand">{LOGO_SVG_INLINE}DS<span class="accent">Bridging</span></div>
+        <p class="foot-tag">A free, self-paced path from zero to job-ready data scientist — 24 modules, real messy data, interview-grade talking points.</p>
       </div>
+      <div class="foot-links">
+        <a href="{FIRST_LESSON}">Start Learning</a>
+        <a href="/projects.html">Capstone Projects</a>
+        <a href="/interview.html">Interview Sim</a>
+        <a href="/flashcards.html">Flashcards</a>
+        <a href="/certificate.html">Certificate</a>
+        <a href="/glossary.html">Glossary</a>
+      </div>
+      <div class="foot-copy">&copy; 2026 DS Bridging Bootcamp. All rights reserved.</div>
     </div>
-  </nav>
+  </footer>
 
-  <h1 id="top">Glossary Flashcards</h1>
-
-  <div class="fc-deck">
-    <!-- flashcards rendered by app.js -->
-  </div>
-
-</body>
-
-</html>"""
+  <script src="/assets/app.js"></script>'''
 
 
-# Interview HTML template
-INT_HTML = """<!DOCTYPE html>
-
+def head(title, description, theme_color=BRAND_COLOR, extra=""):
+    return f'''<!DOCTYPE html>
 <html lang="en">
-
 <head>
-
 <meta charset="utf-8">
-
 <meta name="viewport" content="width=device-width, initial-scale=1">
-
-<title>DS Bridging Bootcamp Interview Simulator</title>
-
+<title>{title}</title>
+<meta name="description" content="{description}">
 <link rel="stylesheet" href="/assets/style.css">
-
 <link rel="manifest" href="/manifest.json">
-
-<meta name="theme-color" content="#7c5cff">
-
-<style>
-
-body.int-page{background:var(--bg);color:var(--ink)}
-
-.int-toolbar{display:flex;gap:10px;justify-content:space-between;align-items:center;padding:16px;background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
-
-.int-cat{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--brand);font-weight:800}
-
-.int-diff{font-size:11x;padding:2x 8x;border-radius:10x;background:var(--line);color:var(--mixed)}
-
-.int-deck{max-width:720x;margin:30x auto;padding:0 20x}
-
-.int-card{background:var(--panel2);border:1px solid var(--line);border-radius:16px;min-height:300x;display:flex;flex-direction:column;position:relative}
-
-.int-progress-bar{width:100%;height:8x;background:var(--line);border-radius:4x;overflow:hidden;margin:12x 0}
-
-.int-progress{height:100%;background:var(--brand);width:0%;transition:width .3s ease}
-
-.int-card .fc-question{font-size:1.2rem;color:var(--ink)}
-
-.int-card .fc-answer{font-size:1rem;color:var(--mixed)}
-
-</style>
-
-</head>
-
-<body class="int-page">
-
-  <a class="skip-link" href="#top"><span class="visually-skip">Skip to main content</span></a>
-
-  <nav>
-    <div class="int-toolbar">
-      <span class="int-cat">Categories</span>
-      <div class="int-diff">Difficulty: Medium</div>
-    </div>
-  </nav>
-
-  <h1 id="top">Interview Sim</h1>
-
-  <div class="int-deck">
-    <!-- interview cards rendered by app.js -->
-  </div>
-
-  <div class="int-deck-nav" style="display:flex;gap:8px;justify-content:center;margin-top:18px;padding:0 20px;">
-    <button class="fc-nav-btn">←</button>
-    <button class="fc-nav-btn">→</button>
-  </div>
-
-</body>
-
-</html>"""
+<link rel="icon" href="{FAVICON_HREF}">
+<meta name="theme-color" content="{theme_color}">
+<meta name="robots" content="index, follow">
+{extra}</head>'''
 
 
-# Projects HTML template
-PROJECTS = [
-    {"title": "Customer Churn Prediction", "slug": "churn", "tags": ["Python", "Pandas", "Logistic Regression"], "description": "Built a predictive model to identify customers likely to churn, achieving 87% accuracy with feature engineering and hyperparameter tuning."},
-    {"title": "Sales Forecasting", "slug": "forecast", "tags": ["Time Series", "ARIMA", "Prophet"], "description": "Forecasted quarterly sales using ARIMA and Facebook Prophet, with 15% MAPE improvement over baseline."},
-    {"title": "Sentiment Analysis NLP", "slug": "sentiment", "tags": ["NLP", "Text Classification", "Transformers"], "description": "Analyzed product reviews using sentiment classification with fine-tuned DistilBERT, achieving 92% accuracy."},
-    {"title": "Housing Price Predictor", "slug": "housing", "tags": ["Regression", "Feature Scaling", "XGBoost"], "description": "Predicted median house values using advanced feature engineering and XGBoost, tuned with cross-validation."},
-    {"title": "GitHub Analytics Dashboard", "slug": "github", "tags": ["Python", "API", "Plotly"], "description": "Built a dashboard scraping GitHub API to visualize contributor activity and repository health metrics."},
+# ---------------------------------------------------------------------------
+# Landing page
+# ---------------------------------------------------------------------------
+
+CURRICULUM_HIGHLIGHTS = [
+    ("01", "🐍", "Foundations", "Python &amp; Data Foundations",
+     "Absolute basics, NumPy, and Pandas — clean data from day one.",
+     "/lessons/0-absolute-basics-python.html"),
+    ("02", "🧹", "Analysis", "Cleaning &amp; EDA",
+     "Wrangle messy data and explore it with Matplotlib, Seaborn, and Plotly.",
+     "/lessons/03-data-cleaning.html"),
+    ("03", "🤖", "Modeling", "Machine Learning",
+     "Regression, classification, KNN, trees, ensembles, and model evaluation.",
+     "/lessons/07-regression.html"),
+    ("04", "🧠", "Depth", "Deep Learning &amp; NLP",
+     "Neural networks, embeddings, transformers, and recommendation systems.",
+     "/lessons/12-neural-networks-intro.html"),
+    ("05", "📐", "Rigor", "Statistics &amp; Probability",
+     "Distributions, hypothesis testing, A/B testing, ANOVA, and Bayes.",
+     "/lessons/05-statistics-probability.html"),
+    ("06", "🚀", "Production", "MLOps &amp; Deployment",
+     "Bash, Git, Apache Spark, and AWS deployment for real-world pipelines.",
+     "/lessons/23-aws-deployment-mlops.html"),
 ]
 
-PROJ_HTML = """<!DOCTYPE html>
+SAMPLE_LESSONS = [
+    ("0", "Foundations", "Absolute Basics Python", "Variables, types, control flow, functions — your first lines of code.", "Beginner", "/lessons/0-absolute-basics-python.html"),
+    ("1", "NumPy", "Vector Computing", "Arrays, broadcasting, linear algebra — the engine behind every Python data stack.", "Beginner", "/lessons/01-numpy.html"),
+    ("2", "Pandas", "Data Wrangling", "DataFrames, grouping, merging, and time series — clean real-world datasets.", "Beginner", "/lessons/02-pandas.html"),
+    ("4", "EDA", "Exploratory Data Analysis", "Univariate and bivariate analysis, distributions, correlation, insight reports.", "Beginner", "/lessons/04-eda-visualization.html"),
+    ("7", "Regression", "Predictive Modeling", "Linear regression, feature scaling, regularization, model diagnostics.", "Intermediate", "/lessons/07-regression.html"),
+    ("12", "Neural Nets", "Deep Learning Intro", "Perceptrons, backprop, Keras-style networks, and your first trained model.", "Intermediate", "/lessons/12-neural-networks-intro.html"),
+]
 
-<html lang="en">
+WHY_CARDS = [
+    ("🌱", "Taught from first principles", "No \"just run this cell.\" Every method is built up from plain English to the math intuition before the code."),
+    ("🗂️", "Realistic, messy data", "Missing values, duplicates, outliers, skew — the datasets look like production, not a tutorial."),
+    ("🗣️", "Interview-grade talking points", "Every module ends with a \"say this out loud\" takeaway so you can explain *why*, not just run the code."),
+    ("🛠️", "Full stack, zero gaps", "SQL, APIs, A/B testing, OOP, Spark, and AWS deployment — the parts most bootcamps skip."),
+]
 
-<head>
+FAQS = [
+    ("Is this actually free?", "Yes — the whole 24-module curriculum, the notebooks, the capstone projects, the interview simulator, and the certificate are free, with no signup and no paywall."),
+    ("Do I need any prior coding experience?", "No. Module 0 starts from absolute zero — what a program even is — before building up to Python, NumPy, and Pandas. If you already code, skim ahead."),
+    ("How long does it take to finish?", "It's fully self-paced. Going through all 24 modules at a steady pace typically takes 8–14 weeks of consistent, hands-on practice."),
+    ("What do I get at the end?", "A portfolio of capstone projects (churn prediction, forecasting, NLP, housing prices, GitHub analytics, and an MLOps pipeline), a printable certificate, and interview-ready talking points for every topic."),
+    ("Can I run the notebooks myself?", "Yes — every lesson is a real Jupyter notebook in the repo. Clone it, install requirements.txt, and run every cell yourself; the lesson pages mirror the notebooks exactly."),
+]
 
-<meta charset="utf-8">
 
-<meta name="viewport" content="width=device-width, initial-scale=1">
+def build_index_html():
+    curriculum_cards = "\n".join(
+        f'''        <article class="card curriculum-card reveal">
+          <div class="ico">{emoji}</div>
+          <div class="num">{num} · {phase}</div>
+          <h3>{title}</h3>
+          <p>{desc}</p>
+          <a href="{href}" class="go">Begin<span aria-hidden="true">→</span></a>
+        </article>'''
+        for num, emoji, phase, title, desc, href in CURRICULUM_HIGHLIGHTS
+    )
 
-<title>DS Bridging Bootcamp Capstone Projects</title>
+    sample_cards = "\n".join(
+        f'''        <div class="lesson-card-strip reveal">
+          <div class="num">{num} · {phase}</div>
+          <h3>{title}</h3>
+          <p>{desc}</p>
+          <span class="badge">{level}</span>
+        </div>'''
+        for num, phase, title, desc, level, href in SAMPLE_LESSONS
+    )
 
-<link rel="stylesheet" href="/assets/style.css">
+    why_cards = "\n".join(
+        f'''        <div class="card why-card reveal">
+          <span class="ico" aria-hidden="true">{icon}</span>
+          <h3>{title}</h3>
+          <p>{desc}</p>
+        </div>'''
+        for icon, title, desc in WHY_CARDS
+    )
 
-<link rel="manifest" href="/manifest.json">
+    faq_items = "\n".join(
+        f'''      <details>
+        <summary>{q}</summary>
+        <p>{a}</p>
+      </details>'''
+        for q, a in FAQS
+    )
 
-<meta name="theme-color" content="#7c5cff">
+    lesson_items = "\n".join(
+        f'        <li><a href="/lessons/{slug_for(stem)}.html">{emoji} Module {i if i > 0 else 0} — {label}</a></li>'
+        for i, (stem, label, emoji) in enumerate(MODULES)
+    )
 
-<style>
+    return f'''{head(
+        "DS Bridging Bootcamp — Free Data Science Training, Zero to Job-Ready",
+        "Free, self-paced data science bootcamp. 24 lessons from Python basics to MLOps, hands-on notebooks, capstone projects, an interview simulator, and a printable certificate.",
+    )}
+<body>
+{render_nav(active="/lessons/0-absolute-basics-python.html")}
 
-body.proj-page{background:var(--bg);color:var(--ink)}
+  <header class="landing-hero" id="start">
+    <div class="hero-grid" aria-hidden="true"></div>
+    <div class="landing-hero-inner">
+      <div class="landing-eyebrow"><span class="dot" aria-hidden="true"></span>Free · Self-paced · No signup</div>
 
-.proj-header{padding:3rem 1rem;text-align:center}
+      <h1 id="content">Bridge the gap. <span class="grad">From zero to job-ready</span> data scientist.</h1>
 
-.proj-title{font-size:2rem;font-weight:700;margin-bottom:1rem}
+      <p class="landing-lead">A structured 24-module path covering Python, NumPy, Pandas, statistics, machine learning, deep learning, NLP, time series, and MLOps — taught from first principles on realistic, messy data. Finish with capstone projects, a mock interview simulator, and a printable certificate.</p>
 
-.proj-intro{max-width:640px;margin:0 auto 3rem;color:var(--muted)}
+      <div class="landing-actions">
+        <a href="/lessons/0-absolute-basics-python.html" class="btn btn-primary btn-large">Start with Module 0 →</a>
+        <a href="/projects.html" class="btn btn-ghost btn-large">Browse Capstone Projects</a>
+      </div>
 
-.proj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2rem;max-width:1200px;margin:0 auto;padding:0 1rem}
-
-.proj-card{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:2rem;transition:transform .2s}
-
-.proj-card:hover{transform:translateY(-4px)}
-
-.proj-card h3{margin-bottom:.5rem}
-
-.proj-card .tags{font-size:.85rem;color:var(--muted);margin-top:.5rem}
-
-</style>
-
-</head>
-
-<body class="proj-page">
-
-  <a class="skip-link" href="#top"><span class="visually-skip">Skip to main content</span></a>
-
-  <nav>
-    <div class="proj-header">
-      <h1 id="top">Capstone Projects</h1>
-      <p class="proj-intro">Complete your capstone project to demonstrate your data science skills.</p>
+      <div class="landing-trust">
+        <span>✅ 24 hands-on modules</span>
+        <span>🗂️ Realistic messy datasets</span>
+        <span>🎓 Printable certificate</span>
+        <span>💬 242-term glossary</span>
+      </div>
     </div>
-  </nav>
+  </header>
 
-  <div class="proj-grid">
-    <!-- project cards rendered by app.js -->
-  </div>
+  <main>
+
+    <section class="section-sm">
+      <div class="container">
+        <div class="proof-grid reveal">
+          <div class="proof-item"><div class="big">24</div><span>Modules</span></div>
+          <div class="proof-item"><div class="big">6</div><span>Capstone projects</span></div>
+          <div class="proof-item"><div class="big">40</div><span>Interview questions</span></div>
+          <div class="proof-item"><div class="big">242</div><span>Glossary terms</span></div>
+          <div class="proof-item"><div class="big">100%</div><span>Free, forever</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="why">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Why this bootcamp</div>
+          <h2>Built for quiet, deep confidence</h2>
+          <p>Not a cheat-sheet dump. Every notebook teaches from first principles so you can explain <em>why</em>, not just run the code.</p>
+        </div>
+        <div class="why-grid">
+{why_cards}
+        </div>
+      </div>
+    </section>
+
+    <section class="features section" id="features">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Curriculum</div>
+          <h2>What you'll master</h2>
+          <p>Twenty-four carefully sequenced modules. Start from absolute basics and finish at production MLOps.</p>
+        </div>
+
+        <div class="grid">
+{curriculum_cards}
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson-strip section-sm alt" id="sample">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Try a lesson</div>
+          <h2>Sample lessons</h2>
+          <p>Pick any module and start coding immediately. No setup required.</p>
+        </div>
+
+        <div class="strip reveal">
+{sample_cards}
+        </div>
+        <div class="scroll-hint">Swipe to see more →</div>
+      </div>
+    </section>
+
+    <section class="projects section" id="projects">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Capstone</div>
+          <h2>Build a portfolio</h2>
+          <p>Six end-to-end projects to showcase to employers — churn prediction, forecasting, NLP, housing prices, GitHub analytics, and a full MLOps pipeline.</p>
+        </div>
+        <div style="text-align:center">
+          <a href="/projects.html" class="btn btn-primary btn-large">View all capstone projects →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson-index section alt" id="all-lessons">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Curriculum</div>
+          <h2>All 24 modules</h2>
+          <p>The complete path, in order.</p>
+        </div>
+
+        <ol class="lesson-list reveal" style="list-style:none">
+{lesson_items}
+        </ol>
+      </div>
+    </section>
+
+    <section class="faq section" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">FAQ</div>
+          <h2>Questions, answered</h2>
+        </div>
+        <div class="faq-list reveal">
+{faq_items}
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="cta-band reveal">
+        <h2>Ready to bridge the gap?</h2>
+        <p>Start with Module 0 — absolute zero, no assumptions — and work your way to a full portfolio.</p>
+        <a href="/lessons/0-absolute-basics-python.html" class="btn btn-primary btn-large">Start Learning Free →</a>
+      </div>
+    </section>
+
+  </main>
+
+{FOOTER_HTML}
 
 </body>
+</html>'''
 
-</html>"""
+
+# ---------------------------------------------------------------------------
+# Lesson page template
+# ---------------------------------------------------------------------------
+
+def build_lesson_html(title, body, prev_link, next_link, module_num, label, slug, total):
+    nav_block = render_nav(active="/lessons/0-absolute-basics-python.html")
+    nav_links = ""
+    if prev_link or next_link:
+        nav_links = f'''    <nav class="lesson-nav" aria-label="Lesson navigation">
+      {prev_link}
+      {next_link}
+    </nav>'''
+    return f'''{head(f"{title} — DS Bridging Bootcamp", f"Module {module_num}: {title}. Part of the free DS Bridging data science bootcamp.")}
+<body data-lesson-slug="{slug}">
+{nav_block}
+
+  <header class="lesson-hero">
+    <div class="lesson-hero-inner">
+      <p class="lesson-meta">Module {module_num} of {total} · {label}</p>
+      <h1>{title}</h1>
+      <div class="lesson-progress-bar"><div class="lesson-progress-fill" id="lesson-progress-fill"></div></div>
+      <p id="lesson-progress-label" style="color:var(--muted);font-size:.85rem;margin-top:.5rem"></p>
+    </div>
+  </header>
+
+  <main class="lesson-content" id="content">
+{nav_links}
+    <article class="lesson-body">
+      {body}
+    </article>
+{nav_links}
+  </main>
+
+{FOOTER_HTML}
+
+</body>
+</html>'''
+
+
+# ---------------------------------------------------------------------------
+# Certificate page
+# ---------------------------------------------------------------------------
+
+def build_certificate_html():
+    return f'''{head("Certificate of Completion — DS Bridging Bootcamp", "Generate your free, printable DS Bridging Bootcamp certificate of completion.")}
+<body>
+{render_nav(active="/certificate.html")}
+
+  <header class="tool-hero">
+    <h1 id="content">🎓 Certificate of Completion</h1>
+    <p>Enter your name, then print or save as PDF. Free, no signup required.</p>
+  </header>
+
+  <div class="cert-wrap">
+    <div class="cert-frame">
+      <div class="cert-header">
+        <div class="cert-badge">DS</div>
+        <h2 class="cert-title">Certificate of Completion</h2>
+        <p class="cert-institution">DS Bridging Bootcamp</p>
+      </div>
+      <div class="cert-body">
+        <p>This certifies that</p>
+        <div class="cert-name-display" id="cert-name-display">[Your Name]</div>
+        <p>has successfully completed the 24-module Data Science Bridging Bootcamp curriculum, covering Python, statistics, machine learning, deep learning, NLP, and MLOps.</p>
+        <div class="name-input-wrapper hide-on-print">
+          <button class="btn btn-ghost btn-block" id="name-input-btn" type="button">Enter your name</button>
+        </div>
+        <p class="cert-issued" id="cert-date">Issued on December 20, 2026</p>
+        <div class="cert-actions hide-on-print">
+          <button class="btn btn-primary btn-large" id="print-cert-btn" type="button">🖨️ Print / Save as PDF</button>
+          <a href="/lessons/0-absolute-basics-python.html" class="btn btn-ghost btn-large">Back to Lessons</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+{FOOTER_HTML}
+
+</body>
+</html>'''
+
+
+# ---------------------------------------------------------------------------
+# Flashcards page
+# ---------------------------------------------------------------------------
+
+def build_flashcards_html():
+    return f'''{head("Glossary Flashcards — DS Bridging Bootcamp", "Flip through spaced-repetition flashcards covering every key data science concept — free, no signup.")}
+<body>
+{render_nav(active="/flashcards.html")}
+
+  <header class="tool-hero">
+    <h1 id="content">🃏 Concept Flashcards</h1>
+    <p>Tap a card to flip it. Use the arrow keys or buttons to move through the deck.</p>
+  </header>
+
+  <div class="tool-wrap">
+    <div class="deck-toolbar">
+      <span class="deck-count" id="fc-count">0 / 0</span>
+      <div class="deck-nav">
+        <button class="nav-btn" id="fc-prev" type="button" aria-label="Previous card">←</button>
+        <button class="nav-btn text" id="fc-shuffle" type="button">🔀 Shuffle</button>
+        <button class="nav-btn" id="fc-next" type="button" aria-label="Next card">→</button>
+      </div>
+    </div>
+    <div id="fc-deck"><!-- flashcards rendered by app.js --></div>
+  </div>
+
+  <script src="/assets/quiz-data.js"></script>
+{FOOTER_HTML}
+
+</body>
+</html>'''
+
+
+# ---------------------------------------------------------------------------
+# Interview simulator page
+# ---------------------------------------------------------------------------
+
+def build_interview_html():
+    return f'''{head("Mock Interview Simulator — DS Bridging Bootcamp", "Practice 40 real data science interview questions with model answers — free, no signup.")}
+<body>
+{render_nav(active="/interview.html")}
+
+  <header class="tool-hero">
+    <h1 id="content">🎤 Interview Simulator</h1>
+    <p>Read the question out loud, answer it yourself, then reveal the model answer to compare.</p>
+  </header>
+
+  <div class="tool-wrap">
+    <div class="deck-toolbar">
+      <span class="deck-count" id="int-count">0 / 0</span>
+      <div class="deck-nav">
+        <button class="nav-btn" id="int-prev" type="button" aria-label="Previous question">←</button>
+        <button class="nav-btn" id="int-next" type="button" aria-label="Next question">→</button>
+      </div>
+    </div>
+    <div id="int-deck"><!-- interview cards rendered by app.js --></div>
+  </div>
+
+  <script src="/assets/quiz-data.js"></script>
+{FOOTER_HTML}
+
+</body>
+</html>'''
+
+
+# ---------------------------------------------------------------------------
+# Projects page
+# ---------------------------------------------------------------------------
+
+def build_projects_html():
+    return f'''{head("Capstone Projects — DS Bridging Bootcamp", "Six end-to-end data science capstone projects to build your portfolio — churn, forecasting, NLP, housing, GitHub analytics, and MLOps.")}
+<body>
+{render_nav(active="/projects.html")}
+
+  <header class="tool-hero">
+    <h1 id="content">💼 Capstone Projects</h1>
+    <p>Six end-to-end projects mapped to the curriculum — build a portfolio employers actually read.</p>
+  </header>
+
+  <div class="proj-grid"><!-- project cards rendered by app.js --></div>
+
+{FOOTER_HTML}
+
+</body>
+</html>'''
 
 
 # ---------------------------------------------------------------------------
@@ -854,28 +726,14 @@ body.proj-page{background:var(--bg);color:var(--ink)}
 
 def build_rss_changelog():
     items = []
-    build_path = ROOT / "scripts" / "build_site.py"
-    if build_path.exists():
-        text = build_path.read_text(encoding="utf-8", errors="replace")
-        m = re.search(r'MODULES\s*=\s*\[(.*?)\]', text, re.S)
-        if m:
-            entries = re.findall(r'"(\w+)"', m.group(1))
-            for stem in entries:
-                items.append(
-                    f'      <item>\n        <title>{stem.replace("_", " ").title()}</title>\n'
-                    f'      <link>/lessons/{stem}.html</link>\n'
-                    f'      <description>Lesson on {stem.replace("_", " ").lower()}</description>\n'
-                    f'      <pubDate>{datetime.now().strftime("%a, %d %b %Y %H:%M:%S +0000")}</pubDate>\n'
-                    f'      </item>\n'
-                )
-    if not items:
-        items = [
-            f'      <item>\n        <title>DS Bridging Bootcamp RSS Changelog</title>\n'
-            f'      <link>/</link>\n'
-            f'      <description>Updates from the DS Bridging Bootcamp</description>\n'
+    for stem, label, emoji in MODULES:
+        items.append(
+            f'      <item>\n        <title>{html.escape(label)}</title>\n'
+            f'      <link>/lessons/{slug_for(stem)}.html</link>\n'
+            f'      <description>Lesson on {html.escape(label.lower())}</description>\n'
             f'      <pubDate>{datetime.now().strftime("%a, %d %b %Y %H:%M:%S +0000")}</pubDate>\n'
             f'      </item>\n'
-        ]
+        )
 
     date_str = datetime.now().strftime("%a, %d %b %Y %H:%M:%S +0000")
     rss_items = "\n".join(items)
@@ -884,25 +742,15 @@ def build_rss_changelog():
 
 
 RSS_XML = """<?xml version="1.0" encoding="utf-8"?>
-
 <rss version="2.0">
-
   <channel>
-
     <title>DS Bridging Bootcamp RSS Changelog</title>
-
     <link>/</link>
-
     <description>Updates and new content from the DS Bridging Bootcamp</description>
-
     <lastBuildDate>{date}T00:00:00+00:00</lastBuildDate>
-
     <generator>DS Bridging Bootcamp Build Site</generator>
-
     {items}
-
   </channel>
-
 </rss>"""
 
 
@@ -917,10 +765,9 @@ def build_pwa_manifest():
         "description": "Data Science Bridging Bootcamp — Free 24-module path from zero to job-ready.",
         "start_url": "/",
         "display": "standalone",
-        "background_color": "#f6f7fb",
-        "theme_color": "#7c5cff",
+        "background_color": "#fbfaff",
+        "theme_color": BRAND_COLOR,
         "orientation": "portrait-primary",
-        "display_orientation": "portrait",
         "icons": [
             {"src": "/assets/icons/icon-72.png", "sizes": "72x72", "type": "image/png"},
             {"src": "/assets/icons/icon-96.png", "sizes": "96x96", "type": "image/png"},
@@ -934,7 +781,7 @@ def build_pwa_manifest():
             {"src": "/assets/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
         ],
         "shortcuts": [
-            {"name": "Lessons", "description": "Browse the curriculum", "url": "/index.html#roadmap"},
+            {"name": "Lessons", "description": "Browse the curriculum", "url": "/index.html#all-lessons"},
             {"name": "Glossary", "description": "242 terms", "url": "/glossary.html"},
             {"name": "Flashcards", "description": "Spaced repetition", "url": "/flashcards.html"},
             {"name": "Interview Sim", "description": "Practice questions", "url": "/interview.html"},
@@ -947,63 +794,94 @@ def build_pwa_manifest():
 
 
 def build_pwa_icons():
-    """Generate PWA icon PNGs at required sizes — purple square with "DS" text."""
+    """Generate PWA icon PNGs at required sizes — bridge logo on gradient."""
     if Image is None:
         print("  [skip] Pillow not installed; PWA icons not generated")
         return
     icons_dir = SITE / "assets" / "icons"
     icons_dir.mkdir(parents=True, exist_ok=True)
 
+    BRAND = (124, 92, 255)
+    BRAND2 = (77, 208, 225)
+
+    def lerp(a, b, t):
+        return tuple(int(a[i] + (b[i] - a[i]) * t) for i in range(3))
+
+    def gradient_bg(size):
+        img = Image.new("RGB", (size, size))
+        px = img.load()
+        denom = 2.0 * (size - 1) if size > 1 else 1.0
+        for y in range(size):
+            for x in range(size):
+                px[x, y] = lerp(BRAND, BRAND2, (x + y) / denom)
+        return img
+
+    def rounded_mask(size, radius_ratio):
+        m = Image.new("L", (size, size), 0)
+        d = ImageDraw.Draw(m)
+        d.rounded_rectangle([0, 0, size - 1, size - 1], radius=int(size * radius_ratio), fill=255)
+        return m
+
+    def draw_logo(d, size, scale_shape=1.0):
+        s = size / 48.0 * scale_shape
+        ox = (size - 48 * s) / 2.0
+        oy = (size - 48 * s) / 2.0
+
+        def P(x, y):
+            return (ox + x * s, oy + y * s)
+
+        w = max(2.0, 3.2 * s)
+        lw = max(2.0, 2.2 * s)
+        sw = max(1.5, 1.4 * s)
+        INK = (255, 255, 255)
+
+        for (bx, by, bh) in ((9, 12, 26), (35.8, 7, 31)):
+            x0, y0 = P(bx, by)
+            x1, y1 = P(bx + 3.2, by + bh)
+            d.rounded_rectangle([x0, y0, x1, y1], radius=1.4 * s, fill=INK)
+        d.line([P(4, 34), P(44, 27)], fill=INK, width=int(round(w)), joint="curve")
+        p0, p1, p2, p3 = P(10.6, 13), P(18, 26), P(30, 22), P(37.4, 8.5)
+        pts = []
+        n = 40
+        for i in range(n + 1):
+            t = i / n
+            mt = 1 - t
+            x = mt**3 * p0[0] + 3 * mt**2 * t * p1[0] + 3 * mt * t**2 * p2[0] + t**3 * p3[0]
+            y = mt**3 * p0[1] + 3 * mt**2 * t * p1[1] + 3 * mt * t**2 * p2[1] + t**3 * p3[1]
+            pts.append((x, y))
+        d.line(pts, fill=INK, width=int(round(lw)), joint="curve")
+        for (cx, cy0, cy1) in ((15, 20, 33), (20, 22, 32), (25, 22, 31), (30, 20, 30)):
+            d.line([P(cx, cy0), P(cx, cy1)], fill=INK, width=int(round(sw)))
+
     sizes = [72, 96, 128, 144, 152, 180, 192, 384, 512]
-    theme = "#7c5cff"
-    text_color = "#ffffff"
-
     for size in sizes:
-        img = Image.new("RGB", (size, size), theme)
-        draw = ImageDraw.Draw(img)
-        # Try to load a font; fall back to default
-        try:
-            font = ImageFont.truetype("arial.ttf", int(size * 0.45))
-        except Exception:
-            font = ImageFont.load_default()
-        text = "DS"
-        bbox = draw.textbbox((0, 0), text, font=font)
-        tw = bbox[2] - bbox[0]
-        th = bbox[3] - bbox[1]
-        draw.text(((size - tw) / 2, (size - th) / 2 - bbox[1]), text, font=font, fill=text_color)
-        img.save(icons_dir / f"icon-{size}.png", "PNG")
+        bg = gradient_bg(size)
+        mask = rounded_mask(size, 0.22)
+        out = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+        out.paste(bg, (0, 0), mask)
+        d = ImageDraw.Draw(out)
+        draw_logo(d, size)
+        out.save(icons_dir / f"icon-{size}.png", "PNG")
 
-    # maskable icon — same but with safe zone padding
     maskable_size = 512
-    safe = int(maskable_size * 0.167)  # 85px padding
-    img = Image.new("RGB", (maskable_size, maskable_size), theme)
-    draw = ImageDraw.Draw(img)
-    draw.rectangle([safe, safe, maskable_size - safe, maskable_size - safe], fill=theme)
-    try:
-        font = ImageFont.truetype("arial.ttf", int(maskable_size * 0.3))
-    except Exception:
-        font = ImageFont.load_default()
-    text = "DS"
-    bbox = draw.textbbox((0, 0), text, font=font)
-    tw = bbox[2] - bbox[0]
-    th = bbox[3] - bbox[1]
-    draw.text(((maskable_size - tw) / 2, (maskable_size - th) / 2 - bbox[1]), text, font=font, fill=text_color)
+    img = gradient_bg(maskable_size)
+    d = ImageDraw.Draw(img)
+    draw_logo(d, maskable_size, scale_shape=0.62)
     img.save(icons_dir / "icon-maskable-512.png", "PNG")
     print(f"  OK: generated {len(sizes) + 1} PWA icons in assets/icons/")
 
 
 # ---------------------------------------------------------------------------
-# Service worker - simplified, avoids quote issues
+# Service worker
 # ---------------------------------------------------------------------------
 
 def build_sw():
     sw = r"""// Service Worker for DS Bridging Bootcamp — generated by build_site.py
-const CACHE_NAME = "ds-bridging-v1";
+const CACHE_NAME = "ds-bridging-v2";
 const PRECACHE_URLS = [
   "/", "/index.html", "/manifest.json", "/rss-changelog.xml",
-  "/assets/style.css", "/assets/app.js", "/assets/tools.js", "/assets/quiz-data.js",
+  "/assets/style.css", "/assets/app.js", "/assets/quiz-data.js", "/assets/glossary.json",
   "/glossary.html", "/flashcards.html", "/interview.html", "/certificate.html", "/projects.html",
-  "/assets/glossary.json",
   "/assets/icons/icon-192.png"
 ];
 self.addEventListener("install", (e) => {
@@ -1023,65 +901,44 @@ self.addEventListener("fetch", (e) => {
 
 
 # ---------------------------------------------------------------------------
-# Topnav guest injection
-# ---------------------------------------------------------------------------
-
-def add_guest_to_topnav():
-    """Inject Guest chip into topnav of Phase 4 pages."""
-    for pg in ["certificate.html", "flashcards.html", "interview.html", "projects.html"]:
-        p = SITE / pg
-        if not p.exists():
-            continue
-        txt = p.read_text(encoding="utf-8", errors="replace")
-        if "topnav-user" not in txt and "</nav>" in txt:
-            replacement = "    <a class=\"topnav-user\" id=\"topnav-user\">Guest</a>\n</nav>"
-            txt = txt.replace("</nav>", replacement, 1)
-            write_html(p, txt)
-
-
-# ---------------------------------------------------------------------------
 # Build functions
 # ---------------------------------------------------------------------------
 
 def build_certificate_page():
-    write_html(SITE / "certificate.html", CERT_HTML)
+    write_html(SITE / "certificate.html", build_certificate_html())
 
 def build_flashcards_page():
-    write_html(SITE / "flashcards.html", FC_HTML)
+    write_html(SITE / "flashcards.html", build_flashcards_html())
 
 def build_interview_page():
-    write_html(SITE / "interview.html", INT_HTML)
+    write_html(SITE / "interview.html", build_interview_html())
 
 def build_projects_page():
-    write_html(SITE / "projects.html", PROJ_HTML)
+    write_html(SITE / "projects.html", build_projects_html())
 
 def generate_seo_files():
     """Generate sitemap.xml and robots.txt."""
-    # sitemap
+    base = "https://ds-bridging-bootcamp.vercel.app"
     urls = ["/"]
-    # add lesson pages
     for i, (stem, label, emoji) in enumerate(MODULES):
         if (NOTEBOKS / f"{stem}.ipynb").exists():
-            slug = re.sub(r"[^a-z0-9]+", "-", stem.lower()).strip("-")
+            slug = slug_for(stem)
             urls.append(f"/lessons/{slug}.html")
-    # add special pages
     for pg in ["certificate.html", "flashcards.html", "interview.html", "projects.html",
-               "rss-changelog.xml", "manifest.json"]:
+               "glossary.html", "rss-changelog.xml", "manifest.json"]:
         urls.append(f"/{pg}")
 
-    # sitemap.xml
     sm_lines = ['<?xml version="1.0" encoding="utf-8"?>',
                 '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for url in urls:
-        sm_lines.append(f'  <url><loc>https://ds-bridging.bootcamp{url}</loc></url>')
+        sm_lines.append(f'  <url><loc>{base}{url}</loc></url>')
     sm_lines.append("</urlset>")
     write_html(SITE / "sitemap.xml", "\n".join(sm_lines))
 
-    # robots.txt
-    rb = """User-agent: *
+    rb = f"""User-agent: *
 Allow: /
 
-Sitemap: https://ds-bridging.bootcamp/sitemap.xml"""
+Sitemap: {base}/sitemap.xml"""
     write_html(SITE / "robots.txt", rb)
 
 
@@ -1095,15 +952,7 @@ def build():
     ASSETS.mkdir(parents=True, exist_ok=True)
 
     # 2. Build index.html
-    # Generate lesson index items
-    lesson_items = ""
-    for i, (stem, label, emoji) in enumerate(MODULES):
-        num = str(i) if i > 0 else "0"
-        lesson_items += f'        <li><a href="/lessons/{slug_for(stem)}.html">{num}. {label}</a></li>\n'
-
-    index_html = build_index_html(lesson_items)
-
-    write_html(SITE / "index.html", index_html)
+    write_html(SITE / "index.html", build_index_html())
 
     # 3. Build lesson pages
     present = [(s, l, e) for (s, l, e) in MODULES if (NOTEBOKS / f"{s}.ipynb").exists()]
@@ -1115,7 +964,6 @@ def build():
         slug = slug_for(stem)
         module_num = str(idx + 1)
 
-        # prev/next links
         prev_link = next_link = ""
         if idx > 0:
             ps, pl, pe = present[idx - 1]
@@ -1124,10 +972,7 @@ def build():
             ns, nl, ne = present[idx + 1]
             next_link = f'<a class="pn next" href="/lessons/{slug_for(ns)}.html">{html.escape(nl)} →</a>'
 
-        # Render lesson HTML
-        content = LESSON_HTML.format(title=title, body=body,
-                                     prev_link=prev_link, next_link=next_link,
-                                     module_num=module_num, label=label)
+        content = build_lesson_html(title, body, prev_link, next_link, module_num, label, slug, len(present))
         write_html(LESSONS / f"{slug}.html", content)
 
     # 4. Build special pages
@@ -1136,18 +981,15 @@ def build():
     build_interview_page()
     build_projects_page()
 
-    # 5. Inject Guest topnav chip
-    add_guest_to_topnav()
-
-    # 6. Build RSS changelog
+    # 5. Build RSS changelog
     build_rss_changelog()
 
-    # 7. Build PWA manifest + service worker
+    # 6. Build PWA manifest + service worker
     build_pwa_manifest()
     build_pwa_icons()
     build_sw()
 
-    # 8. Generate sitemap and robots.txt
+    # 7. Generate sitemap and robots.txt
     generate_seo_files()
 
     # Copy generated site to public (Vercel output directory)

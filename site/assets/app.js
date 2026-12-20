@@ -1,101 +1,130 @@
-/* DS Bridging Bootcamp — client JS: search, progress, mobile menu, reveal, copy, toc-spy */
+/* DS Bridging Bootcamp — client JS v2
+   theme toggle, mobile menu, reveal-on-scroll, copy-code, progress tracking,
+   certificate, flashcards, interview sim, projects, glossary. */
 (function () {
-  // ---- theme toggle (dark/light) ----
+  "use strict";
+
+  var docEl = document.documentElement;
+
+  /* ---------------------------------------------------------------
+     Theme toggle (light default, explicit .dark class)
+  --------------------------------------------------------------- */
   var THEME_KEY = 'dsb_theme';
-  var html = document.documentElement;
-  var btn = document.getElementById('theme-toggle');
-  function loadTheme() {
-    try { var t = localStorage.getItem(THEME_KEY); } catch (e) { t = null; }
-    var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-    var isLight = (t === 'light') || (t === null && !prefersDark);
-    if (isLight) { html.classList.add('light'); if (btn) btn.textContent = '☀️'; }
-    else { html.classList.remove('light'); if (btn) btn.textContent = '🌓'; }
+  var themeBtn = document.getElementById('theme-toggle');
+
+  function applyTheme(isDark) {
+    docEl.classList.toggle('dark', isDark);
+    if (themeBtn) {
+      themeBtn.textContent = isDark ? '\u2600\uFE0F' : '\uD83C\uDF13';
+      themeBtn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+    }
   }
-  if (btn) {
-    btn.addEventListener('click', function () {
-      var isLight = html.classList.toggle('light');
-      btn.textContent = isLight ? '☀️' : '🌓';
-      try { localStorage.setItem(THEME_KEY, isLight ? 'light' : 'dark'); } catch (e) {}
+  function loadTheme() {
+    var stored = null;
+    try { stored = localStorage.getItem(THEME_KEY); } catch (e) {}
+    var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var isDark = stored ? stored === 'dark' : prefersDark;
+    applyTheme(isDark);
+  }
+  if (themeBtn) {
+    themeBtn.addEventListener('click', function () {
+      var isDark = !docEl.classList.contains('dark');
+      applyTheme(isDark);
+      try { localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light'); } catch (e) {}
     });
   }
   loadTheme();
-  // ---- certificate name entry ----
-  var nameBtn = document.getElementById('name-input-btn');
-  var certName = document.getElementById('cert-name');
-  var certDate = document.getElementById('cert-date');
-  if (nameBtn && certName) {
-    var storedName = localStorage.getItem('dsb_cert_name');
-    if (storedName) { certName.textContent = storedName; nameBtn.style.display='none'; }
-    nameBtn.addEventListener('click', function () {
-      var input = document.createElement('input');
-      input.type = 'text';
-      input.value = certName.textContent.replace('[Name]', '') || '';
-      input.style.cssText = 'width:100%;padding:12px;font-size:1rem;margin:10px 0;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--ink)';
-      var dlg = document.createElement('div');
-      dlg.style.cssText = 'position:fixed;top:20%;left:20%;right:20%;background:var(--panel);padding:30px;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.3);z-index:10000;color:var(--ink);font-family:inherit;';
-      dlg.innerHTML = '<p style="margin:0 0 20px;font-size:1.2rem;">Enter your name for your certificate</p>'+input.outerHTML+'<div style="display:flex;gap:12px;margin-top:30px"><button class="cta" id="cert-confirm">Done</button><button class="cta ghost" id="cert-cancel">Cancel</button></div>';
-      document.body.appendChild(dlg);
-      document.getElementById('cert-cancel').addEventListener('click', function(){ document.body.removeChild(dlg); });
-      document.getElementById('cert-confirm').addEventListener('click', function(){
-        var n = input.value.trim() || 'Guest';
-        certName.textContent = n;
-        try { localStorage.setItem('dsb_cert_name', n); } catch (e) {}
-        nameBtn.style.display='none';
-        dlg.remove();
-      });
-    });
-  }
+
+  /* ---------------------------------------------------------------
+     Scroll progress bar
+  --------------------------------------------------------------- */
   var rp = document.getElementById('read-progress');
   if (rp) {
-    function updRP(){ var h=document.documentElement, st=h.scrollTop||document.body.scrollTop, sh=h.scrollHeight-h.clientHeight; rp.style.width=(sh? (st/sh*100):0)+'%'; }
-    document.addEventListener('scroll', updRP, {passive:true}); updRP();
+    function updRP() {
+      var h = document.documentElement;
+      var st = h.scrollTop || document.body.scrollTop;
+      var sh = h.scrollHeight - h.clientHeight;
+      rp.style.width = (sh ? (st / sh * 100) : 0) + '%';
+    }
+    document.addEventListener('scroll', updRP, { passive: true });
+    updRP();
   }
-  // ---- back-to-top ----
-  var btt = document.getElementById('back-to-top');
-  if (!btt) { btt=document.createElement('button'); btt.id='back-to-top'; btt.setAttribute('aria-label','Back to top'); btt.textContent='↑'; document.body.appendChild(btt); }
-  btt.addEventListener('click', function(){ window.scrollTo({top:0,behavior:'smooth'}); });
-  window.addEventListener('scroll', function(){ if(window.scrollY>500) btt.classList.add('show'); else btt.classList.remove('show'); }, {passive:true});
-  // ---- reveal on scroll ----
-  var reveals = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window && reveals.length){
-    var io=new IntersectionObserver(function(ents){ ents.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); }}); },{threshold:.12});
-    reveals.forEach(function(el){ io.observe(el); });
-  } else { reveals.forEach(function(el){ el.classList.add('visible'); }); }
-  // auto-add reveal to roadmap phases / how boxes / cards if not already
-  document.querySelectorAll('.phase,.how-box,.proof-card,.stat').forEach(function(el,i){ if(!el.classList.contains('reveal')){ el.classList.add('reveal'); el.style.transitionDelay=(i%4*.06)+'s'; if('IntersectionObserver' in window){ io.observe(el);} else el.classList.add('visible'); }});
 
-  // ---- copy code buttons ----
-  document.querySelectorAll('.codecell').forEach(function(cell){
+  /* ---------------------------------------------------------------
+     Back to top
+  --------------------------------------------------------------- */
+  var btt = document.getElementById('back-to-top');
+  if (!btt) {
+    btt = document.createElement('button');
+    btt.id = 'back-to-top';
+    btt.setAttribute('aria-label', 'Back to top');
+    btt.textContent = '\u2191';
+    document.body.appendChild(btt);
+  }
+  btt.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  window.addEventListener('scroll', function () {
+    if (window.scrollY > 500) btt.classList.add('show'); else btt.classList.remove('show');
+  }, { passive: true });
+
+  /* ---------------------------------------------------------------
+     Reveal on scroll
+  --------------------------------------------------------------- */
+  var reveals = document.querySelectorAll('.reveal');
+  var io = null;
+  if ('IntersectionObserver' in window && reveals.length) {
+    io = new IntersectionObserver(function (ents) {
+      ents.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+      });
+    }, { threshold: .12 });
+    reveals.forEach(function (el) { io.observe(el); });
+  } else {
+    reveals.forEach(function (el) { el.classList.add('visible'); });
+  }
+  document.querySelectorAll('.card,.why-card,.proof-item,.proj-card').forEach(function (el, i) {
+    if (!el.classList.contains('reveal')) {
+      el.classList.add('reveal');
+      el.style.transitionDelay = (i % 4 * .06) + 's';
+      if (io) io.observe(el); else el.classList.add('visible');
+    }
+  });
+
+  /* ---------------------------------------------------------------
+     Copy code buttons
+  --------------------------------------------------------------- */
+  document.querySelectorAll('.codecell').forEach(function (cell) {
     var pre = cell.querySelector('pre');
-    if(!pre) return;
+    if (!pre) return;
     var btn = document.createElement('button');
+    btn.type = 'button';
     btn.className = 'copy-btn';
     btn.textContent = 'Copy';
-    btn.style.position = 'absolute';
-    btn.style.top = '.75rem';
-    btn.style.right = '.75rem';
-    btn.addEventListener('click', function(){
+    btn.addEventListener('click', function () {
       var txt = pre.textContent;
-      if(navigator.clipboard&&navigator.clipboard.writeText){
-        navigator.clipboard.writeText(txt).then(function(){ ok(); });
+      function ok() {
+        btn.textContent = 'Copied!';
+        btn.classList.add('copied');
+        setTimeout(function () { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 1600);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(ok).catch(function () {});
       } else {
         var ta = document.createElement('textarea');
         ta.value = txt;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
         document.body.appendChild(ta);
         ta.select();
-        try{document.execCommand('copy'); ok();}catch(e){}
+        try { document.execCommand('copy'); ok(); } catch (e) {}
         ta.remove();
-      }
-      function ok(){
-        btn.textContent = 'Copied!';
-        btn.classList.add('copied');
-        setTimeout(function(){ btn.textContent = 'Copy'; btn.classList.remove('copied');},1600);
       }
     });
     cell.appendChild(btn);
   });
 
-  // ---- mobile menu (dropdown) ----
+  /* ---------------------------------------------------------------
+     Mobile menu
+  --------------------------------------------------------------- */
   var toggle = document.getElementById('menu-toggle');
   var mobileMenu = document.getElementById('mobile-menu');
   if (toggle && mobileMenu) {
@@ -114,294 +143,296 @@
     toggle.addEventListener('click', function () {
       if (mobileMenu.classList.contains('open')) closeMenu(); else openMenu();
     });
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') closeMenu();
-    });
-    window.addEventListener('resize', function () {
-      if (window.innerWidth > 900) closeMenu();
-    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(); });
+    window.addEventListener('resize', function () { if (window.innerWidth > 900) closeMenu(); });
+    mobileMenu.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', closeMenu); });
   }
 
-  // ---- build in-page table of contents from H2s ----
+  /* ---------------------------------------------------------------
+     Highlight current nav link
+  --------------------------------------------------------------- */
+  (function highlightNav() {
+    var path = window.location.pathname.replace(/\/index\.html$/, '/');
+    document.querySelectorAll('.nav-link').forEach(function (a) {
+      var href = a.getAttribute('href');
+      if (!href) return;
+      if (href === path || (href !== '/' && path.indexOf(href) === 0)) {
+        a.classList.add('is-active');
+      }
+    });
+  })();
+
+  /* ---------------------------------------------------------------
+     In-page table of contents (lesson pages)
+  --------------------------------------------------------------- */
   var toc = document.getElementById('lesson-toc');
   if (toc) {
-    var heads = document.querySelectorAll('.lesson-wrap h2');
+    var heads = document.querySelectorAll('.lesson-body h2');
     if (heads.length >= 3) {
-      var html = '<div class="toc-title">On this page</div><ul>';
+      var tocHtml = '<div class="toc-title">On this page</div><ul>';
       heads.forEach(function (h, i) {
         if (!h.id) h.id = 'sec-' + i;
-        html += '<li><a href="#' + h.id + '">' + h.textContent + '</a></li>';
+        tocHtml += '<li><a href="#' + h.id + '">' + h.textContent + '</a></li>';
       });
-      toc.innerHTML = html + '</ul>';
-      // scroll-spy for toc
-      var tocLinks = toc.querySelectorAll('a');
-      var headArr = Array.prototype.slice.call(heads);
-      function spy(){
-        var y = window.scrollY + 120, cur=null;
-        headArr.forEach(function(h){ if(h.getBoundingClientRect().top + window.scrollY <= y) cur=h.id; });
-        tocLinks.forEach(function(a){ a.classList.toggle('active', a.getAttribute('href')==='#'+cur); });
-      }
-      document.addEventListener('scroll', spy, {passive:true}); spy();
+      toc.innerHTML = tocHtml + '</ul>';
     }
   }
 
-  // ---- progress: mark visited modules (sidebar + home cards) ----
-  var KEY = 'dsb_progress';
+  /* ---------------------------------------------------------------
+     Progress tracking (per-lesson visited + XP) — gamified panel
+  --------------------------------------------------------------- */
+  var PKEY = 'dsb_progress_v2';
+  var TOTAL_MODULES = 24;
   function getProgress() {
-    try { 
-      var raw = localStorage.getItem(KEY); 
-      if (!raw) return {};
+    try {
+      var raw = localStorage.getItem(PKEY);
+      if (!raw) return { visited: {}, xp: 0 };
       var p = JSON.parse(raw);
-      // Migrate old format: if no xp/streak fields, initialize them
-      if (typeof p.xp === 'undefined') p = migrateOldProgress(p);
+      if (!p.visited) p.visited = {};
+      if (typeof p.xp !== 'number') p.xp = Object.keys(p.visited).length * 10;
       return p;
-    } catch (e) { return {}; }
+    } catch (e) { return { visited: {}, xp: 0 }; }
   }
-  function migrateOldProgress(old) {
-    var p = {
-      xp: 0,
-      streak: 0,
-      badges: [],
-      visited: {}
-    };
-    // copy old boolean-visited keys
-    for (var k in old) {
-      if (k !== 'xp' && k !== 'streak' && k !== 'badges') {
-        p.visited[k] = old[k];
-        p.xp += 10; // 10 XP per module
-      }
-    }
-    // compute streak from last visit dates (simple: if visited yesterday, increment streak)
-    // We'll use a simpler approach: just reset streak to 0 for migrated users
-    p.streak = 0;
-    p.badges = computeBadges(p);
-    return p;
+  function saveProgress(p) {
+    try { localStorage.setItem(PKEY, JSON.stringify(p)); } catch (e) {}
   }
-  function computeBadges(p) {
-    var badges = p.badges || [];
-    var totalModules = 24;
-    // First module badge
-    if (!badges.includes('first_steps') && Object.keys(p.visited).length > 0) {
-      badges.push('first_steps');
-    }
-    // Halfway badge
-    if (!badges.includes('half_way') && Object.keys(p.visited).length >= totalModules/2) {
-      badges.push('half_way');
-    }
-    // Completion badge
-    if (!badges.includes('completion') && Object.keys(p.visited).length >= totalModules) {
-      badges.push('completion');
-    }
-    return badges;
+  var currentSlug = document.body.getAttribute('data-lesson-slug');
+  var progress = getProgress();
+  if (currentSlug && !progress.visited[currentSlug]) {
+    progress.visited[currentSlug] = true;
+    progress.xp += 10;
+    saveProgress(progress);
   }
-  function markModuleVisited(slug) {
-    var p = getProgress();
-    // mark visited
-    p.visited[slug] = true;
-    // add XP
-    p.xp = (p.xp || 0) + 10;
-    // update streak: check if visited yesterday
-    var lastKey = Object.keys(p.visited).slice(-1)[0]; // simplified
-    // Compute streak: count consecutive days from today backwards
-    var today = new Date().setHours(0,0,0,0);
-    var visitedDates = [];
-    for (var k in p.visited) {
-      // Each module visit doesn't have a date, so we'll just track streak based on 
-      // the assumption modules are visited in order. For now, just reset streak logic.
-      visitedDates.push(new Date(2000, 0, 1)); // placeholder
-    }
-    // Simple streak: if we've visited modules, give a base streak. 
-    // In a real app, we'd store timestamps per visit.
-    if (Object.keys(p.visited).length > 0) {
-      p.streak = 1; // base streak
-    }
-    // Compute badges
-    p.badges = computeBadges(p);
-    // Save
-    setProgress(p);
+  // Render progress bar in lesson hero, if present
+  var barFill = document.getElementById('lesson-progress-fill');
+  if (barFill) {
+    var done = Object.keys(progress.visited).length;
+    var pct = Math.round((done / TOTAL_MODULES) * 100);
+    barFill.style.width = pct + '%';
+    var barLabel = document.getElementById('lesson-progress-label');
+    if (barLabel) barLabel.textContent = done + ' / ' + TOTAL_MODULES + ' modules \u00b7 ' + progress.xp + ' XP';
   }
-  var prog = getProgress();
-  document.querySelectorAll('.nav-item').forEach(function (a) { if (prog.visited[a.getAttribute('data-slug')]) a.classList.add('done'); });
-  document.querySelectorAll('.card[data-slug]').forEach(function (c) { if (prog.visited[c.getAttribute('data-slug')]) c.classList.add('done'); });
-  var pbox = document.getElementById('progress');
-  if (pbox) {
-    var total = parseInt(pbox.getAttribute('data-total'), 10) || 0;
-    var done = Object.keys(prog.visited).filter(function (k) { return prog.visited[k]; }).length;
-    if (total > 0) {
-      var pct = Math.round((done / total) * 100);
-      var fill = document.getElementById('progress-fill');
-      var count = document.getElementById('progress-count');
-      if (fill) fill.style.width = pct + '%';
-      if (count) count.textContent = done;
-      pbox.hidden = false;
-      pbox.setAttribute('title', done + ' of ' + total + ' modules visited (' + pct + '%)');
+  // Landing page mini progress panel (only if the learner has started)
+  var progPanel = document.getElementById('progress-panel');
+  if (progPanel) {
+    var doneCount = Object.keys(progress.visited).length;
+    if (doneCount > 0) {
+      var pct2 = Math.round((doneCount / TOTAL_MODULES) * 100);
+      progPanel.hidden = false;
+      progPanel.innerHTML =
+        '<h3>Your progress</h3>' +
+        '<div class="lesson-progress-bar"><div class="lesson-progress-fill" style="width:' + pct2 + '%"></div></div>' +
+        '<div class="progress-row"><span>Modules visited</span><b>' + doneCount + ' / ' + TOTAL_MODULES + '</b></div>' +
+        '<div class="progress-row"><span>XP earned</span><b>' + progress.xp + '</b></div>';
     }
-  }
-  // Display gamified progress panel
-  var prog = getProgress();
-  var totalModules = 24;
-  var visitedCount = Object.keys(prog.visited).length;
-  var xp = prog.xp || 0;
-  var streak = prog.streak || 0;
-  var badges = prog.badges || [];
-  var progressHTML = '<div id="gamified-progress" style="margin-top:20px;padding:20px;background:var(--panel2);border:1px solid var(--line);border-radius:8x;max-width:300x;margin:auto">';
-  progressHTML += '<h3 style="margin-top:0;font-size:1.2rem;">Gamified Progress</h3>';
-  progressHTML += '<p style="margin:8x 0 12x;font-size:.9rem;">XP: <span style="color:var(--brand);">'+xp+'</span></p>';
-  progressHTML += '<p style="margin:8x 0 12x;font-size:.9rem;">Streak: <span style="color:var(--brand);">'+streak+' day'+(streak!==1?'s':'')+'</span></p>';
-  progressHTML += '<p style="margin:8x 0 12x;font-size:.9rem;">Badges: <span style="color:var(--muted);">'+(badges.join(', ')||'None')+'</span></p>';
-  progressHTML += '<p style="margin:8x 0 12x;font-size:.9rem;">Modules: <span style="color:var(--brand);">'+visitedCount+' / '+totalModules+'</span></p>';
-  progressHTML += '</div>';
-  // Insert after the progress bar or in the sidebar, but only once there
-  // is actual progress to show (keeps the landing page clean for new visitors)
-  var existing = document.getElementById('gamified-progress');
-  if (!existing && visitedCount > 0) {
-    // Insert after the main progress bar
-    var statsContainer = document.querySelector('.stats-grid');
-    if (statsContainer) {
-      statsContainer.insertAdjacentHTML('afterend', progressHTML);
-    }
-  }
-  // Award XP when navigating lessons (hook into existing setProgress logic)
-  // We'll add a global function that can be called from the build_site or from individual lesson pages
-  window.awardModuleXP = function(slug) {
-    markModuleVisited(slug);
-  };
-
-  // ---- search ----
-  var input = document.getElementById('search');
-  var results = document.getElementById('search-results');
-  if (input && results) {
-    var index = [];
-    fetch('/assets/search-index.json').then(function (r) { return r.json(); }).then(function (d) { index = d; }).catch(function () {});
-    function run(q) {
-      q = q.trim().toLowerCase();
-      if (q.length < 2) { results.style.display = 'none'; return; }
-      var terms = q.split(/\s+/);
-      var scored = index.map(function (item) {
-        var hay = (item.title + ' ' + item.label + ' ' + item.text).toLowerCase();
-        var score = 0;
-        terms.forEach(function (t) {
-          if (item.title.toLowerCase().indexOf(t) >= 0) score += 5;
-          if (item.label.toLowerCase().indexOf(t) >= 0) score += 4;
-          var m = hay.split(t).length - 1;
-          score += Math.min(m, 8);
-        });
-        return { item: item, score: score };
-      }).filter(function (x) { return x.score > 0; }).sort(function (a, b) { return b.score - a.score; }).slice(0, 8);
-      if (!scored.length) { results.innerHTML = '<a>No matches</a>'; results.style.display = 'block'; return; }
-      results.innerHTML = scored.map(function (x) {
-        return '<a href="/lessons/' + x.item.slug + '.html">' + x.item.emoji + ' ' + x.item.label + ' <span class="sr-num">· Module ' + x.item.num + '</span></a>';
-      }).join('');
-      results.style.display = 'block';
-    }
-    var tmr=null;
-    input.addEventListener('input', function () { clearTimeout(tmr); tmr=setTimeout(function(){ run(input.value); },120); });
-    input.addEventListener('focus', function () { if (input.value) run(input.value); });
-    document.addEventListener('click', function (e) { if (!results.contains(e.target) && e.target !== input) results.style.display = 'none'; });
-    document.addEventListener('keydown', function (e) { if (e.key === '/' && document.activeElement !== input) { e.preventDefault(); input.focus(); } });
   }
 
-  // ---- flashcards deck (concepts) ----
+  /* ---------------------------------------------------------------
+     Flashcards deck
+  --------------------------------------------------------------- */
   var fcDeck = document.getElementById('fc-deck');
   if (fcDeck && window.DSBQuiz && window.DSBQuiz.concepts) {
-    var concepts = window.DSBQuiz.concepts;
-    var idx = 0;
-    function renderFC() {
-      var c = concepts[idx];
-      var card = document.createElement('div');
-      card.className = 'fc-card';
-      card.setAttribute('role','button'); card.setAttribute('tabindex','0'); card.setAttribute('aria-label','Flashcard: '+c.q);
-      var front = document.createElement('div'); front.className='fc-front';
-      var q = document.createElement('div'); q.className='fc-question'; q.textContent=c.q;
-      var back = document.createElement('div'); back.className='fc-back';
-      var a = document.createElement('div'); a.className='fc-answer'; a.textContent=c.a;
-      var flipHint = document.createElement('div'); flipHint.className='fc-flip-hint';
-      flipHint.textContent='Tap to flip';
-      front.appendChild(q); front.appendChild(flipHint);
-      back.appendChild(a);
-      card.appendChild(front); card.appendChild(back);
-      fcDeck.innerHTML='';
-      fcDeck.appendChild(card);
-      // nav
-      var nav = document.querySelector('.fc-deck-nav');
-      if (nav) {
-        nav.innerHTML='';
-        var prev=document.createElement('button'); prev.className='fc-nav-btn'; prev.textContent='←';
-        var next=document.createElement('button'); next.className='fc-nav-btn'; next.textContent='→';
-        prev.disabled = idx===0; next.disabled = idx===concepts.length-1;
-        prev.addEventListener('click',function(){ idx--; renderFC(); });
-        next.addEventListener('click',function(){ idx++; renderFC(); });
-        nav.appendChild(prev); nav.appendChild(next);
+    var concepts = window.DSBQuiz.concepts.slice();
+    var fcIdx = 0;
+    var fcCountEl = document.getElementById('fc-count');
+    var fcPrev = document.getElementById('fc-prev');
+    var fcNext = document.getElementById('fc-next');
+    var fcShuffle = document.getElementById('fc-shuffle');
+
+    function shuffle(arr) {
+      for (var i = arr.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
       }
-      var count=document.querySelector('.fc-count');
-      if (count) count.textContent=(idx+1)+' / '+concepts.length;
-      card.addEventListener('click',function(){ card.classList.toggle('flipped'); });
-      card.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' ') { e.preventDefault(); card.classList.toggle('flipped'); } });
+      return arr;
     }
+    function renderFC() {
+      var c = concepts[fcIdx];
+      fcDeck.innerHTML =
+        '<div class="fc-card" role="button" tabindex="0" aria-label="Flashcard">' +
+        '  <div class="fc-front"><div class="fc-question">' + escapeHtml(c.q) + '</div><div class="fc-flip-hint">Tap or press Enter to flip</div></div>' +
+        '  <div class="fc-back"><span class="fc-answer-label">Answer</span><div class="fc-answer">' + escapeHtml(c.a) + '</div></div>' +
+        '</div>';
+      var card = fcDeck.querySelector('.fc-card');
+      card.addEventListener('click', function () { card.classList.toggle('flipped'); });
+      card.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); card.classList.toggle('flipped'); }
+      });
+      if (fcCountEl) fcCountEl.textContent = (fcIdx + 1) + ' / ' + concepts.length;
+      if (fcPrev) fcPrev.disabled = fcIdx === 0;
+      if (fcNext) fcNext.disabled = fcIdx === concepts.length - 1;
+    }
+    if (fcPrev) fcPrev.addEventListener('click', function () { if (fcIdx > 0) { fcIdx--; renderFC(); } });
+    if (fcNext) fcNext.addEventListener('click', function () { if (fcIdx < concepts.length - 1) { fcIdx++; renderFC(); } });
+    if (fcShuffle) fcShuffle.addEventListener('click', function () { shuffle(concepts); fcIdx = 0; renderFC(); });
+    document.addEventListener('keydown', function (e) {
+      if (!fcDeck) return;
+      if (e.key === 'ArrowRight' && fcIdx < concepts.length - 1) { fcIdx++; renderFC(); }
+      if (e.key === 'ArrowLeft' && fcIdx > 0) { fcIdx--; renderFC(); }
+    });
     renderFC();
-    // flip hint styles
-    var style=document.createElement('style'); style.textContent='.fc-flip-hint{font-size:11px;color:var(--muted);margin-top:6px;opacity:.8}.fc-card.flipped .fc-front{display:none}.fc-card.flipped .fc-back{display:flex}';
-    document.head.appendChild(style);
   }
 
-  // ---- interview simulator deck ----
+  /* ---------------------------------------------------------------
+     Interview simulator deck
+  --------------------------------------------------------------- */
   var intDeck = document.getElementById('int-deck');
   if (intDeck && window.DSBQuiz && window.DSBQuiz.interviews) {
     var qs = window.DSBQuiz.interviews;
-    var i = 0;
-    var shown = {};
+    var qi = 0;
+    var intCountEl = document.getElementById('int-count');
+    var intPrev = document.getElementById('int-prev');
+    var intNext = document.getElementById('int-next');
+
     function renderInt() {
-      var q = qs[i];
-      var catChip = document.createElement('span'); catChip.className='int-cat'; catChip.textContent=q.cat+' · '+q.diff;
-      var progressBarWrap=document.createElement('div'); progressBarWrap.className='int-progress-bar';
-      var fill=document.createElement('div'); fill.className='int-progress'; fill.style.width=Math.round(((i+1)/qs.length)*100)+'%';
-      progressBarWrap.appendChild(fill);
-      var card=document.createElement('div'); card.className='int-card';
-      var qdiv=document.createElement('div'); qdiv.className='fc-question'; qdiv.textContent=q.q;
-      var adiv=document.createElement('div'); adiv.className='fc-answer'; adiv.textContent='💡 Tap to reveal model answer';
-      adiv.style.display='none';
-      var btn=document.createElement('button'); btn.className='fc-nav-btn'; btn.textContent='Show answer';
-      btn.addEventListener('click',function(){
-        adiv.style.display=adiv.style.display==='none'?'block':'none';
-        btn.textContent = adiv.style.display==='none' ? 'Show answer' : 'Hide answer';
-        if(adiv.style.display!=='none'){ shown[i]=true; saveShown(); }
+      var q = qs[qi];
+      var pct = Math.round(((qi + 1) / qs.length) * 100);
+      intDeck.innerHTML =
+        '<div class="int-card">' +
+        '  <div class="int-head"><span class="int-cat">' + escapeHtml(q.cat) + '</span><span class="int-diff">' + escapeHtml(q.diff) + '</span></div>' +
+        '  <div class="int-progress-bar"><div class="int-progress" style="width:' + pct + '%"></div></div>' +
+        '  <div class="fc-question">' + escapeHtml(q.q) + '</div>' +
+        '  <div class="fc-answer" id="int-answer" hidden><span class="fc-answer-label">Model answer</span>' + escapeHtml(q.a) + '</div>' +
+        '  <button type="button" class="btn btn-soft" id="int-reveal" style="margin-top:1.25rem;align-self:flex-start">Show model answer</button>' +
+        '</div>';
+      var answerBox = intDeck.querySelector('#int-answer');
+      var revealBtn = intDeck.querySelector('#int-reveal');
+      revealBtn.addEventListener('click', function () {
+        var showing = !answerBox.hidden;
+        answerBox.hidden = showing;
+        revealBtn.textContent = showing ? 'Show model answer' : 'Hide model answer';
       });
-      card.appendChild(catChip); card.appendChild(progressBarWrap); card.appendChild(qdiv); card.appendChild(adiv); card.appendChild(btn);
-      intDeck.innerHTML='';
-      intDeck.appendChild(card);
-      var nav=document.querySelector('.int-deck-nav');
-      if(nav){ nav.innerHTML=''; var p=document.createElement('button'); p.className='fc-nav-btn'; p.textContent='←'; var n=document.createElement('button'); n.className='fc-nav-btn'; n.textContent='→'; p.disabled=i===0; n.disabled=i===qs.length-1; p.addEventListener('click',function(){i--;renderInt();}); n.addEventListener('click',function(){i++;renderInt();}); nav.appendChild(p);nav.appendChild(n); }
-      // keyboard
-      document.addEventListener('keydown',function ke(e){ if(e.key==='ArrowRight'){i=(i+1)%qs.length;renderInt();} if(e.key==='ArrowLeft'){i=(i-1+qs.length)%qs.length;renderInt();} });
+      if (intCountEl) intCountEl.textContent = (qi + 1) + ' / ' + qs.length;
+      if (intPrev) intPrev.disabled = qi === 0;
+      if (intNext) intNext.disabled = qi === qs.length - 1;
     }
-    function saveShown(){ try{localStorage.setItem('dsb_int_shown',JSON.stringify(shown));}catch(e){} }
+    if (intPrev) intPrev.addEventListener('click', function () { if (qi > 0) { qi--; renderInt(); } });
+    if (intNext) intNext.addEventListener('click', function () { if (qi < qs.length - 1) { qi++; renderInt(); } });
+    document.addEventListener('keydown', function (e) {
+      if (!intDeck) return;
+      if (e.key === 'ArrowRight' && qi < qs.length - 1) { qi++; renderInt(); }
+      if (e.key === 'ArrowLeft' && qi > 0) { qi--; renderInt(); }
+    });
     renderInt();
   }
-  if (window.Prism) { window.Prism.highlightAll(); }
-}
 
-// Project data global
-window.DSBProjectData = [
-  {"title":"Customer Churn Prediction","slug":"churn","tags":["Python","Pandas","Logistic Regression"],"description":"Built a predictive model to identify customers likely to churn, achieving 87% accuracy with feature engineering and hyperparameter tuning."},
-  {"title":"Sales Forecasting","slug":"forecast","tags":["Time Series","ARIMA","Prophet"],"description":"Forecasted quarterly sales using ARIMA and Facebook Prophet, with 15% MAPE improvement over baseline."},
-  {"title":"Sentiment Analysis NLP","slug":"sentiment","tags":["NLP","Text Classification","Transformers"],"description":"Analyzed product reviews using sentiment classification with fine-tuned DistilBERT, achieving 92% accuracy."},
-  {"title":"Housing Price Predictor","slug":"housing","tags":["Regression","Feature Scaling","XGBoost"],"description":"Predicted median house values using advanced feature engineering and XGBoost, tuned with cross-validation."},
-  {"title":"GitHub Analytics Dashboard","slug":"github","tags":["Python","API","Plotly"],"description":"Built a dashboard scraping GitHub API to visualize contributor activity and repository health metrics."}
-];
+  /* ---------------------------------------------------------------
+     Certificate page
+  --------------------------------------------------------------- */
+  var certDisplay = document.getElementById('cert-name-display');
+  if (certDisplay) {
+    var nameBtn = document.getElementById('name-input-btn');
+    var dateEl = document.getElementById('cert-date');
+    if (dateEl) {
+      var today = new Date();
+      dateEl.textContent = 'Issued on ' + today.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+    }
+    var stored = null;
+    try { stored = localStorage.getItem('dsb_cert_name'); } catch (e) {}
+    if (stored) { certDisplay.textContent = stored; if (nameBtn) nameBtn.textContent = 'Change name'; }
 
-// Project rendering
-var projGrid = document.querySelector('.proj-grid');
-if (projGrid) {
-  function renderProjs() {
-    projGrid.innerHTML = '';
-    window.DSBProjectData.forEach(function(p) {
-      var card = document.createElement('div');
-      card.className = 'proj-card';
-      card.innerHTML = '<h3>'+p.title+'</h3><p class="tags">'+p.tags.join(', ')+'</p><p>'+p.description+'</p>';
-      projGrid.appendChild(card);
+    if (nameBtn) {
+      nameBtn.addEventListener('click', function () {
+        var current = certDisplay.textContent === '[Your Name]' ? '' : certDisplay.textContent;
+        var name = window.prompt('Enter your full name for the certificate:', current);
+        if (name === null) return;
+        name = name.trim() || 'Guest Learner';
+        certDisplay.textContent = name;
+        nameBtn.textContent = 'Change name';
+        try { localStorage.setItem('dsb_cert_name', name); } catch (e) {}
+      });
+    }
+    var printBtn = document.getElementById('print-cert-btn');
+    if (printBtn) printBtn.addEventListener('click', function () { window.print(); });
+  }
+
+  /* ---------------------------------------------------------------
+     Projects page
+  --------------------------------------------------------------- */
+  window.DSBProjectData = [
+    { title: "Customer Churn Prediction", tags: ["Python", "Pandas", "Logistic Regression"], description: "Built a predictive model to identify customers likely to churn, achieving 87% accuracy with feature engineering and hyperparameter tuning.", module: "Modules 6\u20139" },
+    { title: "Sales Forecasting", tags: ["Time Series", "ARIMA", "Prophet"], description: "Forecasted quarterly sales using ARIMA and Facebook Prophet, with 15% MAPE improvement over baseline.", module: "Module 19" },
+    { title: "Sentiment Analysis (NLP)", tags: ["NLP", "Text Classification", "Transformers"], description: "Analyzed product reviews using sentiment classification with fine-tuned DistilBERT, achieving 92% accuracy.", module: "Module 20" },
+    { title: "Housing Price Predictor", tags: ["Regression", "Feature Scaling", "XGBoost"], description: "Predicted median house values using advanced feature engineering and XGBoost, tuned with cross-validation.", module: "Modules 6\u20137, 10" },
+    { title: "GitHub Analytics Dashboard", tags: ["Python", "API", "Plotly"], description: "Built a dashboard scraping the GitHub API to visualize contributor activity and repository health metrics.", module: "Module 15" },
+    { title: "End-to-End MLOps Pipeline", tags: ["Docker", "AWS", "Monitoring"], description: "Serialized a trained model behind a serving API, containerized it, and added drift monitoring for production.", module: "Modules 22\u201323" }
+  ];
+  var projGrid = document.querySelector('.proj-grid');
+  if (projGrid) {
+    projGrid.innerHTML = window.DSBProjectData.map(function (p, i) {
+      return '<article class="proj-card reveal" style="transition-delay:' + (i % 3 * .08) + 's">' +
+        '<div class="proj-num">' + p.module + '</div>' +
+        '<h3>' + escapeHtml(p.title) + '</h3>' +
+        '<div class="tags">' + p.tags.map(function (t) { return '<span>' + escapeHtml(t) + '</span>'; }).join('') + '</div>' +
+        '<p>' + escapeHtml(p.description) + '</p>' +
+        '</article>';
+    }).join('');
+    document.querySelectorAll('.proj-card').forEach(function (el) { if (io) io.observe(el); else el.classList.add('visible'); });
+  }
+
+  /* ---------------------------------------------------------------
+     Glossary page
+  --------------------------------------------------------------- */
+  var gloList = document.getElementById('glo-list');
+  if (gloList) {
+    var gloSearch = document.getElementById('glo-search');
+    var gloCount = document.getElementById('glo-count');
+    var gloAlphas = document.getElementById('glo-alphas');
+    var allTerms = [];
+    var activeLetter = null;
+
+    function renderGlo(terms) {
+      if (!terms.length) {
+        gloList.innerHTML = '<div class="glo-empty">No matching terms. Try a different search.</div>';
+        if (gloCount) gloCount.textContent = '0 terms';
+        return;
+      }
+      gloList.innerHTML = terms.map(function (t) {
+        return '<div class="glo-item"><div class="glo-term">' + escapeHtml(t.term) + '</div><div class="glo-def">' + escapeHtml(t.def) + '</div></div>';
+      }).join('');
+      if (gloCount) gloCount.textContent = terms.length + ' term' + (terms.length === 1 ? '' : 's');
+    }
+    function applyFilters() {
+      var q = (gloSearch && gloSearch.value || '').trim().toLowerCase();
+      var out = allTerms.filter(function (t) {
+        if (activeLetter && t.term.charAt(0).toUpperCase() !== activeLetter) return false;
+        if (!q) return true;
+        return t.term.toLowerCase().indexOf(q) >= 0 || t.def.toLowerCase().indexOf(q) >= 0;
+      });
+      renderGlo(out);
+    }
+    function buildAlphas() {
+      if (!gloAlphas) return;
+      var letters = Array.from(new Set(allTerms.map(function (t) { return t.term.charAt(0).toUpperCase(); }))).sort();
+      gloAlphas.innerHTML = '<button type="button" data-letter="" class="active">All</button>' +
+        letters.map(function (l) { return '<button type="button" data-letter="' + l + '">' + l + '</button>'; }).join('');
+      gloAlphas.addEventListener('click', function (e) {
+        var btn = e.target.closest('button');
+        if (!btn) return;
+        gloAlphas.querySelectorAll('button').forEach(function (b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+        activeLetter = btn.getAttribute('data-letter') || null;
+        applyFilters();
+      });
+    }
+    fetch('/assets/glossary.json').then(function (r) { return r.json(); }).then(function (data) {
+      allTerms = data.sort(function (a, b) { return a.term.localeCompare(b.term); });
+      buildAlphas();
+      renderGlo(allTerms);
+    }).catch(function () {
+      gloList.innerHTML = '<div class="glo-empty">Could not load the glossary. Please refresh.</div>';
+    });
+    if (gloSearch) gloSearch.addEventListener('input', applyFilters);
+  }
+
+  /* ---------------------------------------------------------------
+     Helpers
+  --------------------------------------------------------------- */
+  function escapeHtml(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
-  renderProjs();
-}
 
+  if (window.Prism) { window.Prism.highlightAll(); }
 })();

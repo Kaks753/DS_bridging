@@ -1,46 +1,62 @@
 <!DOCTYPE html>
-
 <html lang="en">
-
 <head>
-
 <meta charset="utf-8">
-
 <meta name="viewport" content="width=device-width, initial-scale=1">
-
 <title>Bash & Git for Data Science — DS Bridging Bootcamp</title>
-
+<meta name="description" content="Module 22: Bash & Git for Data Science. Part of the free DS Bridging data science bootcamp.">
 <link rel="stylesheet" href="/assets/style.css">
-
 <link rel="manifest" href="/manifest.json">
-
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Ctext%20fill='%23111827'%20font-family='Verdana'%20font-size='34'%20text-anchor='middle'%3E%3Ctspan%20x='32'%20y='50'%3EDS%3C/tspan%3E%3C/text%3E%3C/svg%3E">
-
-<meta name="theme-color" content="#111827">
-
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='9' y='12' width='3.2' height='26' rx='1.4' fill='%237c5cff'/%3E%3Crect x='35.8' y='7' width='3.2' height='31' rx='1.4' fill='%234dd0e1'/%3E%3Cpath d='M4 34 L44 27' stroke='%237c5cff' stroke-width='3.2' stroke-linecap='round'/%3E%3Cpath d='M10.6 13 C18 26, 30 22, 37.4 8.5' stroke='%234dd0e1' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#7c5cff">
+<meta name="robots" content="index, follow">
 </head>
-
-<body>
-
+<body data-lesson-slug="21-bash-git">
   <a class="skip-link" href="#content">Skip to main content</a>
+  <div id="read-progress"></div>
 
   <nav class="nav" aria-label="Main navigation">
     <div class="nav-inner">
-      <a class="nav-brand" href="/">DS<span class="accent">Bridging</span></a>
-      <div class="nav-actions">
-        <a href="/" class="btn btn-ghost">← Home</a>
+      <a class="nav-brand" href="/"><svg class="logo-mark" width="28" height="28" viewBox="0 0 48 48" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="lg" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#7c5cff"/><stop offset="1" stop-color="#4dd0e1"/></linearGradient></defs><rect x="9" y="12" width="3.2" height="26" rx="1.4" fill="url(#lg)"/><rect x="35.8" y="7" width="3.2" height="31" rx="1.4" fill="url(#lg)"/><path d="M4 34 L44 27" stroke="url(#lg)" stroke-width="3.2" stroke-linecap="round"/><path d="M10.6 13 C18 26, 30 22, 37.4 8.5" stroke="url(#lg)" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>DS<span class="accent">Bridging</span></a>
+
+      <div class="nav-links">
+        <a class="nav-link is-active" href="/lessons/0-absolute-basics-python.html">Lessons</a>
+        <a class="nav-link" href="/projects.html">Projects</a>
+        <a class="nav-link" href="/interview.html">Interview Sim</a>
+        <a class="nav-link" href="/flashcards.html">Flashcards</a>
+        <a class="nav-link" href="/certificate.html">Certificate</a>
+        <a class="nav-link" href="/glossary.html">Glossary</a>
       </div>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">🌓</button>
+        <a href="/lessons/0-absolute-basics-python.html" class="btn btn-primary btn-sm">Start Learning</a>
+      </div>
+
+      <button class="nav-menu" id="menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
     </div>
   </nav>
 
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="/lessons/0-absolute-basics-python.html">Lessons</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/interview.html">Interview Sim</a>
+    <a href="/flashcards.html">Flashcards</a>
+    <a href="/certificate.html">Certificate</a>
+    <a href="/glossary.html">Glossary</a>
+    <a href="/lessons/0-absolute-basics-python.html" class="mobile-cta">Start Learning</a>
+  </div>
+
   <header class="lesson-hero">
     <div class="lesson-hero-inner">
-      <p class="lesson-meta">Module 22 · Bash & Git for Data Science</p>
-      <h1 id="content">Bash & Git for Data Science</h1>
+      <p class="lesson-meta">Module 22 of 24 · Bash & Git for Data Science</p>
+      <h1>Bash & Git for Data Science</h1>
+      <div class="lesson-progress-bar"><div class="lesson-progress-fill" id="lesson-progress-fill"></div></div>
+      <p id="lesson-progress-label" style="color:var(--muted);font-size:.85rem;margin-top:.5rem"></p>
     </div>
   </header>
 
-  <main class="lesson-content">
+  <main class="lesson-content" id="content">
     <nav class="lesson-nav" aria-label="Lesson navigation">
       <a class="pn prev" href="/lessons/20-nlp-recommendation-systems.html">← NLP &amp; Recommendation Systems</a>
       <a class="pn next" href="/lessons/22-bigdata-spark.html">Big Data &amp; Apache Spark →</a>
@@ -543,25 +559,31 @@ print(&quot;cleaned up sandbox -- none of this touched your real repo.&quot;)</c
 <p>Next: <strong>Module 22 — Big Data & Spark</strong>.</p>
 </section>
     </article>
+    <nav class="lesson-nav" aria-label="Lesson navigation">
+      <a class="pn prev" href="/lessons/20-nlp-recommendation-systems.html">← NLP &amp; Recommendation Systems</a>
+      <a class="pn next" href="/lessons/22-bigdata-spark.html">Big Data &amp; Apache Spark →</a>
+    </nav>
   </main>
 
   <footer class="foot">
     <div class="foot-inner">
-      <div class="foot-brand">DS<span class="accent">Bridging</span></div>
+      <div class="foot-top">
+        <div class="foot-brand"><svg class="logo-mark" width="28" height="28" viewBox="0 0 48 48" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="lg" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#7c5cff"/><stop offset="1" stop-color="#4dd0e1"/></linearGradient></defs><rect x="9" y="12" width="3.2" height="26" rx="1.4" fill="url(#lg)"/><rect x="35.8" y="7" width="3.2" height="31" rx="1.4" fill="url(#lg)"/><path d="M4 34 L44 27" stroke="url(#lg)" stroke-width="3.2" stroke-linecap="round"/><path d="M10.6 13 C18 26, 30 22, 37.4 8.5" stroke="url(#lg)" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>DS<span class="accent">Bridging</span></div>
+        <p class="foot-tag">A free, self-paced path from zero to job-ready data scientist — 24 modules, real messy data, interview-grade talking points.</p>
+      </div>
+      <div class="foot-links">
+        <a href="/lessons/0-absolute-basics-python.html">Start Learning</a>
+        <a href="/projects.html">Capstone Projects</a>
+        <a href="/interview.html">Interview Sim</a>
+        <a href="/flashcards.html">Flashcards</a>
+        <a href="/certificate.html">Certificate</a>
+        <a href="/glossary.html">Glossary</a>
+      </div>
       <div class="foot-copy">&copy; 2026 DS Bridging Bootcamp. All rights reserved.</div>
     </div>
   </footer>
 
-  <div class="mobile-menu" id="mobile-menu">
-    <a href="/lessons/0-absolute-basics-python.html">Lessons</a>
-    <a href="/projects.html">Projects</a>
-    <a href="/interview.html">Interview Sim</a>
-    <a href="/certificate.html">Certificate</a>
-    <a href="/glossary.html">Glossary</a>
-    <a href="/flashcards.html">Flashcards</a>
-    <a href="/" class="mobile-cta">Start Learning</a>
-  </div>
+  <script src="/assets/app.js"></script>
 
 </body>
-
 </html>

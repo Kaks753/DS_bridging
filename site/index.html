@@ -1,125 +1,185 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
 <meta charset="utf-8">
-
 <meta name="viewport" content="width=device-width, initial-scale=1">
-
-<title>DS Bridging Bootcamp — Free Data Science Training</title>
-
+<title>DS Bridging Bootcamp — Free Data Science Training, Zero to Job-Ready</title>
+<meta name="description" content="Free, self-paced data science bootcamp. 24 lessons from Python basics to MLOps, hands-on notebooks, capstone projects, an interview simulator, and a printable certificate.">
 <link rel="stylesheet" href="/assets/style.css">
-
 <link rel="manifest" href="/manifest.json">
-
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Ctext%20fill='%23111827'%20font-family='Verdana'%20font-size='34'%20text-anchor='middle'%3E%3Ctspan%20x='32'%20y='50'%3EDS%3C/tspan%3E%3C/text%3E%3C/svg%3E">
-
-<meta name="theme-color" content="#111827">
-
-<meta name="description" content="Free, self-paced data science bootcamp. 24 lessons from Python basics to MLOps, hands-on notebooks, capstone projects, and a printable certificate.">
-
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='9' y='12' width='3.2' height='26' rx='1.4' fill='%237c5cff'/%3E%3Crect x='35.8' y='7' width='3.2' height='31' rx='1.4' fill='%234dd0e1'/%3E%3Cpath d='M4 34 L44 27' stroke='%237c5cff' stroke-width='3.2' stroke-linecap='round'/%3E%3Cpath d='M10.6 13 C18 26, 30 22, 37.4 8.5' stroke='%234dd0e1' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#7c5cff">
 <meta name="robots" content="index, follow">
-
 </head>
-
 <body>
-
-  <a class="skip-link" href="#start">Skip to main content</a>
+  <a class="skip-link" href="#content">Skip to main content</a>
+  <div id="read-progress"></div>
 
   <nav class="nav" aria-label="Main navigation">
     <div class="nav-inner">
-      <a class="nav-brand" href="/">DS<span class="accent">Bridging</span></a>
+      <a class="nav-brand" href="/"><svg class="logo-mark" width="28" height="28" viewBox="0 0 48 48" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="lg" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#7c5cff"/><stop offset="1" stop-color="#4dd0e1"/></linearGradient></defs><rect x="9" y="12" width="3.2" height="26" rx="1.4" fill="url(#lg)"/><rect x="35.8" y="7" width="3.2" height="31" rx="1.4" fill="url(#lg)"/><path d="M4 34 L44 27" stroke="url(#lg)" stroke-width="3.2" stroke-linecap="round"/><path d="M10.6 13 C18 26, 30 22, 37.4 8.5" stroke="url(#lg)" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>DS<span class="accent">Bridging</span></a>
 
       <div class="nav-links">
-        <a class="nav-link" href="/lessons/0-absolute-basics-python.html">Lessons</a>
+        <a class="nav-link is-active" href="/lessons/0-absolute-basics-python.html">Lessons</a>
         <a class="nav-link" href="/projects.html">Projects</a>
         <a class="nav-link" href="/interview.html">Interview Sim</a>
+        <a class="nav-link" href="/flashcards.html">Flashcards</a>
         <a class="nav-link" href="/certificate.html">Certificate</a>
         <a class="nav-link" href="/glossary.html">Glossary</a>
       </div>
 
       <div class="nav-actions">
         <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">🌓</button>
-        <a href="/lessons/0-absolute-basics-python.html" class="btn btn-primary btn-large">Start Learning</a>
+        <a href="/lessons/0-absolute-basics-python.html" class="btn btn-primary btn-sm">Start Learning</a>
       </div>
 
-      <button class="nav-menu" id="menu-toggle" aria-label="Open menu">☰</button>
+      <button class="nav-menu" id="menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
     </div>
   </nav>
 
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="/lessons/0-absolute-basics-python.html">Lessons</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/interview.html">Interview Sim</a>
+    <a href="/flashcards.html">Flashcards</a>
+    <a href="/certificate.html">Certificate</a>
+    <a href="/glossary.html">Glossary</a>
+    <a href="/lessons/0-absolute-basics-python.html" class="mobile-cta">Start Learning</a>
+  </div>
+
   <header class="landing-hero" id="start">
+    <div class="hero-grid" aria-hidden="true"></div>
     <div class="landing-hero-inner">
       <div class="landing-eyebrow"><span class="dot" aria-hidden="true"></span>Free · Self-paced · No signup</div>
 
-      <h1>Bridge the gap.<br>From zero to job-ready data scientist.</h1>
+      <h1 id="content">Bridge the gap. <span class="grad">From zero to job-ready</span> data scientist.</h1>
 
-      <p class="landing-lead">A structured 24-lesson path covering Python, NumPy, Pandas, statistics, machine learning, deep learning, NLP, time series, and MLOps. Every lesson ships with hands-on notebooks. Finish with capstone projects and a printable certificate — completely free.</p>
+      <p class="landing-lead">A structured 24-module path covering Python, NumPy, Pandas, statistics, machine learning, deep learning, NLP, time series, and MLOps — taught from first principles on realistic, messy data. Finish with capstone projects, a mock interview simulator, and a printable certificate.</p>
 
       <div class="landing-actions">
-        <a href="/lessons/0-absolute-basics-python.html" class="btn btn-primary btn-large">Start with Lesson 1 →</a>
+        <a href="/lessons/0-absolute-basics-python.html" class="btn btn-primary btn-large">Start with Module 0 →</a>
         <a href="/projects.html" class="btn btn-ghost btn-large">Browse Capstone Projects</a>
+      </div>
+
+      <div class="landing-trust">
+        <span>✅ 24 hands-on modules</span>
+        <span>🗂️ Realistic messy datasets</span>
+        <span>🎓 Printable certificate</span>
+        <span>💬 242-term glossary</span>
       </div>
     </div>
   </header>
 
   <main>
 
-    <section class="features section" id="features">
-      <div class="section-head">
-        <div class="eyebrow">Curriculum</div>
-        <h2>What you'll master</h2>
-        <p>Twenty-four carefully sequenced modules. Start from absolute basics and finish at production MLOps.</p>
-      </div>
-
-      <div class="grid">
-        <article class="card curriculum-card reveal">
-          <div class="num">01 · Foundations</div>
-          <h3>Python &amp; Data Foundations</h3>
-          <p>Absolute basics, NumPy, and Pandas — clean data from day one.</p>
-          <a href="/lessons/0-absolute-basics-python.html" class="go">Begin →<span aria-hidden="true">→</span></a>
-        </article>
-        <article class="card curriculum-card reveal">
-          <div class="num">02 · Analysis</div>
-          <h3>Cleaning &amp; EDA</h3>
-          <p>Wrangle messy data and explore it with Matplotlib, Seaborn, and Plotly.</p>
-          <a href="/lessons/03-data-cleaning.html" class="go">Begin →<span aria-hidden="true">→</span></a>
-        </article>
-        <article class="card curriculum-card reveal">
-          <div class="num">03 · Modeling</div>
-          <h3>Machine Learning</h3>
-          <p>Regression, classification, KNN, trees, ensembles, and model evaluation.</p>
-          <a href="/lessons/07-regression.html" class="go">Begin →<span aria-hidden="true">→</span></a>
-        </article>
-        <article class="card curriculum-card reveal">
-          <div class="num">04 · Depth</div>
-          <h3>Deep Learning &amp; NLP</h3>
-          <p>Neural networks, embeddings, transformers, and recommendation systems.</p>
-          <a href="/lessons/12-neural-networks-intro.html" class="go">Begin →<span aria-hidden="true">→</span></a>
-        </article>
-        <article class="card curriculum-card reveal">
-          <div class="num">05 · Engineering</div>
-          <h3>Statistics &amp; Probability</h3>
-          <p>Distributions, hypothesis testing, A/B testing, ANOVA, and Bayes.</p>
-          <a href="/lessons/05-statistics-probability.html" class="go">Begin →<span aria-hidden="true">→</span></a>
-        </article>
-        <article class="card curriculum-card reveal">
-          <div class="num">06 · Production</div>
-          <h3>MLOps &amp; Deployment</h3>
-          <p>Bash, Git, Apache Spark, and AWS deployment for real-world pipelines.</p>
-          <a href="/lessons/23-aws-deployment-mlops.html" class="go">Begin →<span aria-hidden="true">→</span></a>
-        </article>
+    <section class="section-sm">
+      <div class="container">
+        <div class="proof-grid reveal">
+          <div class="proof-item"><div class="big">24</div><span>Modules</span></div>
+          <div class="proof-item"><div class="big">6</div><span>Capstone projects</span></div>
+          <div class="proof-item"><div class="big">40</div><span>Interview questions</span></div>
+          <div class="proof-item"><div class="big">242</div><span>Glossary terms</span></div>
+          <div class="proof-item"><div class="big">100%</div><span>Free, forever</span></div>
+        </div>
       </div>
     </section>
 
-    <section class="lesson-strip section-sm" id="sample">
-      <div class="section-head">
-        <div class="eyebrow">Try a lesson</div>
-        <h2>Sample lessons</h2>
-        <p>Pick any module and start coding immediately. No setup required.</p>
+    <section class="section alt" id="why">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Why this bootcamp</div>
+          <h2>Built for quiet, deep confidence</h2>
+          <p>Not a cheat-sheet dump. Every notebook teaches from first principles so you can explain <em>why</em>, not just run the code.</p>
+        </div>
+        <div class="why-grid">
+        <div class="card why-card reveal">
+          <span class="ico" aria-hidden="true">🌱</span>
+          <h3>Taught from first principles</h3>
+          <p>No "just run this cell." Every method is built up from plain English to the math intuition before the code.</p>
+        </div>
+        <div class="card why-card reveal">
+          <span class="ico" aria-hidden="true">🗂️</span>
+          <h3>Realistic, messy data</h3>
+          <p>Missing values, duplicates, outliers, skew — the datasets look like production, not a tutorial.</p>
+        </div>
+        <div class="card why-card reveal">
+          <span class="ico" aria-hidden="true">🗣️</span>
+          <h3>Interview-grade talking points</h3>
+          <p>Every module ends with a "say this out loud" takeaway so you can explain *why*, not just run the code.</p>
+        </div>
+        <div class="card why-card reveal">
+          <span class="ico" aria-hidden="true">🛠️</span>
+          <h3>Full stack, zero gaps</h3>
+          <p>SQL, APIs, A/B testing, OOP, Spark, and AWS deployment — the parts most bootcamps skip.</p>
+        </div>
+        </div>
       </div>
+    </section>
 
-      <div class="strip reveal">
+    <section class="features section" id="features">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Curriculum</div>
+          <h2>What you'll master</h2>
+          <p>Twenty-four carefully sequenced modules. Start from absolute basics and finish at production MLOps.</p>
+        </div>
+
+        <div class="grid">
+        <article class="card curriculum-card reveal">
+          <div class="ico">🐍</div>
+          <div class="num">01 · Foundations</div>
+          <h3>Python &amp; Data Foundations</h3>
+          <p>Absolute basics, NumPy, and Pandas — clean data from day one.</p>
+          <a href="/lessons/0-absolute-basics-python.html" class="go">Begin<span aria-hidden="true">→</span></a>
+        </article>
+        <article class="card curriculum-card reveal">
+          <div class="ico">🧹</div>
+          <div class="num">02 · Analysis</div>
+          <h3>Cleaning &amp; EDA</h3>
+          <p>Wrangle messy data and explore it with Matplotlib, Seaborn, and Plotly.</p>
+          <a href="/lessons/03-data-cleaning.html" class="go">Begin<span aria-hidden="true">→</span></a>
+        </article>
+        <article class="card curriculum-card reveal">
+          <div class="ico">🤖</div>
+          <div class="num">03 · Modeling</div>
+          <h3>Machine Learning</h3>
+          <p>Regression, classification, KNN, trees, ensembles, and model evaluation.</p>
+          <a href="/lessons/07-regression.html" class="go">Begin<span aria-hidden="true">→</span></a>
+        </article>
+        <article class="card curriculum-card reveal">
+          <div class="ico">🧠</div>
+          <div class="num">04 · Depth</div>
+          <h3>Deep Learning &amp; NLP</h3>
+          <p>Neural networks, embeddings, transformers, and recommendation systems.</p>
+          <a href="/lessons/12-neural-networks-intro.html" class="go">Begin<span aria-hidden="true">→</span></a>
+        </article>
+        <article class="card curriculum-card reveal">
+          <div class="ico">📐</div>
+          <div class="num">05 · Rigor</div>
+          <h3>Statistics &amp; Probability</h3>
+          <p>Distributions, hypothesis testing, A/B testing, ANOVA, and Bayes.</p>
+          <a href="/lessons/05-statistics-probability.html" class="go">Begin<span aria-hidden="true">→</span></a>
+        </article>
+        <article class="card curriculum-card reveal">
+          <div class="ico">🚀</div>
+          <div class="num">06 · Production</div>
+          <h3>MLOps &amp; Deployment</h3>
+          <p>Bash, Git, Apache Spark, and AWS deployment for real-world pipelines.</p>
+          <a href="/lessons/23-aws-deployment-mlops.html" class="go">Begin<span aria-hidden="true">→</span></a>
+        </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson-strip section-sm alt" id="sample">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Try a lesson</div>
+          <h2>Sample lessons</h2>
+          <p>Pick any module and start coding immediately. No setup required.</p>
+        </div>
+
+        <div class="strip reveal">
         <div class="lesson-card-strip reveal">
           <div class="num">0 · Foundations</div>
           <h3>Absolute Basics Python</h3>
@@ -156,111 +216,121 @@
           <p>Perceptrons, backprop, Keras-style networks, and your first trained model.</p>
           <span class="badge">Intermediate</span>
         </div>
+        </div>
+        <div class="scroll-hint">Swipe to see more →</div>
       </div>
-      <div class="scroll-hint">Swipe · scroll horizontally</div>
     </section>
 
     <section class="projects section" id="projects">
-      <div class="section-head">
-        <div class="eyebrow">Capstone</div>
-        <h2>Build a portfolio</h2>
-        <p>Five end-to-end projects to showcase to employers — churn prediction, forecasting, NLP, housing prices, and GitHub analytics.</p>
-      </div>
-
-      <div class="grid">
-        <article class="card proj-card reveal">
-          <h3>Customer Churn Prediction</h3>
-          <p class="tags">Python · Pandas · Logistic Regression</p>
-          <p>Predict which customers are likely to churn, with feature engineering and hyperparameter tuning — 87% accuracy.</p>
-        </article>
-        <article class="card proj-card reveal">
-          <h3>Sales Forecasting</h3>
-          <p class="tags">Time Series · ARIMA · Prophet</p>
-          <p>Quarterly sales forecasts with ARIMA and Prophet, 15% MAPE improvement over baseline.</p>
-        </article>
-        <article class="card proj-card reveal">
-          <h3>Sentiment Analysis (NLP)</h3>
-          <p class="tags">NLP · Transformers · DistilBERT</p>
-          <p>Product review sentiment classification with fine-tuned DistilBERT — 92% accuracy.</p>
-        </article>
-        <article class="card proj-card reveal">
-          <h3>Housing Price Predictor</h3>
-          <p class="tags">Regression · XGBoost · Cross-Validation</p>
-          <p>Median house values with advanced feature engineering and tuned XGBoost.</p>
-        </article>
-        <article class="card proj-card reveal">
-          <h3>GitHub Analytics Dashboard</h3>
-          <p class="tags">Python · GitHub API · Plotly</p>
-          <p>Dashboard scraping the GitHub API to visualize contributor activity and repository health.</p>
-        </article>
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Capstone</div>
+          <h2>Build a portfolio</h2>
+          <p>Six end-to-end projects to showcase to employers — churn prediction, forecasting, NLP, housing prices, GitHub analytics, and a full MLOps pipeline.</p>
+        </div>
+        <div style="text-align:center">
+          <a href="/projects.html" class="btn btn-primary btn-large">View all capstone projects →</a>
+        </div>
       </div>
     </section>
 
-    <section class="lesson-index section" id="all-lessons">
-      <div class="section-head">
-        <div class="eyebrow">Curriculum</div>
-        <h2>All 24 lessons</h2>
-        <p>The complete path, in order.</p>
+    <section class="lesson-index section alt" id="all-lessons">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Curriculum</div>
+          <h2>All 24 modules</h2>
+          <p>The complete path, in order.</p>
+        </div>
+
+        <ol class="lesson-list reveal" style="list-style:none">
+        <li><a href="/lessons/0-absolute-basics-python.html">🐣 Module 0 — Absolute Basics Python</a></li>
+        <li><a href="/lessons/01-numpy.html">🔢 Module 1 — NumPy</a></li>
+        <li><a href="/lessons/02-pandas.html">🐼 Module 2 — Pandas</a></li>
+        <li><a href="/lessons/03-data-cleaning.html">🧹 Module 3 — Data Cleaning</a></li>
+        <li><a href="/lessons/04-eda-visualization.html">📊 Module 4 — EDA & Visualization</a></li>
+        <li><a href="/lessons/05-statistics-probability.html">📘 Module 5 — Statistics & Probability</a></li>
+        <li><a href="/lessons/06-feature-engineering-scaling.html">⚙️ Module 6 — Feature Engineering & Scaling</a></li>
+        <li><a href="/lessons/07-regression.html">📉 Module 7 — Regression</a></li>
+        <li><a href="/lessons/08-classification-knn.html">🏷️ Module 8 — Classification (KNN)</a></li>
+        <li><a href="/lessons/09-evaluation-cv-gridsearch.html">✅ Module 9 — Evaluation & CV/GridSearch</a></li>
+        <li><a href="/lessons/10-trees-ensembles-boosting.html">🌲 Module 10 — Trees, Ensembles & Boosting</a></li>
+        <li><a href="/lessons/11-clustering-pca.html">🌀 Module 11 — Clustering & PCA</a></li>
+        <li><a href="/lessons/12-neural-networks-intro.html">🧠 Module 12 — Neural Networks Intro</a></li>
+        <li><a href="/lessons/13-job-readiness-interview-prep.html">💼 Module 13 — Job Readiness & Interview Prep</a></li>
+        <li><a href="/lessons/14-sql-for-data-science.html">🗄️ Module 14 — SQL for Data Science</a></li>
+        <li><a href="/lessons/15-apis-web-scraping.html">🌐 Module 15 — APIs & Web Scraping</a></li>
+        <li><a href="/lessons/16-probability-combinatorics-bayes.html">🎯 Module 16 — Probability, Combinatorics & Bayes</a></li>
+        <li><a href="/lessons/17-ab-testing-anova-power.html">🧪 Module 17 — A/B Testing, ANOVA & Power</a></li>
+        <li><a href="/lessons/18-oop-linear-algebra-calculus.html">⚛️ Module 18 — OOP, Linear Algebra & Calculus</a></li>
+        <li><a href="/lessons/19-time-series.html">📈 Module 19 — Time Series & Forecasting</a></li>
+        <li><a href="/lessons/20-nlp-recommendation-systems.html">💬 Module 20 — NLP & Recommendation Systems</a></li>
+        <li><a href="/lessons/21-bash-git.html">🐚 Module 21 — Bash & Git for Data Science</a></li>
+        <li><a href="/lessons/22-bigdata-spark.html">⚡ Module 22 — Big Data & Apache Spark</a></li>
+        <li><a href="/lessons/23-aws-deployment-mlops.html">☁️ Module 23 — AWS Deployment & MLOps</a></li>
+        </ol>
       </div>
+    </section>
 
-      <ol class="lesson-list reveal">
-        <li><a href="/lessons/0-absolute-basics-python.html">0. Absolute Basics Python</a></li>
-        <li><a href="/lessons/01-numpy.html">1. NumPy</a></li>
-        <li><a href="/lessons/02-pandas.html">2. Pandas</a></li>
-        <li><a href="/lessons/03-data-cleaning.html">3. Data Cleaning</a></li>
-        <li><a href="/lessons/04-eda-visualization.html">4. EDA & Visualization</a></li>
-        <li><a href="/lessons/05-statistics-probability.html">5. Statistics & Probability</a></li>
-        <li><a href="/lessons/06-feature-engineering-scaling.html">6. Feature Engineering & Scaling</a></li>
-        <li><a href="/lessons/07-regression.html">7. Regression</a></li>
-        <li><a href="/lessons/08-classification-knn.html">8. Classification (KNN)</a></li>
-        <li><a href="/lessons/09-evaluation-cv-gridsearch.html">9. Evaluation & CV/GridSearch</a></li>
-        <li><a href="/lessons/10-trees-ensembles-boosting.html">10. Trees, Ensembles & Boosting</a></li>
-        <li><a href="/lessons/11-clustering-pca.html">11. Clustering & PCA</a></li>
-        <li><a href="/lessons/12-neural-networks-intro.html">12. Neural Networks Intro</a></li>
-        <li><a href="/lessons/13-job-readiness-interview-prep.html">13. Job Readiness & Interview Prep</a></li>
-        <li><a href="/lessons/14-sql-for-data-science.html">14. SQL for Data Science</a></li>
-        <li><a href="/lessons/15-apis-web-scraping.html">15. APIs & Web Scraping</a></li>
-        <li><a href="/lessons/16-probability-combinatorics-bayes.html">16. Probability, Combinatorics & Bayes</a></li>
-        <li><a href="/lessons/17-ab-testing-anova-power.html">17. A/B Testing, ANOVA & Power</a></li>
-        <li><a href="/lessons/18-oop-linear-algebra-calculus.html">18. OOP, Linear Algebra & Calculus</a></li>
-        <li><a href="/lessons/19-time-series.html">19. Time Series & Forecasting</a></li>
-        <li><a href="/lessons/20-nlp-recommendation-systems.html">20. NLP & Recommendation Systems</a></li>
-        <li><a href="/lessons/21-bash-git.html">21. Bash & Git for Data Science</a></li>
-        <li><a href="/lessons/22-bigdata-spark.html">22. Big Data & Apache Spark</a></li>
-        <li><a href="/lessons/23-aws-deployment-mlops.html">23. AWS Deployment & MLOps</a></li>
+    <section class="faq section" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">FAQ</div>
+          <h2>Questions, answered</h2>
+        </div>
+        <div class="faq-list reveal">
+      <details>
+        <summary>Is this actually free?</summary>
+        <p>Yes — the whole 24-module curriculum, the notebooks, the capstone projects, the interview simulator, and the certificate are free, with no signup and no paywall.</p>
+      </details>
+      <details>
+        <summary>Do I need any prior coding experience?</summary>
+        <p>No. Module 0 starts from absolute zero — what a program even is — before building up to Python, NumPy, and Pandas. If you already code, skim ahead.</p>
+      </details>
+      <details>
+        <summary>How long does it take to finish?</summary>
+        <p>It's fully self-paced. Going through all 24 modules at a steady pace typically takes 8–14 weeks of consistent, hands-on practice.</p>
+      </details>
+      <details>
+        <summary>What do I get at the end?</summary>
+        <p>A portfolio of capstone projects (churn prediction, forecasting, NLP, housing prices, GitHub analytics, and an MLOps pipeline), a printable certificate, and interview-ready talking points for every topic.</p>
+      </details>
+      <details>
+        <summary>Can I run the notebooks myself?</summary>
+        <p>Yes — every lesson is a real Jupyter notebook in the repo. Clone it, install requirements.txt, and run every cell yourself; the lesson pages mirror the notebooks exactly.</p>
+      </details>
+        </div>
+      </div>
+    </section>
 
-      </ol>
+    <section class="section">
+      <div class="cta-band reveal">
+        <h2>Ready to bridge the gap?</h2>
+        <p>Start with Module 0 — absolute zero, no assumptions — and work your way to a full portfolio.</p>
+        <a href="/lessons/0-absolute-basics-python.html" class="btn btn-primary btn-large">Start Learning Free →</a>
+      </div>
     </section>
 
   </main>
 
   <footer class="foot">
     <div class="foot-inner">
-      <div class="foot-brand">DS<span class="accent">Bridging</span></div>
+      <div class="foot-top">
+        <div class="foot-brand"><svg class="logo-mark" width="28" height="28" viewBox="0 0 48 48" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="lg" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#7c5cff"/><stop offset="1" stop-color="#4dd0e1"/></linearGradient></defs><rect x="9" y="12" width="3.2" height="26" rx="1.4" fill="url(#lg)"/><rect x="35.8" y="7" width="3.2" height="31" rx="1.4" fill="url(#lg)"/><path d="M4 34 L44 27" stroke="url(#lg)" stroke-width="3.2" stroke-linecap="round"/><path d="M10.6 13 C18 26, 30 22, 37.4 8.5" stroke="url(#lg)" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>DS<span class="accent">Bridging</span></div>
+        <p class="foot-tag">A free, self-paced path from zero to job-ready data scientist — 24 modules, real messy data, interview-grade talking points.</p>
+      </div>
       <div class="foot-links">
         <a href="/lessons/0-absolute-basics-python.html">Start Learning</a>
         <a href="/projects.html">Capstone Projects</a>
         <a href="/interview.html">Interview Sim</a>
+        <a href="/flashcards.html">Flashcards</a>
         <a href="/certificate.html">Certificate</a>
         <a href="/glossary.html">Glossary</a>
-        <a href="/flashcards.html">Flashcards</a>
       </div>
       <div class="foot-copy">&copy; 2026 DS Bridging Bootcamp. All rights reserved.</div>
     </div>
   </footer>
 
-  <div class="mobile-menu" id="mobile-menu">
-    <a href="/lessons/0-absolute-basics-python.html">Lessons</a>
-    <a href="/projects.html">Projects</a>
-    <a href="/interview.html">Interview Sim</a>
-    <a href="/certificate.html">Certificate</a>
-    <a href="/glossary.html">Glossary</a>
-    <a href="/flashcards.html">Flashcards</a>
-    <a href="/" class="mobile-cta">Start Learning</a>
-  </div>
-
   <script src="/assets/app.js"></script>
 
 </body>
-
 </html>

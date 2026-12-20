@@ -4,10 +4,9 @@
   "description": "Data Science Bridging Bootcamp \u2014 Free 24-module path from zero to job-ready.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f6f7fb",
+  "background_color": "#fbfaff",
   "theme_color": "#7c5cff",
   "orientation": "portrait-primary",
-  "display_orientation": "portrait",
   "icons": [
     {
       "src": "/assets/icons/icon-72.png",
@@ -65,7 +64,7 @@
     {
       "name": "Lessons",
       "description": "Browse the curriculum",
-      "url": "/index.html#roadmap"
+      "url": "/index.html#all-lessons"
     },
     {
       "name": "Glossary",
