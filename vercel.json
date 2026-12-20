@@ -2,7 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "outputDirectory": "public",
-  "buildCommand": null,
+  "buildCommand": "python scripts/build_site.py",
   "installCommand": null,
   "cleanUrls": false,
   "trailingSlash": false
