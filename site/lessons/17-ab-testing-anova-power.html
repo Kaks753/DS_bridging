@@ -71,6 +71,7 @@
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python">import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -81,6 +82,7 @@ rng = np.random.default_rng(42)
 print(&quot;Tools ready.&quot;)</code></pre>
 <div class="output stream"><pre>Tools ready.
 </pre></div>
+</div>
 </section>
 
 <section>
@@ -140,6 +142,7 @@ print(&quot;Tools ready.&quot;)</code></pre>
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python">from statsmodels.stats.power import NormalIndPower
 from statsmodels.stats.proportion import proportion_effectsize
 
@@ -157,6 +160,7 @@ print(&quot;Run until each arm reaches this size - decided IN ADVANCE.&quot;)</c
 required sample size PER GROUP ~ 3,835
 Run until each arm reaches this size - decided IN ADVANCE.
 </pre></div>
+</div>
 </section>
 
 <section>
@@ -182,6 +186,7 @@ Run until each arm reaches this size - decided IN ADVANCE.
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python">n = 3000
 conv_A = rng.random(n) &lt; 0.10        # control: true 10%
 conv_B = rng.random(n) &lt; 0.12        # treatment: true 12%
@@ -204,6 +209,7 @@ absolute lift: +2.267% | relative: +23.1%
 z = 2.813, p = 0.0025
 Decision: ship B - significant improvement
 </pre></div>
+</div>
 </section>
 
 <section>
@@ -227,6 +233,7 @@ Decision: ship B - significant improvement
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python">time_A = rng.normal(50, 15, 500)     # seconds on page, control
 time_B = rng.normal(54, 15, 500)     # treatment slightly higher
 t, p = stats.ttest_ind(time_B, time_A, equal_var=False)  # Welch&#x27;s t-test
@@ -236,6 +243,7 @@ print(f&quot;t = {t:.3f}, p = {p:.4f} -&gt;&quot;,
 <div class="output stream"><pre>mean time A=50.8s, B=54.2s
 t = 3.452, p = 0.0006 -&gt; significant
 </pre></div>
+</div>
 </section>
 
 <section>
@@ -266,6 +274,7 @@ t = 3.452, p = 0.0006 -&gt; significant
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python">A = np.array([4, 6, 8]); B = np.array([7, 9, 11])
 mean_A, mean_B = A.mean(), B.mean()
 varA, varB = A.var(ddof=1), B.var(ddof=1)          # ddof=1 -&gt; divide by n-1
@@ -285,6 +294,7 @@ SE = 1.633
 t (by hand) = 1.837
 t (scipy)   = 1.837   MATCH: True
 </pre></div>
+</div>
 </section>
 
 <section>
@@ -322,6 +332,7 @@ t (scipy)   = 1.837   MATCH: True
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python">page_A = rng.normal(50, 12, 300)
 page_B = rng.normal(52, 12, 300)
 page_C = rng.normal(57, 12, 300)     # C is genuinely better
@@ -333,6 +344,7 @@ print(&quot;Interpretation:&quot;, &quot;at least one page differs&quot; if p_an
 <div class="output stream"><pre>ANOVA F = 15.952, p = 1.558e-07
 Interpretation: at least one page differs
 </pre></div>
+</div>
 </section>
 
 <section>
@@ -341,6 +353,7 @@ Interpretation: at least one page differs
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python">from statsmodels.stats.multicomp import pairwise_tukeyhsd
 vals = np.concatenate([page_A, page_B, page_C])
 grp = ([&quot;A&quot;]*300) + ([&quot;B&quot;]*300) + ([&quot;C&quot;]*300)
@@ -358,6 +371,7 @@ group1 group2 meandiff p-adj   lower  upper  reject
 
 &#x27;reject=True&#x27; rows are the pairs that significantly differ.
 </pre></div>
+</div>
 </section>
 
 <section>
@@ -385,6 +399,7 @@ group1 group2 meandiff p-adj   lower  upper  reject
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python">sizes = np.arange(500, 12001, 500)
 powers = [NormalIndPower().solve_power(effect_size=effect, nobs1=nn,
                                        alpha=0.05, alternative=&quot;two-sided&quot;)
@@ -395,6 +410,7 @@ plt.axhline(0.80, color=&quot;red&quot;, ls=&quot;--&quot;, label=&quot;target p
 plt.xlabel(&quot;sample size per group&quot;); plt.ylabel(&quot;statistical power&quot;)
 plt.title(&quot;Power rises with sample size (for a fixed effect)&quot;); plt.legend(); plt.show()</code></pre>
 <div class="output result"><pre>&lt;Figure size 700x400 with 1 Axes&gt;</pre></div>
+</div>
 </section>
 
 <section>
@@ -465,6 +481,16 @@ plt.title(&quot;Power rises with sample size (for a fixed effect)&quot;); plt.le
       <div class="foot-copy">&copy; 2026 DS Bridging Bootcamp. All rights reserved.</div>
     </div>
   </footer>
+
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="/lessons/0-absolute-basics-python.html">Lessons</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/interview.html">Interview Sim</a>
+    <a href="/certificate.html">Certificate</a>
+    <a href="/glossary.html">Glossary</a>
+    <a href="/flashcards.html">Flashcards</a>
+    <a href="/" class="mobile-cta">Start Learning</a>
+  </div>
 
 </body>
 

@@ -73,6 +73,7 @@
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python">import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -106,6 +107,7 @@ df.head()</code></pre>
 2         Monday             357                   0     34209.5400  
 3       Saturday             534                   0     23126.8200  
 4       Saturday             506                   0     11133.7400  </pre></div>
+</div>
 </section>
 
 <section>
@@ -149,6 +151,7 @@ df.head()</code></pre>
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python">fig, axes = plt.subplots(1, 2, figsize=(11, 4))
 sns.histplot(df[&quot;income&quot;], kde=True, ax=axes[0], color=&quot;steelblue&quot;)
 axes[0].set_title(&quot;Income — right-skewed (long right tail)&quot;)
@@ -162,6 +165,7 @@ print(&quot;income skew:&quot;, round(df[&quot;income&quot;].skew(), 2),
 <div class="output result"><pre>&lt;Figure size 1100x400 with 2 Axes&gt;</pre></div>
 <div class="output stream"><pre>income skew: 21.84 | age skew: 0.25
 </pre></div>
+</div>
 </section>
 
 <section>
@@ -193,6 +197,7 @@ print(&quot;income skew:&quot;, round(df[&quot;income&quot;].skew(), 2),
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python">fig, ax = plt.subplots(1, 2, figsize=(11, 4))
 sns.boxplot(y=df[&quot;monthly_spend&quot;], ax=ax[0], color=&quot;salmon&quot;)
 ax[0].set_title(&quot;Monthly spend — see the upper outliers&quot;)
@@ -202,6 +207,7 @@ ax[1].set_title(&quot;Spend rises with plan tier&quot;)
 plt.tight_layout()
 plt.show()</code></pre>
 <div class="output result"><pre>&lt;Figure size 1100x400 with 2 Axes&gt;</pre></div>
+</div>
 </section>
 
 <section>
@@ -225,6 +231,7 @@ plt.show()</code></pre>
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python">fig, ax = plt.subplots(1, 2, figsize=(11, 4))
 sns.countplot(x=&quot;city&quot;, data=df, ax=ax[0],
               order=df[&quot;city&quot;].value_counts().index)
@@ -246,6 +253,7 @@ Standard    0.212
 Premium     0.242
 Name: churn, dtype: float64
 </pre></div>
+</div>
 </section>
 
 <section>
@@ -269,6 +277,7 @@ Name: churn, dtype: float64
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python">fig, ax = plt.subplots(figsize=(7, 4.5))
 sns.scatterplot(data=df, x=&quot;tenure_months&quot;, y=&quot;monthly_spend&quot;,
                 hue=&quot;churn&quot;, alpha=0.7, palette={0: &quot;steelblue&quot;, 1: &quot;crimson&quot;})
@@ -276,6 +285,7 @@ ax.set_title(&quot;Tenure vs spend, colored by churn&quot;)
 plt.tight_layout()
 plt.show()</code></pre>
 <div class="output result"><pre>&lt;Figure size 700x450 with 1 Axes&gt;</pre></div>
+</div>
 </section>
 
 <section>
@@ -299,6 +309,7 @@ plt.show()</code></pre>
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python">num_cols = [&quot;age&quot;, &quot;income&quot;, &quot;tenure_months&quot;, &quot;monthly_spend&quot;,
             &quot;support_calls&quot;, &quot;churn&quot;]
 corr = df[num_cols].corr()
@@ -310,6 +321,7 @@ ax.set_title(&quot;Correlation matrix (numeric features)&quot;)
 plt.tight_layout()
 plt.show()</code></pre>
 <div class="output result"><pre>&lt;Figure size 700x550 with 2 Axes&gt;</pre></div>
+</div>
 </section>
 
 <section>
@@ -341,11 +353,13 @@ plt.show()</code></pre>
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python">sns.pairplot(df[[&quot;age&quot;, &quot;monthly_spend&quot;, &quot;tenure_months&quot;, &quot;churn&quot;]],
              hue=&quot;churn&quot;, corner=True, plot_kws={&quot;alpha&quot;: 0.6})
 plt.suptitle(&quot;Pairwise relationships (colored by churn)&quot;, y=1.02)
 plt.show()</code></pre>
 <div class="output result"><pre>&lt;Figure size 814.625x750 with 9 Axes&gt;</pre></div>
+</div>
 </section>
 
 <section>
@@ -390,6 +404,7 @@ plt.show()</code></pre>
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python"># Scratch: log transform preview
 fig, ax = plt.subplots(1, 2, figsize=(11, 4))
 sns.histplot(df[&quot;income&quot;], kde=True, ax=ax[0]); ax[0].set_title(&quot;income (raw)&quot;)
@@ -401,6 +416,7 @@ print(&quot;skew raw:&quot;, round(df[&#x27;income&#x27;].skew(),2),
 <div class="output result"><pre>&lt;Figure size 1100x400 with 2 Axes&gt;</pre></div>
 <div class="output stream"><pre>skew raw: 21.84 | skew log: 1.16
 </pre></div>
+</div>
 </section>
 
 <section>
@@ -429,6 +445,16 @@ print(&quot;skew raw:&quot;, round(df[&#x27;income&#x27;].skew(),2),
       <div class="foot-copy">&copy; 2026 DS Bridging Bootcamp. All rights reserved.</div>
     </div>
   </footer>
+
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="/lessons/0-absolute-basics-python.html">Lessons</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/interview.html">Interview Sim</a>
+    <a href="/certificate.html">Certificate</a>
+    <a href="/glossary.html">Glossary</a>
+    <a href="/flashcards.html">Flashcards</a>
+    <a href="/" class="mobile-cta">Start Learning</a>
+  </div>
 
 </body>
 

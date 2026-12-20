@@ -66,42 +66,60 @@
 
   // ---- copy code buttons ----
   document.querySelectorAll('.codecell').forEach(function(cell){
-    var pre=cell.querySelector('pre.code code'); if(!pre) return;
-    var btn=document.createElement('button'); btn.className='copy-btn'; btn.textContent='Copy';
+    var pre = cell.querySelector('pre');
+    if(!pre) return;
+    var btn = document.createElement('button');
+    btn.className = 'copy-btn';
+    btn.textContent = 'Copy';
+    btn.style.position = 'absolute';
+    btn.style.top = '.75rem';
+    btn.style.right = '.75rem';
     btn.addEventListener('click', function(){
-      var txt=pre.textContent;
-      if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(function(){ ok(); }); } else { var ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy'); ok();}catch(e){} ta.remove(); }
-      function ok(){ btn.textContent='Copied!'; btn.classList.add('copied'); setTimeout(function(){ btn.textContent='Copy'; btn.classList.remove('copied');},1600); }
+      var txt = pre.textContent;
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(txt).then(function(){ ok(); });
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = txt;
+        document.body.appendChild(ta);
+        ta.select();
+        try{document.execCommand('copy'); ok();}catch(e){}
+        ta.remove();
+      }
+      function ok(){
+        btn.textContent = 'Copied!';
+        btn.classList.add('copied');
+        setTimeout(function(){ btn.textContent = 'Copy'; btn.classList.remove('copied');},1600);
+      }
     });
     cell.appendChild(btn);
   });
 
-  // ---- mobile menu (off-canvas sidebar + dimming overlay) ----
+  // ---- mobile menu (dropdown) ----
   var toggle = document.getElementById('menu-toggle');
-  var sidebar = document.getElementById('sidebar');
-  var overlay = document.getElementById('sidebar-overlay');
-  if (toggle && sidebar) {
+  var mobileMenu = document.getElementById('mobile-menu');
+  if (toggle && mobileMenu) {
     function openMenu() {
-      sidebar.classList.add('open');
-      if (overlay) overlay.classList.add('show');
-      document.body.classList.add('menu-open');
+      mobileMenu.classList.add('open');
       toggle.setAttribute('aria-expanded', 'true');
       toggle.innerHTML = '\u2715';
     }
     function closeMenu() {
-      sidebar.classList.remove('open');
-      if (overlay) overlay.classList.remove('show');
-      document.body.classList.remove('menu-open');
+      mobileMenu.classList.remove('open');
       toggle.setAttribute('aria-expanded', 'false');
       toggle.innerHTML = '\u2630';
     }
     toggle.setAttribute('aria-label', 'Toggle navigation menu');
     toggle.setAttribute('aria-expanded', 'false');
-    toggle.addEventListener('click', function () { if (sidebar.classList.contains('open')) closeMenu(); else openMenu(); });
-    if (overlay) overlay.addEventListener('click', closeMenu);
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(); });
-    document.querySelectorAll('.nav-item').forEach(function (a) { a.addEventListener('click', closeMenu); });
-    window.addEventListener('resize', function () { if (window.innerWidth > 900) closeMenu(); });
+    toggle.addEventListener('click', function () {
+      if (mobileMenu.classList.contains('open')) closeMenu(); else openMenu();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeMenu();
+    });
+    window.addEventListener('resize', function () {
+      if (window.innerWidth > 900) closeMenu();
+    });
   }
 
   // ---- build in-page table of contents from H2s ----

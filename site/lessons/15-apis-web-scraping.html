@@ -77,6 +77,7 @@
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python">import requests
 import pandas as pd
 
@@ -99,6 +100,7 @@ payload, status, online = safe_get(URL, params)
 print(&quot;online:&quot;, online, &quot;| status:&quot;, status)</code></pre>
 <div class="output stream"><pre>online: True | status: 200
 </pre></div>
+</div>
 </section>
 
 <section>
@@ -106,6 +108,7 @@ print(&quot;online:&quot;, online, &quot;| status:&quot;, status)</code></pre>
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python"># World Bank returns [metadata, data]. Provide a small embedded sample as fallback.
 sample = [
     {&quot;date&quot;: &quot;2020&quot;, &quot;value&quot;: 100380000000}, {&quot;date&quot;: &quot;2019&quot;, &quot;value&quot;: 100550000000},
@@ -133,6 +136,7 @@ gdp</code></pre>
 3  2018  9.220298e+10        92.2
 4  2019  1.003784e+11       100.4
 5  2020  1.006575e+11       100.7</pre></div>
+</div>
 </section>
 
 <section>
@@ -198,6 +202,7 @@ gdp</code></pre>
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python">from bs4 import BeautifulSoup
 
 # Imagine this came from: html = requests.get(url).text
@@ -221,9 +226,11 @@ print(&quot;the &#x27;Next&#x27; link :&quot;, soup.find(&quot;a&quot;)[&quot;hr
 <div class="output stream"><pre>page title (h1): Top Stocks
 the &#x27;Next&#x27; link : /page/2
 </pre></div>
+</div>
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python"># Extract the table into a DataFrame — the core scraping task
 rows = []
 for tr in soup.select(&quot;table#stocks tr&quot;)[1:]:      # [1:] skips the header row
@@ -252,6 +259,7 @@ Consumer    155.00
 Telecom      18.50
 Name: price, dtype: float64
 </pre></div>
+</div>
 </section>
 
 <section>
@@ -259,6 +267,7 @@ Name: price, dtype: float64
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python"># Shortcut: pandas can often read HTML tables in ONE line — try this before hand-parsing
 tables = pd.read_html(html)          # returns a list of DataFrames
 print(&quot;pd.read_html found&quot;, len(tables), &quot;table(s):&quot;)
@@ -273,6 +282,7 @@ tables[0]</code></pre>
 1   EQTY   45.20   Banking
 2    KCB   38.75   Banking
 3   EABL  155.00  Consumer</pre></div>
+</div>
 </section>
 
 <section>
@@ -343,6 +353,16 @@ tables[0]</code></pre>
       <div class="foot-copy">&copy; 2026 DS Bridging Bootcamp. All rights reserved.</div>
     </div>
   </footer>
+
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="/lessons/0-absolute-basics-python.html">Lessons</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/interview.html">Interview Sim</a>
+    <a href="/certificate.html">Certificate</a>
+    <a href="/glossary.html">Glossary</a>
+    <a href="/flashcards.html">Flashcards</a>
+    <a href="/" class="mobile-cta">Start Learning</a>
+  </div>
 
 </body>
 

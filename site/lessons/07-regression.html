@@ -69,6 +69,7 @@
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python">import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -90,6 +91,7 @@ df.head()</code></pre>
 2      729.0         2         17            8.34  153041.0
 3     1190.0         1         54            3.43  269103.0
 4     1296.0         2         34            8.55  227354.0</pre></div>
+</div>
 </section>
 
 <section>
@@ -148,6 +150,7 @@ df.head()</code></pre>
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python">x = df[&quot;size_sqft&quot;].values
 y = df[&quot;price&quot;].values
 
@@ -166,6 +169,7 @@ scikit-learn:  intercept = 34,396.0, slope = 187.51
 
 Same numbers -&gt; OLS is just linear algebra, not magic.
 </pre></div>
+</div>
 </section>
 
 <section>
@@ -173,6 +177,7 @@ Same numbers -&gt; OLS is just linear algebra, not magic.
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python">plt.figure(figsize=(7, 4.5))
 plt.scatter(x, y, alpha=0.5, label=&quot;data&quot;)
 xs = np.linspace(x.min(), x.max(), 100)
@@ -180,6 +185,7 @@ plt.plot(xs, beta[0] + beta[1]*xs, &quot;r&quot;, lw=2, label=&quot;OLS fit&quot
 plt.xlabel(&quot;size (sqft)&quot;); plt.ylabel(&quot;price&quot;); plt.legend()
 plt.title(f&quot;Each extra sqft is worth about +{beta[1]:.0f} in price&quot;); plt.show()</code></pre>
 <div class="output result"><pre>&lt;Figure size 700x450 with 1 Axes&gt;</pre></div>
+</div>
 </section>
 
 <section>
@@ -202,6 +208,7 @@ plt.title(f&quot;Each extra sqft is worth about +{beta[1]:.0f} in price&quot;); 
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python"># Four toy houses: size (100s of sqft) -&gt; price (10k)
 xs = np.array([1.0, 2.0, 3.0, 4.0])
 ys = np.array([2.0, 3.0, 5.0, 4.0])
@@ -230,6 +237,7 @@ step 5  intercept = 3.5 - 0.8*2.5 = 1.5
 
 numpy check: slope = 0.8000, intercept = 1.5000
 </pre></div>
+</div>
 </section>
 
 <section>
@@ -245,6 +253,7 @@ numpy check: slope = 0.8000, intercept = 1.5000
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python">features = [&quot;size_sqft&quot;, &quot;bedrooms&quot;, &quot;age_years&quot;, &quot;dist_center_km&quot;]
 X = df[features]
 y = df[&quot;price&quot;]
@@ -268,6 +277,7 @@ dist_center_km   -21319.0
 age_years        -14104.0
 dtype: float64
 </pre></div>
+</div>
 </section>
 
 <section>
@@ -287,6 +297,7 @@ dtype: float64
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python">mae  = mean_absolute_error(y_te, pred)
 mse  = mean_squared_error(y_te, pred)
 rmse = np.sqrt(mse)
@@ -298,6 +309,7 @@ print(f&quot;R2   = {r2:.3f}   -&gt; explains {r2*100:.1f}% of price variance&qu
 RMSE = 25,870   (miss, but big errors weigh more)
 R2   = 0.910   -&gt; explains 91.0% of price variance
 </pre></div>
+</div>
 </section>
 
 <section>
@@ -322,6 +334,7 @@ R2   = 0.910   -&gt; explains 91.0% of price variance
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python">resid = y_te - pred
 fig, ax = plt.subplots(1, 2, figsize=(12, 4))
 ax[0].scatter(pred, resid, alpha=0.5); ax[0].axhline(0, color=&quot;red&quot;, ls=&quot;--&quot;)
@@ -331,6 +344,7 @@ sns.histplot(resid, kde=True, ax=ax[1], color=&quot;steelblue&quot;)
 ax[1].set_title(&quot;Residual distribution (want: ~normal, centred on 0)&quot;)
 plt.tight_layout(); plt.show()</code></pre>
 <div class="output result"><pre>&lt;Figure size 1200x400 with 2 Axes&gt;</pre></div>
+</div>
 </section>
 
 <section>
@@ -368,6 +382,7 @@ plt.tight_layout(); plt.show()</code></pre>
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python">for name, mdl in [(&quot;OLS&quot;,            LinearRegression()),
                   (&quot;Ridge(a=10)&quot;,    Ridge(alpha=10)),
                   (&quot;Lasso(a=1000)&quot;,  Lasso(alpha=1000, max_iter=10000))]:
@@ -380,6 +395,7 @@ plt.tight_layout(); plt.show()</code></pre>
 Ridge(a=10)    R2=0.911  RMSE=25,762  coefs=[ 89415.  21580. -13732. -21079.]
 Lasso(a=1000)  R2=0.912  RMSE=25,631  coefs=[ 91337.  21115. -13184. -20482.]
 </pre></div>
+</div>
 </section>
 
 <section>
@@ -451,6 +467,16 @@ Lasso(a=1000)  R2=0.912  RMSE=25,631  coefs=[ 91337.  21115. -13184. -20482.]
       <div class="foot-copy">&copy; 2026 DS Bridging Bootcamp. All rights reserved.</div>
     </div>
   </footer>
+
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="/lessons/0-absolute-basics-python.html">Lessons</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/interview.html">Interview Sim</a>
+    <a href="/certificate.html">Certificate</a>
+    <a href="/glossary.html">Glossary</a>
+    <a href="/flashcards.html">Flashcards</a>
+    <a href="/" class="mobile-cta">Start Learning</a>
+  </div>
 
 </body>
 

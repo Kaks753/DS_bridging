@@ -69,6 +69,7 @@
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python">import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -97,6 +98,7 @@ plt.ylabel(&quot;price&quot;); plt.show()</code></pre>
 Freq: MS, Name: price, dtype: float64
 </pre></div>
 <div class="output result"><pre>&lt;Figure size 1000x400 with 1 Axes&gt;</pre></div>
+</div>
 </section>
 
 <section>
@@ -157,6 +159,7 @@ Freq: MS, Name: price, dtype: float64
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python">from statsmodels.tsa.seasonal import seasonal_decompose
 decomp = seasonal_decompose(ts, model=&quot;additive&quot;, period=12)
 fig = decomp.plot()
@@ -166,6 +169,7 @@ print(&quot;Decomposition splits the series so you can SEE trend vs seasonality 
 <div class="output result"><pre>&lt;Figure size 1000x700 with 4 Axes&gt;</pre></div>
 <div class="output stream"><pre>Decomposition splits the series so you can SEE trend vs seasonality vs noise.
 </pre></div>
+</div>
 </section>
 
 <section>
@@ -199,6 +203,7 @@ print(&quot;Decomposition splits the series so you can SEE trend vs seasonality 
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python">from statsmodels.tsa.stattools import adfuller
 
 def adf_report(series, label):
@@ -209,6 +214,7 @@ def adf_report(series, label):
 adf_report(ts, &quot;original&quot;)</code></pre>
 <div class="output stream"><pre>original               ADF p-value = 0.9273  -&gt; non-stationary
 </pre></div>
+</div>
 </section>
 
 <section>
@@ -221,6 +227,7 @@ adf_report(ts, &quot;original&quot;)</code></pre>
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python">diff1 = ts.diff()                     # first difference removes the trend
 seasonal_diff = ts.diff().diff(12)    # + seasonal difference removes the cycle
 adf_report(ts, &quot;original&quot;)
@@ -236,6 +243,7 @@ plt.tight_layout(); plt.show()</code></pre>
 1st + seasonal diff    ADF p-value = 0.0000  -&gt; STATIONARY
 </pre></div>
 <div class="output result"><pre>&lt;Figure size 1000x600 with 2 Axes&gt;</pre></div>
+</div>
 </section>
 
 <section>
@@ -263,12 +271,14 @@ plt.tight_layout(); plt.show()</code></pre>
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python">from statsmodels.graphics.tsaplots import plot_acf, plot_pacf
 fig, ax = plt.subplots(1, 2, figsize=(12, 3.5))
 plot_acf(seasonal_diff.dropna(), lags=24, ax=ax[0])
 plot_pacf(seasonal_diff.dropna(), lags=24, ax=ax[1], method=&quot;ywm&quot;)
 plt.tight_layout(); plt.show()</code></pre>
 <div class="output result"><pre>&lt;Figure size 1200x350 with 2 Axes&gt;</pre></div>
+</div>
 </section>
 
 <section>
@@ -293,6 +303,7 @@ plt.tight_layout(); plt.show()</code></pre>
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python">from statsmodels.tsa.statespace.sarimax import SARIMAX
 
 # TIME-BASED split: last 12 months are the test set (the future)
@@ -309,6 +320,7 @@ test.plot(label=&quot;actual (future)&quot;, color=&quot;black&quot;)
 forecast.plot(label=&quot;SARIMA forecast&quot;, color=&quot;red&quot;, ls=&quot;--&quot;)
 plt.legend(); plt.title(&quot;SARIMA forecast vs actual&quot;); plt.show()</code></pre>
 <div class="output result"><pre>&lt;Figure size 1000x400 with 1 Axes&gt;</pre></div>
+</div>
 </section>
 
 <section>
@@ -316,6 +328,7 @@ plt.legend(); plt.title(&quot;SARIMA forecast vs actual&quot;); plt.show()</code
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python"># Evaluate with MAPE (Mean Absolute Percentage Error) -- interpretable as a %
 def mape(actual, pred):
     actual, pred = np.asarray(actual), np.asarray(pred)
@@ -327,6 +340,7 @@ print(f&quot;RMSE = {rmse:.2f}&quot;)</code></pre>
 <div class="output stream"><pre>MAPE = 2.16%
 RMSE = 3.92
 </pre></div>
+</div>
 </section>
 
 <section>
@@ -352,6 +366,7 @@ RMSE = 3.92
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python">from sklearn.model_selection import TimeSeriesSplit
 tscv = TimeSeriesSplit(n_splits=4)
 print(&quot;TimeSeriesSplit -- train indices always precede test indices:&quot;)
@@ -364,6 +379,7 @@ for i, (tr, te) in enumerate(tscv.split(idx)):
  fold 2: train [  0.. 71]  -&gt;  test [ 72.. 95]
  fold 3: train [  0.. 95]  -&gt;  test [ 96..119]
 </pre></div>
+</div>
 </section>
 
 <section>
@@ -412,6 +428,16 @@ for i, (tr, te) in enumerate(tscv.split(idx)):
       <div class="foot-copy">&copy; 2026 DS Bridging Bootcamp. All rights reserved.</div>
     </div>
   </footer>
+
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="/lessons/0-absolute-basics-python.html">Lessons</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/interview.html">Interview Sim</a>
+    <a href="/certificate.html">Certificate</a>
+    <a href="/glossary.html">Glossary</a>
+    <a href="/flashcards.html">Flashcards</a>
+    <a href="/" class="mobile-cta">Start Learning</a>
+  </div>
 
 </body>
 

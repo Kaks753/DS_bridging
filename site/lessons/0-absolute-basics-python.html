@@ -77,11 +77,13 @@
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python"># This grey box is a CODE cell. Lines starting with # are &#x27;comments&#x27; —
 # notes for humans that Python ignores. The line below is a real instruction.
 print(&quot;Hello, Stephen! This line ran on the computer.&quot;)</code></pre>
 <div class="output stream"><pre>Hello, Stephen! This line ran on the computer.
 </pre></div>
+</div>
 </section>
 
 <section>
@@ -109,6 +111,7 @@ print(&quot;Hello, Stephen! This line ran on the computer.&quot;)</code></pre>
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python">name = &quot;Stephen&quot;     # a box called name, holding the text &quot;Stephen&quot;
 age = 27             # a box called age, holding the number 27
 height_m = 1.78      # a box called height_m, holding a decimal number
@@ -124,6 +127,7 @@ print(&quot;updated age:&quot;, age)</code></pre>
 1.78
 updated age: 28
 </pre></div>
+</div>
 </section>
 
 <section>
@@ -155,6 +159,7 @@ updated age: 28
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python">a_string  = &quot;data science&quot;
 an_int    = 42
 a_float   = 3.14
@@ -176,6 +181,7 @@ print(5 + 5)       # numbers get ADDED</code></pre>
 55
 10
 </pre></div>
+</div>
 </section>
 
 <section>
@@ -203,6 +209,7 @@ print(5 + 5)       # numbers get ADDED</code></pre>
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python"># A LIST — ordered, accessed by position (starting at 0)
 cities = [&quot;Nairobi&quot;, &quot;Mombasa&quot;, &quot;Kisumu&quot;]
 print(&quot;whole list :&quot;, cities)
@@ -218,9 +225,11 @@ second item: Mombasa
 how many   : 3
 after adding: [&#x27;Nairobi&#x27;, &#x27;Mombasa&#x27;, &#x27;Kisumu&#x27;, &#x27;Nakuru&#x27;]
 </pre></div>
+</div>
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python"># A DICTIONARY — accessed by name (key), not position
 customer = {
     &quot;name&quot;: &quot;Stephen&quot;,
@@ -235,6 +244,7 @@ print(&quot;after adding plan:&quot;, customer)</code></pre>
 just the city : Nairobi
 after adding plan: {&#x27;name&#x27;: &#x27;Stephen&#x27;, &#x27;age&#x27;: 27, &#x27;city&#x27;: &#x27;Nairobi&#x27;, &#x27;plan&#x27;: &#x27;Premium&#x27;}
 </pre></div>
+</div>
 </section>
 
 <section>
@@ -278,6 +288,7 @@ after adding plan: {&#x27;name&#x27;: &#x27;Stephen&#x27;, &#x27;age&#x27;: 27, 
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python">age = 20
 
 if age &gt;= 18:                     # note the colon &#x27;:&#x27; and the indented line below
@@ -296,6 +307,7 @@ is 5 equal to 5?  True
 is 5 equal to 6?  False
 is 7 greater than 3? True
 </pre></div>
+</div>
 </section>
 
 <section>
@@ -327,6 +339,7 @@ is 7 greater than 3? True
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python">cities = [&quot;Nairobi&quot;, &quot;Mombasa&quot;, &quot;Kisumu&quot;]
 
 for city in cities:               # &#x27;city&#x27; takes each value in turn
@@ -345,6 +358,7 @@ this is loop number 0
 this is loop number 1
 this is loop number 2
 </pre></div>
+</div>
 </section>
 
 <section>
@@ -380,6 +394,7 @@ this is loop number 2
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python">def greet(person):                 # &#x27;def&#x27; defines a function called greet
     message = &quot;Hello, &quot; + person   # the work it does (inputs -&gt; some result)
     return message                 # &#x27;return&#x27; hands the result back
@@ -396,6 +411,7 @@ print(&quot;area:&quot;, area_of_rectangle(4, 3))</code></pre>
 Hello, Ada
 area: 12
 </pre></div>
+</div>
 </section>
 
 <section>
@@ -431,6 +447,7 @@ area: 12
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python">import math                       # import the built-in maths library
 
 print(&quot;square root of 16:&quot;, math.sqrt(16))   # use a tool from it with math.&lt;tool&gt;
@@ -443,6 +460,7 @@ pi is about: 3.142
 </pre></div>
 <div class="output stream"><pre>a NumPy array: [1 2 3]
 </pre></div>
+</div>
 </section>
 
 <section>
@@ -470,6 +488,7 @@ pi is about: 3.142
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python"># We deliberately cause an error, then read it. (This cell is MEANT to fail.)
 try:
     numbers = [10, 20, 30]
@@ -480,6 +499,7 @@ except Exception as e:
 <div class="output stream"><pre>Python raised: IndexError
 message      : list index out of range
 </pre></div>
+</div>
 </section>
 
 <section>
@@ -511,6 +531,7 @@ message      : list index out of range
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python">def risk_label(support_calls):        # a function: input -&gt; output
     if support_calls &gt;= 4:
         return &quot;HIGH risk&quot;
@@ -533,6 +554,7 @@ for c in customers:                   # loop over each customer (each row)
 Ben -&gt; low risk
 Cara -&gt; medium risk
 </pre></div>
+</div>
 </section>
 
 <section>
@@ -581,6 +603,16 @@ Cara -&gt; medium risk
       <div class="foot-copy">&copy; 2026 DS Bridging Bootcamp. All rights reserved.</div>
     </div>
   </footer>
+
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="/lessons/0-absolute-basics-python.html">Lessons</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/interview.html">Interview Sim</a>
+    <a href="/certificate.html">Certificate</a>
+    <a href="/glossary.html">Glossary</a>
+    <a href="/flashcards.html">Flashcards</a>
+    <a href="/" class="mobile-cta">Start Learning</a>
+  </div>
 
 </body>
 

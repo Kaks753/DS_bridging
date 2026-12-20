@@ -186,7 +186,7 @@ def parse_notebook(path, label=None):
                     parts.append(
                         f'<div class="output error"><pre>{html.escape(ename + ": " + evalue + "\n" + tb)}</pre></div>'
                     )
-            body_parts.append(f"<section>\n" + "\n".join(parts) + "\n</section>")
+            body_parts.append(f"<section>\n<div class=\"codecell\">\n" + "\n".join(parts) + "\n</div>\n</section>")
             text_parts.append("```python\n" + source + "\n```")
 
     if label:
@@ -434,6 +434,16 @@ INDEX_HTML_FOOTER = [
     '    </div>',
     '  </footer>',
     '',
+    '  <div class="mobile-menu" id="mobile-menu">',
+    '    <a href="/lessons/0-absolute-basics-python.html">Lessons</a>',
+    '    <a href="/projects.html">Projects</a>',
+    '    <a href="/interview.html">Interview Sim</a>',
+    '    <a href="/certificate.html">Certificate</a>',
+    '    <a href="/glossary.html">Glossary</a>',
+    '    <a href="/flashcards.html">Flashcards</a>',
+    '    <a href="/" class="mobile-cta">Start Learning</a>',
+    '  </div>',
+    '',
     '  <script src="/assets/app.js"></script>',
     '',
     '</body>',
@@ -507,6 +517,16 @@ LESSON_HTML = """<!DOCTYPE html>
       <div class="foot-copy">&copy; 2026 DS Bridging Bootcamp. All rights reserved.</div>
     </div>
   </footer>
+
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="/lessons/0-absolute-basics-python.html">Lessons</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/interview.html">Interview Sim</a>
+    <a href="/certificate.html">Certificate</a>
+    <a href="/glossary.html">Glossary</a>
+    <a href="/flashcards.html">Flashcards</a>
+    <a href="/" class="mobile-cta">Start Learning</a>
+  </div>
 
 </body>
 

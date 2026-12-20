@@ -66,6 +66,7 @@
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python">import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -88,6 +89,7 @@ churn
 1    0.314
 Name: proportion, dtype: float64
 </pre></div>
+</div>
 </section>
 
 <section>
@@ -116,6 +118,7 @@ Name: proportion, dtype: float64
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python">z = np.linspace(-8, 8, 200)
 plt.figure(figsize=(6.5, 3.8))
 plt.plot(z, 1/(1+np.exp(-z)), lw=2)
@@ -123,6 +126,7 @@ plt.axhline(0.5, color=&quot;red&quot;, ls=&quot;--&quot;); plt.axvline(0, color
 plt.title(&quot;Sigmoid: turns any score z into a probability in (0,1)&quot;)
 plt.xlabel(&quot;z (linear score)&quot;); plt.ylabel(&quot;probability&quot;); plt.show()</code></pre>
 <div class="output result"><pre>&lt;Figure size 650x380 with 1 Axes&gt;</pre></div>
+</div>
 </section>
 
 <section>
@@ -130,6 +134,7 @@ plt.xlabel(&quot;z (linear score)&quot;); plt.ylabel(&quot;probability&quot;); p
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python">features = [&quot;age&quot;, &quot;income&quot;, &quot;tenure_months&quot;, &quot;monthly_spend&quot;, &quot;support_calls&quot;]
 X = df[features]; y = df[&quot;churn&quot;]
 
@@ -151,6 +156,7 @@ monthly_spend   -0.227
 age             -0.006
 dtype: float64
 </pre></div>
+</div>
 </section>
 
 <section>
@@ -197,6 +203,7 @@ dtype: float64
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python"># Proof that scaling changes KNN&#x27;s accuracy meaningfully
 knn_unscaled = KNeighborsClassifier(n_neighbors=15).fit(X_tr,   y_tr)
 knn_scaled   = KNeighborsClassifier(n_neighbors=15).fit(X_tr_s, y_tr)
@@ -205,9 +212,11 @@ print(&quot;KNN accuracy WITH    scaling:&quot;, round(knn_scaled.score(X_te_s, 
 <div class="output stream"><pre>KNN accuracy WITHOUT scaling: 0.68
 KNN accuracy WITH    scaling: 0.728
 </pre></div>
+</div>
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python"># k sweep: the bias-variance knob, seen live
 ks  = range(1, 40, 2)
 acc = [KNeighborsClassifier(n_neighbors=k).fit(X_tr_s, y_tr).score(X_te_s, y_te) for k in ks]
@@ -216,6 +225,7 @@ plt.plot(list(ks), acc, marker=&quot;o&quot;)
 plt.xlabel(&quot;k (number of neighbours)&quot;); plt.ylabel(&quot;test accuracy&quot;)
 plt.title(&quot;Choosing k: too small overfits, too large underfits&quot;); plt.show()</code></pre>
 <div class="output result"><pre>&lt;Figure size 700x400 with 1 Axes&gt;</pre></div>
+</div>
 </section>
 
 <section>
@@ -231,6 +241,7 @@ plt.title(&quot;Choosing k: too small overfits, too large underfits&quot;); plt.
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python"># (1)+(2): compare metrics and weighting by cross-validated F1
 for metric, p in [(&quot;euclidean&quot;, 2), (&quot;manhattan&quot;, 1)]:
     for w in [&quot;uniform&quot;, &quot;distance&quot;]:
@@ -242,9 +253,11 @@ metric=euclidean weights=distance -&gt; CV F1 = 0.369
 metric=manhattan weights=uniform  -&gt; CV F1 = 0.277
 metric=manhattan weights=distance -&gt; CV F1 = 0.335
 </pre></div>
+</div>
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python"># (3): KNN regression = local average of neighbours&#x27; targets
 xr = np.linspace(0, 10, 60)
 yr = np.sin(xr) + np.random.default_rng(0).normal(0, 0.15, xr.size)
@@ -256,9 +269,11 @@ plt.plot(grid, knr.predict(grid), &quot;r-&quot;, lw=2, label=&quot;KNN regressi
 plt.title(&quot;KNN regression: predict a point as the average of its 5 nearest neighbours&quot;)
 plt.legend(); plt.show()</code></pre>
 <div class="output result"><pre>&lt;Figure size 700x380 with 1 Axes&gt;</pre></div>
+</div>
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python"># (4): the curse, quantified. As dims grow, nearest/farthest -&gt; 1.
 from scipy.spatial.distance import pdist
 rng = np.random.default_rng(0)
@@ -279,6 +294,7 @@ print(&quot;Fixes: cut dimensions (PCA / feature selection) or switch to Manhatt
 min/max heading to 1 =&gt; every point looks equally far =&gt; KNN loses its edge.
 Fixes: cut dimensions (PCA / feature selection) or switch to Manhattan distance.
 </pre></div>
+</div>
 </section>
 
 <section>
@@ -301,6 +317,7 @@ Fixes: cut dimensions (PCA / feature selection) or switch to Manhattan distance.
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python">pred = logit.predict(X_te_s)
 cm = confusion_matrix(y_te, pred)
 disp = ConfusionMatrixDisplay(cm, display_labels=[&quot;stay(0)&quot;, &quot;churn(1)&quot;])
@@ -311,6 +328,7 @@ print(f&quot;TN={tn}  FP={fp}  FN={fn}  TP={tp}&quot;)</code></pre>
 <div class="output result"><pre>&lt;Figure size 640x480 with 2 Axes&gt;</pre></div>
 <div class="output stream"><pre>TN=80  FP=6  FN=25  TP=14
 </pre></div>
+</div>
 </section>
 
 <section>
@@ -326,6 +344,7 @@ print(f&quot;TN={tn}  FP={fp}  FN={fn}  TP={tp}&quot;)</code></pre>
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python"># By hand, from the four counts we just extracted:
 precision = tp / (tp + fp)          # of those we FLAGGED, how many were right?
 recall    = tp / (tp + fn)          # of all REAL churners, how many did we catch?
@@ -338,9 +357,11 @@ print(f&quot;F1        = 2·P·R/(P+R)                  = {f1:.3f}&quot;)</code>
 recall    = TP/(TP+FN) = 14/(14+25) = 0.359
 F1        = 2·P·R/(P+R)                  = 0.475
 </pre></div>
+</div>
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python"># sklearn agrees:
 print(classification_report(y_te, pred, target_names=[&quot;stay&quot;, &quot;churn&quot;]))</code></pre>
 <div class="output stream"><pre>              precision    recall  f1-score   support
@@ -353,6 +374,7 @@ print(classification_report(y_te, pred, target_names=[&quot;stay&quot;, &quot;ch
 weighted avg       0.74      0.75      0.72       125
 
 </pre></div>
+</div>
 </section>
 
 <section>
@@ -395,6 +417,7 @@ weighted avg       0.74      0.75      0.72       125
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python">proba = logit.predict_proba(X_te_s)[:, 1]          # P(churn) for each test row
 fpr, tpr, thr = roc_curve(y_te, proba)
 auc = roc_auc_score(y_te, proba)
@@ -405,6 +428,7 @@ plt.plot([0, 1], [0, 1], &quot;k--&quot;, label=&quot;random (AUC=0.5)&quot;)
 plt.xlabel(&quot;False Positive Rate&quot;); plt.ylabel(&quot;True Positive Rate (recall)&quot;)
 plt.title(&quot;ROC curve&quot;); plt.legend(); plt.show()</code></pre>
 <div class="output result"><pre>&lt;Figure size 600x500 with 1 Axes&gt;</pre></div>
+</div>
 </section>
 
 <section>
@@ -412,6 +436,7 @@ plt.title(&quot;ROC curve&quot;); plt.legend(); plt.show()</code></pre>
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python"># Deliberately move the threshold to hit a recall target (catch &gt;=70% of churners)
 prec, rec, thresholds = precision_recall_curve(y_te, proba)
 target_recall = 0.70
@@ -432,6 +457,7 @@ print(classification_report(y_te, new_pred, target_names=[&quot;stay&quot;, &quo
 weighted avg       0.73      0.70      0.71       125
 
 </pre></div>
+</div>
 </section>
 
 <section>
@@ -459,6 +485,7 @@ weighted avg       0.73      0.70      0.71       125
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python">balanced = LogisticRegression(max_iter=1000, class_weight=&quot;balanced&quot;).fit(X_tr_s, y_tr)
 bal_pred = balanced.predict(X_te_s)
 print(&quot;With class_weight=&#x27;balanced&#x27;:&quot;)
@@ -474,6 +501,7 @@ print(classification_report(y_te, bal_pred, target_names=[&quot;stay&quot;, &quo
 weighted avg       0.74      0.70      0.71       125
 
 </pre></div>
+</div>
 </section>
 
 <section>
@@ -520,6 +548,16 @@ weighted avg       0.74      0.70      0.71       125
       <div class="foot-copy">&copy; 2026 DS Bridging Bootcamp. All rights reserved.</div>
     </div>
   </footer>
+
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="/lessons/0-absolute-basics-python.html">Lessons</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/interview.html">Interview Sim</a>
+    <a href="/certificate.html">Certificate</a>
+    <a href="/glossary.html">Glossary</a>
+    <a href="/flashcards.html">Flashcards</a>
+    <a href="/" class="mobile-cta">Start Learning</a>
+  </div>
 
 </body>
 

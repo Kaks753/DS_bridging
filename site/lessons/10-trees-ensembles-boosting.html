@@ -67,6 +67,7 @@
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python">import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -90,6 +91,7 @@ X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.2,
 print(&quot;train:&quot;, X_tr.shape, &quot;test:&quot;, X_te.shape)</code></pre>
 <div class="output stream"><pre>train: (400, 6) test: (100, 6)
 </pre></div>
+</div>
 </section>
 
 <section>
@@ -113,6 +115,7 @@ print(&quot;train:&quot;, X_tr.shape, &quot;test:&quot;, X_te.shape)</code></pre
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python">stump = DecisionTreeClassifier(max_depth=3, random_state=42).fit(X_tr, y_tr)
 plt.figure(figsize=(14, 6))
 plot_tree(stump, feature_names=features, class_names=[&quot;stay&quot;, &quot;churn&quot;],
@@ -120,6 +123,7 @@ plot_tree(stump, feature_names=features, class_names=[&quot;stay&quot;, &quot;ch
 plt.title(&quot;A shallow decision tree (depth=3) — you can literally read the rules&quot;)
 plt.show()</code></pre>
 <div class="output result"><pre>&lt;Figure size 1400x600 with 1 Axes&gt;</pre></div>
+</div>
 </section>
 
 <section>
@@ -127,6 +131,7 @@ plt.show()</code></pre>
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python"># The dark side of a single tree: let it grow unlimited and it MEMORISES the training set
 deep = DecisionTreeClassifier(random_state=42).fit(X_tr, y_tr)   # unlimited depth
 print(f&quot;Deep tree -&gt; train F1={f1_score(y_tr, deep.predict(X_tr)):.3f}, &quot;
@@ -136,6 +141,7 @@ print(f&quot;Depth-3   -&gt; train F1={f1_score(y_tr, stump.predict(X_tr)):.3f},
 <div class="output stream"><pre>Deep tree -&gt; train F1=1.000, test F1=0.585   (big gap = overfit)
 Depth-3   -&gt; train F1=0.601, test F1=0.467   (smaller gap)
 </pre></div>
+</div>
 </section>
 
 <section>
@@ -167,6 +173,7 @@ Depth-3   -&gt; train F1=0.601, test F1=0.467   (smaller gap)
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python">rf = RandomForestClassifier(n_estimators=300, max_depth=None,
                             min_samples_leaf=5, class_weight=&quot;balanced&quot;,
                             random_state=42, n_jobs=-1).fit(X_tr, y_tr)
@@ -179,6 +186,7 @@ print(&quot;The train-vs-test gap is far smaller than the single deep tree above
 AUC = 0.720
 The train-vs-test gap is far smaller than the single deep tree above.
 </pre></div>
+</div>
 </section>
 
 <section>
@@ -206,15 +214,18 @@ The train-vs-test gap is far smaller than the single deep tree above.
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python">imp = pd.Series(rf.feature_importances_, index=features).sort_values()
 plt.figure(figsize=(7, 4))
 imp.plot(kind=&quot;barh&quot;, color=&quot;teal&quot;)
 plt.title(&quot;Random Forest feature importance (impurity-based)&quot;)
 plt.tight_layout(); plt.show()</code></pre>
 <div class="output result"><pre>&lt;Figure size 700x400 with 1 Axes&gt;</pre></div>
+</div>
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python"># The more trustworthy method: permutation importance
 # (shuffle one feature, measure how much performance drops)
 perm = permutation_importance(rf, X_te, y_te, n_repeats=10,
@@ -231,6 +242,7 @@ tenure_months    0.0418
 support_calls    0.0646
 dtype: float64
 </pre></div>
+</div>
 </section>
 
 <section>
@@ -258,6 +270,7 @@ dtype: float64
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python">gb = GradientBoostingClassifier(n_estimators=200, learning_rate=0.05,
                                 max_depth=3, random_state=42).fit(X_tr, y_tr)
 print(f&quot;sklearn GradientBoosting -&gt; test F1={f1_score(y_te, gb.predict(X_te)):.3f}, &quot;
@@ -276,6 +289,7 @@ print(f&quot;XGBoost                  -&gt; test F1={f1_score(y_te, xgb.predict(
 </pre></div>
 <div class="output stream"><pre>XGBoost                  -&gt; test F1=0.567, AUC=0.711
 </pre></div>
+</div>
 </section>
 
 <section>
@@ -312,6 +326,7 @@ print(f&quot;XGBoost                  -&gt; test F1={f1_score(y_te, xgb.predict(
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python">models = {
     &quot;DecisionTree(d=5)&quot;: DecisionTreeClassifier(max_depth=5, random_state=42),
     &quot;RandomForest&quot;:      RandomForestClassifier(n_estimators=300, min_samples_leaf=5,
@@ -335,6 +350,7 @@ DecisionTree(d=5)       0.461      0.069
      RandomForest       0.449      0.076
           XGBoost       0.441      0.077
 </pre></div>
+</div>
 </section>
 
 <section>
@@ -398,6 +414,16 @@ DecisionTree(d=5)       0.461      0.069
       <div class="foot-copy">&copy; 2026 DS Bridging Bootcamp. All rights reserved.</div>
     </div>
   </footer>
+
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="/lessons/0-absolute-basics-python.html">Lessons</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/interview.html">Interview Sim</a>
+    <a href="/certificate.html">Certificate</a>
+    <a href="/glossary.html">Glossary</a>
+    <a href="/flashcards.html">Flashcards</a>
+    <a href="/" class="mobile-cta">Start Learning</a>
+  </div>
 
 </body>
 

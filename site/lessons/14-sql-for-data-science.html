@@ -65,6 +65,7 @@
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python">import sqlite3
 import pandas as pd
 
@@ -95,6 +96,7 @@ q(&quot;SELECT customer_id, age, city, plan, monthly_spend, churn FROM customers
 2            3  35.0  Nairobi    Basic          37.36      1
 3            4  44.0  Mombasa  Premium          23.34      0
 4            5  18.0  Nairobi    Basic          12.17      1</pre></div>
+</div>
 </section>
 
 <section>
@@ -137,6 +139,7 @@ q(&quot;SELECT customer_id, age, city, plan, monthly_spend, churn FROM customers
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python"># WHERE filters rows BEFORE grouping
 q(&#x27;&#x27;&#x27;
 SELECT city, plan, monthly_spend
@@ -151,6 +154,7 @@ LIMIT 5
 2  Mombasa  Premium         202.05
 3   Kisumu  Premium         186.77
 4  Nairobi  Premium         141.83</pre></div>
+</div>
 </section>
 
 <section>
@@ -162,6 +166,7 @@ LIMIT 5
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python"># Churn rate &amp; average spend per plan.
 # Neat trick: AVG of a 0/1 column IS the rate — same idea as in pandas.
 q(&#x27;&#x27;&#x27;
@@ -177,9 +182,11 @@ ORDER BY churn_rate DESC
 0     Basic          249      68.28       0.406
 1   Premium           95      63.58       0.242
 2  Standard          156      72.65       0.212</pre></div>
+</div>
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python"># HAVING: keep only cities with more than 50 customers (a filter on the GROUP)
 q(&#x27;&#x27;&#x27;
 SELECT city, COUNT(*) AS n
@@ -194,6 +201,7 @@ ORDER BY n DESC
 2   Nakuru   70
 3   Kisumu   69
 4  Eldoret   51</pre></div>
+</div>
 </section>
 
 <section>
@@ -217,6 +225,7 @@ ORDER BY n DESC
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python">q(&#x27;&#x27;&#x27;
 SELECT c.customer_id, c.city, ci.region, c.plan, c.monthly_spend
 FROM customers AS c
@@ -230,9 +239,11 @@ LIMIT 5
 2            3  Nairobi      Central    Basic          37.36
 3            4  Mombasa        Coast  Premium          23.34
 4            5  Nairobi      Central    Basic          12.17</pre></div>
+</div>
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python"># Aggregate AFTER joining: churn rate by region
 q(&#x27;&#x27;&#x27;
 SELECT ci.region,
@@ -248,6 +259,7 @@ ORDER BY churn_rate DESC
 1      Central          208       0.341
 2  Rift Valley          121       0.306
 3        Coast          102       0.235</pre></div>
+</div>
 </section>
 
 <section>
@@ -278,6 +290,7 @@ ORDER BY churn_rate DESC
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python"># Subquery: customers spending above the overall average
 q(&#x27;&#x27;&#x27;
 SELECT customer_id, plan, monthly_spend
@@ -292,9 +305,11 @@ LIMIT 5
 2            7     Basic         242.23
 3          254     Basic         237.17
 4          151   Premium         236.80</pre></div>
+</div>
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python"># CTE: same idea per PLAN, but readable top-to-bottom
 q(&#x27;&#x27;&#x27;
 WITH plan_stats AS (
@@ -316,6 +331,7 @@ LIMIT 5
 2          151   Premium         236.80     63.58       173.22
 3           54  Standard         244.80     72.65       172.15
 4          254     Basic         237.17     68.28       168.89</pre></div>
+</div>
 </section>
 
 <section>
@@ -339,6 +355,7 @@ LIMIT 5
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python"># Rank customers by spend WITHIN each plan (top spender in a plan = rank 1)
 q(&#x27;&#x27;&#x27;
 SELECT customer_id, plan, monthly_spend,
@@ -357,9 +374,11 @@ LIMIT 9
 6           20  Basic         188.73           7
 7            1  Basic         186.65           8
 8           25  Basic         183.64           9</pre></div>
+</div>
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python"># Attach each plan&#x27;s average to EVERY row (no GROUP BY collapse) and compute the gap
 q(&#x27;&#x27;&#x27;
 SELECT customer_id, plan, monthly_spend,
@@ -375,6 +394,7 @@ LIMIT 5
 2          151   Premium         236.80     63.58  173.22
 3           54  Standard         244.80     72.65  172.15
 4          254     Basic         237.17     68.28  168.89</pre></div>
+</div>
 </section>
 
 <section>
@@ -414,6 +434,7 @@ LIMIT 5
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python"># Worked example of a common interview move: conditional aggregation (a pivot in SQL)
 q(&#x27;&#x27;&#x27;
 SELECT plan,
@@ -426,6 +447,7 @@ GROUP BY plan
 0     Basic      101     148
 1   Premium       23      72
 2  Standard       33     123</pre></div>
+</div>
 </section>
 
 <section>
@@ -437,10 +459,12 @@ GROUP BY plan
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python">con.close()   # always close the connection when done
 print(&quot;connection closed — module complete&quot;)</code></pre>
 <div class="output stream"><pre>connection closed — module complete
 </pre></div>
+</div>
 </section>
 
 <section>
@@ -471,6 +495,16 @@ print(&quot;connection closed — module complete&quot;)</code></pre>
       <div class="foot-copy">&copy; 2026 DS Bridging Bootcamp. All rights reserved.</div>
     </div>
   </footer>
+
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="/lessons/0-absolute-basics-python.html">Lessons</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/interview.html">Interview Sim</a>
+    <a href="/certificate.html">Certificate</a>
+    <a href="/glossary.html">Glossary</a>
+    <a href="/flashcards.html">Flashcards</a>
+    <a href="/" class="mobile-cta">Start Learning</a>
+  </div>
 
 </body>
 

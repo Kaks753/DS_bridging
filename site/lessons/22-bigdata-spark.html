@@ -134,6 +134,7 @@
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python"># Try to start a real local Spark session. Fall back to pandas if unavailable.
 SPARK_OK = False
 try:
@@ -165,6 +166,7 @@ To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLeve
 <div class="output stream"><pre>Spark version: 4.2.0
 default parallelism (cores): 2
 </pre></div>
+</div>
 </section>
 
 <section>
@@ -175,6 +177,7 @@ default parallelism (cores): 2
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python">if SPARK_OK:
     data = [
         (&quot;Ann&quot;,  &quot;Nairobi&quot;,  &quot;Premium&quot;,  92000, 3),
@@ -220,6 +223,7 @@ else:
 
 num partitions: 2
 </pre></div>
+</div>
 </section>
 
 <section>
@@ -234,6 +238,7 @@ num partitions: 2
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python">if SPARK_OK:
     result = (sdf
               .filter(F.col(&quot;income&quot;) &gt; 50000)             # WHERE
@@ -254,6 +259,7 @@ else:
 +----+-------+--------+--------+
 
 </pre></div>
+</div>
 </section>
 
 <section>
@@ -282,6 +288,7 @@ else:
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python">if SPARK_OK:
     (sdf.groupBy(&quot;city&quot;)
         .agg(F.count(&quot;*&quot;).alias(&quot;customers&quot;),
@@ -305,6 +312,7 @@ else:
 +-------+---------+----------+---------+
 
 </pre></div>
+</div>
 </section>
 
 <section>
@@ -319,6 +327,7 @@ else:
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python">if SPARK_OK:
     plans = spark.createDataFrame(
         [(&quot;Basic&quot;, 10), (&quot;Standard&quot;, 25), (&quot;Premium&quot;, 60)],
@@ -352,6 +361,7 @@ else:
 +----+-------+--------+------+-----------+-------------------+
 
 </pre></div>
+</div>
 </section>
 
 <section>
@@ -366,6 +376,7 @@ else:
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python">if SPARK_OK:
     sdf.createOrReplaceTempView(&quot;customers&quot;)
     spark.sql(&#x27;&#x27;&#x27;
@@ -393,6 +404,7 @@ else:
 
 </pre></div>
 <div class="output stream"><pre>                                                                                </pre></div>
+</div>
 </section>
 
 <section>
@@ -409,6 +421,7 @@ else:
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python">if SPARK_OK:
     plan = (sdf.filter(F.col(&quot;income&quot;) &gt; 40000)
                .groupBy(&quot;city&quot;).count())
@@ -442,6 +455,7 @@ AdaptiveSparkPlan isFinalPlan=false
 
 </pre></div>
 <div class="output stream"><pre>                                                                                </pre></div>
+</div>
 </section>
 
 <section>
@@ -449,12 +463,14 @@ AdaptiveSparkPlan isFinalPlan=false
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python"># Always release cluster resources when done.
 if SPARK_OK:
     spark.stop()
     print(&quot;Spark session stopped.&quot;)</code></pre>
 <div class="output stream"><pre>Spark session stopped.
 </pre></div>
+</div>
 </section>
 
 <section>
@@ -525,6 +541,16 @@ if SPARK_OK:
       <div class="foot-copy">&copy; 2026 DS Bridging Bootcamp. All rights reserved.</div>
     </div>
   </footer>
+
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="/lessons/0-absolute-basics-python.html">Lessons</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/interview.html">Interview Sim</a>
+    <a href="/certificate.html">Certificate</a>
+    <a href="/glossary.html">Glossary</a>
+    <a href="/flashcards.html">Flashcards</a>
+    <a href="/" class="mobile-cta">Start Learning</a>
+  </div>
 
 </body>
 

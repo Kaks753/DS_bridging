@@ -74,6 +74,7 @@
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python">import numpy as np
 import pandas as pd
 
@@ -98,6 +99,7 @@ Data columns (total 9 columns):
 dtypes: float64(3), int64(4), object(2)
 memory usage: 35.8+ KB
 </pre></div>
+</div>
 </section>
 
 <section>
@@ -121,8 +123,10 @@ memory usage: 35.8+ KB
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python">raw = df.copy()          # keep the untouched original — our safety net
 clean = df.copy()        # we transform THIS one</code></pre>
+</div>
 </section>
 
 <section>
@@ -146,6 +150,7 @@ clean = df.copy()        # we transform THIS one</code></pre>
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python">print(&quot;exact duplicate rows:&quot;, clean.duplicated().sum())
 clean = clean.drop_duplicates()
 print(&quot;after dropping exact dupes:&quot;, clean.shape)
@@ -158,6 +163,7 @@ after dropping exact dupes: (500, 9)
 duplicate customer_id: 0
 after dedup on key: (500, 9)
 </pre></div>
+</div>
 </section>
 
 <section>
@@ -177,6 +183,7 @@ after dedup on key: (500, 9)
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python">print(&quot;BEFORE — raw unique cities:&quot;)
 print(sorted(clean[&quot;city&quot;].unique().tolist()))
 
@@ -190,6 +197,7 @@ print(sorted(clean[&quot;city&quot;].unique().tolist()))</code></pre>
 AFTER — standardized cities:
 [&#x27;Eldoret&#x27;, &#x27;Kisumu&#x27;, &#x27;Mombasa&#x27;, &#x27;Nairobi&#x27;, &#x27;Nakuru&#x27;]
 </pre></div>
+</div>
 </section>
 
 <section>
@@ -213,6 +221,7 @@ AFTER — standardized cities:
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python">plan_type = pd.CategoricalDtype(categories=[&quot;Basic&quot;, &quot;Standard&quot;, &quot;Premium&quot;],
                                 ordered=True)
 clean[&quot;plan&quot;] = clean[&quot;plan&quot;].astype(plan_type)
@@ -227,6 +236,7 @@ print(&quot;income dtype:&quot;, clean[&quot;income&quot;].dtype)</code></pre>
 rows with plan &gt; Basic: 251
 income dtype: float64
 </pre></div>
+</div>
 </section>
 
 <section>
@@ -250,6 +260,7 @@ income dtype: float64
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python"># Simulate messy names so you see the fix (real files really look like this):
 messy = clean.copy()
 messy.columns = [&quot;Customer ID&quot;, &quot;Age &quot;, &quot;Plan&quot;, &quot;Monthly  Charges&quot;,
@@ -270,6 +281,7 @@ print(&quot;AFTER: &quot;, list(messy.columns)[:7])</code></pre>
 <div class="output stream"><pre>BEFORE: [&#x27;Customer ID&#x27;, &#x27;Age &#x27;, &#x27;Plan&#x27;, &#x27;Monthly  Charges&#x27;, &#x27;City&#x27;, &#x27;Income&#x27;, &#x27;Churn&#x27;]
 AFTER:  [&#x27;customer_id&#x27;, &#x27;age&#x27;, &#x27;plan&#x27;, &#x27;monthly_charges&#x27;, &#x27;city&#x27;, &#x27;income&#x27;, &#x27;churn&#x27;]
 </pre></div>
+</div>
 </section>
 
 <section>
@@ -289,6 +301,7 @@ AFTER:  [&#x27;customer_id&#x27;, &#x27;age&#x27;, &#x27;plan&#x27;, &#x27;month
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python"># customers.csv has no date, so we attach a realistic &#x27;signup_date&#x27; to teach parsing.
 rng = np.random.default_rng(0)
 n = len(clean)
@@ -306,6 +319,7 @@ print(&quot;dtype after to_datetime:&quot;, clean[&quot;signup_date&quot;].dtype
 [&#x27;2023-09-13&#x27;, &#x27;2023-04-10&#x27;, &#x27;2023-01-09&#x27;]
 dtype after to_datetime: datetime64[ns]
 </pre></div>
+</div>
 </section>
 
 <section>
@@ -313,6 +327,7 @@ dtype after to_datetime: datetime64[ns]
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python"># The .dt accessor: pull calendar parts out of a datetime column (vectorized).
 clean[&quot;signup_year&quot;]    = clean[&quot;signup_date&quot;].dt.year
 clean[&quot;signup_month&quot;]   = clean[&quot;signup_date&quot;].dt.month
@@ -328,6 +343,7 @@ print(clean[[&quot;signup_date&quot;, &quot;signup_year&quot;, &quot;signup_mont
 3  2022-07-16         2022             7       Saturday             534
 4  2022-08-13         2022             8       Saturday             506
 </pre></div>
+</div>
 </section>
 
 <section>
@@ -367,6 +383,7 @@ print(clean[[&quot;signup_date&quot;, &quot;signup_year&quot;, &quot;signup_mont
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python">miss = clean.isna().sum()
 miss_pct = (clean.isna().mean() * 100).round(1)
 print(pd.DataFrame({&quot;missing&quot;: miss, &quot;pct&quot;: miss_pct})[miss &gt; 0])</code></pre>
@@ -374,6 +391,7 @@ print(pd.DataFrame({&quot;missing&quot;: miss, &quot;pct&quot;: miss_pct})[miss 
 age          20  4.0
 income       23  4.6
 </pre></div>
+</div>
 </section>
 
 <section>
@@ -381,6 +399,7 @@ income       23  4.6
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python"># Diagnose: is income-missingness related to plan? (built as MAR on Premium)
 tmp = clean.copy()
 tmp[&quot;income_missing&quot;] = tmp[&quot;income&quot;].isna()
@@ -393,6 +412,7 @@ Standard    0.000
 Premium     0.242
 Name: income_missing, dtype: float64
 </pre></div>
+</div>
 </section>
 
 <section>
@@ -400,6 +420,7 @@ Name: income_missing, dtype: float64
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python">clean[&quot;income_was_missing&quot;] = clean[&quot;income&quot;].isna().astype(int)
 
 # group-wise median (robust to the income outlier) imputation
@@ -415,6 +436,7 @@ print(rem[rem &gt; 0] if rem.sum() else &quot;none — all filled&quot;)</code><
 <div class="output stream"><pre>remaining missing:
 none — all filled
 </pre></div>
+</div>
 </section>
 
 <section>
@@ -446,6 +468,7 @@ none — all filled
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python">def iqr_bounds(s, k=1.5):
     q1, q3 = s.quantile(0.25), s.quantile(0.75)
     iqr = q3 - q1
@@ -465,6 +488,7 @@ income outliers flagged: 26
 53           54  Standard   135609.76
 85           86     Basic   133072.35
 </pre></div>
+</div>
 </section>
 
 <section>
@@ -476,12 +500,14 @@ income outliers flagged: 26
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python">clean[&quot;income_capped&quot;] = clean[&quot;income&quot;].clip(lower=low, upper=high)
 print(&quot;max income before cap:&quot;, clean[&quot;income&quot;].max())
 print(&quot;max income after  cap:&quot;, clean[&quot;income_capped&quot;].max().round(0))</code></pre>
 <div class="output stream"><pre>max income before cap: 5000000.0
 max income after  cap: 109551.0
 </pre></div>
+</div>
 </section>
 
 <section>
@@ -501,6 +527,7 @@ max income after  cap: 109551.0
 </section>
 
 <section>
+<div class="codecell">
 <pre><code class="language-python">assert clean.duplicated().sum() == 0, &quot;still have exact dupes&quot;
 assert clean[&quot;customer_id&quot;].is_unique, &quot;customer_id not unique&quot;
 assert clean.isna().sum().sum() == 0, &quot;still have missing values&quot;
@@ -515,6 +542,7 @@ final shape: (500, 16)
 </pre></div>
 <div class="output stream"><pre>saved data/customers_clean.csv
 </pre></div>
+</div>
 </section>
 
 <section>
@@ -564,6 +592,16 @@ final shape: (500, 16)
       <div class="foot-copy">&copy; 2026 DS Bridging Bootcamp. All rights reserved.</div>
     </div>
   </footer>
+
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="/lessons/0-absolute-basics-python.html">Lessons</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/interview.html">Interview Sim</a>
+    <a href="/certificate.html">Certificate</a>
+    <a href="/glossary.html">Glossary</a>
+    <a href="/flashcards.html">Flashcards</a>
+    <a href="/" class="mobile-cta">Start Learning</a>
+  </div>
 
 </body>
 
