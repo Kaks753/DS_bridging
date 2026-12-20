@@ -15,6 +15,11 @@ import shutil
 from pathlib import Path
 from datetime import datetime
 
+try:
+    from PIL import Image, ImageDraw, ImageFont
+except ImportError:
+    Image = ImageDraw = ImageFont = None
+
 # ---------------------------------------------------------------------------
 # Configuration
 # ---------------------------------------------------------------------------
@@ -686,6 +691,52 @@ def build_pwa_manifest():
     write_html(SITE / "manifest.json", json.dumps(manifest, indent=2) + "\n")
 
 
+def build_pwa_icons():
+    """Generate PWA icon PNGs at required sizes — purple square with "DS" text."""
+    if Image is None:
+        print("  [skip] Pillow not installed; PWA icons not generated")
+        return
+    icons_dir = SITE / "assets" / "icons"
+    icons_dir.mkdir(parents=True, exist_ok=True)
+
+    sizes = [72, 96, 128, 144, 152, 180, 192, 384, 512]
+    theme = "#7c5cff"
+    text_color = "#ffffff"
+
+    for size in sizes:
+        img = Image.new("RGB", (size, size), theme)
+        draw = ImageDraw.Draw(img)
+        # Try to load a font; fall back to default
+        try:
+            font = ImageFont.truetype("arial.ttf", int(size * 0.45))
+        except Exception:
+            font = ImageFont.load_default()
+        text = "DS"
+        bbox = draw.textbbox((0, 0), text, font=font)
+        tw = bbox[2] - bbox[0]
+        th = bbox[3] - bbox[1]
+        draw.text(((size - tw) / 2, (size - th) / 2 - bbox[1]), text, font=font, fill=text_color)
+        img.save(icons_dir / f"icon-{size}.png", "PNG")
+
+    # maskable icon — same but with safe zone padding
+    maskable_size = 512
+    safe = int(maskable_size * 0.167)  # 85px padding
+    img = Image.new("RGB", (maskable_size, maskable_size), theme)
+    draw = ImageDraw.Draw(img)
+    draw.rectangle([safe, safe, maskable_size - safe, maskable_size - safe], fill=theme)
+    try:
+        font = ImageFont.truetype("arial.ttf", int(maskable_size * 0.3))
+    except Exception:
+        font = ImageFont.load_default()
+    text = "DS"
+    bbox = draw.textbbox((0, 0), text, font=font)
+    tw = bbox[2] - bbox[0]
+    th = bbox[3] - bbox[1]
+    draw.text(((maskable_size - tw) / 2, (maskable_size - th) / 2 - bbox[1]), text, font=font, fill=text_color)
+    img.save(icons_dir / "icon-maskable-512.png", "PNG")
+    print(f"  OK: generated {len(sizes) + 1} PWA icons in assets/icons/")
+
+
 # ---------------------------------------------------------------------------
 # Service worker - simplified, avoids quote issues
 # ---------------------------------------------------------------------------
@@ -837,6 +888,7 @@ def build():
 
     # 7. Build PWA manifest + service worker
     build_pwa_manifest()
+    build_pwa_icons()
     build_sw()
 
     # 8. Generate sitemap and robots.txt

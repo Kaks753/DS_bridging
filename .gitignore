@@ -3,6 +3,7 @@ public/
 
 # Build artifacts
 .site/lessons/*.html
+/site/assets/icons/
 
 # Dependencies
 node_modules/
