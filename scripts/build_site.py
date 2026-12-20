@@ -147,6 +147,8 @@ INDEX_HTML_PARTS = [
     '',
     '<link rel="manifest" href="/manifest.json">',
     '',
+    '<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=\'http://www.w3.org/2000/svg\'%20viewBox=\'0%200%2064%2064\'%3E%3Ctext%20fill=\'%237c5cff\'%20font-family=\'Verdana\'%20font-size=\'34\'%20text-anchor=\'middle\'%3E%3Ctspan%20x=\'32\'%20y=\'50\'%3E📚%3C/tspan%3E%3C/text%3E%3C/svg%3E">',
+    '',
     '<meta name="theme-color" content="#7c5cff">',
     '',
     '<meta name="robots" content="index, follow">',
