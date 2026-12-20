@@ -2,108 +2,98 @@
 <html lang="en">
 
 <head>
-
-<meta charset="utf-8">
-
-<meta name="viewport" content="width=device-width, initial-scale=1">
-
-<title>DS Bridging Bootcamp — Free Data Science Training</title>
-
-<link rel="stylesheet" href="/assets/style.css">
-
-<link rel="manifest" href="/manifest.json">
-
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Ctext%20fill='%237c5cff'%20font-family='Verdana'%20font-size='34'%20text-anchor='middle'%3E%3Ctspan%20x='32'%20y='50'%3E📚%3C/tspan%3E%3C/text%3E%3C/svg%3E">
-
-<meta name="theme-color" content="#7c5cff">
-
-<meta name="robots" content="index, follow">
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DS Bridging Bootcamp — Free Data Science Training</title>
+  <link rel="stylesheet" href="/assets/style.css">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Ctext%20fill='%237c5cff'%20font-family='Verdana'%20font-size='34'%20text-anchor='middle'%3E%3Ctspan%20x='32'%20y='50'%3E📚%3C/tspan%3E%3C/text%3E%3C/svg%3E">
+  <meta name="theme-color" content="#7c5cff">
+  <meta name="robots" content="index, follow">
 </head>
 
 <body>
 
   <a class="skip-link" href="#top"><span class="visually-skip">Skip to main content</span></a>
 
+  <!-- FLOATING ISLAND TOPNAV -->
+  <nav class="topnav" id="top">
+    <div class="topnav-brand">DS Bridging</div>
+    <div class="topnav-links">
+      <a href="/lessons/">Lessons</a>
+      <a href="/projects.html">Projects</a>
+      <a href="/interview.html">Interview Sim</a>
+      <a href="/certificate.html">Certificate</a>
+      <a class="topnav-user" id="topnav-user">Guest</a>
+      <button class="theme-toggle" id="theme-toggle" title="Toggle dark/light theme" aria-label="Toggle dark/light theme">🌓</button>
+    </div>
+  </nav>
+
   <!-- HERO SECTION -->
-  <header class="hero" id="top">
+  <header class="hero">
     <div class="hero-inner">
-      <h1>Data Science Bridging Bootcamp</h1>
-      <p class="hero-subtitle">Free, self-paced training to bridge your knowledge gaps</p>
-      <nav class="topnav">
-        <div class="topnav-brand">DS Bridging Bootcamp</div>
-        <div class="topnav-links">
-          <a href="/lessons/">Lessons</a>
-          <a href="/projects.html">Projects</a>
-          <a href="/interview.html">Interview Sim</a>
-          <a href="/certificate.html">Certificate</a>
-          <a class="topnav-user" id="topnav-user">Guest</a>
-          <button class="theme-toggle" id="theme-toggle" title="Toggle dark/light theme" aria-label="Toggle dark/light theme">🌓</button>
+      <div class="hero-content reveal">
+        <h1>Data Science Bridging Bootcamp</h1>
+        <p class="hero-subtitle">Free, self-paced training to bridge your knowledge gaps and master real-world ML & Data Science.</p>
+        <div class="hero-cta">
+          <a href="/lessons/" class="cta">Start Learning Now ↗</a>
         </div>
-      </nav>
+      </div>
     </div>
   </header>
 
-  <main>
+  <main class="container">
 
-    <section class="intro">
+    <section class="intro reveal">
       <h2>Welcome</h2>
       <p>This bootcamp provides a structured pathway through fundamental data science concepts, tools, and practices. Each lesson includes hands-on notebooks, interactive elements, and printable resources.</p>
-
-      <h2>Quick navigation</h2>
-      <ul>
-        <li><a href="/lessons/">Lesson index</a></li>
-        <li><a href="/projects.html">Capstone projects</a></li>
-        <li><a href="/interview.html">Interview simulator</a></li>
-        <li><a href="/certificate.html">Completion certificate</a></li>
-      </ul>
-
     </section>
 
-    <section class="lesson-index">
+    <section class="lesson-index reveal">
       <h2>Lesson Index</h2>
       <ol>
-        <li><a href="/lessons/0-absolute-basics-python.html">0. Absolute Basics Python</a>
-        <li><a href="/lessons/01-numpy.html">1. NumPy</a>
-        <li><a href="/lessons/02-pandas.html">2. Pandas</a>
-        <li><a href="/lessons/03-data-cleaning.html">3. Data Cleaning</a>
-        <li><a href="/lessons/04-eda-visualization.html">4. EDA & Visualization</a>
-        <li><a href="/lessons/05-statistics-probability.html">5. Statistics & Probability</a>
-        <li><a href="/lessons/06-feature-engineering-scaling.html">6. Feature Engineering & Scaling</a>
-        <li><a href="/lessons/07-regression.html">7. Regression</a>
-        <li><a href="/lessons/08-classification-knn.html">8. Classification (KNN)</a>
-        <li><a href="/lessons/09-evaluation-cv-gridsearch.html">9. Evaluation & CV/GridSearch</a>
-        <li><a href="/lessons/10-trees-ensembles-boosting.html">10. Trees, Ensembles & Boosting</a>
-        <li><a href="/lessons/11-clustering-pca.html">11. Clustering & PCA</a>
-        <li><a href="/lessons/12-neural-networks-intro.html">12. Neural Networks Intro</a>
-        <li><a href="/lessons/13-job-readiness-interview-prep.html">13. Job Readiness & Interview Prep</a>
-        <li><a href="/lessons/14-sql-for-data-science.html">14. SQL for Data Science</a>
-        <li><a href="/lessons/15-apis-web-scraping.html">15. APIs & Web Scraping</a>
-        <li><a href="/lessons/16-probability-combinatorics-bayes.html">16. Probability, Combinatorics & Bayes</a>
-        <li><a href="/lessons/17-ab-testing-anova-power.html">17. A/B Testing, ANOVA & Power</a>
-        <li><a href="/lessons/18-oop-linear-algebra-calculus.html">18. OOP, Linear Algebra & Calculus</a>
-        <li><a href="/lessons/19-time-series.html">19. Time Series & Forecasting</a>
-        <li><a href="/lessons/20-nlp-recommendation-systems.html">20. NLP & Recommendation Systems</a>
-        <li><a href="/lessons/21-bash-git.html">21. Bash & Git for Data Science</a>
-        <li><a href="/lessons/22-bigdata-spark.html">22. Big Data & Apache Spark</a>
-        <li><a href="/lessons/23-aws-deployment-mlops.html">23. AWS Deployment & MLOps</a>
-
+        <li><a href="/lessons/0-absolute-basics-python.html">0. Absolute Basics Python</a></li>
+        <li><a href="/lessons/01-numpy.html">1. NumPy</a></li>
+        <li><a href="/lessons/02-pandas.html">2. Pandas</a></li>
+        <li><a href="/lessons/03-data-cleaning.html">3. Data Cleaning</a></li>
+        <li><a href="/lessons/04-eda-visualization.html">4. EDA & Visualization</a></li>
+        <li><a href="/lessons/05-statistics-probability.html">5. Statistics & Probability</a></li>
+        <li><a href="/lessons/06-feature-engineering-scaling.html">6. Feature Engineering & Scaling</a></li>
+        <li><a href="/lessons/07-regression.html">7. Regression</a></li>
+        <li><a href="/lessons/08-classification-knn.html">8. Classification (KNN)</a></li>
+        <li><a href="/lessons/09-evaluation-cv-gridsearch.html">9. Evaluation & CV/GridSearch</a></li>
+        <li><a href="/lessons/10-trees-ensembles-boosting.html">10. Trees, Ensembles & Boosting</a></li>
+        <li><a href="/lessons/11-clustering-pca.html">11. Clustering & PCA</a></li>
+        <li><a href="/lessons/12-neural-networks-intro.html">12. Neural Networks Intro</a></li>
+        <li><a href="/lessons/13-job-readiness-interview-prep.html">13. Job Readiness & Interview Prep</a></li>
+        <li><a href="/lessons/14-sql-for-data-science.html">14. SQL for Data Science</a></li>
+        <li><a href="/lessons/15-apis-web-scraping.html">15. APIs & Web Scraping</a></li>
+        <li><a href="/lessons/16-probability-combinatorics-bayes.html">16. Probability, Combinatorics & Bayes</a></li>
+        <li><a href="/lessons/17-ab-testing-anova-power.html">17. A/B Testing, ANOVA & Power</a></li>
+        <li><a href="/lessons/18-oop-linear-algebra-calculus.html">18. OOP, Linear Algebra & Calculus</a></li>
+        <li><a href="/lessons/19-time-series.html">19. Time Series & Forecasting</a></li>
+        <li><a href="/lessons/20-nlp-recommendation-systems.html">20. NLP & Recommendation Systems</a></li>
+        <li><a href="/lessons/21-bash-git.html">21. Bash & Git for Data Science</a></li>
+        <li><a href="/lessons/22-bigdata-spark.html">22. Big Data & Apache Spark</a></li>
+        <li><a href="/lessons/23-aws-deployment-mlops.html">23. AWS Deployment & MLOps</a></li>
       </ol>
     </section>
 
-    <section class="resources">
+    <section class="resources reveal">
       <h2>Resources</h2>
       <ul>
         <li><a href="/rss-changelog.xml">RSS changelog</a></li>
         <li><a href="/manifest.json">PWA manifest</a></li>
       </ul>
     </section>
+
   </main>
 
   <footer>
     <p>&copy; 2026 DS Bridging Bootcamp. All rights reserved.</p>
   </footer>
 
+  <script src="/assets/app.js"></script>
 </body>
 
 </html>
