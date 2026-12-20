@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="utf-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Summary — what you can now do</title>
+
+<link rel="stylesheet" href="/assets/style.css">
+
+<link rel="manifest" href="/manifest.json">
+
+</head>
+
+<body>
+
+  <a class="skip-link" href="#top"><span class="visually-skip">Skip to main content</span></a>
+
+  <!-- LESSON HEADER -->
+  <header class="lesson-header">
+    <div class="lesson-nav">
+      <a class="prev" href="<a class="pn prev" href="/lessons/0-absolute-basics-python.html">← Absolute Basics Python</a>" title="Previous lesson">&laquo; Previous</a>
+      <h1 id="top">Summary — what you can now do</h1>
+      <a class="next" href="<a class="pn next" href="/lessons/02-pandas.html">Pandas →</a>" title="Next lesson">Next &raquo;</a>
+    </div>
+  </header>
+
+  <main class="lesson-content">
+    <section>
+# Module 1 — NumPy: Fast Maths on Lots of Numbers
+
+In <strong>Module 0</strong> you learned plain Python: variables, lists, loops, functions. That's
+perfect for a <em>few</em> values. But data science means *millions* of numbers, and plain
+Python lists are too slow and clumsy for that. Enter **NumPy** — the library that
+makes number-crunching fast and easy. Almost every other tool (pandas, scikit-learn,
+matplotlib) is built on top of it, so this is bedrock.
+
+By the end you'll understand, and be able to explain simply:
+- what a NumPy **array** is and why it beats a plain list for numbers
+- **vectorization** — doing maths on a whole column at once (and why it's fast)
+- **boolean masking** — filtering data with a yes/no test
+- **broadcasting** — combining differently-shaped arrays
+- the **axis** argument (the classic beginner confusion — we'll make it obvious)
+
+> Same teaching rhythm as Module 0: 🌱 plain English → 🔤 code line-by-line →
+> 🎓 go deeper → ✅ takeaway.
+</section>
+
+<section>
+## 1.1 What is an array, and why not just a list?
+</section>
+
+<section>
+> 🌱 <strong>In plain English</strong>
+>
+> A <em></em>NumPy array** is like a Python **list**, but with two superpowers:
+> 1. Every item is the **same type** (all numbers), packed tightly in memory.
+> 2. You can do maths on the **whole thing at once** — `prices * 1.16` adds 16% VAT to
+>    *every* price in one line, no loop needed.
+>
+> Analogy: a Python list is a **mixed drawer** (socks, keys, a phone) — flexible but
+> slow to search. A NumPy array is a **loaded ammo clip** — all identical rounds,
+> lined up, ready to fire together. That uniformity is what makes it fast.
+>
+> We import NumPy with its universal nickname `np` (everyone writes `np`).
+</section>
+
+<section>
+```python<br>>> list : [100, 200, 300]
+
+>> array: [100 200 300]
+
+>> with 16% VAT: [116. 232. 348.]
+
+>> all doubled  : [200 400 600]
+<br>```
+</section>
+
+<section>
+> 🔤 <strong>Reading the code (line by line)</strong>
+>
+> - `import numpy as np` → load the toolbox, call it `np`.
+> - `np.array([100, 200, 300])` → build an array from a list of numbers.
+> - `prices <em> 1.16` → multiply </em>*every** element by 1.16 in one go → the VAT-inclusive
+>   prices. With a plain list, `[100,200,300] * 1.16` would **error** — lists don't do
+>   maths like that. This "do it to everything at once" is the whole point of NumPy.
+</section>
+
+<section>
+> 📖 <strong>array</strong> = NumPy's list-like container where every item is the same type, allowing whole-array maths
+</section>
+
+<section>
+> 📖 <strong>np</strong> = the standard nickname for NumPy (from `import numpy as np`)
+</section>
+
+<section>
+> ✅ <strong>Takeaway</strong> — A NumPy array holds same-typed numbers and lets you do maths on all of them at once.
+</section>
+
+<section>
+> ✍️ <strong>Try this yourself</strong> — Make an array `[10, 20, 30]` and print it with 10% added to each value.
+</section>
+
+<section>
+## 1.2 Why arrays are FAST — 'vectorization'
+</section>
+
+<section>
+> 🌱 <strong>In plain English</strong>
+>
+> "<em></em>Vectorization**" is a fancy word for a simple idea: **do the operation on the
+> whole array at once**, instead of looping item by item. NumPy then runs that loop
+> in fast, pre-compiled code under the hood (written in the C language) rather than in
+> slower Python.
+>
+> Analogy: paying 1,000 people one-by-one at a counter (a Python loop) vs sending one
+> bank instruction that pays all 1,000 at once (vectorized). Same result — wildly
+> different speed. Let's *measure* it.
+</section>
+
+<section>
+```python<br>>> Python loop     : 0.8962 seconds
+
+>> NumPy vectorized: 0.1062 seconds
+
+>> NumPy was about 8x faster
+<br>```
+</section>
+
+<section>
+> 🔤 <strong>Reading the code (line by line)</strong>
+>
+> - `np.arange(n)` → like `range(n)` from Module 0, but produces an <em></em>array** of
+>   `0..n-1` instead of a plain range.
+> - `[x * x for x in py_list]` → the Python way: a loop that squares each number
+>   (this is a *list comprehension* — a compact loop).
+> - `arr ** 2` → the NumPy way: `**` means "to the power of", so this squares **every**
+>   element at once. `** 2` = squared.
+> - `time.perf_counter()` → a stopwatch; we subtract start from end to time each way.
+</section>
+
+<section>
+> 🎓 <strong>Go deeper</strong>
+>
+> Why is plain Python slow here? In a Python list, each number is a full Python
+> <em>object</em> carrying extra baggage (its type, a reference count, etc.), and every `*`
+> goes through the interpreter one value at a time. NumPy instead stores the numbers
+> as a single tight block of one type (its **dtype**) and runs the multiply loop in
+> compiled C. Rule of thumb you'll live by: **if you're writing a `for` loop over a
+> NumPy array or a pandas column, pause — there's almost always a faster vectorized
+> way.**
+</section>
+
+<section>
+> 📖 <strong>vectorization</strong> = doing an operation on a whole array at once instead of looping element by element
+</section>
+
+<section>
+> 📖 <strong>dtype</strong> = the single data type of every element in an array (e.g. int64, float64)
+</section>
+
+<section>
+> ✅ <strong>Takeaway</strong> — Vectorized whole-array maths is both shorter to write AND far faster than a Python loop.
+</section>
+
+<section>
+## 1.3 Making arrays; checking `shape` and `dtype`
+</section>
+
+<section>
+> 🌱 <strong>In plain English</strong>
+>
+> Arrays can be 1-D (a single row of numbers), 2-D (a grid — rows and columns, like a
+> spreadsheet), or more. Two things you'll check <em>constantly</em>:
+> - **`.shape`** — how big it is along each dimension, e.g. `(3, 2)` = 3 rows, 2 columns.
+> - **`.dtype`** — the type of every element (like `int64` or `float64`).
+>
+> Knowing an array's shape is like knowing a room's dimensions before buying a carpet
+> — it prevents almost every "sizes don't match" error later.
+</section>
+
+<section>
+```python<br>>> a        shape=(3,)  dtype=int64
+
+>> b        shape=(2, 2)  dtype=float64
+
+>> zeros    shape=(2, 3)  dtype=float64
+
+>> randoms  shape=(2, 2)  dtype=float64
+<br>```
+</section>
+
+<section>
+> 🔤 <strong>Reading the code (line by line)</strong>
+>
+> - `np.array([[...],[...]])` → nested lists make a 2-D array (a grid).
+> - `np.zeros((2, 3))` → a grid of zeros; the `(2, 3)` is the shape you want.
+> - `np.random.default_rng(0)` → make a random generator. The `0` is a <em></em>seed**: it
+>   makes the "random" numbers the *same every run*, so your work is reproducible.
+> - `rng.normal(0, 1, size=(2,2))` → 4 random numbers from a bell curve centred at 0.
+> - `x.shape` / `x.dtype` → report the size and element type of each array.
+</section>
+
+<section>
+> ⚠️ <strong>Watch out</strong> — Integer arrays can't hold `NaN` (the 'missing value' marker), because `NaN` is technically a <em>float</em>. So the moment a column gets a missing value it quietly turns into `float`. That's why a whole-number column often shows as `27.0` after cleaning — not a bug.
+</section>
+
+<section>
+> 📖 <strong>shape</strong> = the size of an array along each dimension, e.g. (rows, columns)
+</section>
+
+<section>
+> 📖 <strong>seed</strong> = a fixed starting number that makes 'random' results repeatable
+</section>
+
+<section>
+> ✅ <strong>Takeaway</strong> — Always know an array's `.shape` and `.dtype` — they prevent most size/type bugs.
+</section>
+
+<section>
+## 1.4 Indexing & slicing — and the 'view vs copy' trap
+</section>
+
+<section>
+> 🌱 <strong>In plain English</strong>
+>
+> Getting items out of an array works like lists from Module 0: positions start at
+> <em></em>0**, and `start:stop` grabs a slice (stop is *not* included).
+>
+> But here's a surprise beginners get bitten by: slicing a NumPy array gives you a
+> **view** — a *window* onto the *same* memory, not a fresh copy. So if you change the
+> window, you change the original too! To get an independent copy, call `.copy()`.
+>
+> Analogy: a view is a **live security-camera feed** of a room — draw on the feed and
+> you're really drawing in the room. `.copy()` is a **photograph** — scribble on it and
+> the room is untouched.
+</section>
+
+<section>
+```python<br>>> base       : [0 1 2 3 4 5 6 7 8 9]
+
+>> base[0]    : 0
+
+>> base[2:5]  : [2 3 4]
+
+>> base after editing view: [ 0  1 99 99 99  5  6  7  8  9]
+
+>> base after editing copy: [ 0  1 99 99 99  5  6  7  8  9]
+<br>```
+</section>
+
+<section>
+> 🔤 <strong>Reading the code (line by line)</strong>
+>
+> - `base[0]` → first element. `base[2:5]` → elements at 2, 3, 4 (the `stop` index 5
+>   is excluded — a Python rule worth memorising).
+> - `window = base[2:5]` → `window` is a <em></em>view**, sharing memory with `base`.
+> - `window[:] = 99` → `[:]` means "all elements of window"; setting it to 99 writes
+>   *through* the view into `base`, so `base` changes too.
+> - `.copy()` → makes a detached copy; editing `safe` leaves `base` alone.
+</section>
+
+<section>
+> ⚠️ <strong>Watch out</strong> — If you slice an array (or a pandas column later) and then modify it, and the original changes unexpectedly — this view/copy behaviour is why. Add `.copy()` when you want to be safe. In pandas the same issue shows up as the famous `SettingWithCopyWarning`.
+</section>
+
+<section>
+> 📖 <strong>view</strong> = a slice that shares memory with the original array (editing it edits the original)
+</section>
+
+<section>
+> 📖 <strong>copy</strong> = an independent duplicate; editing it does NOT affect the original
+</section>
+
+<section>
+> ✅ <strong>Takeaway</strong> — Slices are live views into the same memory; use `.copy()` when you need an independent one.
+</section>
+
+<section>
+## 1.5 Boolean masking — filtering with a yes/no test
+</section>
+
+<section>
+> 🌱 <strong>In plain English</strong>
+>
+> This is the tool you'll use <em>most</em> for cleaning and exploring data. The idea:
+> 1. Write a **condition** on the array (like `data > 0`). NumPy checks it for every
+>    element and returns an array of `True`/`False` — a **mask**.
+> 2. Put that mask in the square brackets to **keep only the `True` items**.
+>
+> Analogy: shine a filter over your data — everything that passes the test stays,
+> everything else is hidden. "Give me only the positive numbers" becomes one line.
+</section>
+
+<section>
+```python<br>>> the mask      : [ True False  True False False  True  True]
+
+>> positives only: [12  7 21  5]
+
+>> count positive: 4
+
+>> any negative? : True
+
+>> all positive? : False
+
+>> between 0 and 10: [7 5]
+<br>```
+</section>
+
+<section>
+> 🔤 <strong>Reading the code (line by line)</strong>
+>
+> - `data > 0` → compare every element to 0 → an array like `[True, False, True, ...]`.
+> - `data[mask]` → indexing with the mask keeps only the `True` positions.
+> - `mask.sum()` → since `True==1` and `False==0`, summing a mask <em></em>counts** the Trues.
+> - `.any()` / `.all()` → "is any True?" / "are all True?".
+> - `(data > 0) & (data < 10)` → two tests joined with `&` ("and"); keeps numbers that
+>   are *both* positive *and* under 10.
+</section>
+
+<section>
+> ⚠️ <strong>Watch out</strong> — On arrays use `&`, `|`, `~` — NOT the words `and`, `or`, `not` (those are for single True/False values, and error on arrays). Also wrap each condition in parentheses: `(a) & (b)`, because `&` otherwise binds too tightly.
+</section>
+
+<section>
+> 📖 <strong>boolean mask</strong> = an array of True/False used to filter another array
+</section>
+
+<section>
+> ✅ <strong>Takeaway</strong> — Make a True/False mask with a condition, then `array[mask]` keeps the matching items.
+</section>
+
+<section>
+> ✍️ <strong>Try this yourself</strong> — From `np.arange(20)`, keep only values that are even (hint: `x % 2 == 0`).
+</section>
+
+<section>
+## 1.6 Broadcasting — combining different-shaped arrays
+</section>
+
+<section>
+> 🌱 <strong>In plain English</strong>
+>
+> <em></em>Broadcasting** is NumPy automatically "stretching" a smaller array so it lines up
+> with a bigger one — so you can, say, subtract one number from every element, or
+> subtract a row of column-averages from every row of a grid, without writing loops.
+>
+> Analogy: a single **rubber stamp** (the small array) pressed across a whole sheet of
+> paper (the big array). NumPy repeats the small one to fit, *conceptually*, without
+> actually copying the data (so it stays fast).
+</section>
+
+<section>
+```python<br>>> column means: [4. 5. 6.]
+
+>> centered:
+
+>>  [[-3. -3. -3.]
+
+>>  [ 0.  0.  0.]
+
+>>  [ 3.  3.  3.]]
+
+>> new column means (~0): [0. 0. 0.]
+<br>```
+</section>
+
+<section>
+> 🔤 <strong>Reading the code (line by line)</strong>
+>
+> - `X.mean(axis=0)` → the mean <em></em>down each column** (more on `axis` in 1.7) → shape
+>   `(3,)`, one number per column.
+> - `X - col_means` → `X` is 3x3, `col_means` is length 3. Broadcasting lines the
+>   length-3 row up against **each** of the 3 rows and subtracts — "centre" every
+>   column on 0.
+> - The new column means are essentially 0, confirming each column was recentred.
+</section>
+
+<section>
+> 🎓 <strong>Go deeper</strong>
+>
+> This exact pattern — subtract the mean, then divide by the standard deviation — <em></em>is
+> what `StandardScaler` does** in scikit-learn (you'll meet it in the scaling module).
+> So you're not learning trivia; you're seeing the machinery inside a tool you'll use
+> for real models.
+>
+> Broadcasting rule (for later): two dimensions are compatible when they're **equal**,
+> or **one of them is 1**. NumPy stretches the size-1 dimension to match.
+</section>
+
+<section>
+```python<br>>> standardized:
+
+>>  [[-1.225 -1.225 -1.225]
+
+>>  [ 0.     0.     0.   ]
+
+>>  [ 1.225  1.225  1.225]]
+
+>> means ~0: [0. 0. 0.]
+
+>> stds  ~1: [1. 1. 1.]
+<br>```
+</section>
+
+<section>
+> 📖 <strong>broadcasting</strong> = NumPy auto-stretching a smaller array to combine with a larger one
+</section>
+
+<section>
+> ✅ <strong>Takeaway</strong> — Broadcasting lets you combine different-shaped arrays (e.g. subtract column means from every row) with no loops.
+</section>
+
+<section>
+## 1.7 The `axis` argument — the #1 confusion, made simple
+</section>
+
+<section>
+> 🌱 <strong>In plain English</strong>
+>
+> When you sum or average a 2-D array (a grid), you must say <em></em>which direction** to
+> squash. That direction is the **`axis`**:
+> - `axis=0` → squash **down the rows** → you get **one value per column**.
+> - `axis=1` → squash **across the columns** → you get **one value per row**.
+>
+> The simplest memory trick: **`axis` is the dimension that disappears.** If your grid
+> is `(2 rows, 3 cols)` and you sum with `axis=0`, the 2 rows collapse away and you're
+> left with 3 numbers (one per column).
+</section>
+
+<section>
+```python<br>>> M shape: (2, 3)
+
+>> sum axis=0 (down rows -> per column): [5 7 9]
+
+>> sum axis=1 (across cols -> per row) : [ 6 15]
+
+>> sum with no axis (everything)       : 21
+<br>```
+</section>
+
+<section>
+> 🔤 <strong>Reading the code (line by line)</strong>
+>
+> - `M.sum(axis=0)` → collapse the 2 rows → 3 column-totals `[1+4, 2+5, 3+6] = [5,7,9]`.
+> - `M.sum(axis=1)` → collapse the 3 columns → 2 row-totals `[1+2+3, 4+5+6] = [6,15]`.
+> - `M.sum()` → no axis given → add up everything → `21`.
+> Say it out loud: "axis=0 goes down the columns, axis=1 goes along the rows."
+</section>
+
+<section>
+> 📖 <strong>axis</strong> = the direction to collapse in a 2-D array: 0 = down rows (per column), 1 = across columns (per row)
+</section>
+
+<section>
+> ✅ <strong>Takeaway</strong> — `axis=0` = per-column (rows collapse); `axis=1` = per-row (columns collapse). Axis = the dimension that vanishes.
+</section>
+
+<section>
+## 1.8 Reshaping, and what `-1` means
+</section>
+
+<section>
+> 🌱 <strong>In plain English</strong>
+>
+> <em></em>Reshaping** re-arranges the same numbers into a new grid shape (the total count
+> must stay the same — you can't fit 12 numbers into a 3x5 grid). You'll do this often
+> because scikit-learn wants your features as a 2-D grid.
+>
+> The special value **`-1`** means *"you (NumPy) work out this dimension for me"* — handy
+> when you know you want, say, one column, but don't want to count the rows by hand.
+</section>
+
+<section>
+```python<br>>> original shape: (12,)
+
+>> as 3x4:
+
+>>  [[ 0  1  2  3]
+
+>>  [ 4  5  6  7]
+
+>>  [ 8  9 10 11]]
+
+>> as a single column, first 4 rows:
+
+>>  [[0]
+
+>>  [1]
+
+>>  [2]
+
+>>  [3]] ...
+<br>```
+</section>
+
+<section>
+> 🔤 <strong>Reading the code (line by line)</strong>
+>
+> - `v.reshape(3, 4)` → lay the 12 numbers out as 3 rows of 4 (3x4 = 12 ✓).
+> - `v.reshape(-1, 1)` → "one column, and NumPy figures out it needs 12 rows". Result
+>   shape `(12, 1)` — a tall single column.
+</section>
+
+<section>
+> 🎓 <strong>Go deeper</strong>
+>
+> `reshape(-1, 1)` shows up all the time with scikit-learn, because models expect the
+> feature matrix `X` to be <em></em>2-D**: shape `(n_samples, n_features)` = (rows of data,
+> columns of features). If you pass a 1-D array you'll get an error like *"Expected 2D
+> array, got 1D array instead"* — the fix is exactly `.reshape(-1, 1)`. Now that error
+> will never confuse you.
+</section>
+
+<section>
+> 📖 <strong>reshape</strong> = rearrange the same values into a new shape (total count must match)
+</section>
+
+<section>
+> ✅ <strong>Takeaway</strong> — `reshape` re-lays-out the same numbers; `-1` tells NumPy to compute that dimension; `reshape(-1,1)` makes a single column scikit-learn likes.
+</section>
+
+<section>
+## 1.9 A few Python-with-NumPy idioms worth knowing
+</section>
+
+<section>
+> 🌱 <strong>In plain English</strong>
+>
+> These compact patterns appear in real code and interviews. They're just tidy ways to
+> build lists, label things, and format numbers nicely. Skim, then reuse.
+</section>
+
+<section>
+```python<br>>> squares: [0, 1, 4, 9, 16, 25]
+
+>> 0 Ann
+
+>> 1 Ben
+
+>> 2 Cid
+
+>> Ann scored 90
+
+>> Ben scored 75
+
+>> Cid scored 88
+
+>> accuracy = 80.72%
+<br>```
+</section>
+
+<section>
+> 🔤 <strong>Reading the code (line by line)</strong>
+>
+> - `[x<em></em>2 for x in range(6)]` → a **list comprehension**: build `[0,1,4,9,16,25]` in
+>   one line instead of a multi-line loop.
+> - `enumerate(names)` → gives `(0,'Ann'), (1,'Ben'), ...` so you get the index too.
+> - `zip(names, scores)` → pairs them up: `('Ann',90), ('Ben',75), ...`.
+> - `f"...{acc:.2%}"` → an **f-string**: drop a variable straight into text; `:.2%`
+>   formats it as a percentage with 2 decimals.
+</section>
+
+<section>
+> ✅ <strong>Takeaway</strong> — List comprehensions, `enumerate`, `zip`, and f-strings make everyday data code short and readable.
+</section>
+
+<section>
+## 1.10 Practice (do these before Module 2)
+
+1. Make a `5x5` array of random integers 0–9 with seed 7. Print its <strong>column
+   means</strong> and its <em></em>row maxima**.
+2. From `np.arange(20)`, keep values that are divisible by 3 **and** greater than 5,
+   using one boolean mask.
+3. Given a `(4, 3)` array, subtract each **row's** mean from that row (hint: you'll
+   need `reshape(-1, 1)` so the row-means broadcast correctly).
+4. In one sentence, explain to a friend why editing a slice can change the original.
+</section>
+
+<section>
+```python<br>>> [[9 6 6 8 5]
+
+>>  [7 8 2 0 3]
+
+>>  [2 8 9 0 4]
+
+>>  [8 1 7 1 4]
+
+>>  [8 3 3 2 7]]
+
+>> col means : [6.8 5.2 5.4 2.2 4.6]
+
+>> row maxima: [9 8 9 8 8]
+<br>```
+</section>
+
+<section>
+> 🗣️ <strong>Say this in an interview</strong> — "NumPy is fast because it stores one type in tight memory and runs vectorized C
+loops, so I avoid Python loops over data. I'm fluent with boolean masking for
+filtering, broadcasting for shape-aligned maths, and I keep `axis` straight —
+axis 0 collapses rows to give per-column results."
+</section>
+
+<section>
+## Summary — what you can now do
+
+- Build <strong>arrays</strong> and check their <em></em>`shape`** and **`dtype`**.
+- Use **vectorization** (whole-array maths) instead of slow loops.
+- **Slice** arrays, and remember slices are **views** (use `.copy()` to detach).
+- **Filter** with boolean **masks** (`&`, `|`, `~`, with parentheses).
+- **Broadcast** to combine different shapes (the guts of standardizing data).
+- Keep **`axis`** straight (0 = per column, 1 = per row).
+- **Reshape** data, including `reshape(-1, 1)` for scikit-learn.
+
+Next: **Module 2 — Pandas**, where these ideas power real spreadsheet-style data.
+</section>
+  </main>
+
+  <footer>
+    <p>© 2026 DS Bridging Bootcamp • <a href="/">Home</a></p>
+  </footer>
+
+</body>
+
+</html>

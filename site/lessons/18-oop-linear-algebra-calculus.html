@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="utf-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Summary</title>
+
+<link rel="stylesheet" href="/assets/style.css">
+
+<link rel="manifest" href="/manifest.json">
+
+</head>
+
+<body>
+
+  <a class="skip-link" href="#top"><span class="visually-skip">Skip to main content</span></a>
+
+  <!-- LESSON HEADER -->
+  <header class="lesson-header">
+    <div class="lesson-nav">
+      <a class="prev" href="<a class="pn prev" href="/lessons/17-ab-testing-anova-power.html">← A/B Testing, ANOVA &amp; Power</a>" title="Previous lesson">&laquo; Previous</a>
+      <h1 id="top">Summary</h1>
+      <a class="next" href="" title="Next lesson">Next &raquo;</a>
+    </div>
+  </header>
+
+  <main class="lesson-content">
+    <section>
+# Module 18 — OOP + Linear Algebra & Calculus for ML
+
+Two pillars that make ML <em>click</em> instead of feeling like magic:
+1. <strong>OOP (Object-Oriented Programming)</strong> — the code structure behind scikit-learn
+   (every model is an object with `fit`/`predict`). Understanding it lets you write
+   custom transformers and read library source.
+2. **Linear algebra & calculus** — the math engine under the hood. Your degree gives
+   you the theory; here we ground it in the *exact* operations ML uses, so you can
+   explain gradient descent and PCA from the ground up.
+
+**What you'll be able to do by the end:**
+- Write a class with `__init__`, `self`, methods, and understand the sklearn
+  estimator pattern.
+- Read a dot product / matrix multiply as ML *meaning*, not abstract symbols.
+- Explain eigenvectors as the heart of PCA.
+- Implement **gradient descent** from scratch and know what the learning rate does.
+</section>
+
+<section>
+> 🌱 <strong>In plain English</strong>
+>
+> Two ideas, one plain sentence each:
+> - <em></em>OOP** is a way to bundle *data* and the *functions that work on it* into one tidy
+>   package (an "object") — like a smartphone bundling a camera, its photos, and the
+>   buttons to use them.
+> - **The math** is just two moves on tables of numbers: **multiply-and-add** (linear
+>   algebra) to make predictions, and **follow the slope downhill** (calculus) to
+>   improve them. Every model you've met is those two moves on repeat.
+</section>
+
+<section>
+```python<br>>> Tools ready.
+<br>```
+</section>
+
+<section>
+## 18.1 OOP — objects with state and behaviour
+</section>
+
+<section>
+> 🧠 <strong>Analogy</strong> — A <em></em>class** is a *cookie cutter*; an **object** is a *cookie* stamped from it. The
+cutter defines the shape (what data and actions every cookie has); each cookie is a
+separate thing with its own filling. `model = RandomForest()` stamps one cookie;
+`model.fit(X, y)` fills it with what it learned.
+</section>
+
+<section>
+> 📖 <strong>Class</strong> = a blueprint describing what data and actions its objects will have
+</section>
+
+<section>
+> 📖 <strong>Object / instance</strong> = one concrete thing built from a class, with its own data
+</section>
+
+<section>
+> 📖 <strong>self</strong> = the word a method uses to refer to 'this particular object'
+</section>
+
+<section>
+> 📖 <strong>Attribute</strong> = a piece of data stored on an object (its state)
+</section>
+
+<section>
+> 📖 <strong>Method</strong> = a function that belongs to an object (its behaviour)
+</section>
+
+<section>
+```python<br>>> RunningStats(name='spend', n=3) -> mean = 20.0
+<br>```
+</section>
+
+<section>
+> 🔤 <strong>Reading the code (line by line)</strong>
+>
+> - `__init__` is the setup that runs when you create the object; it stores the starting
+>   state (`name`, empty `values`).
+> - Every method takes `self` first — that's how it reaches <em>this</em> object's data.
+> - `add()` returns `self`, which is why we can chain `.add(10).add(20).add(30)` in one
+>   line.
+> - `__repr__` just makes `print(s)` show something readable instead of a memory address.
+</section>
+
+<section>
+### The scikit-learn estimator pattern (write your own transformer)
+
+Every sklearn transformer implements `fit` (learn parameters from training data) and
+`transform` (apply them). Inheriting from `BaseEstimator, TransformerMixin` makes your
+class drop straight into a <strong>Pipeline</strong>. Here's a custom scaler — now you'll know what
+`StandardScaler` actually <em>is</em> underneath.
+</section>
+
+<section>
+```python<br>>> learned mean: [50.35 50.1 ] | learned std: [7.4  6.66]
+
+>> transformed mean (~0): [-0. -0.] | std (~1): [1. 1.]
+
+>> matches sklearn StandardScaler: True
+<br>```
+</section>
+
+<section>
+> 🎓 <strong>Go deeper</strong>
+>
+> Two conventions worth internalizing: (1) <em></em>`fit` learns and stores** results as
+> attributes ending in `_` (like `mean_`), then returns `self`; **`transform` uses**
+> those stored attributes. Keeping learning and applying separate is exactly how
+> Pipelines avoid data leakage — `fit` sees only training data.
+> (2) **Inheritance**: `class MyStandardScaler(BaseEstimator, TransformerMixin)` means
+> it *is-a* transformer and inherits methods like `fit_transform` for free. The four
+> pillars of OOP to name in an interview: **encapsulation, inheritance, polymorphism,
+> abstraction**.
+</section>
+
+<section>
+> ✅ <strong>Takeaway</strong> — A class bundles state (attributes) + behaviour (methods); sklearn's fit/transform/predict is that pattern, and fit always returns self.
+</section>
+
+<section>
+> 🗣️ <strong>Say this in an interview</strong> — "Every sklearn estimator follows the same fit/predict contract, so once you understand the pattern you can drop a custom transformer into any Pipeline."
+</section>
+
+<section>
+## 18.2 Linear algebra — the meaning behind the math
+
+Your data is a <strong>matrix</strong> `X` of shape `(rows = samples, columns = features)`. Almost
+every model is just matrix operations on it. Two operations dominate.
+</section>
+
+<section>
+> 🌱 <strong>In plain English</strong>
+>
+> - <em></em>Dot product**: multiply two lists element-by-element and add up the results. It
+>   measures how much two things "point the same way" — the weighted sum inside every
+>   linear model and every neuron.
+> - **Matrix multiplication**: doing many dot products at once. `X @ weights` computes a
+>   prediction for *every* row in a single step, which is why NumPy is so fast.
+</section>
+
+<section>
+> 📖 <strong>Dot product</strong> = multiply two vectors element-wise and sum -> a similarity / weighted-sum score
+</section>
+
+<section>
+> 📖 <strong>Matrix multiplication</strong> = many dot products at once; lets you predict all rows in one operation
+</section>
+
+<section>
+### ✏️ Worked example (by hand): a dot product
+
+Take weights $w = [180,\ 15000]$ (price per sqft, price per bedroom) and one house
+$x = [1400,\ 3]$ (1400 sqft, 3 bedrooms). The prediction (before bias) is the dot
+product:
+
+$$ w \cdot x = (180)(1400) + (15000)(3) = 252{,}000 + 45{,}000 = 297{,}000 $$
+
+That's it — a dot product is "multiply matching pieces, then add". A linear model's
+prediction is exactly this, plus a bias term.
+</section>
+
+<section>
+```python<br>>> predictions: [347000. 434000. 296000.]
+
+>> row 0 by hand: 180*1400 + 15000*3 + 50000 = 347000
+
+>> cosine similarity a,b: 0.816
+<br>```
+</section>
+
+<section>
+### Eigenvectors & eigenvalues — the engine of PCA
+
+For a matrix `A`, an <strong>eigenvector</strong> `v` is a special direction that `A` only
+<em></em>stretches** (never rotates): `A v = λ v`. The number `λ` is the **eigenvalue** (the
+stretch factor). PCA finds the eigenvectors of the data's **covariance matrix** — they
+are the **principal components**, and each eigenvalue is the variance captured along
+that direction.
+</section>
+
+<section>
+> 🧠 <strong>Analogy</strong> — Push on a stretchy sheet in most directions and it both moves and twists. But a few
+special directions only stretch straight, no twist — those are the <em></em>eigenvectors**,
+and *how much* they stretch is the **eigenvalue**. PCA hunts for the directions your
+data stretches out the most (the most variance).
+</section>
+
+<section>
+> 📖 <strong>Eigenvector</strong> = a direction a matrix only stretches (doesn't rotate)
+</section>
+
+<section>
+> 📖 <strong>Eigenvalue</strong> = how much that eigenvector direction gets stretched (its variance, in PCA)
+</section>
+
+<section>
+### ✏️ Worked example (by hand): eigenvalues of a diagonal matrix
+
+For $A = \begin{bmatrix} 2 & 0 \\ 0 & 5 \end{bmatrix}$, the axes are already the
+special directions. Applying $A$ to $\begin{bmatrix}1\\0\end{bmatrix}$ gives
+$\begin{bmatrix}2\\0\end{bmatrix}$ — same direction, stretched by <strong>2</strong>. Applying it to
+$\begin{bmatrix}0\\1\end{bmatrix}$ gives $\begin{bmatrix}0\\5\end{bmatrix}$ — stretched
+by <em></em>5**. So the eigenvalues are **2 and 5**, with eigenvectors along the x- and
+y-axes. For a diagonal matrix, the diagonal entries *are* the eigenvalues.
+</section>
+
+<section>
+```python<br>>> eigenvalues: [2. 5.]
+
+>> eigenvectors (columns):
+
+>>  [[1. 0.]
+
+>>  [0. 1.]]
+
+>> 
+
+>> covariance eigenvalues (variance per component): [4.44 0.41]
+<br>>> <Figure size 600x600 with 1 Axes><br>```
+</section>
+
+<section>
+> ✅ <strong>Takeaway</strong> — Data is a matrix; dot product = weighted-sum/similarity; matmul predicts all rows at once; eigenvectors of covariance = PCA components.
+</section>
+
+<section>
+## 18.3 Calculus — how models <em>learn</em>
+</section>
+
+<section>
+> 🌱 <strong>In plain English</strong>
+>
+> A <em></em>derivative** is just a slope: "if I nudge the input a little, how much does the
+> output move, and in which direction?" When the slope is zero, you're at the bottom of a
+> valley (or top of a hill) — that flat spot is what "best answer" looks like. The
+> **gradient** is the slope when there are several inputs, and it points *uphill*. To make
+> an error smaller, we walk the *opposite* way. That walk is **gradient descent**, and it
+> trains basically everything.
+</section>
+
+<section>
+> 📖 <strong>Derivative</strong> = the slope of a function: how fast output changes as input changes
+</section>
+
+<section>
+> 📖 <strong>Gradient</strong> = the vector of slopes for many inputs; points in the steepest-uphill direction
+</section>
+
+<section>
+> 📖 <strong>Gradient descent</strong> = repeatedly stepping downhill (against the gradient) to minimize error
+</section>
+
+<section>
+> 📖 <strong>Learning rate</strong> = how big each downhill step is; too big overshoots, too small crawls
+</section>
+
+<section>
+```python<br>>> f'(1): numerical=2.0000, exact(2x)=2
+
+>> f'(3): numerical=6.0000, exact(2x)=6
+
+>> f'(-2): numerical=-4.0000, exact(2x)=-4
+<br>```
+</section>
+
+<section>
+### ✏️ Worked example (by hand): one gradient-descent step
+
+Fit a line $y = wx$ (no bias) to a single point $(x, y) = (2, 10)$. Start at $w = 0$,
+learning rate $lr = 0.1$. Loss = squared error $(wx - y)^2$.
+
+<strong>Prediction:</strong> $\hat{y} = w x = 0 \times 2 = 0$.
+<em></em>Error:** $\hat{y} - y = 0 - 10 = -10$.
+**Gradient** of the loss w.r.t. $w$ (chain rule): $2(\hat{y}-y)\,x = 2(-10)(2) = -40$.
+**Step downhill:** $w \leftarrow w - lr \times \text{grad} = 0 - 0.1(-40) = 4$.
+
+One step moved $w$ from 0 toward the ideal $w = 5$ (since $5 \times 2 = 10$). Repeat
+and it converges. The gradient was negative, so we *increased* $w$ — always step
+opposite the slope.
+</section>
+
+<section>
+```python<br>>> pred=0.0, error=-10.0, grad=-40.0, w after 1 step=4.0
+
+>> (ideal w is 5, since 5*2=10 -- we're heading there)
+<br>```
+</section>
+
+<section>
+### Gradient descent from scratch — fit a whole line by <em>learning</em>
+
+Now the full loop on noisy data. This is the same loop that trains neural nets, minus
+the extra layers.
+</section>
+
+<section>
+```python<br>>> learned:  w=3.044 (true 3), b=7.043 (true 7)
+<br>>> <Figure size 700x400 with 1 Axes><br>```
+</section>
+
+<section>
+> 🔤 <strong>Reading the code (line by line)</strong>
+>
+> - Start with `w=b=0` (a flat, wrong line).
+> - Each loop: predict, measure the error, compute how the loss slopes w.r.t. `w` and
+>   `b`, then nudge both a little downhill.
+> - `history` records the loss each step — the plot shows it dropping to near zero as
+>   `w`->3 and `b`->7 (the true values).
+> - The `lr` (learning rate) sets the step size: too big and it overshoots/diverges, too
+>   small and it crawls.
+</section>
+
+<section>
+> ⚠️ <strong>Watch out</strong> — Learning rate is the make-or-break knob: too large -> loss explodes/oscillates; too small -> training is painfully slow. Tune it first.
+</section>
+
+<section>
+> ✅ <strong>Takeaway</strong> — Predict -> error -> gradient -> step opposite the gradient -> repeat. That five-line loop is how almost every ML model learns.
+</section>
+
+<section>
+## 18.4 Practice
+</section>
+
+<section>
+> ✍️ <strong>Try this yourself</strong> — 1. Add a `std == 0` guard to `MyStandardScaler` (constant columns divide by zero).
+2. Give `RunningStats` a `.std()` method; test it against `np.std`.
+3. In gradient descent, set `lr=0.5`, then `lr=0.001`. Describe each loss curve — what
+   breaks?
+4. Confirm the eigenvalues of `[[2,0],[0,5]]` by hand, then check with `np.linalg.eig`.
+</section>
+
+<section>
+## Summary
+
+- <strong>OOP</strong>: classes bundle <em></em>state** (attributes) + **behaviour** (methods); `self` is
+  the instance. sklearn's **fit/transform/predict** pattern lets you build
+  Pipeline-compatible components; `fit` returns `self`. Pillars: encapsulation,
+  inheritance, polymorphism, abstraction.
+- **Linear algebra**: data = matrix; **dot product** = weighted sum / similarity;
+  **matmul** = predict-all-at-once; **eigenvectors of covariance = PCA components**.
+- **Calculus**: derivative = slope; **gradient** points uphill; **gradient descent**
+  steps downhill to minimize loss — the universal learning engine, with **learning
+  rate** as the key knob.
+
+Next: **Module 19 — Time Series Analysis & Forecasting**.
+</section>
+  </main>
+
+  <footer>
+    <p>© 2026 DS Bridging Bootcamp • <a href="/">Home</a></p>
+  </footer>
+
+</body>
+
+</html>

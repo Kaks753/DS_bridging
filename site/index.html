@@ -1,181 +1,101 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
 <meta charset="utf-8">
+
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DS Bridging Bootcamp — Learn Data Science from Zero</title>
-<meta name="description" content="A free 24-module data science bootcamp: from absolute zero to job-ready. Every idea in plain English, then the code, then the deep why.">
-<link rel="canonical" href="https://ds-bridging-git-main-kaks-projects-9849c6b4.vercel.app/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="DS Bridging Bootcamp">
-<meta property="og:title" content="DS Bridging Bootcamp — Learn Data Science from Zero">
-<meta property="og:description" content="A free 24-module data science bootcamp: from absolute zero to job-ready. Every idea in plain English, then the code, then the deep why.">
-<meta property="og:url" content="https://ds-bridging-git-main-kaks-projects-9849c6b4.vercel.app/">
-<meta property="og:image" content="https://ds-bridging-git-main-kaks-projects-9849c6b4.vercel.app/assets/og-cover.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="DS Bridging Bootcamp — Learn Data Science from Zero">
-<meta name="twitter:description" content="A free 24-module data science bootcamp: from absolute zero to job-ready. Every idea in plain English, then the code, then the deep why.">
-<meta name="twitter:image" content="https://ds-bridging-git-main-kaks-projects-9849c6b4.vercel.app/assets/og-cover.png">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='9' y='12' width='3.2' height='26' rx='1.4' fill='%237c5cff'/%3E%3Crect x='35.8' y='7' width='3.2' height='31' rx='1.4' fill='%234dd0e1'/%3E%3Cpath d='M4 34 L44 27' stroke='%237c5cff' stroke-width='3.2' stroke-linecap='round'/%3E%3Cpath d='M10.6 13 C18 26, 30 22, 37.4 8.5' stroke='%234dd0e1' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+
+<title>DS Bridging Bootcamp — Free Data Science Training</title>
+
 <link rel="stylesheet" href="/assets/style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Course", "name": "DS Bridging Bootcamp", "description": "A free data science bootcamp from absolute zero to job-ready — every idea in plain English, then the code, then the deep why.", "url": "https://ds-bridging-git-main-kaks-projects-9849c6b4.vercel.app/", "inLanguage": "en", "isAccessibleForFree": true, "provider": {"@type": "Organization", "name": "DS Bridging Bootcamp", "url": "https://ds-bridging-git-main-kaks-projects-9849c6b4.vercel.app/"}, "author": {"@type": "Person", "name": "Stephen Muema"}, "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online", "courseWorkload": "PT20H"}, "hasPart": [{"@type": "Course", "name": "Module 0: Absolute Basics: Python from Zero", "url": "https://ds-bridging-git-main-kaks-projects-9849c6b4.vercel.app/lessons/0_absolute_basics_python.html", "description": "What code, variables, loops & functions actually are."}, {"@type": "Course", "name": "Module 1: NumPy: Fast Arrays", "url": "https://ds-bridging-git-main-kaks-projects-9849c6b4.vercel.app/lessons/01_numpy.html", "description": "Vectorized thinking — why arrays beat Python loops."}, {"@type": "Course", "name": "Module 2: Pandas: Spreadsheets in Python", "url": "https://ds-bridging-git-main-kaks-projects-9849c6b4.vercel.app/lessons/02_pandas.html", "description": "Load, filter, group & join real tabular data."}, {"@type": "Course", "name": "Module 3: Data Cleaning", "url": "https://ds-bridging-git-main-kaks-projects-9849c6b4.vercel.app/lessons/03_data_cleaning.html", "description": "Handle missing values, dupes, dtypes & outliers."}, {"@type": "Course", "name": "Module 4: EDA & Visualization", "url": "https://ds-bridging-git-main-kaks-projects-9849c6b4.vercel.app/lessons/04_eda_visualization.html", "description": "Ask questions with charts and read the story."}, {"@type": "Course", "name": "Module 5: Statistics & Probability", "url": "https://ds-bridging-git-main-kaks-projects-9849c6b4.vercel.app/lessons/05_statistics_probability.html", "description": "Distributions, CLT, p-values & confidence intervals."}, {"@type": "Course", "name": "Module 6: Feature Engineering & Scaling", "url": "https://ds-bridging-git-main-kaks-projects-9849c6b4.vercel.app/lessons/06_feature_engineering_scaling.html", "description": "Encode, scale & transform features without leakage."}, {"@type": "Course", "name": "Module 7: Regression", "url": "https://ds-bridging-git-main-kaks-projects-9849c6b4.vercel.app/lessons/07_regression.html", "description": "Predict numbers: linear regression from scratch + sklearn."}, {"@type": "Course", "name": "Module 8: Classification & KNN", "url": "https://ds-bridging-git-main-kaks-projects-9849c6b4.vercel.app/lessons/08_classification_knn.html", "description": "Predict classes: logistic regression & KNN."}, {"@type": "Course", "name": "Module 9: Evaluation, CV & Grid Search", "url": "https://ds-bridging-git-main-kaks-projects-9849c6b4.vercel.app/lessons/09_evaluation_cv_gridsearch.html", "description": "Trust your model: CV, the right metric & tuning."}, {"@type": "Course", "name": "Module 10: Trees, Ensembles & Boosting", "url": "https://ds-bridging-git-main-kaks-projects-9849c6b4.vercel.app/lessons/10_trees_ensembles_boosting.html", "description": "Decision trees, Random Forest & XGBoost."}, {"@type": "Course", "name": "Module 11: Clustering & PCA", "url": "https://ds-bridging-git-main-kaks-projects-9849c6b4.vercel.app/lessons/11_clustering_pca.html", "description": "Find structure without labels: KMeans & PCA."}, {"@type": "Course", "name": "Module 12: Neural Networks Intro", "url": "https://ds-bridging-git-main-kaks-projects-9849c6b4.vercel.app/lessons/12_neural_networks_intro.html", "description": "Neurons, activations & backprop intuition."}, {"@type": "Course", "name": "Module 13: Job Readiness & Interviews", "url": "https://ds-bridging-git-main-kaks-projects-9849c6b4.vercel.app/lessons/13_job_readiness_interview_prep.html", "description": "Tell your story & answer DS interview questions."}, {"@type": "Course", "name": "Module 14: SQL for Data Science", "url": "https://ds-bridging-git-main-kaks-projects-9849c6b4.vercel.app/lessons/14_sql_for_data_science.html", "description": "JOINs, CTEs & window functions for analysts."}, {"@type": "Course", "name": "Module 15: APIs & Web Scraping", "url": "https://ds-bridging-git-main-kaks-projects-9849c6b4.vercel.app/lessons/15_apis_web_scraping.html", "description": "Pull data from APIs & scrape the web ethically."}, {"@type": "Course", "name": "Module 16: Probability, Combinatorics, Bayes", "url": "https://ds-bridging-git-main-kaks-projects-9849c6b4.vercel.app/lessons/16_probability_combinatorics_bayes.html", "description": "Counting, Bayes' theorem & Naive Bayes."}, {"@type": "Course", "name": "Module 17: A/B Testing, ANOVA & Power", "url": "https://ds-bridging-git-main-kaks-projects-9849c6b4.vercel.app/lessons/17_ab_testing_anova_power.html", "description": "Design experiments: t-tests, ANOVA & power."}, {"@type": "Course", "name": "Module 18: OOP, Linear Algebra & Calculus", "url": "https://ds-bridging-git-main-kaks-projects-9849c6b4.vercel.app/lessons/18_oop_linear_algebra_calculus.html", "description": "Classes, eigenvectors & gradient descent by hand."}, {"@type": "Course", "name": "Module 19: Time Series", "url": "https://ds-bridging-git-main-kaks-projects-9849c6b4.vercel.app/lessons/19_time_series.html", "description": "Decomposition, stationarity & ARIMA forecasting."}, {"@type": "Course", "name": "Module 20: NLP & Recommender Systems", "url": "https://ds-bridging-git-main-kaks-projects-9849c6b4.vercel.app/lessons/20_nlp_recommendation_systems.html", "description": "TF-IDF, cosine similarity & recommenders."}, {"@type": "Course", "name": "Module 21: Bash & Git", "url": "https://ds-bridging-git-main-kaks-projects-9849c6b4.vercel.app/lessons/21_bash_git.html", "description": "Shell wrangling & the git mental model."}, {"@type": "Course", "name": "Module 22: Big Data & Spark", "url": "https://ds-bridging-git-main-kaks-projects-9849c6b4.vercel.app/lessons/22_bigdata_spark.html", "description": "Scale out with PySpark when data won't fit RAM."}, {"@type": "Course", "name": "Module 23: AWS Deployment & MLOps", "url": "https://ds-bridging-git-main-kaks-projects-9849c6b4.vercel.app/lessons/23_aws_deployment_mlops.html", "description": "Ship models: joblib, Docker, AWS & monitoring."}]}</script>
+
+<link rel="manifest" href="/manifest.json">
+
+<meta name="theme-color" content="#7c5cff">
+
+<meta name="robots" content="index, follow">
+
 </head>
-<body class="home">
-<div id="read-progress"></div>
 
-<nav class="topnav" id="topnav">
-  <a class="topnav-brand" href="#top"><svg class="logo" width="28" height="28" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#7c5cff"/><stop offset="1" stop-color="#4dd0e1"/></linearGradient></defs><rect x="9" y="12" width="3.2" height="26" rx="1.4" fill="url(#lg)"/><rect x="35.8" y="7" width="3.2" height="31" rx="1.4" fill="url(#lg)"/><path d="M4 34 L44 27" stroke="url(#lg)" stroke-width="3.2" stroke-linecap="round"/><path d="M10.6 13 C18 26, 30 22, 37.4 8.5" stroke="url(#lg)" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M15 20 L15 33 M20 22 L20 32 M25 22 L25 31 M30 20 L30 30" stroke="url(#lg)" stroke-width="1.2" opacity=".7"/></svg><span>DS Bridging</span></a>
-  <div class="topnav-links">
-    <a href="#how">How it works</a>
-    <a href="#roadmap">Curriculum</a>
-    <a href="#sample">Sample lesson</a>
-    <a href="#about">About</a>
-    <a class="topnav-cta" href="/lessons/0_absolute_basics_python.html">Start →</a>
-  </div>
-</nav>
+<body>
 
-<header class="hero" id="top">
-  <div class="hero-inner">
-    <div class="hero-logo"><svg class="logo" width="72" height="72" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#7c5cff"/><stop offset="1" stop-color="#4dd0e1"/></linearGradient></defs><rect x="9" y="12" width="3.2" height="26" rx="1.4" fill="url(#lg)"/><rect x="35.8" y="7" width="3.2" height="31" rx="1.4" fill="url(#lg)"/><path d="M4 34 L44 27" stroke="url(#lg)" stroke-width="3.2" stroke-linecap="round"/><path d="M10.6 13 C18 26, 30 22, 37.4 8.5" stroke="url(#lg)" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M15 20 L15 33 M20 22 L20 32 M25 22 L25 31 M30 20 L30 30" stroke="url(#lg)" stroke-width="1.2" opacity=".7"/></svg></div>
-    <h1>Bridge into <span class="grad">Data Science</span></h1>
-    <p class="tagline">A free, 24-module path from <strong>absolute zero</strong> to
-       <strong>job-ready</strong> — every idea in plain English first, then the code
-       line-by-line, then the deep why.</p>
-    <p class="cred">Built by a mathematics graduate for self-taught coders and career-switchers
-       who have projects but shaky foundations.</p>
-    <div class="hero-cta">
-      <a class="cta" href="/lessons/0_absolute_basics_python.html">Start with Module 0 →</a>
-      <a class="cta ghost" href="#sample">Preview a lesson</a>
+  <a class="skip-link" href="#top"><span class="visually-skip">Skip to main content</span></a>
+
+  <!-- HERO SECTION -->
+  <header class="hero" id="top">
+    <div class="hero-inner">
+      <h1>Data Science Bridging Bootcamp</h1>
+      <p class="hero-subtitle">Free, self-paced training to bridge your knowledge gaps</p>
+      <nav class="topnav">
+        <div class="topnav-brand">DS Bridging Bootcamp</div>
+        <div class="topnav-links">
+          <a href="/lessons/">Lessons</a>
+          <a href="/projects.html">Projects</a>
+          <a href="/interview.html">Interview Sim</a>
+          <a href="/certificate.html">Certificate</a>
+          <a class="topnav-user" id="topnav-user">Guest</a>
+        </div>
+      </nav>
     </div>
-    <div class="hero-badges">
-      <span>🎓 24 modules</span>
-      <span>🧩 4-layer method</span>
-      <span>▶ Runnable notebooks</span>
-      <span>💼 Interview-ready</span>
-    </div>
-  </div>
-</header>
+  </header>
 
-<section class="stats">
-  <div class="stats-grid reveal">
-    <div class="stat"><div class="stat-num">24</div><div class="stat-label">Modules</div></div>
-    <div class="stat"><div class="stat-num">5</div><div class="stat-label">Phases</div></div>
-    <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Free & open</div></div>
-    <div class="stat"><div class="stat-num">Colab</div><div class="stat-label">Runnable</div></div>
-  </div>
-</section>
+  <main>
 
-<section class="how reveal" id="how">
-  <h2>How every lesson works</h2>
-  <p class="section-sub">The same four layers, every time — so you can stop at intuition, or go all the way to the math.</p>
-  <div class="how-grid">
-    <div class="how-box plain"><b>🌱 In plain English</b><p>The idea with zero jargon and an everyday analogy.</p></div>
-    <div class="how-box readcode"><b>🔤 Reading the code</b><p>Every line explained, one at a time.</p></div>
-    <div class="how-box deeper"><b>🎓 Go deeper</b><p>The rigorous why — for when you're ready.</p></div>
-    <div class="how-box takeaway"><b>✅ Takeaway + 🗣️ interview</b><p>One line to remember, one line to say in an interview.</p></div>
-  </div>
-</section>
+    <section class="intro">
+      <h2>Welcome</h2>
+      <p>This bootcamp provides a structured pathway through fundamental data science concepts, tools, and practices. Each lesson includes hands-on notebooks, interactive elements, and printable resources.</p>
 
-<section class="roadmap" id="roadmap">
-  <h2>Your learning roadmap</h2>
-  <p class="section-sub">Five phases, 24 modules — a guided journey, not a pile of tutorials.</p>
-  <div class="phase"><div class="phase-head"><h3>Phase 0 · Foundations</h3><p class="phase-promise">Start from absolute zero — Python, then fast arrays &amp; tables.</p></div><div class="grid"><a class="card" href="/lessons/0_absolute_basics_python.html" data-slug="0_absolute_basics_python"><div class="card-top"><span class="card-emoji">🐣</span><span class="card-num">Module 0</span></div><div class="card-title">Absolute Basics: Python from Zero</div><div class="card-outcome">What code, variables, loops &amp; functions actually are.</div><div class="card-tags"><span class="badge diff-b">Beginner</span><span class="badge time">⏱ ~60m</span></div><span class="card-go">Open lesson →</span></a>
-<a class="card" href="/lessons/01_numpy.html" data-slug="01_numpy"><div class="card-top"><span class="card-emoji">🔢</span><span class="card-num">Module 1</span></div><div class="card-title">NumPy: Fast Arrays</div><div class="card-outcome">Vectorized thinking — why arrays beat Python loops.</div><div class="card-tags"><span class="badge diff-b">Beginner</span><span class="badge time">⏱ ~40m</span></div><span class="card-go">Open lesson →</span></a>
-<a class="card" href="/lessons/02_pandas.html" data-slug="02_pandas"><div class="card-top"><span class="card-emoji">🐼</span><span class="card-num">Module 2</span></div><div class="card-title">Pandas: Spreadsheets in Python</div><div class="card-outcome">Load, filter, group &amp; join real tabular data.</div><div class="card-tags"><span class="badge diff-b">Beginner</span><span class="badge time">⏱ ~55m</span></div><span class="card-go">Open lesson →</span></a>
-<a class="card" href="/lessons/03_data_cleaning.html" data-slug="03_data_cleaning"><div class="card-top"><span class="card-emoji">🧹</span><span class="card-num">Module 3</span></div><div class="card-title">Data Cleaning</div><div class="card-outcome">Handle missing values, dupes, dtypes &amp; outliers.</div><div class="card-tags"><span class="badge diff-b">Beginner</span><span class="badge time">⏱ ~45m</span></div><span class="card-go">Open lesson →</span></a></div></div>
-<div class="phase"><div class="phase-head"><h3>Phase 1 · Stats &amp; Modeling</h3><p class="phase-promise">The math and the first models that turn data into predictions.</p></div><div class="grid"><a class="card" href="/lessons/04_eda_visualization.html" data-slug="04_eda_visualization"><div class="card-top"><span class="card-emoji">📊</span><span class="card-num">Module 4</span></div><div class="card-title">EDA &amp; Visualization</div><div class="card-outcome">Ask questions with charts and read the story.</div><div class="card-tags"><span class="badge diff-b">Beginner</span><span class="badge time">⏱ ~45m</span></div><span class="card-go">Open lesson →</span></a>
-<a class="card" href="/lessons/05_statistics_probability.html" data-slug="05_statistics_probability"><div class="card-top"><span class="card-emoji">📈</span><span class="card-num">Module 5</span></div><div class="card-title">Statistics &amp; Probability</div><div class="card-outcome">Distributions, CLT, p-values &amp; confidence intervals.</div><div class="card-tags"><span class="badge diff-i">Intermediate</span><span class="badge time">⏱ ~55m</span></div><span class="card-go">Open lesson →</span></a>
-<a class="card" href="/lessons/06_feature_engineering_scaling.html" data-slug="06_feature_engineering_scaling"><div class="card-top"><span class="card-emoji">⚙️</span><span class="card-num">Module 6</span></div><div class="card-title">Feature Engineering &amp; Scaling</div><div class="card-outcome">Encode, scale &amp; transform features without leakage.</div><div class="card-tags"><span class="badge diff-i">Intermediate</span><span class="badge time">⏱ ~45m</span></div><span class="card-go">Open lesson →</span></a>
-<a class="card" href="/lessons/07_regression.html" data-slug="07_regression"><div class="card-top"><span class="card-emoji">📉</span><span class="card-num">Module 7</span></div><div class="card-title">Regression</div><div class="card-outcome">Predict numbers: linear regression from scratch + sklearn.</div><div class="card-tags"><span class="badge diff-i">Intermediate</span><span class="badge time">⏱ ~45m</span></div><span class="card-go">Open lesson →</span></a>
-<a class="card" href="/lessons/08_classification_knn.html" data-slug="08_classification_knn"><div class="card-top"><span class="card-emoji">🎯</span><span class="card-num">Module 8</span></div><div class="card-title">Classification &amp; KNN</div><div class="card-outcome">Predict classes: logistic regression &amp; KNN.</div><div class="card-tags"><span class="badge diff-i">Intermediate</span><span class="badge time">⏱ ~45m</span></div><span class="card-go">Open lesson →</span></a>
-<a class="card" href="/lessons/09_evaluation_cv_gridsearch.html" data-slug="09_evaluation_cv_gridsearch"><div class="card-top"><span class="card-emoji">🔍</span><span class="card-num">Module 9</span></div><div class="card-title">Evaluation, CV &amp; Grid Search</div><div class="card-outcome">Trust your model: CV, the right metric &amp; tuning.</div><div class="card-tags"><span class="badge diff-i">Intermediate</span><span class="badge time">⏱ ~45m</span></div><span class="card-go">Open lesson →</span></a></div></div>
-<div class="phase"><div class="phase-head"><h3>Phase 2 · Machine Learning Core</h3><p class="phase-promise">Ensembles, unsupervised learning and neural nets.</p></div><div class="grid"><a class="card" href="/lessons/10_trees_ensembles_boosting.html" data-slug="10_trees_ensembles_boosting"><div class="card-top"><span class="card-emoji">🌳</span><span class="card-num">Module 10</span></div><div class="card-title">Trees, Ensembles &amp; Boosting</div><div class="card-outcome">Decision trees, Random Forest &amp; XGBoost.</div><div class="card-tags"><span class="badge diff-i">Intermediate</span><span class="badge time">⏱ ~50m</span></div><span class="card-go">Open lesson →</span></a>
-<a class="card" href="/lessons/11_clustering_pca.html" data-slug="11_clustering_pca"><div class="card-top"><span class="card-emoji">🔮</span><span class="card-num">Module 11</span></div><div class="card-title">Clustering &amp; PCA</div><div class="card-outcome">Find structure without labels: KMeans &amp; PCA.</div><div class="card-tags"><span class="badge diff-i">Intermediate</span><span class="badge time">⏱ ~45m</span></div><span class="card-go">Open lesson →</span></a>
-<a class="card" href="/lessons/12_neural_networks_intro.html" data-slug="12_neural_networks_intro"><div class="card-top"><span class="card-emoji">🧠</span><span class="card-num">Module 12</span></div><div class="card-title">Neural Networks Intro</div><div class="card-outcome">Neurons, activations &amp; backprop intuition.</div><div class="card-tags"><span class="badge diff-i">Intermediate</span><span class="badge time">⏱ ~50m</span></div><span class="card-go">Open lesson →</span></a></div></div>
-<div class="phase"><div class="phase-head"><h3>Phase 3 · Job-Ready Skills</h3><p class="phase-promise">Interviews, SQL, APIs &amp; the full analyst toolkit.</p></div><div class="grid"><a class="card" href="/lessons/13_job_readiness_interview_prep.html" data-slug="13_job_readiness_interview_prep"><div class="card-top"><span class="card-emoji">💼</span><span class="card-num">Module 13</span></div><div class="card-title">Job Readiness &amp; Interviews</div><div class="card-outcome">Tell your story &amp; answer DS interview questions.</div><div class="card-tags"><span class="badge diff-b">Beginner</span><span class="badge time">⏱ ~40m</span></div><span class="card-go">Open lesson →</span></a>
-<a class="card" href="/lessons/14_sql_for_data_science.html" data-slug="14_sql_for_data_science"><div class="card-top"><span class="card-emoji">🗄️</span><span class="card-num">Module 14</span></div><div class="card-title">SQL for Data Science</div><div class="card-outcome">JOINs, CTEs &amp; window functions for analysts.</div><div class="card-tags"><span class="badge diff-i">Intermediate</span><span class="badge time">⏱ ~50m</span></div><span class="card-go">Open lesson →</span></a>
-<a class="card" href="/lessons/15_apis_web_scraping.html" data-slug="15_apis_web_scraping"><div class="card-top"><span class="card-emoji">🕸️</span><span class="card-num">Module 15</span></div><div class="card-title">APIs &amp; Web Scraping</div><div class="card-outcome">Pull data from APIs &amp; scrape the web ethically.</div><div class="card-tags"><span class="badge diff-i">Intermediate</span><span class="badge time">⏱ ~45m</span></div><span class="card-go">Open lesson →</span></a>
-<a class="card" href="/lessons/16_probability_combinatorics_bayes.html" data-slug="16_probability_combinatorics_bayes"><div class="card-top"><span class="card-emoji">🎲</span><span class="card-num">Module 16</span></div><div class="card-title">Probability, Combinatorics, Bayes</div><div class="card-outcome">Counting, Bayes&#x27; theorem &amp; Naive Bayes.</div><div class="card-tags"><span class="badge diff-a">Advanced</span><span class="badge time">⏱ ~55m</span></div><span class="card-go">Open lesson →</span></a>
-<a class="card" href="/lessons/17_ab_testing_anova_power.html" data-slug="17_ab_testing_anova_power"><div class="card-top"><span class="card-emoji">🧪</span><span class="card-num">Module 17</span></div><div class="card-title">A/B Testing, ANOVA &amp; Power</div><div class="card-outcome">Design experiments: t-tests, ANOVA &amp; power.</div><div class="card-tags"><span class="badge diff-a">Advanced</span><span class="badge time">⏱ ~55m</span></div><span class="card-go">Open lesson →</span></a>
-<a class="card" href="/lessons/18_oop_linear_algebra_calculus.html" data-slug="18_oop_linear_algebra_calculus"><div class="card-top"><span class="card-emoji">➗</span><span class="card-num">Module 18</span></div><div class="card-title">OOP, Linear Algebra &amp; Calculus</div><div class="card-outcome">Classes, eigenvectors &amp; gradient descent by hand.</div><div class="card-tags"><span class="badge diff-a">Advanced</span><span class="badge time">⏱ ~60m</span></div><span class="card-go">Open lesson →</span></a>
-<a class="card" href="/lessons/19_time_series.html" data-slug="19_time_series"><div class="card-top"><span class="card-emoji">⏳</span><span class="card-num">Module 19</span></div><div class="card-title">Time Series</div><div class="card-outcome">Decomposition, stationarity &amp; ARIMA forecasting.</div><div class="card-tags"><span class="badge diff-a">Advanced</span><span class="badge time">⏱ ~50m</span></div><span class="card-go">Open lesson →</span></a>
-<a class="card" href="/lessons/20_nlp_recommendation_systems.html" data-slug="20_nlp_recommendation_systems"><div class="card-top"><span class="card-emoji">💬</span><span class="card-num">Module 20</span></div><div class="card-title">NLP &amp; Recommender Systems</div><div class="card-outcome">TF-IDF, cosine similarity &amp; recommenders.</div><div class="card-tags"><span class="badge diff-a">Advanced</span><span class="badge time">⏱ ~55m</span></div><span class="card-go">Open lesson →</span></a></div></div>
-<div class="phase"><div class="phase-head"><h3>Phase 4 · Production &amp; Scale</h3><p class="phase-promise">Engineering that gets your models into the real world.</p></div><div class="grid"><a class="card" href="/lessons/21_bash_git.html" data-slug="21_bash_git"><div class="card-top"><span class="card-emoji">🐚</span><span class="card-num">Module 21</span></div><div class="card-title">Bash &amp; Git</div><div class="card-outcome">Shell wrangling &amp; the git mental model.</div><div class="card-tags"><span class="badge diff-b">Beginner</span><span class="badge time">⏱ ~40m</span></div><span class="card-go">Open lesson →</span></a>
-<a class="card" href="/lessons/22_bigdata_spark.html" data-slug="22_bigdata_spark"><div class="card-top"><span class="card-emoji">⚡</span><span class="card-num">Module 22</span></div><div class="card-title">Big Data &amp; Spark</div><div class="card-outcome">Scale out with PySpark when data won&#x27;t fit RAM.</div><div class="card-tags"><span class="badge diff-a">Advanced</span><span class="badge time">⏱ ~50m</span></div><span class="card-go">Open lesson →</span></a>
-<a class="card" href="/lessons/23_aws_deployment_mlops.html" data-slug="23_aws_deployment_mlops"><div class="card-top"><span class="card-emoji">☁️</span><span class="card-num">Module 23</span></div><div class="card-title">AWS Deployment &amp; MLOps</div><div class="card-outcome">Ship models: joblib, Docker, AWS &amp; monitoring.</div><div class="card-tags"><span class="badge diff-a">Advanced</span><span class="badge time">⏱ ~55m</span></div><span class="card-go">Open lesson →</span></a></div></div>
-</section>
+      <h2>Quick navigation</h2>
+      <ul>
+        <li><a href="/lessons/">Lesson index</a></li>
+        <li><a href="/projects.html">Capstone projects</a></li>
+        <li><a href="/interview.html">Interview simulator</a></li>
+        <li><a href="/certificate.html">Completion certificate</a></li>
+      </ul>
 
-<section class="sample" id="sample">
-  <h2>See the method in action</h2>
-  <p class="section-sub">Example: <b>What is gradient descent?</b></p>
-  <div class="sample-card">
-    <div class="callout plain"><div class="callout-h">🌱 In plain English</div>
-      <p>Like walking downhill in thick fog: you can't see the bottom, so you feel which way the ground slopes and take a small step that way — again and again — until it's flat.</p></div>
-    <div class="callout readcode"><div class="callout-h">🔤 Reading the code</div>
-      <pre class="code"><code class="language-python">w = w - lr * grad   # step against the slope; lr = how big a step</code></pre></div>
-    <div class="callout deeper"><div class="callout-h">🎓 Go deeper</div>
-      <p>Gradient descent minimises a loss function by repeatedly updating parameters in the direction opposite the gradient. The learning rate <code>lr</code> trades speed for stability.</p></div>
-    <div class="callout takeaway"><div class="callout-h">✅ Takeaway + 🗣️ interview</div>
-      <p><b>Remember:</b> follow the slope downhill in small steps. <b>Say it:</b> "Gradient descent iteratively moves parameters opposite the gradient of the loss to find a minimum."</p></div>
-  </div>
-  <div class="center"><a class="cta" href="/lessons/0_absolute_basics_python.html">Start learning →</a></div>
-</section>
+    </section>
 
-<section class="proof reveal" id="proof">
-  <h2>Built for the messy middle</h2>
-  <p class="section-sub">Not another cheat-sheet dump. For learners who have projects but shaky foundations.</p>
-  <div class="proof-grid">
-    <div class="proof-card"><strong>“Finally understood p-values without panic.”</strong><p>Every concept lands in plain English first, then the code, then the math — so you can actually defend it in an interview.</p><div class="who">— early learner feedback</div></div>
-    <div class="proof-card"><strong>“Run it, break it, fix it.”</strong><p>Every lesson ships as a runnable notebook — open in Colab in one click, restart & run all to prove it works.</p><div class="who">— the golden rule</div></div>
-    <div class="proof-card"><strong>“From zero to job-story.”</strong><p>Phase 3 teaches you how to talk DS: project narratives and 40+ interview Q&A distilled to one-liners.</p><div class="who">— Module 13</div></div>
-  </div>
-</section>
+    <section class="lesson-index">
+      <h2>Lesson Index</h2>
+      <ol>
+        <li><a href="/lessons/0-absolute-basics-python.html">0. Absolute Basics Python</a>
+        <li><a href="/lessons/01-numpy.html">1. NumPy</a>
+        <li><a href="/lessons/02-pandas.html">2. Pandas</a>
+        <li><a href="/lessons/03-data-cleaning.html">3. Data Cleaning</a>
+        <li><a href="/lessons/04-eda-visualization.html">4. EDA & Visualization</a>
+        <li><a href="/lessons/05-statistics-probability.html">5. Statistics & Probability</a>
+        <li><a href="/lessons/06-feature-engineering-scaling.html">6. Feature Engineering & Scaling</a>
+        <li><a href="/lessons/07-regression.html">7. Regression</a>
+        <li><a href="/lessons/08-classification-knn.html">8. Classification (KNN)</a>
+        <li><a href="/lessons/09-evaluation-cv-gridsearch.html">9. Evaluation & CV/GridSearch</a>
+        <li><a href="/lessons/10-trees-ensembles-boosting.html">10. Trees, Ensembles & Boosting</a>
+        <li><a href="/lessons/11-clustering-pca.html">11. Clustering & PCA</a>
+        <li><a href="/lessons/12-neural-networks-intro.html">12. Neural Networks Intro</a>
+        <li><a href="/lessons/13-job-readiness-interview-prep.html">13. Job Readiness & Interview Prep</a>
+        <li><a href="/lessons/14-sql-for-data-science.html">14. SQL for Data Science</a>
+        <li><a href="/lessons/15-apis-web-scraping.html">15. APIs & Web Scraping</a>
+        <li><a href="/lessons/16-probability-combinatorics-bayes.html">16. Probability, Combinatorics & Bayes</a>
+        <li><a href="/lessons/17-ab-testing-anova-power.html">17. A/B Testing, ANOVA & Power</a>
+        <li><a href="/lessons/18-oop-linear-algebra-calculus.html">18. OOP, Linear Algebra & Calculus</a>
 
-<section class="about reveal" id="about">
-  <h2>Who this is for</h2>
-  <div class="about-grid">
-    <div class="about-box"><h3>👤 Built for</h3><ul>
-      <li>Absolute beginners starting from zero</li>
-      <li>Self-taught coders with shaky foundations</li>
-      <li>Students switching into data science</li>
-      <li>Anyone prepping for DS interviews</li>
-    </ul></div>
-    <div class="about-box"><h3>🎁 You'll leave with</h3><ul>
-      <li>Real Python & data intuition</li>
-      <li>Mental models for core ML algorithms</li>
-      <li>Interview-ready explanations you can defend</li>
-      <li>Portfolio-ready, runnable notebooks</li>
-    </ul></div>
-    <div class="about-box"><h3>🧭 How to use it</h3><ul>
-      <li>Work through the phases in order</li>
-      <li>Run every notebook in Colab as you read</li>
-      <li>Skim 🎓 boxes on the first pass; return for depth</li>
-      <li>Explain each takeaway out loud</li>
-    </ul></div>
-  </div>
-</section>
+      </ol>
+    </section>
 
-<section class="faq reveal" id="faq">
-  <h2>FAQ</h2>
-  <details><summary>Do I need prior coding experience?</summary><p>No. Module 0 starts from “what is a program?” — no assumptions.</p></details>
-  <details><summary>How long does it take?</summary><p>~20 hours total if you run every cell. Do one module a day and finish in 3 weeks.</p></details>
-  <details><summary>Can I use this for interviews?</summary><p>Yes — every takeaway has a “say this in an interview” one-liner you can defend whiteboard-style.</p></details>
-  <details><summary>Is it really free?</summary><p>100% free, MIT-friendly. Datasets are synthetic, notebooks are yours to fork.</p></details>
-</section>
+    <section class="resources">
+      <h2>Resources</h2>
+      <ul>
+        <li><a href="/rss-changelog.xml">RSS changelog</a></li>
+        <li><a href="/manifest.json">PWA manifest</a></li>
+      </ul>
+    </section>
+  </main>
 
-<footer class="foot" id="foot">
-  <div class="center"><a class="cta" href="/lessons/0_absolute_basics_python.html">Begin at Module 0 →</a></div>
-  <p>Built by <strong>Stephen Muema</strong> · Mathematics + Data Science</p>
-  <div class="foot-links">
-    <a href="https://github.com/Kaks753/DS_bridging" target="_blank" rel="noopener noreferrer">GitHub</a>
-    <a href="https://github.com/Kaks753/DS_bridging/issues" target="_blank" rel="noopener noreferrer">Feedback</a>
-    <a href="/sitemap.xml">Sitemap</a>
-    <a href="#top">Back to top ↑</a>
-  </div>
-</footer>
-<button id="back-to-top" aria-label="Back to top">↑</button>
-<script src="/assets/app.js"></script>
+  <footer>
+    <p>&copy; 2026 DS Bridging Bootcamp. All rights reserved.</p>
+  </footer>
+
 </body>
+
 </html>

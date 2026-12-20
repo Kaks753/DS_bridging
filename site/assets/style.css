@@ -34,6 +34,16 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,
 .cta:focus-visible,.topnav-links a:focus-visible,.pn:focus-visible{
   outline:2px solid var(--brand);outline-offset:2px;border-radius:6px;
 }
+.skip-link{
+  position:absolute;left:-999px;top:auto;width:1px;height:1px;overflow:hidden;
+  transition:top .2s ease,left .2s ease;
+}
+.skip-link:focus{
+  position:fixed;left:20px;top:20px;width:auto;height:auto;padding:8px 12px;
+  background:var(--panel);border:1px solid var(--brand);color:var(--ink);
+  z-index:9999;font-size:1rem;line-height:1.5;
+}
+
 #search:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
 /* ---------- scroll progress ---------- */
 #read-progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:80;

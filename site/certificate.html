@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="utf-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>DS Bridging Bootcamp Completion Certificate</title>
+
+<link rel="stylesheet" href="/assets/style.css">
+
+<link rel="manifest" href="/manifest.json">
+
+<meta name="theme-color" content="#7c5cff">
+
+<style>
+
+@page { size: A4 landscape; margin: 1cm; }
+
+body.cert-page { background:#f6f7fb; color:#121426; font-family:'Georgia',serif; }
+
+.cert-page .hide-on-print { display:none; }
+
+@media print {
+  body.cert-page { background:#fff; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  .cert-page .hide-on-print { display:none; }
+}
+
+.cert-frame {
+  max-width:1000px;margin:40px auto;padding:40px;background:#fff;
+  border:3px solid var(--brand);border-radius:20px;box-shadow:0 20px 60px rgba(0,0,0,.15);position:relative;overflow:hidden;
+}
+
+.cert-frame::after{content:"";position:absolute;width:100%;height:100%;background:linear-gradient(135deg,transparent 40%,rgba(0,0,0,.1) 100%);top:0;left:0;pointer-events:none;}
+
+.cert-header{text-align:center;padding-bottom:30px;border-bottom:1px solid var(--line);margin-bottom:30px;}
+
+.cert-title{font-size:2.5rem;font-weight:700;color:var(--brand);margin-bottom:10px;}
+
+.cert-institution{font-size:1.2rem;color:var(--muted);}
+
+.cert-issued{margin-top:40px;padding-top:30px;border-top:1px solid var(--line);font-size:1.1rem;color:var(--mixed);}
+
+.brand-badge{width:120px;height:120px;margin:0 auto 30px;background:var(--brand);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:4rem;font-weight:bold;color:#fff;}
+
+/* ---------- accessibility: visible keyboard focus ---------- */
+a:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
+
+/* ---------- reduce motion ---------- */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:0.01ms !important;transition-duration:0.01ms !important}
+}
+
+</style>
+
+</head>
+
+<body class="cert-page">
+
+  <a class="skip-link" href="#top"><span class="visually-skip">Skip to main content</span></a>
+
+  <nav>
+    <div class="cert-topnav">
+      <a class="topnav-user" id="topnav-user">Guest</a>
+    </div>
+  </nav>
+
+  <div class="cert-frame">
+    <div class="cert-header">
+      <h1 id="top">Certificate of Completion</h1>
+      <div class="brand-badge">DS</div>
+    </div>
+    <div class="cert-body">
+      <p class="cert-institution">Data Science Bridging Bootcamp</p>
+      <p class="cert-issued">Issued on December 19, 2026</p>
+    </div>
+  </div>
+
+</body>
+
+</html>

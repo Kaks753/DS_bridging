@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="utf-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Summary</title>
+
+<link rel="stylesheet" href="/assets/style.css">
+
+<link rel="manifest" href="/manifest.json">
+
+</head>
+
+<body>
+
+  <a class="skip-link" href="#top"><span class="visually-skip">Skip to main content</span></a>
+
+  <!-- LESSON HEADER -->
+  <header class="lesson-header">
+    <div class="lesson-nav">
+      <a class="prev" href="<a class="pn prev" href="/lessons/15-apis-web-scraping.html">← APIs &amp; Web Scraping</a>" title="Previous lesson">&laquo; Previous</a>
+      <h1 id="top">Summary</h1>
+      <a class="next" href="<a class="pn next" href="/lessons/17-ab-testing-anova-power.html">A/B Testing, ANOVA &amp; Power →</a>" title="Next lesson">Next &raquo;</a>
+    </div>
+  </header>
+
+  <main class="lesson-content">
+    <section>
+# Module 16 — Probability, Combinatorics & Bayes
+
+Probability is the <strong>language of uncertainty</strong> — the foundation under every
+statistical test and every ML model. As a Math grad this is home turf; here we make
+it <em></em>computational and intuitive**, then build up to **Bayes' theorem** and the
+**Naive Bayes classifier** that powers spam filters and sentiment apps.
+
+**What you'll be able to do by the end:**
+- Count arrangements the right way (permutations vs combinations).
+- Apply the probability rules without mixing up *exclusive* and *independent*.
+- Update a belief with evidence using **Bayes' theorem** (and explain the famous
+  medical-test paradox out loud).
+- Build a **Naive Bayes** spam classifier — first by hand, then with scikit-learn.
+</section>
+
+<section>
+> 🌱 <strong>In plain English</strong>
+>
+> Probability is just a number between 0 and 1 that says <em>how sure</em> we are something
+> happens. 0 = "no chance", 1 = "certain", 0.5 = "coin flip".
+>
+> Everything else in this module is bookkeeping: **counting** how many ways things can
+> happen, and **updating** our number when new information arrives. That's it. If you
+> can keep a tally and do a little arithmetic, you can do probability.
+</section>
+
+<section>
+```python<br>>> Tools ready.
+<br>```
+</section>
+
+<section>
+## 16.1 Counting — permutations vs combinations
+
+Before we can compute a probability, we often need to count <em>how many outcomes are
+possible</em>. Two words trip everyone up:
+</section>
+
+<section>
+> 🧠 <strong>Analogy</strong> — Think of a race with 8 runners.
+- <em></em>Permutation** = handing out **gold, silver, bronze**. Order matters — 1st place
+  is different from 3rd place.
+- **Combination** = picking **3 runners for a random drug test**. Order doesn't
+  matter — the same 3 people is the same group no matter who you name first.
+</section>
+
+<section>
+> 📖 <strong>Permutation</strong> = an arrangement where ORDER matters (gold/silver/bronze)
+</section>
+
+<section>
+> 📖 <strong>Combination</strong> = a selection where order does NOT matter (a committee of 3)
+</section>
+
+<section>
+The formulas:
+
+$$ \text{Permutations: } P(n,r) = \frac{n!}{(n-r)!} \qquad
+   \text{Combinations: } C(n,r) = \binom{n}{r} = \frac{n!}{r!\,(n-r)!} $$
+
+The only difference is the extra `r!` on the bottom for combinations — it <em>divides
+out</em> the orderings we don't want to count.
+</section>
+
+<section>
+```python<br>>> Ways to rank top-3 of 8 runners (order matters): 336
+
+>> Ways to pick a 3-person committee from 8 (order doesn't): 56
+
+>> Distinct 5-card poker hands from 52: 2598960
+
+>> 
+
+>> perm(4,2) = 12 == 12
+
+>> comb(4,2) = 6 == 6
+<br>```
+</section>
+
+<section>
+> 🔤 <strong>Reading the code (line by line)</strong>
+>
+> - `perm(8, 3)` = 336: gold/silver/bronze from 8 runners.
+> - `comb(8, 3)` = 56: a 3-person group from 8. Fewer, because we stopped
+>   double-counting the same group in different orders.
+> - `comb(52, 5)` = 2,598,960: every possible poker hand.
+> - The `itertools` lines <em>literally list out</em> every arrangement/selection for 4 items
+>   and count them — the counts match the formulas exactly. That's our proof.
+</section>
+
+<section>
+### ✏️ Worked example (by hand): a 3-person committee from 8
+
+Let's grind `C(8,3)` on paper so the formula stops being magic.
+
+$$ C(8,3) = \frac{8!}{3!\,(8-3)!} = \frac{8!}{3!\,5!} $$
+
+Expand only what we need (cancel the `5!`):
+
+$$ = \frac{8 \times 7 \times 6 \times \cancel{5!}}{(3 \times 2 \times 1)\times \cancel{5!}}
+   = \frac{8 \times 7 \times 6}{6} = \frac{336}{6} = 56 $$
+
+So there are <strong>56</strong> possible committees. Notice the top (`8×7×6 = 336`) is exactly the
+<em>permutation</em> count — and dividing by `3! = 6` removes the orderings. That's the whole
+idea in one line.
+</section>
+
+<section>
+```python<br>>> top (8x7x6) = 336  == perm(8,3)? True
+
+>> bottom (3!) = 6
+
+>> C(8,3) = top / bottom = 56  == comb(8,3)? True
+<br>```
+</section>
+
+<section>
+> ✅ <strong>Takeaway</strong> — Order matters -> permutation; order doesn't -> combination (divide by r! to kill the orderings).
+</section>
+
+<section>
+> ✍️ <strong>Try this yourself</strong> — Compute C(52,5) by hand as (52x51x50x49x48)/5! and check it equals 2,598,960.
+</section>
+
+<section>
+## 16.2 The probability rules
+
+Four rules cover almost everything. Don't memorize symbols — learn the <em>stories</em>.
+</section>
+
+<section>
+> 🌱 <strong>In plain English</strong>
+>
+> - <em></em>Complement**: the chance something *doesn't* happen = 1 minus the chance it does.
+>   ("If there's a 30% chance of rain, there's a 70% chance of no rain.")
+> - **Addition** (the word *OR*): chance that A **or** B happens. Add them — but if they
+>   can overlap, *subtract the overlap once* so you don't count it twice.
+> - **Multiplication** (the word *AND*): chance that A **and** B both happen. Multiply.
+> - **Conditional** (the word *GIVEN*): chance of A *given* B already happened. It
+>   narrows the world down to only the cases where B is true.
+</section>
+
+<section>
+The formal versions:
+
+- Complement: $P(\text{not }A) = 1 - P(A)$
+- Addition: $P(A \cup B) = P(A) + P(B) - P(A \cap B)$
+- Multiplication: $P(A \cap B) = P(A)\,P(B\mid A)$; if <strong>independent</strong>, $= P(A)\,P(B)$
+- Conditional: $P(A \mid B) = \dfrac{P(A \cap B)}{P(B)}$
+</section>
+
+<section>
+> ⚠️ <strong>Watch out</strong> — <em></em>Mutually exclusive is NOT the same as independent** — the #1 interview trap here.
+- *Mutually exclusive* = they **can't both happen** (rolling a 2 and a 5 on one die).
+  So P(both) = 0.
+- *Independent* = one **doesn't affect** the other (two separate coin flips).
+If two events are mutually exclusive and both possible, they are actually
+*dependent* — knowing one happened tells you the other definitely didn't.
+</section>
+
+<section>
+```python<br>>> P(even)=0.497  P(>4)=0.333  P(both=6)=0.166
+
+>> P(even OR >4): simulated=0.664, formula=0.664
+<br>```
+</section>
+
+<section>
+> 🔤 <strong>Reading the code (line by line)</strong>
+>
+> - We roll a die 200,000 times and just count.
+> - `p_even` ~ 0.5 (three of six faces), `p_gt4` ~ 0.333 (faces 5,6).
+> - `p_both` ~ 0.167 = only the <em></em>6** is both even AND >4.
+> - The addition rule says P(even OR >4) = 0.5 + 0.333 - 0.167 = 0.667. The simulation
+>   agrees. We subtracted the 6 once because adding the two groups counted it twice.
+</section>
+
+<section>
+### ✏️ Worked example (by hand): P(at least one 6 in 4 rolls)
+
+"At least one" is the classic flag to <strong>use the complement</strong> — it's far easier to
+count the <em>one</em> way it fails (no sixes at all) than the many ways it succeeds.
+
+Chance a single roll is **not** a six: $\frac{5}{6}$.
+Four independent rolls all miss (multiplication rule for independent events):
+
+$$ P(\text{no six in 4}) = \left(\frac{5}{6}\right)^4 = \frac{625}{1296} \approx 0.482 $$
+
+Therefore:
+
+$$ P(\text{at least one six}) = 1 - 0.482 = 0.518 \approx 51.8\% $$
+
+Slightly better than a coin flip — a famous gambling result (the *Chevalier de Méré*
+problem that helped launch probability theory).
+</section>
+
+<section>
+```python<br>>> P(no six in 4) = (5/6)^4 = 0.4823
+
+>> P(at least one six) = 0.5177
+
+>> simulated P(at least one six) = 0.5177
+<br>```
+</section>
+
+<section>
+> ✅ <strong>Takeaway</strong> — For 'at least one', flip to the complement: 1 - P(none). Multiply independent misses.
+</section>
+
+<section>
+## 16.3 Conditional probability & Bayes' theorem
+
+<strong>Conditional probability</strong> narrows the world: $P(A\mid B)$ is "among only the cases
+where B is true, how often is A also true?"
+
+<em></em>Bayes' theorem** lets us *flip* a conditional — go from $P(E\mid H)$ (which we can
+measure) to $P(H\mid E)$ (which we actually want):
+
+$$ P(H \mid E) = \frac{P(E \mid H)\, P(H)}{P(E)} $$
+</section>
+
+<section>
+> 🌱 <strong>In plain English</strong>
+>
+> Bayes is just <em></em>updating a hunch with evidence**, the way a good detective works.
+> - **Prior** `P(H)` = how much you believed the theory *before* seeing the clue.
+> - **Likelihood** `P(E|H)` = how well the theory *explains* the clue.
+> - **Posterior** `P(H|E)` = your updated belief *after* the clue.
+> You start with a guess, see data, and revise. Do it again with the next clue. That's
+> literally how learning works.
+</section>
+
+<section>
+> 📖 <strong>Prior</strong> = your belief BEFORE seeing the evidence
+</section>
+
+<section>
+> 📖 <strong>Likelihood</strong> = how well a hypothesis explains the observed evidence
+</section>
+
+<section>
+> 📖 <strong>Posterior</strong> = your UPDATED belief after combining prior and evidence
+</section>
+
+<section>
+### The medical-test paradox (why base rates matter)
+
+A disease affects <strong>1%</strong> of people. A test is <em></em>99% sensitive** ($P(+\mid\text{sick})=0.99$)
+and **95% specific** ($P(-\mid\text{healthy})=0.95$, so a 5% false-positive rate). You
+test **positive**. What's the chance you actually have the disease? Most people
+blurt "99%". The real answer is shockingly lower — because the disease is *rare*.
+</section>
+
+<section>
+### ✏️ Worked example (by hand): the positive test
+
+Imagine <strong>10,000 people</strong> (round numbers make the paradox obvious):
+
+| Group | Count | Test positive | Positives |
+|---|---|---|---|
+| <em></em>Sick** (1%) | 100 | 99% of them | ~**99** |
+| **Healthy** (99%) | 9,900 | 5% of them | ~**495** |
+| **Total positives** | | | **594** |
+
+Now: of the 594 people who test positive, only **99** are truly sick.
+
+$$ P(\text{sick} \mid +) = \frac{99}{594} \approx 0.167 = 16.7\% $$
+
+Even after a positive result from a "99% accurate" test, there's only about a **1-in-6**
+chance you're actually sick — because the 495 *false positives* from the huge healthy
+group swamp the 99 true positives. **Base rates dominate.**
+</section>
+
+<section>
+```python<br>>> P(disease | positive) = 0.167  (~17%)
+
+>> sick & positive   ~ 99
+
+>> healthy & positive ~ 495
+
+>> P(sick | +) = 99/594 = 0.167
+<br>>> 
+
+>> simulated P(disease | positive) = 0.167
+<br>```
+</section>
+
+<section>
+> 🗣️ <strong>Say this in an interview</strong> — "A 99%-accurate test on a 1%-prevalence disease is still wrong most of the time it
+fires, because false positives from the large healthy majority outnumber true
+positives. That's base-rate neglect — and it's exactly why we track precision and
+recall instead of raw accuracy on imbalanced problems."
+</section>
+
+<section>
+> ✅ <strong>Takeaway</strong> — Bayes turns a prior into a posterior using the likelihood; with rare events, base rates rule.
+</section>
+
+<section>
+## 16.4 Naive Bayes — Bayes turned into a classifier
+
+To classify, we want $P(\text{class}\mid \text{features})$. Bayes gives:
+
+$$ P(y \mid x_1,\dots,x_n) \;\propto\; P(y)\prod_i P(x_i \mid y) $$
+</section>
+
+<section>
+> 🌱 <strong>In plain English</strong>
+>
+> "Naive Bayes" sounds intimidating but it's just Bayes with one shortcut: pretend the
+> features don't interact. For spam detection, that means we treat each word as its own
+> independent little clue, multiply all the clues together, and see whether "spam" or
+> "ham" wins. The assumption is technically wrong (words <em>do</em> relate), yet it works
+> astonishingly well for text — and it's fast and needs very little data.
+</section>
+
+<section>
+> 📖 <strong>Naive Bayes</strong> = a classifier that multiplies per-feature probabilities, pretending features are independent given the class
+</section>
+
+<section>
+> 📖 <strong>Laplace smoothing</strong> = adding 1 to every count so an unseen word can't zero out the whole prediction
+</section>
+
+<section>
+```python<br>>> 'win free money'  -> SPAM
+
+>> 'project meeting today'  -> HAM
+
+>> 'cheap prize now'  -> SPAM
+<br>```
+</section>
+
+<section>
+> 🔤 <strong>Reading the code (line by line)</strong>
+>
+> - We build a vocabulary of every word seen, then turn each message into a 0/1 vector
+>   ("does this word appear?").
+> - `p_spam` / `p_ham` are the <em></em>priors** — half the training set is spam.
+> - `likelihoods()` counts how often each word shows up in each class, with `+1`
+>   smoothing so a word never gets probability 0.
+> - `predict()` adds up **log**-probabilities (logs turn fragile multiplication into
+>   stable addition) and picks whichever class scores higher.
+> - Result: spammy words tip messages to SPAM, work words tip them to HAM.
+</section>
+
+<section>
+> ⚠️ <strong>Watch out</strong> — Without <em></em>Laplace smoothing** (the `+1`), any word never seen in a class gets
+probability 0 — and a single 0 multiplied into the product zeroes *everything*,
+letting one unseen word veto the whole prediction. Interviewers love to probe this.
+</section>
+
+<section>
+```python<br>>> 'win money prize' -> SPAM
+
+>> 'deadline meeting notes' -> HAM
+<br>```
+</section>
+
+<section>
+> ✅ <strong>Takeaway</strong> — Naive Bayes multiplies per-word probabilities with a prior; add Laplace smoothing so unseen words can't zero the product.
+</section>
+
+<section>
+## 16.5 Distributions you should name on sight
+
+A <strong>distribution</strong> is the shape describing how likely each value is. Recognizing the
+right one tells you which model and test to reach for.
+</section>
+
+<section>
+> 🌱 <strong>In plain English</strong>
+>
+> - <em></em>Bernoulli / Binomial** — yes/no trials. "Out of 10 emails, how many get clicked?"
+> - **Poisson** — counts of rare events in a window. "How many support calls per hour?"
+> - **Normal (Gaussian)** — the bell curve. Averages of lots of things drift toward it.
+> - **Uniform** — every outcome equally likely (a fair die).
+> - **Exponential** — waiting time until the next event. Right-skewed (long tail).
+</section>
+
+<section>
+```python<br>>> <Figure size 1300x350 with 3 Axes><br>```
+</section>
+
+<section>
+> ✅ <strong>Takeaway</strong> — Match the variable to its distribution (yes/no -> Binomial, rare counts -> Poisson, waiting time -> Exponential) to pick the right test/model.
+</section>
+
+<section>
+## 16.6 Practice
+</section>
+
+<section>
+> ✍️ <strong>Try this yourself</strong> — 1. Rework the medical test with <em></em>10%** prevalence. Does the posterior go up or down?
+   Explain via the table (more truly-sick people, so fewer false positives dominate).
+2. Add the word "free" to a ham message in the scratch Naive Bayes — does the
+   prediction flip? Check the `lik_spam` vs `lik_ham` for "free".
+3. In one sentence, explain why "naive" independence is usually wrong but still
+   useful.
+</section>
+
+<section>
+## Summary
+
+- <strong>Permutations</strong> (order matters) vs <em></em>combinations** (order doesn't) — divide by
+  `r!` to remove orderings. Use `math.perm` / `math.comb`.
+- Probability rules: **complement** (1 - P), **addition** (subtract the overlap),
+  **multiplication** (conditional in general). **Mutually exclusive ≠ independent.**
+- For **"at least one"**, use the complement.
+- **Bayes** turns a **prior** into a **posterior** via the **likelihood**; with rare
+  events, **base rates dominate** (medical-test paradox = same logic as imbalanced ML).
+- **Naive Bayes**: $P(y)\prod P(x_i\mid y)$, conditional independence, **Laplace
+  smoothing**; fast, strong text baseline.
+- Recognize Bernoulli/Binomial, Poisson, Normal, Uniform, Exponential on sight.
+
+Next: **Module 17 — A/B Testing, ANOVA & Statistical Power** (proving what *causes* what).
+</section>
+  </main>
+
+  <footer>
+    <p>© 2026 DS Bridging Bootcamp • <a href="/">Home</a></p>
+  </footer>
+
+</body>
+
+</html>

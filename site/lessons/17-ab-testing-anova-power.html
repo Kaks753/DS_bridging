@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="utf-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Summary</title>
+
+<link rel="stylesheet" href="/assets/style.css">
+
+<link rel="manifest" href="/manifest.json">
+
+</head>
+
+<body>
+
+  <a class="skip-link" href="#top"><span class="visually-skip">Skip to main content</span></a>
+
+  <!-- LESSON HEADER -->
+  <header class="lesson-header">
+    <div class="lesson-nav">
+      <a class="prev" href="<a class="pn prev" href="/lessons/16-probability-combinatorics-bayes.html">← Probability, Combinatorics &amp; Bayes</a>" title="Previous lesson">&laquo; Previous</a>
+      <h1 id="top">Summary</h1>
+      <a class="next" href="<a class="pn next" href="/lessons/18-oop-linear-algebra-calculus.html">OOP, Linear Algebra &amp; Calculus →</a>" title="Next lesson">Next &raquo;</a>
+    </div>
+  </header>
+
+  <main class="lesson-content">
+    <section>
+# Module 17 — A/B Testing, ANOVA & Statistical Power
+
+This is how data scientists prove <strong>causation</strong>, not just correlation — the work
+that drives real product decisions ("did the new button actually increase signups,
+or did we just get lucky?"). It's a favourite interview topic at product companies.
+
+<em></em>What you'll be able to do by the end:**
+- Explain *why* a randomized experiment licenses a causal claim.
+- Design an A/B test up front: hypotheses, one metric, and a **power analysis** for
+  sample size.
+- Analyze results with a **z-test** (proportions) or **t-test** (means).
+- Use **ANOVA** to compare **3+** groups — and say why you can't just run many t-tests.
+- Name the classic traps: Type I/II errors, peeking, multiple comparisons.
+</section>
+
+<section>
+> 🌱 <strong>In plain English</strong>
+>
+> An A/B test is a <em></em>fair coin flip for your users**. Split them randomly into two
+> groups: group A sees the old version, group B sees the new one. Because the split is
+> random, the two groups are basically identical *except* for the one thing you
+> changed. So if group B behaves differently, it's the *change* that caused it — not
+> some hidden difference between the people.
+>
+> The rest of the module is about doing that flip carefully and reading the result
+> honestly, so you don't fool yourself.
+</section>
+
+<section>
+```python<br>>> Tools ready.
+<br>```
+</section>
+
+<section>
+## 17.1 Why A/B testing gives causation
+</section>
+
+<section>
+> 🧠 <strong>Analogy</strong> — Imagine testing whether a fertilizer helps plants. If you give it only to the plants
+on the sunny windowsill, you'll never know if it was the fertilizer or the sun.
+<em></em>Randomly** assigning fertilizer across all plants makes the sunny/shady mix roughly
+equal in both groups — so any difference in growth is down to the fertilizer.
+Random assignment is what "cancels out" every hidden factor.
+</section>
+
+<section>
+> 🎓 <strong>Go deeper</strong>
+>
+> Back in EDA we said correlation isn't causation because of <em></em>confounders** — lurking
+> variables that drive both things. Random assignment breaks confounding: on average the
+> control and treatment groups are equivalent in *every* respect (age, device, mood,
+> day of week) except the one change you made. That equivalence is exactly what lets you
+> attribute an outcome difference **to the change**. Observational data can't promise
+> this, which is why experiments are the gold standard for causal claims.
+</section>
+
+<section>
+> 📖 <strong>Control (A)</strong> = the group that sees the current/unchanged version
+</section>
+
+<section>
+> 📖 <strong>Treatment / Variant (B)</strong> = the group that sees the new version you're testing
+</section>
+
+<section>
+> 📖 <strong>Confounder</strong> = a hidden factor that affects both the treatment and the outcome, faking a causal link
+</section>
+
+<section>
+> ✅ <strong>Takeaway</strong> — Random assignment makes groups equivalent on average, so an outcome difference can be blamed on the change -> causation.
+</section>
+
+<section>
+## 17.2 Design FIRST — hypotheses, metric, and sample size
+
+The single biggest mistake beginners make is running the test and <em>then</em> deciding
+what counts as success. Everything below is decided <strong>before</strong> you collect one data
+point.
+</section>
+
+<section>
+> 🌱 <strong>In plain English</strong>
+>
+> Before launching, pin down five things:
+> 1. <em></em>Hypotheses** — H0: "no difference"; H1: "B differs from A".
+> 2. **One primary metric** — e.g. signup rate. Just one, so you're not fishing.
+> 3. **α (alpha)** — how often you'll tolerate a false alarm (usually 5%).
+> 4. **Power** — how often you want to catch a real effect (usually 80%).
+> 5. **How big an effect you care about** (the smallest lift worth shipping).
+>
+> From those, a **power analysis** tells you how many users you need per group. Decide
+> it now; don't peek and stop early.
+</section>
+
+<section>
+> 📖 <strong>Null hypothesis (H0)</strong> = the boring default: 'there is no real difference'
+</section>
+
+<section>
+> 📖 <strong>MDE (Minimum Detectable Effect)</strong> = the smallest improvement you'd actually care about detecting
+</section>
+
+<section>
+> 📖 <strong>Power</strong> = the chance your test detects a real effect when one truly exists (usually aim for 0.80)
+</section>
+
+<section>
+```python<br>>> standardized effect size (Cohen's h) = 0.064
+
+>> required sample size PER GROUP ~ 3,835
+
+>> Run until each arm reaches this size - decided IN ADVANCE.
+<br>```
+</section>
+
+<section>
+> 🔤 <strong>Reading the code (line by line)</strong>
+>
+> - `proportion_effectsize(0.12, 0.10)` converts "10% -> 12%" into a standardized
+>   "effect size" — a unit the math needs.
+> - `solve_power(...)` answers: given that effect, a 5% false-alarm rate, and a wish to
+>   catch it 80% of the time, <em></em>how many users per group?**
+> - The printed number (~a few thousand) is your finish line. You commit to it now.
+</section>
+
+<section>
+> ⚠️ <strong>Watch out</strong> — Stopping the moment you "see significance" (<em></em>peeking**) massively inflates false
+positives — check often enough and random noise *will* cross p<0.05 by chance.
+Committing to a sample size up front is the discipline that keeps A/B tests honest.
+</section>
+
+<section>
+> ✅ <strong>Takeaway</strong> — Do a power analysis BEFORE the test to fix the sample size; never stop early just because it looks significant.
+</section>
+
+<section>
+## 17.3 Analyze a proportions A/B test (z-test)
+
+When the metric is a <strong>rate</strong> (converted: yes/no), we compare two proportions with a
+<em></em>z-test**. We simulate a test where B truly converts a bit better, then analyze it
+the way you'd analyze real logs.
+</section>
+
+<section>
+```python<br>>> A (control)   conversion: 9.800%
+
+>> B (treatment) conversion: 12.067%
+
+>> absolute lift: +2.267% | relative: +23.1%
+
+>> z = 2.813, p = 0.0025
+
+>> Decision: ship B - significant improvement
+<br>```
+</section>
+
+<section>
+> 🔤 <strong>Reading the code (line by line)</strong>
+>
+> - We fake 3,000 users per arm; A converts ~10%, B ~12%.
+> - `proportions_ztest` asks "is B's rate significantly <em>larger</em> than A's?" and returns
+>   a z-score and a p-value.
+> - p < 0.05 -> the lift is unlikely to be pure chance -> ship B.
+> - Notice we print the **lift** too: significance says "it's real"; the lift says
+>   "is it *big enough to bother*". Both matter.
+</section>
+
+<section>
+> 🗣️ <strong>Say this in an interview</strong> — "I always report the effect size alongside the p-value. A statistically significant
+0.1% lift might not be worth the engineering cost — significance and business impact
+are two different questions, and the analysis should inform both."
+</section>
+
+<section>
+> ✅ <strong>Takeaway</strong> — Rate metrics -> two-proportion z-test; report the lift, not just the p-value.
+</section>
+
+<section>
+## 17.4 Comparing means (t-test) — e.g. time-on-page
+
+If the metric is a <strong>mean</strong> (revenue per user, seconds on page), use a <em></em>t-test**.
+</section>
+
+<section>
+```python<br>>> mean time A=50.8s, B=54.2s
+
+>> t = 3.452, p = 0.0006 -> significant
+<br>```
+</section>
+
+<section>
+### ✏️ Worked example (by hand): a tiny two-sample t-test
+
+The formula looks scary, so let's compute one on 3 numbers per group where you can
+see every step.
+
+<strong>Group A</strong> = [4, 6, 8], <em></em>Group B** = [7, 9, 11].
+
+**Step 1 — means:**
+$\bar{A} = \frac{4+6+8}{3} = 6$, $\bar{B} = \frac{7+9+11}{3} = 9$.
+
+**Step 2 — sample variances** (divide by n−1 = 2). Both groups have deviations of
+−2, 0, +2, so squared deviations sum to $4+0+4 = 8$:
+$s_A^2 = s_B^2 = \frac{8}{2} = 4$.
+
+**Step 3 — standard error of the difference** (equal-size groups):
+$SE = \sqrt{\frac{s_A^2}{n} + \frac{s_B^2}{n}} = \sqrt{\frac{4}{3}+\frac{4}{3}}
+= \sqrt{2.667} \approx 1.633$.
+
+**Step 4 — t statistic:**
+$t = \dfrac{\bar{B}-\bar{A}}{SE} = \dfrac{9-6}{1.633} \approx 1.837$.
+
+A t of ~1.84 on so few points isn't significant, but the *mechanics* are the whole
+point: **(difference in means) ÷ (noise in that difference)**. Big signal, small
+noise -> big t -> small p.
+</section>
+
+<section>
+```python<br>>> means: A=6.0, B=9.0
+
+>> variances: sA^2=4.0, sB^2=4.0
+
+>> SE = 1.633
+
+>> t (by hand) = 1.837
+
+>> t (scipy)   = 1.837   MATCH: True
+<br>```
+</section>
+
+<section>
+> ✅ <strong>Takeaway</strong> — A t-statistic is signal (difference in means) divided by noise (its standard error): big t -> small p.
+</section>
+
+<section>
+## 17.5 ANOVA — comparing 3+ groups the right way
+
+Testing <strong>three</strong> landing pages (A/B/C)? Don't run three separate t-tests.
+</section>
+
+<section>
+> 🌱 <strong>In plain English</strong>
+>
+> Every test has a 5% chance of a false alarm. Run three of them and the chance that
+> <em>at least one</em> fires by luck climbs well above 5% — that's the **multiple-comparisons
+> problem**. ANOVA sidesteps it by asking one combined question: "are all the group
+> means the same, yes or no?" — a single test, one error rate.
+</section>
+
+<section>
+> 🧠 <strong>Analogy</strong> — ANOVA compares <em></em>the spread *between* groups** to **the spread *within* each group**.
+If three choirs each sing steadily but at clearly different pitches, the
+between-choir spread dwarfs the within-choir wobble — you can tell they differ. If
+every choir is all over the place, the between-group gap is lost in the noise. That
+ratio is the **F-statistic**: big F -> groups really differ.
+</section>
+
+<section>
+> 📖 <strong>ANOVA</strong> = Analysis of Variance — one test for 'are 3+ group means all equal?'
+</section>
+
+<section>
+> 📖 <strong>F-statistic</strong> = ratio of between-group variance to within-group variance; big F means the groups differ
+</section>
+
+<section>
+> 📖 <strong>Multiple-comparisons problem</strong> = running many tests inflates the chance at least one is a false positive
+</section>
+
+<section>
+```python<br>>> ANOVA F = 15.952, p = 1.558e-07
+
+>> Interpretation: at least one page differs
+<br>```
+</section>
+
+<section>
+ANOVA tells you <em>that</em> a difference exists, not *which* pair differs. For that, run a
+<strong>post-hoc</strong> test (e.g. Tukey's HSD) that corrects for the multiple comparisons.
+</section>
+
+<section>
+```python<br>>> Multiple Comparison of Means - Tukey HSD, FWER=0.05
+
+>> ===================================================
+
+>> group1 group2 meandiff p-adj   lower  upper  reject
+
+>> ---------------------------------------------------
+
+>>      A      B   0.7995 0.6775 -1.4319 3.0309  False
+
+>>      A      C   4.9974    0.0   2.766 7.2289   True
+
+>>      B      C   4.1979    0.0  1.9665 6.4293   True
+
+>> ---------------------------------------------------
+
+>> 
+
+>> 'reject=True' rows are the pairs that significantly differ.
+<br>```
+</section>
+
+<section>
+> 🔤 <strong>Reading the code (line by line)</strong>
+>
+> - `f_oneway` runs the single ANOVA F-test across all three pages at once.
+> - A small p means "at least one page's mean is different" — but not which.
+> - `pairwise_tukeyhsd` then compares each pair (A-B, A-C, B-C) <em>with a correction</em> so
+>   the overall false-positive rate stays at 5%. Rows marked `reject=True` are the
+>   genuinely different pairs (here, the ones involving the better page C).
+</section>
+
+<section>
+> ✅ <strong>Takeaway</strong> — 3+ groups -> one ANOVA F-test (not many t-tests); if significant, use Tukey post-hoc to find which pairs differ.
+</section>
+
+<section>
+## 17.6 Power, errors, and honesty
+</section>
+
+<section>
+> 🌱 <strong>In plain English</strong>
+>
+> Two ways a test can be wrong:
+> - <em></em>Type I error (false positive)** — you shout "it works!" when it doesn't. Its rate
+>   is α (usually 5%).
+> - **Type II error (false negative)** — you miss a real improvement.
+> **Power** = the chance you *catch* a real effect. It grows with a bigger sample, a
+> bigger true effect, and a looser α. Below we watch power climb as the sample grows.
+</section>
+
+<section>
+> 📖 <strong>Type I error</strong> = a false positive: declaring an effect that isn't real (rate = alpha)
+</section>
+
+<section>
+> 📖 <strong>Type II error</strong> = a false negative: missing an effect that is real (rate = beta)
+</section>
+
+<section>
+```python<br>>> <Figure size 700x400 with 1 Axes><br>```
+</section>
+
+<section>
+> ⚠️ <strong>Watch out</strong> — <em></em>Traps interviewers love:**
+- **Peeking / early stopping** — checking repeatedly inflates false positives; fix the
+  sample size up front.
+- **Multiple comparisons** — many metrics/variants means some look "significant" by
+  luck; correct (Bonferroni/FDR) or pre-register one primary metric.
+- **Novelty & seasonality** — run long enough to be representative.
+- **Sample ratio mismatch** — if the split isn't ~50/50, your randomization or
+  logging is broken; investigate before trusting anything.
+</section>
+
+<section>
+> 🗣️ <strong>Say this in an interview</strong> — "Power is the probability of detecting a true effect. If a test came back null but was
+underpowered, I don't conclude 'no effect' — I conclude 'not enough data to tell'.
+That distinction saves teams from killing good features prematurely."
+</section>
+
+<section>
+## 17.7 Practice
+</section>
+
+<section>
+> ✍️ <strong>Try this yourself</strong> — 1. Recompute the required sample size for a 10% -> 11% lift. Why is it so much larger?
+2. Simulate an A/B test where A and B are <em>identical</em>; run it 1000x and confirm ~5% of
+   runs give p<0.05 (that's alpha in action).
+3. Run ANOVA where all three groups are identical — what p-value do you expect?
+4. Explain to a PM in one sentence why you shouldn't stop the test the moment it hits
+   p<0.05.
+</section>
+
+<section>
+## Summary
+
+- <strong>Randomization</strong> -> causal claims (the whole point of A/B testing).
+- <em></em>Design first**: hypotheses, one metric, α, power, MDE -> **power analysis** for
+  sample size.
+- Analyze with a **z-test** (proportions) or **t-test** (means); always report the
+  **effect size**. A t-stat is signal ÷ noise.
+- **ANOVA** compares 3+ groups in one F-test (avoids multiple-comparison inflation);
+  follow with **Tukey** post-hoc to find which pairs differ.
+- Mind **power**, **Type I/II errors**, and the **peeking / multiple-comparisons**
+  traps.
+
+Next: **Module 18 — OOP + Linear Algebra & Calculus for ML**.
+</section>
+  </main>
+
+  <footer>
+    <p>© 2026 DS Bridging Bootcamp • <a href="/">Home</a></p>
+  </footer>
+
+</body>
+
+</html>

@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="utf-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Summary — the cleaning checklist you can recite</title>
+
+<link rel="stylesheet" href="/assets/style.css">
+
+<link rel="manifest" href="/manifest.json">
+
+</head>
+
+<body>
+
+  <a class="skip-link" href="#top"><span class="visually-skip">Skip to main content</span></a>
+
+  <!-- LESSON HEADER -->
+  <header class="lesson-header">
+    <div class="lesson-nav">
+      <a class="prev" href="<a class="pn prev" href="/lessons/02-pandas.html">← Pandas</a>" title="Previous lesson">&laquo; Previous</a>
+      <h1 id="top">Summary — the cleaning checklist you can recite</h1>
+      <a class="next" href="<a class="pn next" href="/lessons/04-eda-visualization.html">EDA &amp; Visualization →</a>" title="Next lesson">Next &raquo;</a>
+    </div>
+  </header>
+
+  <main class="lesson-content">
+    <section>
+# Module 3 — Data Cleaning: the unglamorous skill that pays
+
+Here's a secret nobody tells you on day one: a data scientist spends <strong>most</strong> of
+their time not building fancy models — but <em></em>cleaning messy data**. Models are
+easy to swap out. Clean, trustworthy data is the hard part, the *moat*.
+
+Interviewers know this, so they probe cleaning hard — it's how they tell apart
+someone who followed a tidy tutorial from someone who's wrestled real, dirty data.
+
+In this module we take a genuinely messy file, `customers.csv`, and clean it
+**end to end** — and for every fix we say *why*. Because "why did you drop those
+rows?" is a real interview question, and "uh, it seemed right" is a real rejection.
+</section>
+
+<section>
+> 🧠 <strong>Analogy</strong> — Cleaning data is like prepping ingredients before cooking. You wash the vegetables, cut off the bad bits, and measure things out. Skip it and the fanciest recipe (model) still tastes bad.
+</section>
+
+<section>
+## 3.1 First, look at the mess
+</section>
+
+<section>
+> 🌱 <strong>In plain English</strong>
+>
+> Before touching anything, load the file and <em>look at it</em>. We use `.info()` — it's
+> like turning on the lights in a messy room: how many rows, what columns, what type
+> each column is, and how many values are missing. You never clean blind.
+</section>
+
+<section>
+```python<br>>> shape: (508, 9)
+
+>> <class 'pandas.core.frame.DataFrame'>
+
+>> RangeIndex: 508 entries, 0 to 507
+
+>> Data columns (total 9 columns):
+
+>>  #   Column         Non-Null Count  Dtype  
+
+>> ---  ------         --------------  -----  
+
+>>  0   customer_id    508 non-null    int64  
+
+>>  1   age            488 non-null    float64
+
+>>  2   income         485 non-null    float64
+
+>>  3   city           508 non-null    object 
+
+>>  4   plan           508 non-null    object 
+
+>>  5   tenure_months  508 non-null    int64  
+
+>>  6   monthly_spend  508 non-null    float64
+
+>>  7   support_calls  508 non-null    int64  
+
+>>  8   churn          508 non-null    int64  
+
+>> dtypes: float64(3), int64(4), object(2)
+
+>> memory usage: 35.8+ KB
+<br>```
+</section>
+
+<section>
+> 🔤 <strong>Reading the code (line by line)</strong>
+>
+> - `pd.read_csv(...)` → load the spreadsheet-like file into a DataFrame `df`.
+> - `df.shape` → `(rows, columns)`; here it tells us how big the dataset is.
+> - `df.info()` → per-column report: the name, how many non-missing values, and the
+>   <em></em>dtype** (data type). If a column has fewer non-null values than the row count,
+>   it has **missing data**.
+</section>
+
+<section>
+> 📖 <strong>dtype</strong> = the data type of a column — int (whole number), float (decimal), object (usually text), datetime, or category
+</section>
+
+<section>
+> 📖 <strong>missing value / NaN</strong> = an empty cell; pandas shows it as NaN ('Not a Number')
+</section>
+
+<section>
+## 3.2 A cleaning philosophy (say this in interviews)
+</section>
+
+<section>
+> 🌱 <strong>In plain English</strong>
+>
+> Golden rule: <em></em>never destroy your raw data.** Keep the original untouched, work on
+> a *copy*, and record every change. That way if you mess up, you can start over —
+> and anyone can audit exactly what you did. This one habit makes you sound senior.
+</section>
+
+<section>
+```python<br>```
+</section>
+
+<section>
+> 🔤 <strong>Reading the code (line by line)</strong>
+>
+> - `df.copy()` → make an independent duplicate (not just another name pointing to
+>   the same data). We keep `raw` frozen and only ever edit `clean`.
+</section>
+
+<section>
+> 🗣️ <strong>Say this in an interview</strong> — "I never mutate the raw file. I keep the original, work on a copy, and record every transformation so the pipeline is reproducible and auditable."
+</section>
+
+<section>
+## 3.3 Duplicates — remove noise before you measure it
+</section>
+
+<section>
+> 🌱 <strong>In plain English</strong>
+>
+> A duplicate is the same information counted twice. If a customer appears twice, any
+> average you compute is quietly wrong and your counts are inflated. There are two
+> flavours: <em></em>exact duplicates** (the whole row is repeated) and **key duplicates**
+> (the same customer id shows up twice, even if some other cell differs).
+</section>
+
+<section>
+> 🧠 <strong>Analogy</strong> — Duplicates are like counting the same person twice in a headcount — your total is wrong before you even start.
+</section>
+
+<section>
+```python<br>>> exact duplicate rows: 8
+
+>> after dropping exact dupes: (500, 9)
+
+>> duplicate customer_id: 0
+
+>> after dedup on key: (500, 9)
+<br>```
+</section>
+
+<section>
+> 🔤 <strong>Reading the code (line by line)</strong>
+>
+> - `clean.duplicated()` → a True/False for each row: is this row an exact copy of an
+>   earlier one? `.sum()` counts the Trues.
+> - `clean.drop_duplicates()` → remove those exact-copy rows.
+> - `duplicated(subset='customer_id')` → now check duplicates <em>based only on the id
+>   column</em> (same customer twice).
+> - `drop_duplicates(subset="customer_id", keep="first")` → keep the first occurrence
+>   of each customer, drop the rest.
+</section>
+
+<section>
+> ✅ <strong>Takeaway</strong> — Dedupe BEFORE computing any statistics; repeated rows bias your means and inflate counts. Always state which key defines a unique row.
+</section>
+
+<section>
+## 3.4 Categorical noise — standardize your text
+</section>
+
+<section>
+> 🌱 <strong>In plain English</strong>
+>
+> Computers are painfully literal. To pandas, `"Nairobi"`, `" nairobi "`, and
+> `"NAIROBI"` are <em></em>three different cities**. That silently breaks grouping, joining,
+> and counting. The fix: strip stray spaces and force a consistent capitalization.
+</section>
+
+<section>
+```python<br>>> BEFORE — raw unique cities:
+
+>> [' Kisumu ', ' Mombasa ', ' Nairobi ', ' Nakuru ', 'ELDORET', 'Eldoret', 'KISUMU', 'Kisumu', 'MOMBASA', 'Mombasa', 'NAIROBI', 'NAKURU', 'Nairobi', 'Nakuru']
+
+>> 
+
+>> AFTER — standardized cities:
+
+>> ['Eldoret', 'Kisumu', 'Mombasa', 'Nairobi', 'Nakuru']
+<br>```
+</section>
+
+<section>
+> 🔤 <strong>Reading the code (line by line)</strong>
+>
+> - `clean["city"].unique()` → the distinct values in the city column (look at the mess).
+> - `.str.strip()` → remove leading/trailing spaces from every value at once.
+> - `.str.title()` → capitalize each word consistently ("nairobi" → "Nairobi").
+> - We reassign the result back into `clean["city"]`.
+</section>
+
+<section>
+> ⚠️ <strong>Watch out</strong> — `.strip().title()` fixes spacing and casing, but NOT real typos like "Nairoby". For those you map them explicitly or use fuzzy matching — never guess silently.
+</section>
+
+<section>
+> 📖 <strong>categorical</strong> = a column whose values are labels/categories (like city or plan) rather than measured numbers
+</section>
+
+<section>
+## 3.5 Wrong dtypes — make the type match the meaning
+</section>
+
+<section>
+> 🌱 <strong>In plain English</strong>
+>
+> A number stored as text can't be added. A date stored as text can't be sorted by
+> time. Getting the <em>type</em> right unlocks what you're allowed to do with a column.
+> Here we also introduce an **ordered category** — because `Basic < Standard <
+> Premium` has a natural order we want pandas to respect.
+</section>
+
+<section>
+```python<br>>> category
+
+>> rows with plan > Basic: 251
+
+>> income dtype: float64
+<br>```
+</section>
+
+<section>
+> 🔤 <strong>Reading the code (line by line)</strong>
+>
+> - `pd.CategoricalDtype([...], ordered=True)` → define a category type WITH an order.
+> - `.astype(plan_type)` → convert the plan column to that ordered category.
+> - `clean["plan"] > "Basic"` → now allowed, because the order is known.
+> - `pd.to_numeric(..., errors="coerce")` → convert to numbers; anything unconvertible
+>   becomes NaN instead of throwing an error and stopping everything.
+</section>
+
+<section>
+> 🎓 <strong>Go deeper</strong>
+>
+> `errors="coerce"` is the professional pattern for messy numeric columns: you convert
+> what you can and get NaN where you can't — then you handle those NaNs deliberately
+> in the missing-data step, rather than the whole script crashing on one bad cell.
+</section>
+
+<section>
+## 3.6 Renaming columns — consistent names save hours
+</section>
+
+<section>
+> 🌱 <strong>In plain English</strong>
+>
+> Real files have column names like `"Customer ID"`, `"Monthly  Charges"` (with a
+> double space!), and random capitalization. Those spaces and cases break your code
+> and make joins fragile. The senior habit: convert ALL names to tidy `snake_case`
+> <em></em>once, right after loading.**
+</section>
+
+<section>
+> 📖 <strong>snake_case</strong> = lowercase words joined by underscores, e.g. monthly_charges — the standard for column names
+</section>
+
+<section>
+```python<br>>> BEFORE: ['Customer ID', 'Age ', 'Plan', 'Monthly  Charges', 'City', 'Income', 'Churn']
+
+>> AFTER:  ['customer_id', 'age', 'plan', 'monthly_charges', 'city', 'income', 'churn']
+<br>```
+</section>
+
+<section>
+> 🔤 <strong>Reading the code (line by line)</strong>
+>
+> - `messy.columns = [...]` → overwrite ALL column names at once.
+> - `df.rename(columns={"old": "new"})` → rename SPECIFIC columns explicitly (safest,
+>   most readable when you only touch a few).
+> - The chained `.str.strip().str.lower().str.replace(r"\s+", "_", regex=True)` →
+>   strip spaces, lowercase, then turn any run of whitespace into a single underscore.
+</section>
+
+<section>
+> ✅ <strong>Takeaway</strong> — Do the snake_case pass immediately after loading. Then every downstream line (df.customer_id, merges, groupby) becomes predictable. The regex `\s+` handles single AND double spaces in one shot.
+</section>
+
+<section>
+## 3.7 Datetimes — the type that unlocks time-based analysis
+</section>
+
+<section>
+> 🌱 <strong>In plain English</strong>
+>
+> Dates almost always arrive as <em></em>strings** ("2023-07-15"). As a string you can't
+> subtract two dates, sort chronologically, or pull out the month. You must *parse*
+> them into real datetimes. Then the `.dt` accessor hands you year/month/weekday and
+> lets you compute durations — the raw material for spotting seasonality.
+</section>
+
+<section>
+```python<br>>> dtype as loaded (string!): object
+
+>> ['2023-09-13', '2023-04-10', '2023-01-09']
+
+>> dtype after to_datetime: datetime64[ns]
+<br>```
+</section>
+
+<section>
+> 🔤 <strong>Reading the code (line by line)</strong>
+>
+> - We first BUILD fake signup dates and store them as strings (to mimic a real CSV).
+> - `pd.to_datetime(col, errors="coerce")` → parse strings into real datetime64;
+>   anything unparseable becomes `NaT` (missing) instead of crashing.
+> - Notice the dtype change: `object` (string) → `datetime64[ns]`.
+</section>
+
+<section>
+```python<br>>>   signup_date  signup_year  signup_month signup_weekday  days_as_member
+
+>> 0  2023-09-13         2023             9      Wednesday             110
+
+>> 1  2023-04-10         2023             4         Monday             266
+
+>> 2  2023-01-09         2023             1         Monday             357
+
+>> 3  2022-07-16         2022             7       Saturday             534
+
+>> 4  2022-08-13         2022             8       Saturday             506
+<br>```
+</section>
+
+<section>
+> 🎓 <strong>Go deeper</strong>
+>
+> `days_as_member` (a <em>duration</em>) is often far more predictive than the raw date, and
+> `signup_month`/`weekday` capture **seasonality**. You can only compute these once
+> the column is a true datetime — which is exactly why parsing is step one of any
+> time-aware cleaning. Full time-series modeling comes later in the Time Series module.
+</section>
+
+<section>
+> 📖 <strong>NaT</strong> = 'Not a Time' — the datetime version of a missing value
+</section>
+
+<section>
+> 📖 <strong>.dt accessor</strong> = pandas' gateway to date parts: .dt.year, .dt.month, .dt.day_name(), etc.
+</section>
+
+<section>
+> 🗣️ <strong>Say this in an interview</strong> — "Strings that look like dates are a trap — I parse with to_datetime(errors='coerce'), verify no unexpected NaT, then derive durations and calendar features via .dt."
+</section>
+
+<section>
+## 3.8 Missing data — the part everyone gets wrong
+</section>
+
+<section>
+> 🌱 <strong>In plain English</strong>
+>
+> Empty cells aren't all the same, and <em>how</em> a value went missing decides the honest
+> way to fill it. Three cases:
+> - **MCAR** — missing for no reason related to anything. Random gaps.
+> - **MAR** — missing depends on *other columns you can see* (e.g. Premium customers
+>   hide income more often). You can fill using those columns.
+> - **MNAR** — missing depends on the *hidden value itself* (high earners hide income
+>   *because* it's high). The dangerous one.
+</section>
+
+<section>
+> 📖 <strong>MCAR</strong> = Missing Completely At Random — gaps unrelated to anything
+</section>
+
+<section>
+> 📖 <strong>MAR</strong> = Missing At Random — gaps explained by OTHER observed columns
+</section>
+
+<section>
+> 📖 <strong>MNAR</strong> = Missing Not At Random — gaps depend on the missing value itself
+</section>
+
+<section>
+```python<br>>>         missing  pct
+
+>> age          20  4.0
+
+>> income       23  4.6
+<br>```
+</section>
+
+<section>
+> 🔤 <strong>Reading the code (line by line)</strong>
+>
+> - `clean.isna()` → True/False table of where values are missing.
+> - `.sum()` → count missing per column; `.mean()<em>100` → percentage missing per column.
+> - We only print columns where something is actually missing.
+</section>
+
+<section>
+```python<br>>> share of income missing, by plan:
+
+>> plan
+
+>> Basic       0.000
+
+>> Standard    0.000
+
+>> Premium     0.242
+
+>> Name: income_missing, dtype: float64
+<br>```
+</section>
+
+<section>
+> 🌱 <strong>In plain English</strong>
+>
+> The missing rate is much higher for Premium customers → the gaps depend on the
+> <em>plan</em> column we can see → this is **MAR**. So filling income with the median *of
+> each plan group* is honest: we use the most similar customers. We also add a flag
+> marking which rows were originally missing — because "was missing" can itself be a
+> useful signal.
+</section>
+
+<section>
+```python<br>>> remaining missing:
+
+>> none — all filled
+<br>```
+</section>
+
+<section>
+> 🔤 <strong>Reading the code (line by line)</strong>
+>
+> - `income_was_missing` → 1 where income was originally empty, else 0 (the flag).
+> - `groupby("plan").transform(lambda s: s.fillna(s.median()))` → within each plan
+>   group, fill the gaps with that group's median. `transform` returns a column the
+>   same length as the original so it lines up perfectly.
+> - `age.fillna(age.median())` → age gaps looked random, so a plain median is fine.
+</section>
+
+<section>
+> 🎓 <strong>Go deeper</strong>
+>
+> Why median, not mean? Income is right-skewed with an outlier; the mean gets dragged
+> upward, while the median is robust. Choosing median here shows you understand your
+> data, not just `fillna`.
+>
+> Leakage warning: in a real model you'd fit imputation statistics on the TRAINING
+> set only (via SimpleImputer inside a Pipeline) so the test set can't peek — otherwise
+> you leak information and overstate performance.
+</section>
+
+<section>
+> ⚠️ <strong>Watch out</strong> — Never impute using the target column, and never let test data influence the fill values. That's data leakage — it makes your model look better than it is.
+</section>
+
+<section>
+## 3.9 Outliers — detect, then DECIDE (don't auto-delete)
+</section>
+
+<section>
+> 🌱 <strong>In plain English</strong>
+>
+> An outlier is a value far from the rest. It might be a genuine rare case (a real
+> billionaire client) or a data-entry error (income = 5,000,000 by a typo). The skill
+> isn't deleting them — it's <em>deciding</em> what each one is. Two standard detectors:
+> z-score (how many std-devs from the mean) and the IQR rule (robust, our default).
+</section>
+
+<section>
+> 📖 <strong>IQR</strong> = Inter-Quartile Range = Q3 - Q1, the spread of the middle 50% of the data
+</section>
+
+<section>
+> 📖 <strong>z-score</strong> = how many standard deviations a value sits from the mean
+</section>
+
+<section>
+```python<br>>> IQR bounds for income: [-9,879, 109,551]
+
+>> income outliers flagged: 26
+
+>>     customer_id      plan      income
+
+>> 0             1     Basic  5000000.00
+
+>> 6             7     Basic   164424.62
+
+>> 19           20     Basic   110687.75
+
+>> 53           54  Standard   135609.76
+
+>> 85           86     Basic   133072.35
+<br>```
+</section>
+
+<section>
+> 🔤 <strong>Reading the code (line by line)</strong>
+>
+> - `s.quantile(0.25)`/`(0.75)` → the 25th and 75th percentiles (Q1, Q3).
+> - `iqr = q3 - q1` → the middle-50% spread.
+> - Anything below `Q1 - 1.5<em>IQR` or above `Q3 + 1.5</em>IQR` is flagged as an outlier.
+> - We select those rows with a boolean condition and count/inspect them.
+</section>
+
+<section>
+> 🌱 <strong>In plain English</strong>
+>
+> Now the judgment call — three honest options:
+> 1. <em></em>Keep** it (a real, meaningful extreme).
+> 2. **Cap / winsorize** — clip it to the boundary, keeping the row but taming its pull.
+> 3. **Drop** it — only if you're sure it's an error.
+>
+> Our planted 5,000,000 is implausible vs the rest, so we **cap** it (keep the
+> customer, limit the distortion) and document the decision.
+</section>
+
+<section>
+```python<br>>> max income before cap: 5000000.0
+
+>> max income after  cap: 109551.0
+<br>```
+</section>
+
+<section>
+> 🔤 <strong>Reading the code (line by line)</strong>
+>
+> - `.clip(lower=low, upper=high)` → any value below `low` becomes `low`, any above
+>   `high` becomes `high`. That's winsorizing: keep the row, cap the extremity.
+</section>
+
+<section>
+> 🗣️ <strong>Say this in an interview</strong> — "I don't delete outliers reflexively. I check whether it's an error or a real extreme, quantify its leverage, and choose keep/cap/drop with a written rationale. For skewed money data I lean on IQR and robust statistics."
+</section>
+
+<section>
+## 3.10 Final validation — PROVE the data is clean
+</section>
+
+<section>
+> 🌱 <strong>In plain English</strong>
+>
+> Don't just believe you cleaned it — <em>prove</em> it with assertions. An `assert` is a
+> tripwire: if a condition isn't true, the code stops loudly. This is how you catch a
+> cleaning mistake before it silently poisons a model.
+</section>
+
+<section>
+```python<br>>> ALL CLEANING CHECKS PASSED ✅
+
+>> final shape: (500, 16)
+<br>>> saved data/customers_clean.csv
+<br>```
+</section>
+
+<section>
+> 🔤 <strong>Reading the code (line by line)</strong>
+>
+> - `assert CONDITION, "message"` → if CONDITION is False, stop and print the message.
+> - We check: no exact dupes, unique ids, zero missing, no stray whitespace.
+> - `to_csv(..., index=False)` → save the cleaned data (without the row-number index).
+</section>
+
+<section>
+> ✅ <strong>Takeaway</strong> — Ending a cleaning notebook with assertions + a saved clean artifact is a senior move — it makes your pipeline trustworthy and repeatable.
+</section>
+
+<section>
+## 3.11 Try it yourself
+</section>
+
+<section>
+> ✍️ <strong>Try this yourself</strong> — 1. Re-diagnose `age` missingness: is it related to `plan` or `city`? Was median
+   imputation justified?
+2. Try mean imputation for income and compare the distribution to the median version.
+   Which shifts more, and why?
+3. Change the IQR multiplier `k` from 1.5 to 3.0. How many outliers now? What does
+   `k` control conceptually?
+4. Write a one-paragraph "data cleaning report" for this dataset as if handing it to
+   a teammate.
+</section>
+
+<section>
+## Summary — the cleaning checklist you can recite
+
+1. <strong>Copy</strong> the raw; never mutate it.
+2. <em></em>Duplicates**: drop exact, then dedupe on the business key.
+3. **Text/categoricals**: strip + normalize case; map real typos explicitly.
+4. **Dtypes**: make types match meaning (numeric, category, datetime).
+5. **Rename**: snake_case everything, once, up front.
+6. **Missing**: quantify → diagnose MCAR/MAR/MNAR → impute honestly (+ a missing
+   flag); fit stats on train only (no leakage).
+7. **Outliers**: detect with IQR/z-score, then **decide** keep/cap/drop with reasons.
+8. **Validate** with assertions; save a clean artifact.
+
+Next: **EDA & Visualization**, where clean data starts telling stories.
+</section>
+  </main>
+
+  <footer>
+    <p>© 2026 DS Bridging Bootcamp • <a href="/">Home</a></p>
+  </footer>
+
+</body>
+
+</html>

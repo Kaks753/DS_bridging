@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="utf-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Summary</title>
+
+<link rel="stylesheet" href="/assets/style.css">
+
+<link rel="manifest" href="/manifest.json">
+
+</head>
+
+<body>
+
+  <a class="skip-link" href="#top"><span class="visually-skip">Skip to main content</span></a>
+
+  <!-- LESSON HEADER -->
+  <header class="lesson-header">
+    <div class="lesson-nav">
+      <a class="prev" href="<a class="pn prev" href="/lessons/03-data-cleaning.html">← Data Cleaning</a>" title="Previous lesson">&laquo; Previous</a>
+      <h1 id="top">Summary</h1>
+      <a class="next" href="<a class="pn next" href="/lessons/05-statistics-probability.html">Statistics &amp; Probability →</a>" title="Next lesson">Next &raquo;</a>
+    </div>
+  </header>
+
+  <main class="lesson-content">
+    <section>
+# Module 4 — Exploratory Data Analysis & Visualization
+
+EDA is just a fancy phrase for <strong>having a conversation with your data</strong>. You ask a
+question, you draw a chart, the chart answers, and you write down what it <em>means</em>.
+That's it. Do this well and you can say something true and useful about a dataset
+*before* any model exists — which is exactly what makes a portfolio project sound
+insightful instead of robotic.
+
+The habit we build here, over and over: **question → chart → interpretation.**
+Every plot ends in one sentence of meaning, because a chart with no takeaway is
+just decoration.
+</section>
+
+<section>
+> 🧠 <strong>Analogy</strong> — EDA is like being a detective at a crime scene. You don't guess who did it immediately — you look for clues (patterns), follow leads (questions), and each clue narrows down the story before you name a suspect (build a model).
+</section>
+
+<section>
+## 4.1 Load the clean data and set up our tools
+</section>
+
+<section>
+> 🌱 <strong>In plain English</strong>
+>
+> We use two plotting libraries: <em></em>matplotlib** is the engine (it can draw anything),
+> and **seaborn** sits on top of it to make good-looking statistical charts with one
+> line. We load the *cleaned* file we saved in the last module — always explore clean
+> data, not raw mess.
+</section>
+
+<section>
+```python<br>>> shape: (500, 16)
+<br>>>    customer_id   age      income     city     plan  tenure_months  \
+
+>> 0            1  38.0  5000000.00   Kisumu    Basic             14   
+
+>> 1            2  25.0    76695.05   Nakuru    Basic             46   
+
+>> 2            3  35.0    34209.54  Nairobi    Basic             29   
+
+>> 3            4  44.0    23126.82  Mombasa  Premium             25   
+
+>> 4            5  18.0    11133.74  Nairobi    Basic             50   
+
+>> 
+
+>>    monthly_spend  support_calls  churn signup_date  signup_year  signup_month  \
+
+>> 0         186.65              1      0  2023-09-13         2023             9   
+
+>> 1          76.83              1      0  2023-04-10         2023             4   
+
+>> 2          37.36              1      1  2023-01-09         2023             1   
+
+>> 3          23.34              0      0  2022-07-16         2022             7   
+
+>> 4          12.17              4      1  2022-08-13         2022             8   
+
+>> 
+
+>>   signup_weekday  days_as_member  income_was_missing  income_capped  
+
+>> 0      Wednesday             110                   0    109551.2875  
+
+>> 1         Monday             266                   0     76695.0500  
+
+>> 2         Monday             357                   0     34209.5400  
+
+>> 3       Saturday             534                   0     23126.8200  
+
+>> 4       Saturday             506                   0     11133.7400  <br>```
+</section>
+
+<section>
+> 🔤 <strong>Reading the code (line by line)</strong>
+>
+> - `import matplotlib.pyplot as plt` / `import seaborn as sns` → load the plotting
+>   tools under their standard nicknames.
+> - `sns.set_theme(style="whitegrid")` → apply a tidy default style to every chart.
+> - `plt.rcParams["figure.figsize"] = (7, 4)` → default chart size (width, height).
+> - `pd.read_csv(...)` → load the cleaned dataset; `.head()` shows the first 5 rows.
+</section>
+
+<section>
+> 📖 <strong>matplotlib</strong> = Python's core plotting engine — powerful, draws anything
+</section>
+
+<section>
+> 📖 <strong>seaborn</strong> = a library built on matplotlib for quick, pretty statistical charts
+</section>
+
+<section>
+## 4.2 The EDA framework (memorize this)
+</section>
+
+<section>
+> 🌱 <strong>In plain English</strong>
+>
+> Don't plot randomly. Follow a ladder, from simple to complex:
+> 1. <em></em>Shape & types** — how big is it, what columns exist.
+> 2. **Univariate** — one variable at a time: what's its typical value and spread?
+> 3. **Bivariate** — two variables: how do they relate?
+> 4. **Target-focused** — how does each feature relate to what we want to predict
+>    (here, `churn` = did the customer leave)?
+> 5. **Multivariate** — many variables together (correlations, interactions).
+>
+> At every step, narrate: *what do I see, and so what?*
+</section>
+
+<section>
+> 📖 <strong>univariate</strong> = looking at ONE variable on its own
+</section>
+
+<section>
+> 📖 <strong>bivariate</strong> = looking at the relationship between TWO variables
+</section>
+
+<section>
+> 📖 <strong>churn</strong> = when a customer stops using / cancels a service — the thing we'll predict
+</section>
+
+<section>
+## 4.3 Univariate — numeric distributions (histogram)
+</section>
+
+<section>
+> 🌱 <strong>In plain English</strong>
+>
+> A <em></em>histogram** chops a numeric column into bins and counts how many values fall in
+> each — the shape shows you where values pile up, how spread out they are, and
+> whether they're lopsided (**skewed**). We already suspect income is skewed; let's
+> see it.
+</section>
+
+<section>
+```python<br>>> <Figure size 1100x400 with 2 Axes><br>>> income skew: 21.84 | age skew: 0.25
+<br>```
+</section>
+
+<section>
+> 🔤 <strong>Reading the code (line by line)</strong>
+>
+> - `plt.subplots(1, 2)` → make a row of 2 charts side by side; `axes[0]`, `axes[1]`
+>   are the left and right panels.
+> - `sns.histplot(col, kde=True, ax=...)` → draw a histogram; `kde=True` overlays a
+>   smooth curve of the distribution shape.
+> - `.set_title(...)` → label each panel.
+> - `df["income"].skew()` → a number: 0 = symmetric, positive = long right tail.
+</section>
+
+<section>
+> 🎓 <strong>Go deeper</strong>
+>
+> Income's positive skew (>0) means a few high earners stretch the right tail, which
+> drags the <em>mean</em> above the *median*. This is exactly why we imputed income with the
+> median (robust) in cleaning, and why we'll consider a **log transform** later in
+> Feature Engineering — logs squash long tails toward symmetry.
+</section>
+
+<section>
+> 📖 <strong>histogram</strong> = a bar chart of counts per value-range (bin) — shows a distribution's shape
+</section>
+
+<section>
+> 📖 <strong>skew</strong> = lopsidedness of a distribution; positive = long right tail
+</section>
+
+<section>
+> 📖 <strong>KDE</strong> = Kernel Density Estimate — a smooth curve approximating the distribution
+</section>
+
+<section>
+## 4.4 Univariate — the boxplot (spread + outliers at a glance)
+</section>
+
+<section>
+> 🌱 <strong>In plain English</strong>
+>
+> A <em></em>boxplot** is the fastest way to see spread and spot outliers. The line in the
+> box is the median, the box itself is the middle 50% of the data (the IQR), the
+> whiskers show the typical range, and any dots beyond are flagged as outliers.
+</section>
+
+<section>
+```python<br>>> <Figure size 1100x400 with 2 Axes><br>```
+</section>
+
+<section>
+> 🔤 <strong>Reading the code (line by line)</strong>
+>
+> - `sns.boxplot(y=col)` → a single boxplot of one numeric column.
+> - `sns.boxplot(x="plan", y="monthly_spend", data=df, order=[...])` → one box PER
+>   plan category, in the order we specify — great for comparing groups.
+</section>
+
+<section>
+> 🎓 <strong>Go deeper</strong>
+>
+> The box climbing from Basic → Premium confirms higher tiers spend more — a sanity
+> check that the data behaves sensibly. Boxplots-split-by-category are one of the most
+> useful EDA charts you'll ever draw: they compare a numeric outcome across groups in
+> a single glance.
+</section>
+
+<section>
+> 📖 <strong>boxplot</strong> = a chart showing median, middle-50% box (IQR), whiskers, and outlier dots
+</section>
+
+<section>
+## 4.5 Categorical distributions — counts & rates
+</section>
+
+<section>
+> 🌱 <strong>In plain English</strong>
+>
+> For category columns (like city or plan) we count how many rows fall in each, and —
+> more interestingly — compute a <em></em>rate** per category (like the churn rate per plan).
+> Rates are where the business insights hide.
+</section>
+
+<section>
+```python<br>>> <Figure size 1100x400 with 2 Axes><br>>> plan
+
+>> Basic       0.406
+
+>> Standard    0.212
+
+>> Premium     0.242
+
+>> Name: churn, dtype: float64
+<br>```
+</section>
+
+<section>
+> 🔤 <strong>Reading the code (line by line)</strong>
+>
+> - `sns.countplot(x="city")` → bar chart of how many rows per city; `order=...value_counts().index`
+>   sorts bars tallest-first.
+> - `tick_params(rotation=30)` → tilt the city labels so they don't overlap.
+> - `df.groupby("plan")["churn"].mean()` → since churn is 0/1, the mean IS the churn
+>   RATE per plan. `.reindex([...])` puts the plans in a sensible order.
+> - `sns.barplot(...)` → draw those rates as bars.
+</section>
+
+<section>
+> 🎓 <strong>Go deeper</strong>
+>
+> If Basic churns most, that's an actionable business insight — retention effort
+> should target Basic customers. THIS is the kind of sentence that turns a chart into
+> value, and it's what an interviewer wants to hear: not "I made a bar chart" but
+> "the chart told me where the money is leaking."
+</section>
+
+<section>
+> 🗣️ <strong>Say this in an interview</strong> — "For categorical features I don't just count — I compute the target rate per category, because that's what surfaces where to act."
+</section>
+
+<section>
+## 4.6 Bivariate — scatter plots (numeric vs numeric)
+</section>
+
+<section>
+> 🌱 <strong>In plain English</strong>
+>
+> A <em></em>scatter plot** puts one number on the x-axis, another on the y-axis, and a dot
+> per row. It reveals relationships — do the dots trend up, down, or cluster? We color
+> the dots by churn to see *where* churners live in the picture.
+</section>
+
+<section>
+```python<br>>> <Figure size 700x450 with 1 Axes><br>```
+</section>
+
+<section>
+> 🔤 <strong>Reading the code (line by line)</strong>
+>
+> - `sns.scatterplot(data=df, x=..., y=..., hue="churn")` → dots colored by churn.
+> - `alpha=0.7` → slight transparency so overlapping dots are visible.
+> - `palette={0: "steelblue", 1: "crimson"}` → blue = stayed, red = churned.
+</section>
+
+<section>
+> 🎓 <strong>Go deeper</strong>
+>
+> Look at where the red (churned) dots cluster. If churn concentrates at <em>low tenure</em>,
+> tenure is a strong predictor — which matches how the data was designed. You're now
+> *reading* the signal a model will later exploit, by eye, before writing any ML.
+</section>
+
+<section>
+> 📖 <strong>scatter plot</strong> = dots plotting two numeric variables against each other to show their relationship
+</section>
+
+<section>
+## 4.7 Multivariate — the correlation heatmap
+</section>
+
+<section>
+> 🌱 <strong>In plain English</strong>
+>
+> <em></em>Correlation** is a single number from -1 to +1 that measures how strongly two
+> numeric columns move together in a straight-line way: +1 = perfectly up together,
+> -1 = perfectly opposite, 0 = no linear link. A **heatmap** colors all the pairs at
+> once so you can scan the whole dataset in one image.
+</section>
+
+<section>
+```python<br>>> <Figure size 700x550 with 2 Axes><br>```
+</section>
+
+<section>
+> 🔤 <strong>Reading the code (line by line)</strong>
+>
+> - `df[num_cols].corr()` → compute correlation for every pair of numeric columns.
+> - `sns.heatmap(corr, annot=True, fmt=".2f")` → color grid with the numbers printed
+>   to 2 decimals; `cmap="coolwarm", center=0` → blue negative, red positive, white ~0.
+</section>
+
+<section>
+> 🎓 <strong>Go deeper</strong>
+>
+> Read the `churn` row: the SIGN gives direction, the MAGNITUDE gives strength. Expect
+> `support_calls` positive (more calls → more churn) and `tenure_months` negative
+> (longer tenure → less churn). If two <em>features</em> are very highly correlated with each
+> OTHER, that's **multicollinearity** — a heads-up for linear models later.
+</section>
+
+<section>
+> ⚠️ <strong>Watch out</strong> — Correlation is LINEAR only (it can miss curved relationships), and correlation is NOT causation. Always say both out loud when presenting a heatmap.
+</section>
+
+<section>
+> 📖 <strong>correlation</strong> = a number in [-1, 1] measuring linear association between two variables
+</section>
+
+<section>
+> 📖 <strong>multicollinearity</strong> = when two+ features are strongly correlated with each other, destabilizing linear models
+</section>
+
+<section>
+## 4.8 The pairplot — a fast multi-view
+</section>
+
+<section>
+> 🌱 <strong>In plain English</strong>
+>
+> A <em></em>pairplot** draws a small scatter for every pair of a handful of columns, plus
+> each column's distribution on the diagonal. Use it on a FEW columns to eyeball many
+> relationships at once. (Don't throw 30 columns at it — it'll be unreadable.)
+</section>
+
+<section>
+```python<br>>> <Figure size 814.625x750 with 9 Axes><br>```
+</section>
+
+<section>
+> 🔤 <strong>Reading the code (line by line)</strong>
+>
+> - `sns.pairplot(df[[...]], hue="churn", corner=True)` → grid of scatters for each
+>   pair, colored by churn; `corner=True` shows only the lower triangle (no repeats).
+</section>
+
+<section>
+## 4.9 Principles of an honest chart (interview-worthy)
+</section>
+
+<section>
+> 🌱 <strong>In plain English</strong>
+>
+> Charts can mislead — accidentally or on purpose. A professional makes honest ones:
+</section>
+
+<section>
+- <strong>Label everything</strong>: title, axes, units. An unlabeled axis is a red flag.
+- <em></em>Pick the right chart**: distribution → hist/box; relationship → scatter;
+  category comparison → bar; part-of-whole → (sparingly) bar, not pie.
+- **Don't distort**: avoid truncated y-axes that exaggerate tiny differences.
+- **One message per chart**: if it needs a paragraph to explain, split it.
+- **End with a takeaway**: "so what?" beats "here's a plot".
+</section>
+
+<section>
+> 🗣️ <strong>Say this in an interview</strong> — "Every chart I ship has labeled axes, one message, an honest scale, and a one-line takeaway. A plot without a 'so what' is decoration, not analysis."
+</section>
+
+<section>
+## 4.10 Try it yourself
+</section>
+
+<section>
+> ✍️ <strong>Try this yourself</strong> — 1. Plot income BEFORE vs AFTER a `log1p` transform (below). Which looks more
+   symmetric? (This foreshadows Feature Engineering.)
+2. Make a boxplot of `monthly_spend` split by `churn`. Do churners spend differently?
+3. Build a churn-rate bar chart by `city`. Is any city notably worse?
+4. Write three insight sentences you could put on a portfolio project page.
+</section>
+
+<section>
+```python<br>>> <Figure size 1100x400 with 2 Axes><br>>> skew raw: 21.84 | skew log: 1.16
+<br>```
+</section>
+
+<section>
+> 🔤 <strong>Reading the code (line by line)</strong>
+>
+> - `np.log1p(x)` → computes log(1 + x); the "+1" safely handles zeros. It compresses
+>   large values more than small ones, pulling in a long right tail.
+> - Compare the two skew numbers: the log version should be much closer to 0.
+</section>
+
+<section>
+## Summary
+
+- EDA = <strong>question → chart → interpretation</strong>, always ending in a takeaway.
+- <em></em>Univariate**: histogram (shape/skew), boxplot (spread/outliers).
+- **Bivariate**: scatter (num–num), box/bar (cat–num), grouped rates.
+- **Multivariate**: correlation heatmap (linear only; ≠ causation), pairplot.
+- Charts must be **labeled, honest, and single-message**.
+
+Next: **Statistics & Probability**, the reasoning behind the charts.
+</section>
+  </main>
+
+  <footer>
+    <p>© 2026 DS Bridging Bootcamp • <a href="/">Home</a></p>
+  </footer>
+
+</body>
+
+</html>
