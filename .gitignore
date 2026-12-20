@@ -1,7 +1,12 @@
-__pycache__/
+# Vercel deployment output — generated, not source
+public/
+
+# Build artifacts
+.site/lessons/*.html
+
+# Dependencies
+node_modules/
+venv/
+.env
 *.pyc
-.ipynb_checkpoints/
-.pytmp/
-.pipcache/
-.DS_Store
-*.log
+__pycache__/

@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="utf-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Summary</title>
+
+<link rel="stylesheet" href="/assets/style.css">
+
+<link rel="manifest" href="/manifest.json">
+
+</head>
+
+<body>
+
+  <a class="skip-link" href="#top"><span class="visually-skip">Skip to main content</span></a>
+
+  <!-- LESSON HEADER -->
+  <header class="lesson-header">
+    <div class="lesson-nav">
+      <a class="prev" href="<a class="pn prev" href="/lessons/18-oop-linear-algebra-calculus.html">← OOP, Linear Algebra &amp; Calculus</a>" title="Previous lesson">&laquo; Previous</a>
+      <h1 id="top">Summary</h1>
+      <a class="next" href="<a class="pn next" href="/lessons/20-nlp-recommendation-systems.html">NLP &amp; Recommendation Systems →</a>" title="Next lesson">Next &raquo;</a>
+    </div>
+  </header>
+
+  <main class="lesson-content">
+    <section>
+# Module 19 — Time Series Analysis & Forecasting
+
+Time series is its own discipline because <strong>order matters</strong> and each observation is
+<em></em>correlated with its own past**. This is the backbone of forecasting work like a
+Kenya Food Inflation project (Prophet + SARIMA + XGBoost, ~6% MAPE). Here we build the
+fundamentals so you can defend every modelling choice.
+
+**What you'll be able to do by the end:**
+- Say what makes time-series data special (autocorrelation, never shuffle).
+- **Decompose** a series into trend + seasonality + residual.
+- Test for **stationarity** (ADF) and fix it with **differencing**.
+- Read **ACF/PACF** to pick ARIMA orders.
+- Forecast with **SARIMA**, evaluate with a **time-based split** and **MAPE**.
+</section>
+
+<section>
+> 🌱 <strong>In plain English</strong>
+>
+> A time series is just measurements stamped with <em>when</em> they happened — a monthly price,
+> a daily temperature, hourly website visits. The twist: today is usually a lot like
+> yesterday, so the *order* carries real information. That one fact changes everything —
+> most importantly, you can **never shuffle the rows** or randomly split them, because
+> that would let the model peek at the future.
+</section>
+
+<section>
+```python<br>>> 2015-01-01    50.914151
+
+>> 2015-02-01    52.680048
+
+>> 2015-03-01    62.511608
+
+>> 2015-04-01    65.221694
+
+>> 2015-05-01    56.007148
+
+>> Freq: MS, Name: price, dtype: float64
+<br>>> <Figure size 1000x400 with 1 Axes><br>```
+</section>
+
+<section>
+> 🔤 <strong>Reading the code (line by line)</strong>
+>
+> - We <em>manufacture</em> a price series so we know the truth: a rising `trend`, a repeating
+>   yearly `seasonality` (a sine wave with a 12-month period), and a little random
+>   `noise`.
+> - `pd.date_range(..., freq="MS")` stamps each point with a month start, giving us a
+>   proper time index.
+> - The plot shows the two ingredients at once: a general climb (trend) with regular
+>   up-and-down waves (seasonality).
+</section>
+
+<section>
+## 19.1 What makes time series different
+</section>
+
+<section>
+> 🧠 <strong>Analogy</strong> — Predicting tomorrow's temperature? Your single best clue is <em>today's</em> temperature. That
+"today looks like yesterday" property is **autocorrelation** — a variable correlated
+with its own recent past. Ordinary ML assumes rows are independent strangers; time
+series rows are a family holding hands in order.
+</section>
+
+<section>
+> 📖 <strong>Autocorrelation</strong> = a series being correlated with its own past values (today resembles yesterday)
+</section>
+
+<section>
+> 📖 <strong>Stationary</strong> = a series whose mean, variance and correlations stay constant over time
+</section>
+
+<section>
+> ⚠️ <strong>Watch out</strong> — <em></em>Never use a random train/test split on time series.** You must split by **time** —
+train on the past, test on the future. A random split scatters future points into the
+training set, leaking tomorrow's answer into today's model. It's the single most
+common (and most fatal) time-series mistake.
+</section>
+
+<section>
+> ✅ <strong>Takeaway</strong> — Time series has order + autocorrelation, so never shuffle: always split train=past, test=future.
+</section>
+
+<section>
+## 19.2 Decomposition — split the signal into parts
+
+Any series can be viewed as <strong>Trend</strong> (long-term direction) + <em></em>Seasonality**
+(repeating cycle) + **Residual** (leftover noise).
+</section>
+
+<section>
+> 🌱 <strong>In plain English</strong>
+>
+> Decomposition is like separating a song into vocals, bass, and drums so you can hear
+> each on its own. Here we pull the price apart into: the slow climb (trend), the
+> regular yearly wave (seasonality), and the random static that's left (residual). Seeing
+> them separately tells you what to model and what to ignore.
+</section>
+
+<section>
+> 📖 <strong>Trend</strong> = the slow long-term direction of the series (up, down, flat)
+</section>
+
+<section>
+> 📖 <strong>Seasonality</strong> = a pattern that repeats on a fixed cycle (every 12 months, every 7 days)
+</section>
+
+<section>
+> 📖 <strong>Residual</strong> = what's left after removing trend and seasonality -- ideally just noise
+</section>
+
+<section>
+```python<br>>> <Figure size 1000x700 with 4 Axes><br>>> Decomposition splits the series so you can SEE trend vs seasonality vs noise.
+<br>```
+</section>
+
+<section>
+> 🎓 <strong>Go deeper</strong>
+>
+> `model="additive"` assumes the pieces <em></em>add up** (`series = trend + seasonal +
+> residual`) — right when the seasonal swing stays about the same size over time. If the
+> swing *grows* as the level grows (say holiday sales that get bigger every year), use
+> `model="multiplicative"` instead, where the pieces **multiply**. Pick additive vs
+> multiplicative by eyeballing whether the wave amplitude is constant or expanding.
+</section>
+
+<section>
+> ✅ <strong>Takeaway</strong> — Decompose into trend + seasonality + residual to understand a series before modelling it.
+</section>
+
+<section>
+## 19.3 Stationarity — the key ARIMA assumption
+
+A series is <strong>stationary</strong> if its statistical properties (mean, variance, correlations)
+don't drift over time. ARIMA-type models require it. Our series is clearly <em>non</em>-
+stationary — the mean climbs with the trend.
+</section>
+
+<section>
+> 🧠 <strong>Analogy</strong> — Stationary is a calm, steady heartbeat: same average, same rhythm, minute after minute.
+Our price is more like someone jogging uphill — the average keeps rising. Many forecast
+models can only handle the steady heartbeat, so first we have to "flatten the hill".
+</section>
+
+<section>
+We test with the <strong>Augmented Dickey-Fuller (ADF)</strong> test:
+- H0: the series is <em></em>non-stationary**.
+- If **p < 0.05** -> reject H0 -> treat as **stationary**.
+</section>
+
+<section>
+```python<br>>> original               ADF p-value = 0.9273  -> non-stationary
+<br>```
+</section>
+
+<section>
+### Differencing — how we <em>achieve</em> stationarity
+
+<strong>Differencing</strong> replaces each value with the *change* from the previous step
+($y_t - y_{t-1}$) — this flattens the trend. A **seasonal difference**
+($y_t - y_{t-12}$) removes the yearly cycle. The number of differences is the **`d`**
+(and seasonal **`D`**) in ARIMA/SARIMA.
+</section>
+
+<section>
+```python<br>>> original               ADF p-value = 0.9273  -> non-stationary
+
+>> 1st difference         ADF p-value = 0.0000  -> STATIONARY
+
+>> 1st + seasonal diff    ADF p-value = 0.0000  -> STATIONARY
+<br>>> <Figure size 1000x600 with 2 Axes><br>```
+</section>
+
+<section>
+> 🔤 <strong>Reading the code (line by line)</strong>
+>
+> - `.diff()` = "how much did it change since last month?" — subtracts the trend so the
+>   line hovers around a flat zero.
+> - `.diff(12)` = "how much vs the same month last year?" — cancels the yearly wave.
+> - Watch the ADF p-values fall below 0.05 as we difference: the series becomes
+>   stationary, ready for ARIMA.
+</section>
+
+<section>
+> ✅ <strong>Takeaway</strong> — ADF tests stationarity (p<0.05 = stationary); differencing (the d/D orders) removes trend and seasonality to get there.
+</section>
+
+<section>
+## 19.4 ACF & PACF — choosing ARIMA orders
+</section>
+
+<section>
+> 🌱 <strong>In plain English</strong>
+>
+> Two diagnostic plots help pick how many past values/errors the model should use:
+> - <em></em>ACF** answers "how related is today to N steps ago, *including* ripple effects?" —
+>   it guides the **MA (q)** term.
+> - **PACF** answers the same but *strips out* the in-between steps, isolating the direct
+>   link — it guides the **AR (p)** term.
+> You read where each plot "drops off" to choose the orders. In practice `auto_arima`
+> searches for you, but you should know what it's choosing and why.
+</section>
+
+<section>
+> 📖 <strong>ACF (autocorrelation)</strong> = correlation of the series with its own lags, including indirect effects -> guides q
+</section>
+
+<section>
+> 📖 <strong>PACF (partial autocorrelation)</strong> = correlation at a lag after removing shorter lags' effects -> guides p
+</section>
+
+<section>
+```python<br>>> <Figure size 1200x350 with 2 Axes><br>```
+</section>
+
+<section>
+> ✅ <strong>Takeaway</strong> — ACF guides the MA(q) order, PACF guides the AR(p) order; read where each 'cuts off'.
+</section>
+
+<section>
+## 19.5 Forecasting with SARIMA (+ a correct time split)
+
+<strong>ARIMA(p,d,q)</strong> = AutoRegressive (p past values) + Integrated (d differences) + Moving
+Average (q past errors). <em></em>SARIMA** adds seasonal terms `(P,D,Q,s)` — here `s=12` for
+monthly data with a yearly cycle. We train on the past, forecast the future, and
+compare to held-out actuals.
+</section>
+
+<section>
+> 📖 <strong>ARIMA</strong> = AutoRegressive Integrated Moving Average — a classic forecast model with orders (p,d,q)
+</section>
+
+<section>
+> 📖 <strong>SARIMA</strong> = ARIMA plus seasonal terms (P,D,Q,s) for repeating cycles
+</section>
+
+<section>
+```python<br>>> <Figure size 1000x400 with 1 Axes><br>```
+</section>
+
+<section>
+> 🔤 <strong>Reading the code (line by line)</strong>
+>
+> - `train, test = ts.iloc[:-12], ts.iloc[-12:]` — the LAST 12 months are the future we
+>   hold out. Split by position in time, not randomly.
+> - `order=(1,1,1)` and `seasonal_order=(1,1,1,12)` set the non-seasonal and seasonal
+>   (p,d,q) with a 12-month cycle.
+> - `fit.forecast(steps=12)` predicts the next year; the plot overlays it (red dashed) on
+>   the true held-out values (black). Close overlap = good model.
+</section>
+
+<section>
+```python<br>>> MAPE = 2.16%
+
+>> RMSE = 3.92
+<br>```
+</section>
+
+<section>
+> 🎓 <strong>Go deeper</strong>
+>
+> <em></em>Why MAPE?** It's a percentage, so a stakeholder instantly gets "we're off by ~6% on
+> average" without knowing the units. The catch: MAPE explodes when actual values are
+> near zero (dividing by ~0), and it punishes over- and under-forecasts asymmetrically.
+> For near-zero or can-be-negative data, prefer **RMSE** or **MAE**. Choosing the right
+> metric for your audience is a senior-level habit.
+</section>
+
+<section>
+> ✅ <strong>Takeaway</strong> — Split by time, forecast the held-out future, and report MAPE (a friendly %) with RMSE/MAE as backup.
+</section>
+
+<section>
+## 19.6 The modern toolbox (name these in interviews)
+</section>
+
+<section>
+> 🌱 <strong>In plain English</strong>
+>
+> - <em></em>ARIMA / SARIMA** — great for clear trend + seasonality, and interpretable.
+> - **Prophet** (Meta) — handles multiple seasonalities and holidays, robust to gaps,
+>   very easy; a business-forecasting workhorse.
+> - **ML on lag features** — engineer "value last month / last year" columns and feed
+>   **XGBoost/LightGBM**; flexible and competition-winning.
+> - **Deep learning** (LSTMs) — for long, complex, high-volume series.
+> An ensemble (Prophet + SARIMA + XGBoost) blends their strengths and often beats any one
+> alone.
+</section>
+
+<section>
+> ⚠️ <strong>Watch out</strong> — Cross-validation for time series must use <em></em>expanding/rolling windows**
+(`TimeSeriesSplit`), where train indices always come *before* test indices. Plain
+`KFold` would train on the future — leakage again.
+</section>
+
+<section>
+```python<br>>> TimeSeriesSplit -- train indices always precede test indices:
+
+>>  fold 0: train [  0.. 23]  ->  test [ 24.. 47]
+
+>>  fold 1: train [  0.. 47]  ->  test [ 48.. 71]
+
+>>  fold 2: train [  0.. 71]  ->  test [ 72.. 95]
+
+>>  fold 3: train [  0.. 95]  ->  test [ 96..119]
+<br>```
+</section>
+
+<section>
+> 🗣️ <strong>Say this in an interview</strong> — "For time-series validation I use TimeSeriesSplit, never KFold -- the training window always precedes the test window, so the model is never allowed to see the future."
+</section>
+
+<section>
+## 19.7 Practice
+</section>
+
+<section>
+> ✍️ <strong>Try this yourself</strong> — 1. Fit SARIMA with `order=(2,1,2)`; does MAPE improve, or does it overfit?
+2. Remove the seasonal term (`seasonal_order=(0,0,0,0)`) — how much worse is the
+   forecast, and why?
+3. Build 3 lag features (t-1, t-2, t-12) and fit an XGBoost regressor; compare MAPE to
+   SARIMA.
+4. Explain in one sentence why `train_test_split(shuffle=True)` is forbidden here.
+</section>
+
+<section>
+## Summary
+
+- Time series has <strong>order + autocorrelation</strong> -> <em></em>never shuffle**; split by time.
+- **Decompose** into trend + seasonality + residual to understand it.
+- ARIMA needs **stationarity**: test with **ADF**, achieve via **differencing** (the
+  `d`/`D` orders); **ACF/PACF** guide `p`/`q`.
+- **SARIMA** models seasonal series; evaluate with **MAPE** (interpretable %) / RMSE on
+  a **future** hold-out.
+- Toolbox: ARIMA/SARIMA, **Prophet**, **boosting on lag features**, deep learning — and
+  ensembles of them. Validate with **TimeSeriesSplit**.
+
+Next: **Module 20 — NLP & Recommendation Systems**.
+</section>
+  </main>
+
+  <footer>
+    <p>© 2026 DS Bridging Bootcamp • <a href="/">Home</a></p>
+  </footer>
+
+</body>
+
+</html>

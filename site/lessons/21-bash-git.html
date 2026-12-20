@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="utf-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Summary</title>
+
+<link rel="stylesheet" href="/assets/style.css">
+
+<link rel="manifest" href="/manifest.json">
+
+</head>
+
+<body>
+
+  <a class="skip-link" href="#top"><span class="visually-skip">Skip to main content</span></a>
+
+  <!-- LESSON HEADER -->
+  <header class="lesson-header">
+    <div class="lesson-nav">
+      <a class="prev" href="<a class="pn prev" href="/lessons/20-nlp-recommendation-systems.html">← NLP &amp; Recommendation Systems</a>" title="Previous lesson">&laquo; Previous</a>
+      <h1 id="top">Summary</h1>
+      <a class="next" href="<a class="pn next" href="/lessons/22-bigdata-spark.html">Big Data &amp; Apache Spark →</a>" title="Next lesson">Next &raquo;</a>
+    </div>
+  </header>
+
+  <main class="lesson-content">
+    <section>
+# Module 21 — Bash & Git for Data Scientists
+
+These aren't "data science" per se, but you'll use them <strong>every single day</strong>, and they
+show up in interviews and take-home reviews. This module is hands-on: every command
+below actually runs inside a throwaway sandbox directory so you see real output —
+nothing to memorize blind.
+
+<em></em>What you'll be able to do by the end:**
+- Navigate and *wrangle files from the command line* (often faster than opening Python
+  to peek at a 5 GB CSV).
+- Explain Git's mental model — working dir -> staging -> commit -> remote — fluently.
+- Run the everyday Git loop: pull, branch, commit small, push, open a PR.
+</section>
+
+<section>
+> 🌱 <strong>In plain English</strong>
+>
+> Two tools, one plain description each:
+> - <em></em>Bash** is the text-based way to boss your computer around — type a short command,
+>   it does a job (list files, peek inside a huge file, filter rows) instantly.
+> - **Git** is a *save-game system for code*: it takes snapshots so you can experiment
+>   fearlessly, rewind mistakes, and work alongside teammates without overwriting each
+>   other.
+> You'll touch both constantly, so a little fluency here pays off forever.
+</section>
+
+<section>
+```python<br>>> sandbox: /home/user/webapp/.pytmp/m21_nem2ya3t
+<br>```
+</section>
+
+<section>
+> 🔤 <strong>Reading the code (line by line)</strong>
+>
+> - `sh(cmd)` runs a shell command from Python and prints both the command and its
+>   output, so the notebook is fully reproducible.
+> - `SANDBOX` is a throwaway folder — everything we do happens there, never in your real
+>   project. In real life you'd type these straight into a terminal.
+</section>
+
+<section>
+## 21.1 Bash navigation & inspection — the commands you'll actually type
+
+A handful of commands cover 90% of daily use.
+</section>
+
+<section>
+> 🧠 <strong>Analogy</strong> — The terminal is like giving directions to an extremely fast, extremely literal
+assistant. "Where am I?" (`pwd`), "show me what's here" (`ls`), "make a folder"
+(`mkdir`), "go in there" (`cd`). It does exactly what you say, instantly — which is why
+it's faster than clicking through folders once you know the words.
+</section>
+
+<section>
+```python<br>>> $ pwd
+
+>> /home/user/webapp/notebooks
+
+>> $ mkdir -p project/data project/src && ls -R project
+
+>> project:
+
+>> data
+
+>> src
+
+>> 
+
+>> project/data:
+
+>> 
+
+>> project/src:
+
+>> $ echo 'hello from bash' > project/notes.txt
+
+>> (no output)
+
+>> $ cat project/notes.txt
+
+>> hello from bash
+<br>>> 'hello from bash\n'<br>```
+</section>
+
+<section>
+<strong>The navigation core:</strong>
+- `pwd` — print working directory. `cd` — change directory (`cd ..` = up one level).
+- `ls -la` — list <em>all</em> files (incl. hidden) with details. `mkdir -p a/b/c` — make
+  nested dirs. `rm -r dir` — remove recursively (**careful, no undo**).
+- `cp src dst`, `mv src dst` — copy / move (move = rename).
+- `cat` (whole file), `head -n 5` (first 5 lines), `tail -n 5` (last 5), `less`
+  (scroll).
+</section>
+
+<section>
+> ⚠️ <strong>Watch out</strong> — `rm -r` deletes permanently -- there's no Recycle Bin. Double-check the path before you hit Enter, especially with wildcards like `rm -r <em>`.
+</section>
+
+<section>
+## 21.2 Inspecting data files from the shell (a real DS superpower)
+
+Before loading a giant CSV into pandas, <em>peek</em> at it from the shell — instant, no
+memory cost.
+</section>
+
+<section>
+> 🌱 <strong>In plain English</strong>
+>
+> Opening a 5 GB CSV in pandas can freeze your laptop. But you often just want to know:
+> what do the columns look like, how many rows, what values are in one column? The shell
+> answers all three in under a second without loading the file into memory. That's a
+> genuine edge in interviews and on the job.
+</section>
+
+<section>
+```python<br>>> $ head -n 3 customers.csv
+
+>> id,city,plan,income
+
+>> 1,Nairobi,Premium,92000
+
+>> 2,Nairobi,Basic,41000
+
+>> $ wc -l customers.csv
+
+>> 7 customers.csv
+
+>> $ cut -d, -f2 customers.csv | tail -n +2 | sort | uniq -c
+
+>>       1 Kisumu
+
+>>       2 Mombasa
+
+>>       3 Nairobi
+<br>>> '      1 Kisumu\n      2 Mombasa\n      3 Nairobi\n'<br>```
+</section>
+
+<section>
+> 🔤 <strong>Reading the code (line by line)</strong>
+>
+> - `head`/`tail` glimpse the top/bottom without loading the whole file.
+> - `wc -l` counts rows in milliseconds, even for a 50 GB file.
+> - The last line is the clever one: `cut -d, -f2` pulls column 2 (comma-delimited),
+>   `tail -n +2` drops the header, `sort | uniq -c` counts each distinct value — a
+>   `value_counts()` straight from the shell. Chaining small tools with `|` (a "pipe") is
+>   the whole Unix philosophy.
+</section>
+
+<section>
+> 📖 <strong>Pipe (|)</strong> = sends the output of one command straight into the next, letting you chain small tools
+</section>
+
+<section>
+```python<br>>> $ grep Premium customers.csv
+
+>> 1,Nairobi,Premium,92000
+
+>> 4,Mombasa,Premium,120000
+
+>> $ awk -F, 'NR>1 {sum+=$4} END {print "total income:", sum}' customers.csv
+
+>> total income: 406000
+<br>>> 'total income: 406000\n'<br>```
+</section>
+
+<section>
+> 🎓 <strong>Go deeper</strong>
+>
+> `grep` = pattern search across lines; `awk` = a tiny column-processing language (`-F,`
+> sets the comma delimiter, `$4` is the 4th field, `NR>1` skips the header). You don't
+> need to master `awk`, but being able to filter and sum columns without opening Python is
+> a real productivity edge. Other must-knows: `chmod +x script.sh` (make executable),
+> `./script.sh` (run), `export VAR=value` (set an env var), and
+> `python script.py > log.txt 2>&1 &` (run in the background, capturing output).
+</section>
+
+<section>
+> ✅ <strong>Takeaway</strong> — head/tail/wc/cut/grep/awk + pipes let you inspect and summarize huge files instantly, before Python ever loads them.
+</section>
+
+<section>
+## 21.3 Git — the mental model first (this is what interviews test)
+
+Git tracks <strong>snapshots</strong> of your project. A file lives in one of four "places":
+
+```
+ working directory  --git add-->  staging area  --git commit-->  local repo  --git push-->  remote (GitHub)
+   (your edits)                    (marked to save)              (history)                  (shared)
+```
+</section>
+
+<section>
+> 🧠 <strong>Analogy</strong> — Think of packing a shipping box:
+- <em></em>Working directory** = your desk, covered in stuff you're editing.
+- **Staging area** = the box you're carefully choosing what to put in (`git add`).
+- **Local repo** = you seal and label the box, saving a snapshot (`git commit`).
+- **Remote (GitHub)** = you ship the box to the shared warehouse (`git push`).
+Staging is the key insight: it lets you pack *only some* changes into this commit and
+leave the rest for later.
+</section>
+
+<section>
+> 📖 <strong>Staging area (index)</strong> = the set of changes you've marked (git add) to include in the next commit
+</section>
+
+<section>
+> 📖 <strong>Commit</strong> = a saved snapshot of your project at a point in time, with a message
+</section>
+
+<section>
+> 📖 <strong>Remote</strong> = the shared copy of the repo on GitHub/GitLab that teammates pull from and push to
+</section>
+
+<section>
+```python<br>>> $ git init -q
+
+>> (no output)
+
+>> $ git config user.email 'you@example.com'
+
+>> (no output)
+
+>> $ git config user.name 'DS Learner'
+
+>> (no output)
+
+>> $ git branch -m main
+
+>> (no output)
+
+>> $ git status
+
+>> On branch main
+
+>> 
+
+>> No commits yet
+
+>> 
+
+>> nothing to commit (create/copy files and use "git add" to track)
+<br>>> 'On branch main\n\nNo commits yet\n\nnothing to commit (create/copy files and use "git add" to track)\n'<br>```
+</section>
+
+<section>
+```python<br>>> $ git status --short
+<br>>> ?? analysis.py
+
+>> $ git add analysis.py
+
+>> (no output)
+
+>> $ git status --short
+
+>> A  analysis.py
+
+>> $ git commit -q -m 'Add analysis script (v1)'
+
+>> (no output)
+
+>> $ git log --oneline
+
+>> 1273cec Add analysis script (v1)
+<br>>> '1273cec Add analysis script (v1)\n'<br>```
+</section>
+
+<section>
+> 🔤 <strong>Reading the code (line by line)</strong>
+>
+> - Creating `analysis.py` leaves it <em></em>untracked** (`??`) — Git sees it but isn't
+>   watching it yet.
+> - `git add` moves it into staging (`A` = added).
+> - `git commit` seals the snapshot into history; `git log --oneline` shows the saved
+>   commit with its message. That three-step add -> commit is the heartbeat of Git.
+</section>
+
+<section>
+> 🎓 <strong>Go deeper</strong>
+>
+> <em></em>Commit-message hygiene** is a quiet signal of seniority: write imperative, specific
+> messages — `Add income outlier capping`, not `stuff`. Many teams follow **Conventional
+> Commits**: `feat:` (new feature), `fix:` (bug fix), `docs:`, `refactor:`, `test:`.
+> Good messages turn `git log` into a readable changelog.
+</section>
+
+<section>
+```python<br>>> $ git diff
+
+>> diff --git a/analysis.py b/analysis.py
+
+>> index e59f059..7aa7115 100644
+
+>> --- a/analysis.py
+
+>> +++ b/analysis.py
+
+>> @@ -1 +1 @@
+
+>> -print('v1')
+
+>> +print('v2 - added feature')
+
+>> $ git add -A && git commit -q -m 'feat: update analysis to v2'
+
+>> (no output)
+
+>> $ git log --oneline
+<br>>> 415fcc4 feat: update analysis to v2
+
+>> 1273cec Add analysis script (v1)
+<br>>> '415fcc4 feat: update analysis to v2\n1273cec Add analysis script (v1)\n'<br>```
+</section>
+
+<section>
+> ✅ <strong>Takeaway</strong> — Git flow: edit (working dir) -> git add (staging) -> git commit (local repo) -> git push (remote). Staging lets you pack exactly the right changes.
+</section>
+
+<section>
+## 21.4 Branching & merging — work without breaking `main`
+
+A <strong>branch</strong> is an independent line of work. You build a feature on its own branch, then
+<em></em>merge** it into `main` when it's ready — the basis of **pull requests**.
+</section>
+
+<section>
+> 🧠 <strong>Analogy</strong> — A branch is like writing a chapter in a <em>copy</em> of the manuscript. The published book
+(`main`) stays clean and readable while you experiment. When your chapter is polished,
+you fold it back in (merge). If it flops, you just throw the copy away — the book was
+never at risk.
+</section>
+
+<section>
+> 📖 <strong>Branch</strong> = an independent line of work that keeps experiments off the stable main branch
+</section>
+
+<section>
+> 📖 <strong>Merge</strong> = combining another branch's changes into your current branch
+</section>
+
+<section>
+```python<br>>> $ git checkout -q -b feature/add-readme
+<br>>> (no output)
+
+>> $ git branch
+
+>> * feature/add-readme
+
+>>   main
+
+>> $ git add README.md && git commit -q -m 'docs: add README'
+
+>> (no output)
+
+>> $ git checkout -q main
+
+>> (no output)
+
+>> $ git merge -q feature/add-readme
+
+>> (no output)
+
+>> $ git log --oneline --graph --all
+
+>> * 099bb9c docs: add README
+
+>> * 415fcc4 feat: update analysis to v2
+
+>> * 1273cec Add analysis script (v1)
+
+>> $ ls
+
+>> README.md
+
+>> analysis.py
+<br>>> 'README.md\nanalysis.py\n'<br>```
+</section>
+
+<section>
+> ⚠️ <strong>Watch out</strong> — <em></em>Merge conflicts** happen when two branches change the *same lines*. Git marks them
+with `<<<<<<<`, `=======`, `>>>>>>>`; you edit to keep the right version, then `git add`
++ `git commit`. Don't panic — conflicts are normal, local, and fixable.
+</section>
+
+<section>
+> ✅ <strong>Takeaway</strong> — Branch to isolate work, commit on the branch, then merge into main; conflicts are just same-line clashes you resolve by hand.
+</section>
+
+<section>
+## 21.5 `.gitignore` — never commit junk (or secrets!)
+
+Some files should <strong>never</strong> be tracked: large data, notebook checkpoints, virtual envs,
+and — critically — <em></em>credentials**. A `.gitignore` tells Git to skip them.
+</section>
+
+<section>
+> ⚠️ <strong>Watch out</strong> — Leaking an API key or password to a public repo is a classic, costly mistake -- bots scan GitHub for them within minutes. A `.gitignore` for secrets is non-negotiable.
+</section>
+
+<section>
+```python<br>>> $ git add -A && git status --short
+<br>>> A  .gitignore
+
+>> A  keep.py
+<br>>> 'A  .gitignore\nA  keep.py\n'<br>```
+</section>
+
+<section>
+> 🔤 <strong>Reading the code (line by line)</strong>
+>
+> - The `.gitignore` lists patterns Git should skip: bulky data, caches, virtual envs, and
+>   secret files like `.env`.
+> - After `git add -A`, notice `.env` does <em></em>not** appear in `git status` — Git is
+>   ignoring it, so your API key can't be committed by accident. `keep.py` shows up
+>   normally. This one habit prevents a whole category of security incidents.
+</section>
+
+<section>
+> ✅ <strong>Takeaway</strong> — A .gitignore keeps data, caches, and especially secrets out of history -- set it up before your first commit.
+</section>
+
+<section>
+## 21.6 The remote workflow (GitHub) — the loop you'll run daily
+
+No network here, but this is the exact cycle on a real project:
+
+```bash
+git clone https://github.com/you/project.git   # get the repo (once)
+# ... edit files ...
+git pull                       # get teammates' latest changes FIRST
+git add -A                     # stage your changes
+git commit -m "feat: add churn model"
+git push                       # publish to GitHub
+# then open a Pull Request on GitHub for review + merge to main
+```
+</section>
+
+<section>
+> 🌱 <strong>In plain English</strong>
+>
+> The daily rhythm: <em></em>pull** first (grab everyone's latest so you don't clash), work on a
+> **branch**, **commit** in small logical chunks with clear messages, **push**, then open
+> a **Pull Request** so a teammate reviews before it merges into `main`. Never push
+> straight to `main` on a team, and never commit secrets or huge data.
+</section>
+
+<section>
+> 🗣️ <strong>Say this in an interview</strong> — "My loop is pull, branch, commit in small logical chunks, push, open a PR. Git's three
+areas — working directory, staging, and the repo — let me stage exactly what belongs in
+each commit, and branches keep experiments off main until they're reviewed."
+</section>
+
+<section>
+```python<br>>> cleaned up sandbox -- none of this touched your real repo.
+<br>```
+</section>
+
+<section>
+## 21.7 Practice
+</section>
+
+<section>
+> ✍️ <strong>Try this yourself</strong> — 1. From the shell, count how many customers are on the `Premium` plan using only `grep`
+   + `wc -l`.
+2. Initialize a repo, make three commits, then show the history as a graph
+   (`git log --oneline --graph`).
+3. Create a branch, add a file, merge it into `main`, then delete the branch
+   (`git branch -d name`).
+4. Write a `.gitignore` for a Python DS project and explain each entry.
+5. Explain the difference between `git fetch` and `git pull` in one sentence.
+</section>
+
+<section>
+## Summary
+
+- <strong>Bash</strong>: `pwd/cd/ls/mkdir/cp/mv/rm`, plus the data-peeking crew
+  `head/tail/wc/cut/grep/awk` and pipes `|` — inspect huge files without Python.
+- <em></em>Git model**: working dir -> `add` -> staging -> `commit` -> local repo -> `push` ->
+  remote. Branches isolate work; merges/PRs combine it.
+- Core loop: **pull -> branch -> commit small -> push -> PR**.
+- **`.gitignore`** keeps junk and **secrets** out of history — a security must.
+
+Next: **Module 22 — Big Data & Spark**.
+</section>
+  </main>
+
+  <footer>
+    <p>© 2026 DS Bridging Bootcamp • <a href="/">Home</a></p>
+  </footer>
+
+</body>
+
+</html>

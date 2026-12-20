@@ -10,7 +10,7 @@
 
     <description>Updates and new content from the DS Bridging Bootcamp</description>
 
-    <lastBuildDate>Sun, 20 Dec 2026 14:15:39 +0000T00:00:00+00:00</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 14:57:47 +0000T00:00:00+00:00</lastBuildDate>
 
     <generator>DS Bridging Bootcamp Build Site</generator>
 
@@ -18,154 +18,189 @@
         <title>0 Absolute Basics Python</title>
       <link>/lessons/0_absolute_basics_python.html</link>
       <description>Lesson on 0 absolute basics python</description>
-      <pubDate>Sun, 20 Dec 2026 14:15:39 +0000</pubDate>
+      <pubDate>Sun, 20 Dec 2026 14:57:47 +0000</pubDate>
       </item>
 
       <item>
         <title>01 Numpy</title>
       <link>/lessons/01_numpy.html</link>
       <description>Lesson on 01 numpy</description>
-      <pubDate>Sun, 20 Dec 2026 14:15:39 +0000</pubDate>
+      <pubDate>Sun, 20 Dec 2026 14:57:47 +0000</pubDate>
       </item>
 
       <item>
         <title>Numpy</title>
       <link>/lessons/NumPy.html</link>
       <description>Lesson on numpy</description>
-      <pubDate>Sun, 20 Dec 2026 14:15:39 +0000</pubDate>
+      <pubDate>Sun, 20 Dec 2026 14:57:47 +0000</pubDate>
       </item>
 
       <item>
         <title>02 Pandas</title>
       <link>/lessons/02_pandas.html</link>
       <description>Lesson on 02 pandas</description>
-      <pubDate>Sun, 20 Dec 2026 14:15:39 +0000</pubDate>
+      <pubDate>Sun, 20 Dec 2026 14:57:47 +0000</pubDate>
       </item>
 
       <item>
         <title>Pandas</title>
       <link>/lessons/Pandas.html</link>
       <description>Lesson on pandas</description>
-      <pubDate>Sun, 20 Dec 2026 14:15:39 +0000</pubDate>
+      <pubDate>Sun, 20 Dec 2026 14:57:47 +0000</pubDate>
       </item>
 
       <item>
         <title>03 Data Cleaning</title>
       <link>/lessons/03_data_cleaning.html</link>
       <description>Lesson on 03 data cleaning</description>
-      <pubDate>Sun, 20 Dec 2026 14:15:39 +0000</pubDate>
+      <pubDate>Sun, 20 Dec 2026 14:57:47 +0000</pubDate>
       </item>
 
       <item>
         <title>04 Eda Visualization</title>
       <link>/lessons/04_eda_visualization.html</link>
       <description>Lesson on 04 eda visualization</description>
-      <pubDate>Sun, 20 Dec 2026 14:15:39 +0000</pubDate>
+      <pubDate>Sun, 20 Dec 2026 14:57:47 +0000</pubDate>
       </item>
 
       <item>
         <title>05 Statistics Probability</title>
       <link>/lessons/05_statistics_probability.html</link>
       <description>Lesson on 05 statistics probability</description>
-      <pubDate>Sun, 20 Dec 2026 14:15:39 +0000</pubDate>
+      <pubDate>Sun, 20 Dec 2026 14:57:47 +0000</pubDate>
       </item>
 
       <item>
         <title>06 Feature Engineering Scaling</title>
       <link>/lessons/06_feature_engineering_scaling.html</link>
       <description>Lesson on 06 feature engineering scaling</description>
-      <pubDate>Sun, 20 Dec 2026 14:15:39 +0000</pubDate>
+      <pubDate>Sun, 20 Dec 2026 14:57:47 +0000</pubDate>
       </item>
 
       <item>
         <title>07 Regression</title>
       <link>/lessons/07_regression.html</link>
       <description>Lesson on 07 regression</description>
-      <pubDate>Sun, 20 Dec 2026 14:15:39 +0000</pubDate>
+      <pubDate>Sun, 20 Dec 2026 14:57:47 +0000</pubDate>
       </item>
 
       <item>
         <title>Regression</title>
       <link>/lessons/Regression.html</link>
       <description>Lesson on regression</description>
-      <pubDate>Sun, 20 Dec 2026 14:15:39 +0000</pubDate>
+      <pubDate>Sun, 20 Dec 2026 14:57:47 +0000</pubDate>
       </item>
 
       <item>
         <title>08 Classification Knn</title>
       <link>/lessons/08_classification_knn.html</link>
       <description>Lesson on 08 classification knn</description>
-      <pubDate>Sun, 20 Dec 2026 14:15:39 +0000</pubDate>
+      <pubDate>Sun, 20 Dec 2026 14:57:47 +0000</pubDate>
       </item>
 
       <item>
         <title>09 Evaluation Cv Gridsearch</title>
       <link>/lessons/09_evaluation_cv_gridsearch.html</link>
       <description>Lesson on 09 evaluation cv gridsearch</description>
-      <pubDate>Sun, 20 Dec 2026 14:15:39 +0000</pubDate>
+      <pubDate>Sun, 20 Dec 2026 14:57:47 +0000</pubDate>
       </item>
 
       <item>
         <title>10 Trees Ensembles Boosting</title>
       <link>/lessons/10_trees_ensembles_boosting.html</link>
       <description>Lesson on 10 trees ensembles boosting</description>
-      <pubDate>Sun, 20 Dec 2026 14:15:39 +0000</pubDate>
+      <pubDate>Sun, 20 Dec 2026 14:57:47 +0000</pubDate>
       </item>
 
       <item>
         <title>11 Clustering Pca</title>
       <link>/lessons/11_clustering_pca.html</link>
       <description>Lesson on 11 clustering pca</description>
-      <pubDate>Sun, 20 Dec 2026 14:15:39 +0000</pubDate>
+      <pubDate>Sun, 20 Dec 2026 14:57:47 +0000</pubDate>
       </item>
 
       <item>
         <title>12 Neural Networks Intro</title>
       <link>/lessons/12_neural_networks_intro.html</link>
       <description>Lesson on 12 neural networks intro</description>
-      <pubDate>Sun, 20 Dec 2026 14:15:39 +0000</pubDate>
+      <pubDate>Sun, 20 Dec 2026 14:57:47 +0000</pubDate>
       </item>
 
       <item>
         <title>13 Job Readiness Interview Prep</title>
       <link>/lessons/13_job_readiness_interview_prep.html</link>
       <description>Lesson on 13 job readiness interview prep</description>
-      <pubDate>Sun, 20 Dec 2026 14:15:39 +0000</pubDate>
+      <pubDate>Sun, 20 Dec 2026 14:57:47 +0000</pubDate>
       </item>
 
       <item>
         <title>14 Sql For Data Science</title>
       <link>/lessons/14_sql_for_data_science.html</link>
       <description>Lesson on 14 sql for data science</description>
-      <pubDate>Sun, 20 Dec 2026 14:15:39 +0000</pubDate>
+      <pubDate>Sun, 20 Dec 2026 14:57:47 +0000</pubDate>
       </item>
 
       <item>
         <title>15 Apis Web Scraping</title>
       <link>/lessons/15_apis_web_scraping.html</link>
       <description>Lesson on 15 apis web scraping</description>
-      <pubDate>Sun, 20 Dec 2026 14:15:39 +0000</pubDate>
+      <pubDate>Sun, 20 Dec 2026 14:57:47 +0000</pubDate>
       </item>
 
       <item>
         <title>16 Probability Combinatorics Bayes</title>
       <link>/lessons/16_probability_combinatorics_bayes.html</link>
       <description>Lesson on 16 probability combinatorics bayes</description>
-      <pubDate>Sun, 20 Dec 2026 14:15:39 +0000</pubDate>
+      <pubDate>Sun, 20 Dec 2026 14:57:47 +0000</pubDate>
       </item>
 
       <item>
         <title>17 Ab Testing Anova Power</title>
       <link>/lessons/17_ab_testing_anova_power.html</link>
       <description>Lesson on 17 ab testing anova power</description>
-      <pubDate>Sun, 20 Dec 2026 14:15:39 +0000</pubDate>
+      <pubDate>Sun, 20 Dec 2026 14:57:47 +0000</pubDate>
       </item>
 
       <item>
         <title>18 Oop Linear Algebra Calculus</title>
       <link>/lessons/18_oop_linear_algebra_calculus.html</link>
       <description>Lesson on 18 oop linear algebra calculus</description>
-      <pubDate>Sun, 20 Dec 2026 14:15:39 +0000</pubDate>
+      <pubDate>Sun, 20 Dec 2026 14:57:47 +0000</pubDate>
+      </item>
+
+      <item>
+        <title>19 Time Series</title>
+      <link>/lessons/19_time_series.html</link>
+      <description>Lesson on 19 time series</description>
+      <pubDate>Sun, 20 Dec 2026 14:57:47 +0000</pubDate>
+      </item>
+
+      <item>
+        <title>20 Nlp Recommendation Systems</title>
+      <link>/lessons/20_nlp_recommendation_systems.html</link>
+      <description>Lesson on 20 nlp recommendation systems</description>
+      <pubDate>Sun, 20 Dec 2026 14:57:47 +0000</pubDate>
+      </item>
+
+      <item>
+        <title>21 Bash Git</title>
+      <link>/lessons/21_bash_git.html</link>
+      <description>Lesson on 21 bash git</description>
+      <pubDate>Sun, 20 Dec 2026 14:57:47 +0000</pubDate>
+      </item>
+
+      <item>
+        <title>22 Bigdata Spark</title>
+      <link>/lessons/22_bigdata_spark.html</link>
+      <description>Lesson on 22 bigdata spark</description>
+      <pubDate>Sun, 20 Dec 2026 14:57:47 +0000</pubDate>
+      </item>
+
+      <item>
+        <title>23 Aws Deployment Mlops</title>
+      <link>/lessons/23_aws_deployment_mlops.html</link>
+      <description>Lesson on 23 aws deployment mlops</description>
+      <pubDate>Sun, 20 Dec 2026 14:57:47 +0000</pubDate>
       </item>
 
 
