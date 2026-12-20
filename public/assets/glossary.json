@@ -1,0 +1,1212 @@
+[
+ {
+  "term": ".dt accessor",
+  "slug": ".dt-accessor",
+  "def": "pandas' gateway to date parts: .dt.year, .dt.month, .dt.day_name(), etc."
+ },
+ {
+  "term": ".iloc",
+  "slug": ".iloc",
+  "def": "select rows/columns by integer position (starting at 0)"
+ },
+ {
+  "term": ".loc",
+  "slug": ".loc",
+  "def": "select rows/columns by their label (name)"
+ },
+ {
+  "term": "ACF (autocorrelation)",
+  "slug": "acf-(autocorrelation)",
+  "def": "correlation of the series with its own lags, including indirect effects -> guides q"
+ },
+ {
+  "term": "Action",
+  "slug": "action",
+  "def": "an eager operation (show/count/collect/write) that forces Spark to actually execute the plan"
+ },
+ {
+  "term": "activation function",
+  "slug": "activation-function",
+  "def": "the non-linear squashing applied to a neuron's weighted sum"
+ },
+ {
+  "term": "aggregate function",
+  "slug": "aggregate-function",
+  "def": "COUNT/SUM/AVG/MIN/MAX — collapses many rows into one summary number"
+ },
+ {
+  "term": "alpha (α)",
+  "slug": "alpha-(α)",
+  "def": "the regularization strength knob: 0 = plain OLS, larger = simpler model"
+ },
+ {
+  "term": "ANOVA",
+  "slug": "anova",
+  "def": "Analysis of Variance — one test for 'are 3+ group means all equal?'"
+ },
+ {
+  "term": "API",
+  "slug": "api",
+  "def": "an interface that lets your code request data/actions from a server"
+ },
+ {
+  "term": "API endpoint",
+  "slug": "api-endpoint",
+  "def": "a URL (like POST /predict) that accepts a request and returns a response"
+ },
+ {
+  "term": "argument",
+  "slug": "argument",
+  "def": "an input value you pass into a function"
+ },
+ {
+  "term": "ARIMA",
+  "slug": "arima",
+  "def": "AutoRegressive Integrated Moving Average — a classic forecast model with orders (p,d,q)"
+ },
+ {
+  "term": "array",
+  "slug": "array",
+  "def": "NumPy's list-like container where every item is the same type, allowing whole-array maths"
+ },
+ {
+  "term": "Attribute",
+  "slug": "attribute",
+  "def": "a piece of data stored on an object (its state)"
+ },
+ {
+  "term": "AUC",
+  "slug": "auc",
+  "def": "area under the ROC curve; probability the model ranks a random positive above a random negative"
+ },
+ {
+  "term": "Autocorrelation",
+  "slug": "autocorrelation",
+  "def": "a series being correlated with its own past values (today resembles yesterday)"
+ },
+ {
+  "term": "axis",
+  "slug": "axis",
+  "def": "the direction to collapse in a 2-D array: 0 = down rows (per column), 1 = across columns (per row)"
+ },
+ {
+  "term": "backpropagation",
+  "slug": "backpropagation",
+  "def": "using the chain rule to compute each weight's contribution to the error"
+ },
+ {
+  "term": "Bag-of-Words",
+  "slug": "bag-of-words",
+  "def": "representing text as word counts, ignoring word order"
+ },
+ {
+  "term": "bagging",
+  "slug": "bagging",
+  "def": "training many models on random resamples and averaging them to cut variance"
+ },
+ {
+  "term": "BeautifulSoup",
+  "slug": "beautifulsoup",
+  "def": "a Python library for navigating and searching HTML/XML"
+ },
+ {
+  "term": "bias",
+  "slug": "bias",
+  "def": "a per-neuron constant added to the weighted sum, shifting the activation"
+ },
+ {
+  "term": "bivariate",
+  "slug": "bivariate",
+  "def": "looking at the relationship between TWO variables"
+ },
+ {
+  "term": "boolean",
+  "slug": "boolean",
+  "def": "a value that is either True or False"
+ },
+ {
+  "term": "boolean mask",
+  "slug": "boolean-mask",
+  "def": "an array of True/False used to filter another array"
+ },
+ {
+  "term": "boosting",
+  "slug": "boosting",
+  "def": "building models sequentially, each correcting the previous ensemble's errors"
+ },
+ {
+  "term": "bootstrap sample",
+  "slug": "bootstrap-sample",
+  "def": "a random sample of rows drawn WITH replacement (same size as the original)"
+ },
+ {
+  "term": "boxplot",
+  "slug": "boxplot",
+  "def": "a chart showing median, middle-50% box (IQR), whiskers, and outlier dots"
+ },
+ {
+  "term": "Branch",
+  "slug": "branch",
+  "def": "an independent line of work that keeps experiments off the stable main branch"
+ },
+ {
+  "term": "broadcasting",
+  "slug": "broadcasting",
+  "def": "NumPy auto-stretching a smaller array to combine with a larger one"
+ },
+ {
+  "term": "cardinality",
+  "slug": "cardinality",
+  "def": "how many distinct values a categorical column has"
+ },
+ {
+  "term": "categorical",
+  "slug": "categorical",
+  "def": "a column whose values are labels/categories (like city or plan) rather than measured numbers"
+ },
+ {
+  "term": "cell",
+  "slug": "cell",
+  "def": "one box in a notebook; either human text or runnable code"
+ },
+ {
+  "term": "Central Limit Theorem",
+  "slug": "central-limit-theorem",
+  "def": "sample means become normally distributed as sample size grows, whatever the population shape"
+ },
+ {
+  "term": "centroid",
+  "slug": "centroid",
+  "def": "the mean point of a cluster — its centre of gravity"
+ },
+ {
+  "term": "chi-square test",
+  "slug": "chi-square-test",
+  "def": "test for association between two categorical variables"
+ },
+ {
+  "term": "churn",
+  "slug": "churn",
+  "def": "when a customer stops using / cancels a service — the thing we'll predict"
+ },
+ {
+  "term": "Class",
+  "slug": "class",
+  "def": "a blueprint describing what data and actions its objects will have"
+ },
+ {
+  "term": "classification",
+  "slug": "classification",
+  "def": "predicting a category/label instead of a number"
+ },
+ {
+  "term": "clustering",
+  "slug": "clustering",
+  "def": "grouping points so members of a group are more alike than across groups"
+ },
+ {
+  "term": "coefficient",
+  "slug": "coefficient",
+  "def": "the weight on a feature: how much y changes per 1-unit change in that feature"
+ },
+ {
+  "term": "Collaborative filtering",
+  "slug": "collaborative-filtering",
+  "def": "recommend based on what similar users liked, using the user-item rating matrix"
+ },
+ {
+  "term": "ColumnTransformer",
+  "slug": "columntransformer",
+  "def": "applies different preprocessing to different groups of columns"
+ },
+ {
+  "term": "Combination",
+  "slug": "combination",
+  "def": "a selection where order does NOT matter (a committee of 3)"
+ },
+ {
+  "term": "Commit",
+  "slug": "commit",
+  "def": "a saved snapshot of your project at a point in time, with a message"
+ },
+ {
+  "term": "Concept drift",
+  "slug": "concept-drift",
+  "def": "the input-to-target relationship changes -- the same inputs now mean something different"
+ },
+ {
+  "term": "Confounder",
+  "slug": "confounder",
+  "def": "a hidden factor that affects both the treatment and the outcome, faking a causal link"
+ },
+ {
+  "term": "Container",
+  "slug": "container",
+  "def": "a portable box bundling your code + libraries + runtime so it runs identically everywhere"
+ },
+ {
+  "term": "Content-based filtering",
+  "slug": "content-based-filtering",
+  "def": "recommend items similar to what you liked, using item features"
+ },
+ {
+  "term": "Control (A)",
+  "slug": "control-(a)",
+  "def": "the group that sees the current/unchanged version"
+ },
+ {
+  "term": "copy",
+  "slug": "copy",
+  "def": "an independent duplicate; editing it does NOT affect the original"
+ },
+ {
+  "term": "correlation",
+  "slug": "correlation",
+  "def": "a number in [-1, 1] measuring linear association between two variables"
+ },
+ {
+  "term": "Cosine similarity",
+  "slug": "cosine-similarity",
+  "def": "how aligned two vectors are by the angle between them: 1 = same direction, 0 = unrelated"
+ },
+ {
+  "term": "CTE (WITH)",
+  "slug": "cte-(with)",
+  "def": "a named intermediate result that makes multi-step queries readable"
+ },
+ {
+  "term": "curse of dimensionality",
+  "slug": "curse-of-dimensionality",
+  "def": "in high dimensions points become near-equidistant, breaking distance methods"
+ },
+ {
+  "term": "Data (covariate) drift",
+  "slug": "data-(covariate)-drift",
+  "def": "the input distribution shifts -- the model sees inputs unlike its training data"
+ },
+ {
+  "term": "data leakage",
+  "slug": "data-leakage",
+  "def": "when information from outside the training fold sneaks in and inflates the score"
+ },
+ {
+  "term": "data type",
+  "slug": "data-type",
+  "def": "the kind of a value: text (str), whole number (int), decimal (float), or True/False (bool)"
+ },
+ {
+  "term": "DataFrame",
+  "slug": "dataframe",
+  "def": "a table: many columns (Series) sharing one row index"
+ },
+ {
+  "term": "DBSCAN",
+  "slug": "dbscan",
+  "def": "density-based clustering: finds arbitrary shapes and labels sparse points as noise"
+ },
+ {
+  "term": "decision threshold",
+  "slug": "decision-threshold",
+  "def": "the probability cutoff for calling something positive (default 0.5)"
+ },
+ {
+  "term": "decision tree",
+  "slug": "decision-tree",
+  "def": "a model that makes predictions via a sequence of yes/no threshold questions"
+ },
+ {
+  "term": "dendrogram",
+  "slug": "dendrogram",
+  "def": "the merge-tree from hierarchical clustering; cut it at a height to choose k"
+ },
+ {
+  "term": "Derivative",
+  "slug": "derivative",
+  "def": "the slope of a function: how fast output changes as input changes"
+ },
+ {
+  "term": "dictionary",
+  "slug": "dictionary",
+  "def": "a collection accessed by name (key), written with { }"
+ },
+ {
+  "term": "Dockerfile",
+  "slug": "dockerfile",
+  "def": "a recipe listing the steps to build a container image"
+ },
+ {
+  "term": "Dot product",
+  "slug": "dot-product",
+  "def": "multiply two vectors element-wise and sum -> a similarity / weighted-sum score"
+ },
+ {
+  "term": "dtype",
+  "slug": "dtype",
+  "def": "the data type of a column — int (whole number), float (decimal), object (usually text), datetime, or category"
+ },
+ {
+  "term": "DuckDB / Polars",
+  "slug": "duckdb---polars",
+  "def": "modern single-machine engines that often outrun Spark up to ~100 GB with far less setup"
+ },
+ {
+  "term": "Eigenvalue",
+  "slug": "eigenvalue",
+  "def": "how much that eigenvector direction gets stretched (its variance, in PCA)"
+ },
+ {
+  "term": "Eigenvector",
+  "slug": "eigenvector",
+  "def": "a direction a matrix only stretches (doesn't rotate)"
+ },
+ {
+  "term": "endpoint",
+  "slug": "endpoint",
+  "def": "a specific URL path of an API that returns a particular resource"
+ },
+ {
+  "term": "ensemble",
+  "slug": "ensemble",
+  "def": "many models combined so the group is better than any single member"
+ },
+ {
+  "term": "epoch",
+  "slug": "epoch",
+  "def": "one full pass over the training data"
+ },
+ {
+  "term": "error / exception",
+  "slug": "error---exception",
+  "def": "Python's message telling you what confused it and where"
+ },
+ {
+  "term": "explained variance ratio",
+  "slug": "explained-variance-ratio",
+  "def": "the fraction of total variance a principal component captures"
+ },
+ {
+  "term": "F-statistic",
+  "slug": "f-statistic",
+  "def": "ratio of between-group variance to within-group variance; big F means the groups differ"
+ },
+ {
+  "term": "F1 score",
+  "slug": "f1-score",
+  "def": "harmonic mean of precision and recall; high only when BOTH are high"
+ },
+ {
+  "term": "feature",
+  "slug": "feature",
+  "def": "an input column the model learns from (size, bedrooms, ...)"
+ },
+ {
+  "term": "feature importance",
+  "slug": "feature-importance",
+  "def": "a score for how much each feature contributed to the model's predictions"
+ },
+ {
+  "term": "for loop",
+  "slug": "for-loop",
+  "def": "code that repeats once for each item in a collection"
+ },
+ {
+  "term": "forward pass",
+  "slug": "forward-pass",
+  "def": "pushing inputs through the layers to produce a prediction"
+ },
+ {
+  "term": "function",
+  "slug": "function",
+  "def": "a reusable mini-machine: inputs go in, an output comes back"
+ },
+ {
+  "term": "Gaussian Mixture (GMM)",
+  "slug": "gaussian-mixture-(gmm)",
+  "def": "models data as overlapping Gaussian bells; gives soft, probabilistic memberships"
+ },
+ {
+  "term": "Gini impurity",
+  "slug": "gini-impurity",
+  "def": "a 0–0.5 measure of how class-mixed a group is; 0 = perfectly pure"
+ },
+ {
+  "term": "Gradient",
+  "slug": "gradient",
+  "def": "the vector of slopes for many inputs; points in the steepest-uphill direction"
+ },
+ {
+  "term": "gradient boosting",
+  "slug": "gradient-boosting",
+  "def": "boosting framed as gradient descent, adding a tree that fits the residual errors"
+ },
+ {
+  "term": "Gradient descent",
+  "slug": "gradient-descent",
+  "def": "repeatedly stepping downhill (against the gradient) to minimize error"
+ },
+ {
+  "term": "GridSearchCV",
+  "slug": "gridsearchcv",
+  "def": "tries every hyperparameter combination, scoring each by cross-validation"
+ },
+ {
+  "term": "GROUP BY",
+  "slug": "group-by",
+  "def": "bucket rows that share a value so you can aggregate within each bucket"
+ },
+ {
+  "term": "groupby",
+  "slug": "groupby",
+  "def": "split rows into groups, apply a calculation to each, combine the results"
+ },
+ {
+  "term": "histogram",
+  "slug": "histogram",
+  "def": "a bar chart of counts per value-range (bin) — shows a distribution's shape"
+ },
+ {
+  "term": "homoscedasticity",
+  "slug": "homoscedasticity",
+  "def": "residuals have roughly constant spread across all predictions"
+ },
+ {
+  "term": "Horizontal scaling (scale out)",
+  "slug": "horizontal-scaling-(scale-out)",
+  "def": "split work across many machines running in parallel; cheaper and near-unlimited"
+ },
+ {
+  "term": "hyperparameter",
+  "slug": "hyperparameter",
+  "def": "a setting you choose before training (k, C, tree depth) — not learned from data"
+ },
+ {
+  "term": "if statement",
+  "slug": "if-statement",
+  "def": "code that runs only when a condition is True"
+ },
+ {
+  "term": "import",
+  "slug": "import",
+  "def": "the command that loads a library so you can use its tools"
+ },
+ {
+  "term": "index",
+  "slug": "index",
+  "def": "the row labels of a Series/DataFrame"
+ },
+ {
+  "term": "inertia",
+  "slug": "inertia",
+  "def": "total squared distance of points to their cluster centroid; K-Means minimises it"
+ },
+ {
+  "term": "INNER JOIN",
+  "slug": "inner-join",
+  "def": "keep only rows that have a match in BOTH tables"
+ },
+ {
+  "term": "IQR",
+  "slug": "iqr",
+  "def": "Inter-Quartile Range = Q3 - Q1, the spread of the middle 50% of the data"
+ },
+ {
+  "term": "JOIN",
+  "slug": "join",
+  "def": "combine rows from two tables based on a matching key column"
+ },
+ {
+  "term": "JSON",
+  "slug": "json",
+  "def": "JavaScript Object Notation — the standard nested text format APIs return"
+ },
+ {
+  "term": "k-fold cross-validation",
+  "slug": "k-fold-cross-validation",
+  "def": "rotate which fold is held out k times, then average the scores"
+ },
+ {
+  "term": "K-Means",
+  "slug": "k-means",
+  "def": "clustering into k groups by repeatedly assigning to nearest centroid then re-centring"
+ },
+ {
+  "term": "KDE",
+  "slug": "kde",
+  "def": "Kernel Density Estimate — a smooth curve approximating the distribution"
+ },
+ {
+  "term": "Laplace smoothing",
+  "slug": "laplace-smoothing",
+  "def": "adding 1 to every count so an unseen word can't zero out the whole prediction"
+ },
+ {
+  "term": "Lasso (L1)",
+  "slug": "lasso-(l1)",
+  "def": "penalty on absolute coefficients; can zero some out (feature selection)"
+ },
+ {
+  "term": "Law of Large Numbers",
+  "slug": "law-of-large-numbers",
+  "def": "as sample size grows, the sample average converges to the true average"
+ },
+ {
+  "term": "layer",
+  "slug": "layer",
+  "def": "a group of neurons that all read the same inputs and feed the next group"
+ },
+ {
+  "term": "Lazy evaluation",
+  "slug": "lazy-evaluation",
+  "def": "building up a plan without running it, so Spark can optimize the whole chain before executing"
+ },
+ {
+  "term": "lazy learner",
+  "slug": "lazy-learner",
+  "def": "an algorithm that stores the data and does the work at prediction time (KNN)"
+ },
+ {
+  "term": "LDA (topic modelling)",
+  "slug": "lda-(topic-modelling)",
+  "def": "unsupervised method that discovers hidden topics as word-distributions across documents"
+ },
+ {
+  "term": "learning rate",
+  "slug": "learning-rate",
+  "def": "how big a step gradient descent takes each update; the key training knob"
+ },
+ {
+  "term": "learning rate (η)",
+  "slug": "learning-rate-(η)",
+  "def": "how much each boosting tree contributes; smaller = slower but generalises better"
+ },
+ {
+  "term": "LEFT JOIN",
+  "slug": "left-join",
+  "def": "keep every row from the left table; NULL-fill where the right has no match"
+ },
+ {
+  "term": "library",
+  "slug": "library",
+  "def": "a toolbox of ready-made code you import to reuse"
+ },
+ {
+  "term": "Likelihood",
+  "slug": "likelihood",
+  "def": "how well a hypothesis explains the observed evidence"
+ },
+ {
+  "term": "list",
+  "slug": "list",
+  "def": "an ordered collection accessed by position (index), written with [ ]"
+ },
+ {
+  "term": "log loss",
+  "slug": "log-loss",
+  "def": "the error logistic regression minimizes; punishes confident wrong predictions hard"
+ },
+ {
+  "term": "log transform",
+  "slug": "log-transform",
+  "def": "replacing x with log(x); compresses long right tails toward symmetry"
+ },
+ {
+  "term": "log-odds",
+  "slug": "log-odds",
+  "def": "log of the odds p/(1-p); logistic-regression coefficients live on this scale"
+ },
+ {
+  "term": "MAR",
+  "slug": "mar",
+  "def": "Missing At Random — gaps explained by OTHER observed columns"
+ },
+ {
+  "term": "matplotlib",
+  "slug": "matplotlib",
+  "def": "Python's core plotting engine — powerful, draws anything"
+ },
+ {
+  "term": "Matrix multiplication",
+  "slug": "matrix-multiplication",
+  "def": "many dot products at once; lets you predict all rows in one operation"
+ },
+ {
+  "term": "MCAR",
+  "slug": "mcar",
+  "def": "Missing Completely At Random — gaps unrelated to anything"
+ },
+ {
+  "term": "MDE (Minimum Detectable Effect)",
+  "slug": "mde-(minimum-detectable-effect)",
+  "def": "the smallest improvement you'd actually care about detecting"
+ },
+ {
+  "term": "melt",
+  "slug": "melt",
+  "def": "reshape wide → long (one row per observation, the 'tidy' shape)"
+ },
+ {
+  "term": "Merge",
+  "slug": "merge",
+  "def": "combining another branch's changes into your current branch"
+ },
+ {
+  "term": "merge / join",
+  "slug": "merge---join",
+  "def": "combine two tables by matching a shared key column"
+ },
+ {
+  "term": "Method",
+  "slug": "method",
+  "def": "a function that belongs to an object (its behaviour)"
+ },
+ {
+  "term": "missing value / NaN",
+  "slug": "missing-value---nan",
+  "def": "an empty cell; pandas shows it as NaN ('Not a Number')"
+ },
+ {
+  "term": "MLOps",
+  "slug": "mlops",
+  "def": "the practice of deploying, monitoring and maintaining ML models reliably in production"
+ },
+ {
+  "term": "MNAR",
+  "slug": "mnar",
+  "def": "Missing Not At Random — gaps depend on the missing value itself"
+ },
+ {
+  "term": "multicollinearity",
+  "slug": "multicollinearity",
+  "def": "two or more features carry nearly the same information, destabilising coefficients"
+ },
+ {
+  "term": "Multiple-comparisons problem",
+  "slug": "multiple-comparisons-problem",
+  "def": "running many tests inflates the chance at least one is a false positive"
+ },
+ {
+  "term": "N-gram",
+  "slug": "n-gram",
+  "def": "a sequence of n adjacent words treated as one feature (bigram = 2 words)"
+ },
+ {
+  "term": "Naive Bayes",
+  "slug": "naive-bayes",
+  "def": "a classifier that multiplies per-feature probabilities, pretending features are independent given the class"
+ },
+ {
+  "term": "NaN",
+  "slug": "nan",
+  "def": "'Not a Number' — pandas' marker for a missing value"
+ },
+ {
+  "term": "NaT",
+  "slug": "nat",
+  "def": "'Not a Time' — the datetime version of a missing value"
+ },
+ {
+  "term": "neuron",
+  "slug": "neuron",
+  "def": "a unit that computes a weighted sum of inputs + bias, then an activation"
+ },
+ {
+  "term": "normal distribution",
+  "slug": "normal-distribution",
+  "def": "the symmetric bell curve, defined by its mean and std"
+ },
+ {
+  "term": "np",
+  "slug": "np",
+  "def": "the standard nickname for NumPy (from `import numpy as np`)"
+ },
+ {
+  "term": "np.where",
+  "slug": "np.where",
+  "def": "a vectorized if/else: np.where(condition, value_if_true, value_if_false)"
+ },
+ {
+  "term": "null hypothesis (H0)",
+  "slug": "null-hypothesis-(h0)",
+  "def": "the default 'nothing interesting here' assumption a test tries to disprove"
+ },
+ {
+  "term": "Object / instance",
+  "slug": "object---instance",
+  "def": "one concrete thing built from a class, with its own data"
+ },
+ {
+  "term": "OLS",
+  "slug": "ols",
+  "def": "Ordinary Least Squares — the method that minimizes summed squared residuals"
+ },
+ {
+  "term": "one-hot encoding",
+  "slug": "one-hot-encoding",
+  "def": "a 0/1 column per category — for unordered (nominal) features"
+ },
+ {
+  "term": "ordinal encoding",
+  "slug": "ordinal-encoding",
+  "def": "mapping ordered categories to integers 0,1,2 — only when order is real"
+ },
+ {
+  "term": "overfitting",
+  "slug": "overfitting",
+  "def": "model too complex: great on training, poor on new data (high variance)"
+ },
+ {
+  "term": "overfitting (trees)",
+  "slug": "overfitting-(trees)",
+  "def": "a deep tree memorising training rows → great train score, poor test score"
+ },
+ {
+  "term": "p-value",
+  "slug": "p-value",
+  "def": "probability of data at least this extreme IF the null hypothesis were true"
+ },
+ {
+  "term": "PACF (partial autocorrelation)",
+  "slug": "pacf-(partial-autocorrelation)",
+  "def": "correlation at a lag after removing shorter lags' effects -> guides p"
+ },
+ {
+  "term": "pagination",
+  "slug": "pagination",
+  "def": "splitting a large result across pages you fetch one at a time"
+ },
+ {
+  "term": "Partition",
+  "slug": "partition",
+  "def": "a chunk of the data that one worker processes; parallelism = many partitions at once"
+ },
+ {
+  "term": "PARTITION BY",
+  "slug": "partition-by",
+  "def": "defines the group of rows a window function operates within"
+ },
+ {
+  "term": "PCA",
+  "slug": "pca",
+  "def": "re-express data on new orthogonal axes ordered by how much variance each captures"
+ },
+ {
+  "term": "pdf",
+  "slug": "pdf",
+  "def": "Probability Density Function — the curve giving a distribution's shape"
+ },
+ {
+  "term": "Permutation",
+  "slug": "permutation",
+  "def": "an arrangement where ORDER matters (gold/silver/bronze)"
+ },
+ {
+  "term": "permutation importance",
+  "slug": "permutation-importance",
+  "def": "shuffle one feature and measure the score drop — a bias-resistant importance"
+ },
+ {
+  "term": "Pipe (|)",
+  "slug": "pipe-(|)",
+  "def": "sends the output of one command straight into the next, letting you chain small tools"
+ },
+ {
+  "term": "Pipeline",
+  "slug": "pipeline",
+  "def": "an object chaining preprocessing steps + a model so they fit/predict together"
+ },
+ {
+  "term": "pivot_table",
+  "slug": "pivot_table",
+  "def": "reshape long → wide (rows×columns grid), optionally aggregating"
+ },
+ {
+  "term": "population",
+  "slug": "population",
+  "def": "the entire group you care about (all customers ever)"
+ },
+ {
+  "term": "positive class",
+  "slug": "positive-class",
+  "def": "the label you care about catching (here: churn)"
+ },
+ {
+  "term": "Posterior",
+  "slug": "posterior",
+  "def": "your UPDATED belief after combining prior and evidence"
+ },
+ {
+  "term": "Power",
+  "slug": "power",
+  "def": "the chance your test detects a real effect when one truly exists (usually aim for 0.80)"
+ },
+ {
+  "term": "precision",
+  "slug": "precision",
+  "def": "of the cases you flagged positive, the fraction that truly were positive"
+ },
+ {
+  "term": "print()",
+  "slug": "print()",
+  "def": "a command that displays a value on the screen"
+ },
+ {
+  "term": "Prior",
+  "slug": "prior",
+  "def": "your belief BEFORE seeing the evidence"
+ },
+ {
+  "term": "query",
+  "slug": "query",
+  "def": "a single SQL request for data"
+ },
+ {
+  "term": "Random Forest",
+  "slug": "random-forest",
+  "def": "an ensemble of decision trees, each on random rows and random features, then voted"
+ },
+ {
+  "term": "RandomizedSearchCV",
+  "slug": "randomizedsearchcv",
+  "def": "samples random hyperparameter combinations — cheaper when the grid is huge"
+ },
+ {
+  "term": "range(n)",
+  "slug": "range(n)",
+  "def": "produces the numbers 0, 1, ..., n-1 — handy for looping n times"
+ },
+ {
+  "term": "rate limit",
+  "slug": "rate-limit",
+  "def": "a cap on how many requests you may send per time window"
+ },
+ {
+  "term": "recall",
+  "slug": "recall",
+  "def": "of all truly positive cases, the fraction you managed to flag (a.k.a. sensitivity/TPR)"
+ },
+ {
+  "term": "regression",
+  "slug": "regression",
+  "def": "predicting a continuous number (e.g. price), not a category"
+ },
+ {
+  "term": "regularization",
+  "slug": "regularization",
+  "def": "adding a penalty on coefficient size to discourage overfitting"
+ },
+ {
+  "term": "ReLU",
+  "slug": "relu",
+  "def": "activation that outputs max(0, z); the standard choice for hidden layers"
+ },
+ {
+  "term": "Remote",
+  "slug": "remote",
+  "def": "the shared copy of the repo on GitHub/GitLab that teammates pull from and push to"
+ },
+ {
+  "term": "reshape",
+  "slug": "reshape",
+  "def": "rearrange the same values into a new shape (total count must match)"
+ },
+ {
+  "term": "Residual",
+  "slug": "residual",
+  "def": "what's left after removing trend and seasonality -- ideally just noise"
+ },
+ {
+  "term": "residual plot",
+  "slug": "residual-plot",
+  "def": "misses plotted against predictions; a pattern means the model shape is wrong"
+ },
+ {
+  "term": "REST API",
+  "slug": "rest-api",
+  "def": "an API over HTTP using GET/POST etc. and usually returning JSON"
+ },
+ {
+  "term": "return",
+  "slug": "return",
+  "def": "the keyword that sends a function's result back to the caller"
+ },
+ {
+  "term": "Ridge (L2)",
+  "slug": "ridge-(l2)",
+  "def": "penalty on squared coefficients; shrinks all of them smoothly toward 0"
+ },
+ {
+  "term": "ROC curve",
+  "slug": "roc-curve",
+  "def": "TPR vs FPR traced across every threshold; shows the full precision/recall trade"
+ },
+ {
+  "term": "sample",
+  "slug": "sample",
+  "def": "the subset you actually measured (the customers in your data)"
+ },
+ {
+  "term": "sampling distribution",
+  "slug": "sampling-distribution",
+  "def": "the distribution of a statistic (like the mean) across many samples"
+ },
+ {
+  "term": "SARIMA",
+  "slug": "sarima",
+  "def": "ARIMA plus seasonal terms (P,D,Q,s) for repeating cycles"
+ },
+ {
+  "term": "scatter plot",
+  "slug": "scatter-plot",
+  "def": "dots plotting two numeric variables against each other to show their relationship"
+ },
+ {
+  "term": "scikit-learn (sklearn)",
+  "slug": "scikit-learn-(sklearn)",
+  "def": "Python's main classic-ML library — models, scalers, encoders, and more"
+ },
+ {
+  "term": "scipy.stats",
+  "slug": "scipy.stats",
+  "def": "Python's library of statistical distributions and tests"
+ },
+ {
+  "term": "scree plot",
+  "slug": "scree-plot",
+  "def": "bar/line chart of explained variance per PC, used to decide how many to keep"
+ },
+ {
+  "term": "seaborn",
+  "slug": "seaborn",
+  "def": "a library built on matplotlib for quick, pretty statistical charts"
+ },
+ {
+  "term": "Seasonality",
+  "slug": "seasonality",
+  "def": "a pattern that repeats on a fixed cycle (every 12 months, every 7 days)"
+ },
+ {
+  "term": "seed",
+  "slug": "seed",
+  "def": "a fixed starting number that makes 'random' results repeatable"
+ },
+ {
+  "term": "self",
+  "slug": "self",
+  "def": "the word a method uses to refer to 'this particular object'"
+ },
+ {
+  "term": "Serialization",
+  "slug": "serialization",
+  "def": "saving a trained object to a file so another process can reload it without retraining"
+ },
+ {
+  "term": "Series",
+  "slug": "series",
+  "def": "one labelled column of data"
+ },
+ {
+  "term": "shape",
+  "slug": "shape",
+  "def": "the size of an array along each dimension, e.g. (rows, columns)"
+ },
+ {
+  "term": "Shuffle",
+  "slug": "shuffle",
+  "def": "moving rows across machines so each group's rows land together; the expensive part of a distributed job"
+ },
+ {
+  "term": "sigmoid",
+  "slug": "sigmoid",
+  "def": "the S-shaped function that squashes any score into a (0,1) probability"
+ },
+ {
+  "term": "silhouette score",
+  "slug": "silhouette-score",
+  "def": "how well each point fits its cluster vs the nearest other, from -1 to +1"
+ },
+ {
+  "term": "skew",
+  "slug": "skew",
+  "def": "lopsidedness of a distribution; positive = long right tail"
+ },
+ {
+  "term": "snake_case",
+  "slug": "snake_case",
+  "def": "lowercase words joined by underscores, e.g. monthly_charges — the standard for column names"
+ },
+ {
+  "term": "SQL",
+  "slug": "sql",
+  "def": "Structured Query Language — the standard language for asking questions of databases"
+ },
+ {
+  "term": "Staging area (index)",
+  "slug": "staging-area-(index)",
+  "def": "the set of changes you've marked (git add) to include in the next commit"
+ },
+ {
+  "term": "standard error (SE)",
+  "slug": "standard-error-(se)",
+  "def": "the std of a sample statistic; for the mean, SE = std/√n"
+ },
+ {
+  "term": "Stationary",
+  "slug": "stationary",
+  "def": "a series whose mean, variance and correlations stay constant over time"
+ },
+ {
+  "term": "status code",
+  "slug": "status-code",
+  "def": "the number an HTTP server returns saying how the request went (200, 404, 429...)"
+ },
+ {
+  "term": "Stemming / Lemmatization",
+  "slug": "stemming---lemmatization",
+  "def": "cutting words down to a root so 'run', 'running', 'ran' count as the same thing"
+ },
+ {
+  "term": "Stopword",
+  "slug": "stopword",
+  "def": "a super-common, low-information word like 'the' or 'is' that we usually drop"
+ },
+ {
+  "term": "StratifiedKFold",
+  "slug": "stratifiedkfold",
+  "def": "k-fold that keeps each class's proportion the same in every fold"
+ },
+ {
+  "term": "subquery",
+  "slug": "subquery",
+  "def": "a query nested inside another query"
+ },
+ {
+  "term": "t-test",
+  "slug": "t-test",
+  "def": "test comparing the means of two groups"
+ },
+ {
+  "term": "table",
+  "slug": "table",
+  "def": "a database's rows-and-columns dataset, like a spreadsheet tab"
+ },
+ {
+  "term": "tabular data",
+  "slug": "tabular-data",
+  "def": "classic rows-and-columns data (spreadsheets/databases) — trees' home turf"
+ },
+ {
+  "term": "target",
+  "slug": "target",
+  "def": "the thing you're trying to predict (here: price)"
+ },
+ {
+  "term": "TF-IDF",
+  "slug": "tf-idf",
+  "def": "term frequency times inverse document frequency; scores words high when frequent here but rare overall"
+ },
+ {
+  "term": "Token",
+  "slug": "token",
+  "def": "one unit of text, usually a single word, after splitting"
+ },
+ {
+  "term": "traceback",
+  "slug": "traceback",
+  "def": "the full error report; read the LAST line first"
+ },
+ {
+  "term": "Training/serving skew",
+  "slug": "training-serving-skew",
+  "def": "when preprocessing in production differs from training, quietly corrupting predictions"
+ },
+ {
+  "term": "Transformation",
+  "slug": "transformation",
+  "def": "a lazy operation (select/filter/groupBy) that adds a step to the plan but doesn't run yet"
+ },
+ {
+  "term": "Treatment / Variant (B)",
+  "slug": "treatment---variant-(b)",
+  "def": "the group that sees the new version you're testing"
+ },
+ {
+  "term": "Trend",
+  "slug": "trend",
+  "def": "the slow long-term direction of the series (up, down, flat)"
+ },
+ {
+  "term": "Type I error",
+  "slug": "type-i-error",
+  "def": "a false positive: declaring an effect that isn't real (rate = alpha)"
+ },
+ {
+  "term": "Type II error",
+  "slug": "type-ii-error",
+  "def": "a false negative: missing an effect that is real (rate = beta)"
+ },
+ {
+  "term": "underfitting",
+  "slug": "underfitting",
+  "def": "model too simple: poor on both training and validation data (high bias)"
+ },
+ {
+  "term": "univariate",
+  "slug": "univariate",
+  "def": "looking at ONE variable on its own"
+ },
+ {
+  "term": "unsupervised learning",
+  "slug": "unsupervised-learning",
+  "def": "finding structure in data that has no labels/answer key"
+ },
+ {
+  "term": "validation set",
+  "slug": "validation-set",
+  "def": "data used to tune/compare models — separate from the final test set"
+ },
+ {
+  "term": "variable",
+  "slug": "variable",
+  "def": "a named box that stores a value you can reuse"
+ },
+ {
+  "term": "vectorization",
+  "slug": "vectorization",
+  "def": "doing an operation on a whole array at once instead of looping element by element"
+ },
+ {
+  "term": "vectorized (pandas)",
+  "slug": "vectorized-(pandas)",
+  "def": "operating on whole columns at once (fast) instead of looping rows with .apply (slow)"
+ },
+ {
+  "term": "Vertical scaling (scale up)",
+  "slug": "vertical-scaling-(scale-up)",
+  "def": "buy a bigger single machine (more RAM/CPU); simple but has a hard ceiling"
+ },
+ {
+  "term": "view",
+  "slug": "view",
+  "def": "a slice that shares memory with the original array (editing it edits the original)"
+ },
+ {
+  "term": "web scraping",
+  "slug": "web-scraping",
+  "def": "extracting data by parsing a web page's HTML (when no API exists)"
+ },
+ {
+  "term": "window function",
+  "slug": "window-function",
+  "def": "computes over rows related to the current one WITHOUT collapsing them"
+ },
+ {
+  "term": "Yeo-Johnson",
+  "slug": "yeo-johnson",
+  "def": "an automatic power transform that symmetrizes data, allowing zeros/negatives"
+ },
+ {
+  "term": "z-score",
+  "slug": "z-score",
+  "def": "how many standard deviations a value sits from the mean"
+ }
+]

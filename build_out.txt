@@ -1,0 +1,11 @@
+Found 19/19 notebooks present.
+Build complete.
+  Lessons: 19
+  index.html + sitemap/robots generated
+  OK: certificate.html (2648 bytes)
+  OK: flashcards.html (2202 bytes)
+  OK: interview.html (1870 bytes)
+  OK: projects.html (1543 bytes)
+  OK: rss-changelog.xml (6025 bytes)
+  OK: manifest.json (2284 bytes)
+  OK: sw.js (950 bytes)

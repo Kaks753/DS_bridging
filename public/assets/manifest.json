@@ -1,0 +1,33 @@
+{
+  "name": "DS Bridging Bootcamp — Data Science Training",
+  "short_name": "DS Bridging",
+  "description": "Data Science Bridging Bootcamp — Free 24-module path from zero to job-ready.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f6f7fb",
+  "theme_color": "#7c5cff",
+  "orientation": "portrait-primary",
+  "display_orientation": "portrait",
+  "icons": [
+    {"src": "/assets/icons/icon-72.png", "sizes": "72x72", "type": "image/png"},
+    {"src": "/assets/icons/icon-96.png", "sizes": "96x96", "type": "image/png"},
+    {"src": "/assets/icons/icon-128.png", "sizes": "128x128", "type": "image/png"},
+    {"src": "/assets/icons/icon-144.png", "sizes": "144x144", "type": "image/png"},
+    {"src": "/assets/icons/icon-152.png", "sizes": "152x152", "type": "image/png"},
+    {"src": "/assets/icons/icon-180.png", "sizes": "180x180", "type": "image/png"},
+    {"src": "/assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "/assets/icons/icon-384.png", "sizes": "384x384", "type": "image/png"},
+    {"src": "/assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "/assets/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "Lessons", "description": "Browse the curriculum", "url": "/index.html#roadmap"},
+    {"name": "Glossary", "description": "242 terms", "url": "/glossary.html"},
+    {"name": "Flashcards", "description": "Spaced repetition", "url": "/flashcards.html"},
+    {"name": "Interview Sim", "description": "Practice questions", "url": "/interview.html"},
+    {"name": "Projects", "description": "Capstone tasks", "url": "/projects.html"}
+  ],
+  "categories": ["Education", "Developer Tools"],
+  "prefer_related_apps": false,
+  "orientation": "portrait"
+}
