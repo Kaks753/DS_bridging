@@ -17,177 +17,303 @@
 
 <meta name="theme-color" content="#7c5cff">
 
+<meta name="description" content="Free, self-paced data science bootcamp. 24 lessons from Python basics to MLOps, hands-on notebooks, capstone projects, and a printable certificate.">
+
 <meta name="robots" content="index, follow">
 
 </head>
 
 <body>
 
-  <a class="skip-link" href="#top"><span class="visually-skip">Skip to main content</span></a>
+  <a class="skip-link" href="#start">Skip to main content</a>
 
-  <!-- HERO SECTION -->
-  <header class="hero" id="top">
-    <div class="hero-inner">
-      <div class="hero-logo">DS Bridging</div>
-      <h1><span class="grad">Data Science<br>Bridging Bootcamp</span></h1>
-      <p class="tagline">Free, self-paced training to bridge your knowledge gaps and launch your data career. Join 5,200+ students who've leveled up their skills.</p>
-      <div class="features">
-        <div class="feature"><span class="icon">🎯</span> Structured 24-lesson path</div>
-        <div class="feature"><span class="icon">💻</span> Hands-on notebooks</div>
-        <div class="feature"><span class="icon">📊</span> Interactive quizzes</div>
-        <div class="feature"><span class="icon">🏆</span> Printable certificate</div>
+  <nav class="nav" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a class="nav-brand" href="/">DS<span class="accent">Bridging</span></a>
+
+      <div class="nav-links">
+        <a class="nav-link" href="/lessons/0-absolute-basics-python.html">Lessons</a>
+        <a class="nav-link" href="/projects.html">Projects</a>
+        <a class="nav-link" href="/interview.html">Interview Sim</a>
+        <a class="nav-link" href="/certificate.html">Certificate</a>
+        <a class="nav-link" href="/glossary.html">Glossary</a>
+      </div>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">🌓</button>
+        <a href="/lessons/0-absolute-basics-python.html" class="btn btn-primary btn-large">Start Learning</a>
+      </div>
+
+      <button class="nav-menu" id="menu-toggle" aria-label="Open menu">☰</button>
     </div>
-    <div class="cta-group">
-        <a href="/lessons/" class="cta">Start Learning</a>
-        <a href="/projects.html" class="cta ghost">View Projects</a>
+  </nav>
+
+  <header class="landing-hero" id="start">
+    <div class="landing-hero-inner">
+      <div class="landing-eyebrow"><span class="dot" aria-hidden="true"></span>Free · Self-paced · No signup</div>
+
+      <h1>Bridge the gap.<br><span class="grad">From zero to job-ready data scientist.</span></h1>
+
+      <p class="landing-lead">A structured 24-lesson path covering Python, NumPy, Pandas, statistics, machine learning, deep learning, NLP, time series, and MLOps. Every lesson ships with hands-on notebooks. Finish with capstone projects and a printable certificate — completely free.</p>
+
+      <div class="landing-actions">
+        <a href="/lessons/0-absolute-basics-python.html" class="btn btn-primary btn-large">Start with Lesson 1 →</a>
+        <a href="/projects.html" class="btn btn-ghost btn-large">Browse Capstone Projects</a>
+      </div>
+
+      <div class="landing-trust">
+        <span><b>5,200+</b> students</span>
+        <span aria-hidden="true">·</span>
+        <span><b>24</b> lessons</span>
+        <span aria-hidden="true">·</span>
+        <span><b>120+</b> hours</span>
+        <span aria-hidden="true">·</span>
+        <span><b>4.8 ⭐</b> rating</span>
+      </div>
     </div>
-    <p class="cred">Comprehensive curriculum covering Python, Machine Learning, Deep Learning, MLOps, and more.</p>
+
+    <div class="landing-blobs">
+      <div class="blob blob-1" aria-hidden="true"></div>
+      <div class="blob blob-2" aria-hidden="true"></div>
+    </div>
+
+    <div class="landing-stats">
+      <div class="stat reveal"><div class="num" data-target="5200">0</div><div class="label">Students</div></div>
+      <div class="stat reveal"><div class="num" data-target="24">0</div><div class="label">Lessons</div></div>
+      <div class="stat reveal"><div class="num" data-target="120">0</div><div class="label">Hours</div></div>
+      <div class="stat reveal"><div class="num" data-target="4.8">0</div><div class="label">Rating</div></div>
     </div>
   </header>
 
-  <section class="stats" id="stats">
-    <div class="stats-grid">
-      <div class="stat"><div class="stat-num" data-target="5200">0</div><div class="stat-label">Students</div></div>
-      <div class="stat"><div class="stat-num" data-target="24">0</div><div class="stat-label">Lessons</div></div>
-      <div class="stat"><div class="stat-num" data-target="120">0</div><div class="stat-label">Hours</div></div>
-      <div class="stat"><div class="stat-num" data-target="4.8">0</div><div class="stat-label">⭐ Rating</div></div>
-    </div>
-  </section>
+  <main>
 
-  <section class="roadmap" id="roadmap">
-    <div class="roadmap-inner">
-      <h2>Why Choose This Bootcamp?</h2>
-      <div class="phase">
-        <div class="phase-head">
-          <h3>Structured Learning Path</h3>
-        </div>
-        <div class="phase-promise">
-          <span>24 carefully sequenced lessons</span> taking you from absolute basics to advanced MLOps
-        </div>
+    <section class="features section" id="features">
+      <div class="section-head">
+        <div class="eyebrow">Curriculum</div>
+        <h2>What you'll master</h2>
+        <p>Twenty-four carefully sequenced modules. Start from absolute basics and finish at production MLOps.</p>
       </div>
-      <div class="phase" style="border-left-color: var(--brand2);">
-        <div class="phase-head">
-          <h3>Hands-On Practice</h3>
-        </div>
-        <div class="phase-promise">
-          <span>Real notebooks</span> in every lesson — code as you learn
-        </div>
+
+      <div class="grid">
+        <article class="card landing-card reveal">
+          <div class="card-head">
+            <div class="icon">🅰</div>
+            <h3>Python &amp; Data Foundations</h3>
+          </div>
+          <p>Absolute basics, NumPy, and Pandas — clean data from day one.</p>
+          <a href="/lessons/0-absolute-basics-python.html" class="go">Begin →<span aria-hidden="true">→</span></a>
+        </article>
+
+        <article class="card landing-card reveal">
+          <div class="card-head">
+            <div class="icon">📊</div>
+            <h3>Cleaning &amp; EDA</h3>
+          </div>
+          <p>Wrangle messy data and explore it with Matplotlib, Seaborn, and Plotly.</p>
+          <a href="/lessons/03-data-cleaning.html" class="go">Begin →<span aria-hidden="true">→</span></a>
+        </article>
+
+        <article class="card landing-card reveal">
+          <div class="card-head">
+            <div class="icon">📘</div>
+            <h3>Statistics &amp; Probability</h3>
+          </div>
+          <p>Distributions, hypothesis testing, A/B testing, ANOVA, and Bayes.</p>
+          <a href="/lessons/05-statistics-probability.html" class="go">Begin →<span aria-hidden="true">→</span></a>
+        </article>
+
+        <article class="card landing-card reveal">
+          <div class="card-head">
+            <div class="icon">🤖</div>
+            <h3>Machine Learning</h3>
+          </div>
+          <p>Regression, classification, KNN, trees, ensembles, and model evaluation.</p>
+          <a href="/lessons/07-regression.html" class="go">Begin →<span aria-hidden="true">→</span></a>
+        </article>
+
+        <article class="card landing-card reveal">
+          <div class="card-head">
+            <div class="icon">🧠</div>
+            <h3>Deep Learning &amp; NLP</h3>
+          </div>
+          <p>Neural networks, embeddings, transformers, and recommendation systems.</p>
+          <a href="/lessons/12-neural-networks-intro.html" class="go">Begin →<span aria-hidden="true">→</span></a>
+        </article>
+
+        <article class="card landing-card reveal">
+          <div class="card-head">
+            <div class="icon">☁️</div>
+            <h3>MLOps &amp; Deployment</h3>
+          </div>
+          <p>Bash, Git, Apache Spark, and AWS deployment for real-world pipelines.</p>
+          <a href="/lessons/23-aws-deployment-mlops.html" class="go">Begin →<span aria-hidden="true">→</span></a>
+        </article>
       </div>
-      <div class="phase" style="border-left-color: var(--c-takeaway);">
-        <div class="phase-head">
-          <h3>Career-Ready Skills</h3>
-        </div>
-        <div class="phase-promise">
-          <span>Projects + certificate</span> to showcase to employers
-        </div>
-      </div>
-      <div class="phase" style="border-left-color: var(--c-interview);">
-        <div class="phase-head">
-          <h3>Flexible & Free</h3>
-        </div>
-        <div class="phase-promise">
-          <span>Self-paced</span> learning on your schedule, no cost
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sample" id="sample">
-    <div class="sample-card">
-      <h3>Sample: Lesson 4 — EDA &amp; Visualization</h3>
-      <p>Learn to create stunning charts with Matplotlib and Seaborn, understand distribution patterns, and build your first insight report. Hands-on notebook included.</p>
-      <div class="tags">
-        <span class="tag">EDA</span><span class="tag">Visualization</span><span class="tag">Matplotlib</span><span class="tag">Seaborn</span>
-    </div>
-      <a href="/lessons/04-eda-visualization.html" class="cta ghost" style="font-size:13px;padding:10px 18px;margin-top:12px;">Start This Lesson</a>
-    </div>
-  </section>
-
-  <section class="about" id="about">
-    <div class="about-grid">
-      <div class="about-box">
-        <h3>Trusted by Top Students</h3>
-        <ul>
-          <li>5,200+ students enrolled</li>
-          <li>4.8/5 average rating</li>
-          <li>120+ hours of content</li>
-          <li>24 real-world lessons</li>
-      </ul>
-    </div>
-    <div class="about-box">
-        <h3>Learn From Anywhere</h3>
-        <ul>
-          <li>Self-paced curriculum</li>
-          <li>Mobile-friendly design</li>
-          <li>Downloadable resources</li>
-          <li>Printable certificate</li>
-    </div>
-    <div class="about-box">
-        <h3>Career Support</h3>
-        <ul>
-          <li>Capstone projects</li>
-          <li>Interview simulator</li>
-          <li>Job-ready skills</li>
-          <li>Community access</li>
-    </div>
-  </section>
-
-    <section class="lesson-index">
-    <h2>Lesson Index</h2>
-    <ol>
-      <h2>Quick navigation</h2>
-      <ul>
-        <li><a href="/lessons/">Lesson index</a></li>
-        <li><a href="/projects.html">Capstone projects</a></li>
-        <li><a href="/interview.html">Interview simulator</a></li>
-        <li><a href="/certificate.html">Completion certificate</a></li>
-      </ul>
-
     </section>
 
-    <section class="lesson-index">
-      <h2>Lesson Index</h2>
-      <ol>
-        <li><a href="/lessons/0-absolute-basics-python.html">0. Absolute Basics Python</a>
-        <li><a href="/lessons/01-numpy.html">1. NumPy</a>
-        <li><a href="/lessons/02-pandas.html">2. Pandas</a>
-        <li><a href="/lessons/03-data-cleaning.html">3. Data Cleaning</a>
-        <li><a href="/lessons/04-eda-visualization.html">4. EDA & Visualization</a>
-        <li><a href="/lessons/05-statistics-probability.html">5. Statistics & Probability</a>
-        <li><a href="/lessons/06-feature-engineering-scaling.html">6. Feature Engineering & Scaling</a>
-        <li><a href="/lessons/07-regression.html">7. Regression</a>
-        <li><a href="/lessons/08-classification-knn.html">8. Classification (KNN)</a>
-        <li><a href="/lessons/09-evaluation-cv-gridsearch.html">9. Evaluation & CV/GridSearch</a>
-        <li><a href="/lessons/10-trees-ensembles-boosting.html">10. Trees, Ensembles & Boosting</a>
-        <li><a href="/lessons/11-clustering-pca.html">11. Clustering & PCA</a>
-        <li><a href="/lessons/12-neural-networks-intro.html">12. Neural Networks Intro</a>
-        <li><a href="/lessons/13-job-readiness-interview-prep.html">13. Job Readiness & Interview Prep</a>
-        <li><a href="/lessons/14-sql-for-data-science.html">14. SQL for Data Science</a>
-        <li><a href="/lessons/15-apis-web-scraping.html">15. APIs & Web Scraping</a>
-        <li><a href="/lessons/16-probability-combinatorics-bayes.html">16. Probability, Combinatorics & Bayes</a>
-        <li><a href="/lessons/17-ab-testing-anova-power.html">17. A/B Testing, ANOVA & Power</a>
-        <li><a href="/lessons/18-oop-linear-algebra-calculus.html">18. OOP, Linear Algebra & Calculus</a>
-        <li><a href="/lessons/19-time-series.html">19. Time Series & Forecasting</a>
-        <li><a href="/lessons/20-nlp-recommendation-systems.html">20. NLP & Recommendation Systems</a>
-        <li><a href="/lessons/21-bash-git.html">21. Bash & Git for Data Science</a>
-        <li><a href="/lessons/22-bigdata-spark.html">22. Big Data & Apache Spark</a>
-        <li><a href="/lessons/23-aws-deployment-mlops.html">23. AWS Deployment & MLOps</a>
+    <section class="lesson-strip section-sm" id="sample">
+      <div class="section-head">
+        <div class="eyebrow">Try a lesson</div>
+        <h2>Sample lessons</h2>
+        <p>Pick any module and start coding immediately. No setup required.</p>
+      </div>
 
-      </ol>
+      <div class="strip reveal">
+        <div class="lesson-card-strip reveal">
+          <div class="num">0 · Foundations</div>
+          <h3>Absolute Basics Python</h3>
+          <p>Variables, types, control flow, functions — your first lines of code.</p>
+          <span class="badge">Beginner</span>
+        </div>
+        <div class="lesson-card-strip reveal">
+          <div class="num">1 · NumPy</div>
+          <h3>Vector Computing</h3>
+          <p>Arrays, broadcasting, linear algebra — the engine behind every Python data stack.</p>
+          <span class="badge">Beginner</span>
+        </div>
+        <div class="lesson-card-strip reveal">
+          <div class="num">2 · Pandas</div>
+          <h3>Data Wrangling</h3>
+          <p>DataFrames, grouping, merging, and time series — clean real-world datasets.</p>
+          <span class="badge">Beginner</span>
+        </div>
+        <div class="lesson-card-strip reveal">
+          <div class="num">4 · EDA</div>
+          <h3>Exploratory Data Analysis</h3>
+          <p>Univariate and bivariate analysis, distributions, correlation, insight reports.</p>
+          <span class="badge">Beginner</span>
+        </div>
+        <div class="lesson-card-strip reveal">
+          <div class="num">7 · Regression</div>
+          <h3>Predictive Modeling</h3>
+          <p>Linear regression, feature scaling, regularization, model diagnostics.</p>
+          <span class="badge">Intermediate</span>
+        </div>
+        <div class="lesson-card-strip reveal">
+          <div class="num">12 · Neural Nets</div>
+          <h3>Deep Learning Intro</h3>
+          <p>Perceptrons, backprop, Keras-style networks, and your first trained model.</p>
+          <span class="badge">Intermediate</span>
+        </div>
+      </div>
+      <div class="scroll-hint">Swipe · scroll horizontally</div>
     </section>
 
-    <section class="resources">
-      <h2>Resources</h2>
-      <ul>
-        <li><a href="/rss-changelog.xml">RSS changelog</a></li>
-        <li><a href="/manifest.json">PWA manifest</a></li>
-      </ul>
+    <section class="projects section" id="projects">
+      <div class="section-head">
+        <div class="eyebrow">Capstone</div>
+        <h2>Build a portfolio</h2>
+        <p>Five end-to-end projects to showcase to employers — churn prediction, forecasting, NLP, housing prices, and GitHub analytics.</p>
+      </div>
+
+      <div class="grid">
+        <article class="card reveal">
+          <div class="card-head"><div class="icon">📉</div><h3>Customer Churn Prediction</h3></div>
+          <p class="tags">Python · Pandas · Logistic Regression</p>
+          <p>Predict which customers are likely to churn, with feature engineering and hyperparameter tuning — 87% accuracy.</p>
+        </article>
+        <article class="card reveal">
+          <div class="card-head"><div class="icon">📅</div><h3>Sales Forecasting</h3></div>
+          <p class="tags">Time Series · ARIMA · Prophet</p>
+          <p>Quarterly sales forecasts with ARIMA and Prophet, 15% MAPE improvement over baseline.</p>
+        </article>
+        <article class="card reveal">
+          <div class="card-head"><div class="icon">💬</div><h3>Sentiment Analysis (NLP)</h3></div>
+          <p class="tags">NLP · Transformers · DistilBERT</p>
+          <p>Product review sentiment classification with fine-tuned DistilBERT — 92% accuracy.</p>
+        </article>
+        <article class="card reveal">
+          <div class="card-head"><div class="icon">🏠</div><h3>Housing Price Predictor</h3></div>
+          <p class="tags">Regression · XGBoost · Cross-Validation</p>
+          <p>Median house values with advanced feature engineering and tuned XGBoost.</p>
+        </article>
+        <article class="card reveal">
+          <div class="card-head"><div class="icon">🐙</div><h3>GitHub Analytics Dashboard</h3></div>
+          <p class="tags">Python · GitHub API · Plotly</p>
+          <p>Dashboard scraping the GitHub API to visualize contributor activity and repository health.</p>
+        </article>
+      </div>
     </section>
+
+    <section class="proof section-sm" id="proof">
+      <div class="proof-grid reveal">
+        <div class="proof-item"><div class="big">5,200+</div><span>students enrolled</span></div>
+        <div class="proof-item"><div class="big">24</div><span>lessons in the path</span></div>
+        <div class="proof-item"><div class="big">120+</div><span>hours of content</span></div>
+        <div class="proof-item"><div class="big">4.8 ⭐</div><span>average rating</span></div>
+      </div>
+    </section>
+
+    <section class="faq section" id="faq">
+      <div class="section-head">
+        <div class="eyebrow">Questions?</div>
+        <h2>Frequently asked</h2>
+        <p>Everything you need to know before you start.</p>
+      </div>
+
+      <details>
+        <summary>Is it really free?</summary>
+        <p>Yes. All 24 lessons, notebooks, projects, and the certificate are free. No signup, no paywall.</p>
+      </details>
+      <details>
+        <summary>Who is this for?</summary>
+        <p>Beginners with no coding background, and professionals who want to brush up on data science fundamentals.</p>
+      </details>
+      <details>
+        <summary>Do I get a certificate?</summary>
+        <p>Yes — a printable Certificate of Completion you can add to your résumé and LinkedIn.</p>
+      </details>
+      <details>
+        <summary>Do I need to install anything?</summary>
+        <p>No. Lessons run in the browser with hands-on notebooks; nothing to set up locally.</p>
+      </details>
+      <details>
+        <summary>How long does it take?</summary>
+        <p>Self-paced. The full path is 120+ hours; most learners finish in 6–10 weeks part-time.</p>
+      </details>
+    </section>
+
   </main>
 
-  <footer>
-    <p>&copy; 2026 DS Bridging Bootcamp. All rights reserved.</p>
+  <footer class="foot">
+    <div class="foot-inner">
+      <div class="foot-brand">DS<span class="accent">Bridging</span></div>
+      <div class="foot-links">
+        <a href="/lessons/0-absolute-basics-python.html">Start Learning</a>
+        <a href="/projects.html">Capstone Projects</a>
+        <a href="/interview.html">Interview Sim</a>
+        <a href="/certificate.html">Certificate</a>
+        <a href="/glossary.html">Glossary</a>
+        <a href="/flashcards.html">Flashcards</a>
+      </div>
+      <div class="foot-copy">&copy; 2026 DS Bridging Bootcamp. All rights reserved.</div>
+    </div>
   </footer>
+
+<script src="/assets/app.js"></script>
+<script>
+  // ---- animated stat counters ----
+  (function () {
+    var observer = new IntersectionObserver(function (ents) {
+      ents.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var el = e.target;
+        var target = +el.getAttribute('data-target');
+        var start = performance.now();
+        var duration = 1400;
+        function tick(now) {
+          var p = Math.min((now - start) / duration, 1);
+          var val = target * p;
+          el.textContent = target % 1 === 0 ? Math.floor(val) : val.toFixed(1);
+          if (p < 1) requestAnimationFrame(tick); else el.textContent = target % 1 === 0 ? target : target.toFixed(1);
+        }
+        requestAnimationFrame(tick);
+        observer.unobserve(el);
+      });
+    }, { threshold: 0.5 });
+    document.querySelectorAll('.num[data-target]').forEach(function (el) { observer.observe(el); });
+  })();
+</script>
 
 </body>
 
