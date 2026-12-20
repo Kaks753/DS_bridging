@@ -1,5 +1,0 @@
-User-agent: *
-Allow:
-/
-Index:
-Sitemap: https://ds-bridging.bootcamp/sitemap.xml
