@@ -65,6 +65,7 @@ a:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
   <nav>
     <div class="cert-topnav">
       <a class="topnav-user" id="topnav-user">Guest</a>
+      <a href="/lessons/" class="topnav-cta">Back to Lessons</a>
     </div>
   </nav>
 
@@ -76,8 +77,12 @@ a:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
     <div class="cert-body">
       <p class="cert-institution">Data Science Bridging Bootcamp</p>
       <p class="cert-issued" id="cert-date">Issued on December 19, 2026</p>
-      <p class="cert-name" style="font-size:1.5rem;text-align:center;margin:30px 0;display:none;"><span id="cert-name">[Name]</span></p>
+      <p class="cert-name-display"><span id="cert-name-display">[Name]</span></p>
+      <div class="name-input-wrapper" id="name-input-wrapper">
+        <input type="text" placeholder="Enter your name" id="cert-name-input">
+      </div>
       <button class="cta ghost" id="name-input-btn" style="display:block;margin:20px auto;padding:12px 24px;font-size:1rem;">Enter Your Name for Certificate</button>
+      <button class="print-btn" style="display:block;margin:16px auto;padding:12px 24px;font-size:1rem;">Print Certificate</button>
       <p class="hide-on-print cert-instructions" style="text-align:center;color:var(--muted);margin:40px 0;">Enter your name above, then click print to download your personalized certificate.</p>
     </div>
   </div>
