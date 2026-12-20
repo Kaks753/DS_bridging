@@ -10,6 +10,7 @@ All strings are pure UTF-8 — no mojibake.
 import json
 import html
 import re
+import os
 import shutil
 from pathlib import Path
 from datetime import datetime
@@ -19,7 +20,7 @@ from datetime import datetime
 # ---------------------------------------------------------------------------
 ROOT = Path(__file__).parent.parent  # ../
 NOTEBOKS = ROOT / "notebooks"
-SITE = ROOT / "site"
+SITE = ROOT / (os.environ.get("SITE_OUT") or "site")
 ASSETS = SITE / "assets"
 LESSONS = SITE / "lessons"
 
@@ -44,6 +45,11 @@ MODULES = [
     ("16_probability_combinatorics_bayes", "Probability, Combinatorics & Bayes", "🎯"),
     ("17_ab_testing_anova_power", "A/B Testing, ANOVA & Power", "📊"),
     ("18_oop_linear_algebra_calculus", "OOP, Linear Algebra & Calculus", "⚛️"),
+    ("19_time_series", "Time Series & Forecasting", "📉"),
+    ("20_nlp_recommendation_systems", "NLP & Recommendation Systems", "💬"),
+    ("21_bash_git", "Bash & Git for Data Science", "🐚"),
+    ("22_bigdata_spark", "Big Data & Apache Spark", "⚡"),
+    ("23_aws_deployment_mlops", "AWS Deployment & MLOps", "☁️"),
 ]
 
 # ---------------------------------------------------------------------------
@@ -164,6 +170,7 @@ INDEX_HTML_PARTS = [
     '          <a href="/interview.html">Interview Sim</a>',
     '          <a href="/certificate.html">Certificate</a>',
     '          <a class="topnav-user" id="topnav-user">Guest</a>',
+    '          <button class="theme-toggle" id="theme-toggle" title="Toggle dark/light theme" aria-label="Toggle dark/light theme">🌓</button>',
     '        </div>',
     '      </nav>',
     '    </div>',
@@ -342,7 +349,10 @@ a:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
     </div>
     <div class="cert-body">
       <p class="cert-institution">Data Science Bridging Bootcamp</p>
-      <p class="cert-issued">Issued on December 19, 2026</p>
+      <p class="cert-issued" id="cert-date">Issued on December 19, 2026</p>
+      <p class="cert-name" style="font-size:1.5rem;text-align:center;margin:30px 0;display:none;"><span id="cert-name">[Name]</span></p>
+      <button class="cta ghost" id="name-input-btn" style="display:block;margin:20px auto;padding:12px 24px;font-size:1rem;">Enter Your Name for Certificate</button>
+      <p class="hide-on-print cert-instructions" style="text-align:center;color:var(--muted);margin:40px 0;">Enter your name above, then click print to download your personalized certificate.</p>
     </div>
   </div>
 
@@ -495,12 +505,25 @@ body.int-page{background:var(--bg);color:var(--ink)}
     <!-- interview cards rendered by app.js -->
   </div>
 
+  <div class="int-deck-nav" style="display:flex;gap:8px;justify-content:center;margin-top:18px;padding:0 20px;">
+    <button class="fc-nav-btn">←</button>
+    <button class="fc-nav-btn">→</button>
+  </div>
+
 </body>
 
 </html>"""
 
 
 # Projects HTML template
+PROJECTS = [
+    {"title": "Customer Churn Prediction", "slug": "churn", "tags": ["Python", "Pandas", "Logistic Regression"], "description": "Built a predictive model to identify customers likely to churn, achieving 87% accuracy with feature engineering and hyperparameter tuning."},
+    {"title": "Sales Forecasting", "slug": "forecast", "tags": ["Time Series", "ARIMA", "Prophet"], "description": "Forecasted quarterly sales using ARIMA and Facebook Prophet, with 15% MAPE improvement over baseline."},
+    {"title": "Sentiment Analysis NLP", "slug": "sentiment", "tags": ["NLP", "Text Classification", "Transformers"], "description": "Analyzed product reviews using sentiment classification with fine-tuned DistilBERT, achieving 92% accuracy."},
+    {"title": "Housing Price Predictor", "slug": "housing", "tags": ["Regression", "Feature Scaling", "XGBoost"], "description": "Predicted median house values using advanced feature engineering and XGBoost, tuned with cross-validation."},
+    {"title": "GitHub Analytics Dashboard", "slug": "github", "tags": ["Python", "API", "Plotly"], "description": "Built a dashboard scraping GitHub API to visualize contributor activity and repository health metrics."},
+]
+
 PROJ_HTML = """<!DOCTYPE html>
 
 <html lang="en">
@@ -529,15 +552,15 @@ body.proj-page{background:var(--bg);color:var(--ink)}
 
 .proj-intro{max-width:640px;margin:0 auto 3rem;color:var(--muted)}
 
-.proj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2rem;max-width:1200x;margin:0 auto;padding:0 1x}
+.proj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2rem;max-width:1200px;margin:0 auto;padding:0 1rem}
 
-.proj-card{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:2rem;transition:transform .2x}
+.proj-card{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:2rem;transition:transform .2s}
 
-.proj-card:hover{transform:translateY(-4x)}
+.proj-card:hover{transform:translateY(-4px)}
 
-.proj-card h3{margin-bottom:.5x}
+.proj-card h3{margin-bottom:.5rem}
 
-.proj-card .tags{font-size:.85x;color:var(--muted);margin-top:.5x}
+.proj-card .tags{font-size:.85rem;color:var(--muted);margin-top:.5rem}
 
 </style>
 
@@ -816,6 +839,12 @@ def build():
 
     # 8. Generate sitemap and robots.txt
     generate_seo_files()
+
+    # Copy generated site to public (Vercel output directory)
+    public_dir = ROOT / "public"
+    shutil.rmtree(public_dir, ignore_errors=True)
+    shutil.copytree(SITE, public_dir, dirs_exist_ok=True)
+    print(f"  Copied to {public_dir} for Vercel deployment")
 
     print("Build complete.")
     print(f"  Lessons: {len(present)}")
