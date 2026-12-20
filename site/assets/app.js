@@ -233,9 +233,10 @@
   progressHTML += '<p style="margin:8x 0 12x;font-size:.9rem;">Badges: <span style="color:var(--muted);">'+(badges.join(', ')||'None')+'</span></p>';
   progressHTML += '<p style="margin:8x 0 12x;font-size:.9rem;">Modules: <span style="color:var(--brand);">'+visitedCount+' / '+totalModules+'</span></p>';
   progressHTML += '</div>';
-  // Insert after the progress bar or in the sidebar
+  // Insert after the progress bar or in the sidebar, but only once there
+  // is actual progress to show (keeps the landing page clean for new visitors)
   var existing = document.getElementById('gamified-progress');
-  if (!existing) {
+  if (!existing && visitedCount > 0) {
     // Insert after the main progress bar
     var statsContainer = document.querySelector('.stats-grid');
     if (statsContainer) {

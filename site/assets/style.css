@@ -342,6 +342,11 @@ html.light .theme-toggle{background:#ffffff;color:#0f172a;border-color:#d1d5db}
 .faq details[open] summary::after{content:"−"}
 .faq p{color:var(--muted);font-size:.95rem;margin:1rem 0 0;line-height:1.7}
 
+/* ---------- Lesson index list (home) ---------- */
+.lesson-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:.85rem}
+.lesson-list a{display:block;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-sm);padding:.8rem 1rem;font-size:.95rem;color:var(--ink-soft)!important;transition:border-color .2s,color .2s,background .2s}
+.lesson-list a:hover{border-color:var(--brand);color:var(--ink)!important;background:rgba(139,92,246,.06);text-decoration:none}
+
 /* ---------- Footer ---------- */
 .foot{border-top:1px solid var(--line);background:var(--panel);padding:4rem 0 2.5rem}
 .foot-inner{display:flex;flex-direction:column;gap:2rem;align-items:center;text-align:center}
