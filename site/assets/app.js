@@ -182,22 +182,6 @@
   })();
 
   /* ---------------------------------------------------------------
-     In-page table of contents (lesson pages)
-  --------------------------------------------------------------- */
-  var toc = document.getElementById('lesson-toc');
-  if (toc) {
-    var heads = document.querySelectorAll('.lesson-body h2');
-    if (heads.length >= 3) {
-      var tocHtml = '<div class="toc-title">On this page</div><ul>';
-      heads.forEach(function (h, i) {
-        if (!h.id) h.id = 'sec-' + i;
-        tocHtml += '<li><a href="#' + h.id + '">' + h.textContent + '</a></li>';
-      });
-      toc.innerHTML = tocHtml + '</ul>';
-    }
-  }
-
-  /* ---------------------------------------------------------------
      Progress tracking (per-lesson visited + XP) — gamified panel
   --------------------------------------------------------------- */
   var PKEY = 'dsb_progress_v2';
@@ -486,20 +470,25 @@
   }
 
   if (window.Prism) { window.Prism.highlightAll(); }
-  /* Table of Contents - auto-generated from h2/h3 */
+
+  /* ---------------------------------------------------------------
+     Table of Contents (lesson pages) — auto-generated from h2/h3
+  --------------------------------------------------------------- */
   var tocContainer = document.getElementById("lesson-toc");
-  if (tocContainer) {
+  if (tocContainer && tocContainer.children.length === 0) {
     var headings = document.querySelectorAll(".lesson-body h2, .lesson-body h3");
     if (headings.length > 3) {
       var ul = document.createElement("ul");
       ul.className = "toc-list";
       headings.forEach(function (h, i) {
-        if (!h.id) h.id = "section-" + i;
+        var text = h.textContent.trim();
+        var id = text.toLowerCase().replace(/[^a-z0-9\s-]/g, '').replace(/\s+/g, '-').replace(/-+/g, '-').substring(0, 60);
+        if (!h.id) h.id = id;
         var li = document.createElement("li");
         li.className = "toc-" + h.tagName.toLowerCase();
         var a = document.createElement("a");
         a.href = "#" + h.id;
-        a.textContent = h.textContent;
+        a.textContent = text;
         a.className = "toc-link";
         li.appendChild(a);
         ul.appendChild(li);
@@ -513,11 +502,11 @@
       var tocLinks = tocContainer.querySelectorAll(".toc-link");
       var observer = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
-          var id = entry.target.id;
-          var link = tocContainer.querySelector('a[href="#' + id + '"]');
-          if (link && entry.isIntersecting) {
+          if (entry.isIntersecting) {
+            var id = entry.target.id;
             tocLinks.forEach(function (l) { l.classList.remove("active"); });
-            link.classList.add("active");
+            var link = tocContainer.querySelector('a[href="#' + id + '"]');
+            if (link) link.classList.add("active");
           }
         });
       }, { rootMargin: "-20% 0px -70% 0px", threshold: 0 });

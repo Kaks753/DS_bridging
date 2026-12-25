@@ -360,7 +360,7 @@ FOOTER_HTML = f'''  <footer class="foot">
     <a href="/certificate.html">🎓 Certificate</a>
   </nav>
 
-  <script src="/assets/app.js"></script>'''
+  <script src="/assets/app.js?v=3"></script>'''
 
 
 def head(title, description, theme_color=BRAND_COLOR, extra=""):
@@ -371,7 +371,7 @@ def head(title, description, theme_color=BRAND_COLOR, extra=""):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{description}">
-<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/style.css?v=3">
 <link rel="manifest" href="/manifest.json">
 <link rel="icon" href="{FAVICON_HREF}">
 <meta name="theme-color" content="{theme_color}">
