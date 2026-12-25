@@ -30,11 +30,20 @@ except ImportError:
 # ---------------------------------------------------------------------------
 ROOT = Path(__file__).parent.parent  # ../
 NOTEBOKS = ROOT / "notebooks"
+PUBLIC_DIR = ROOT / "public"
+# Build into a staging dir and always copy to public/. Never build INTO public/
+# (that would rmtree the source). SITE_OUT may point elsewhere, but never public/.
 SITE = ROOT / (os.environ.get("SITE_OUT") or "site")
+if SITE.resolve() == PUBLIC_DIR.resolve():
+    SITE = ROOT / "site"
 ASSETS = SITE / "assets"
 LESSONS = SITE / "lessons"
+# Canonical CSS/JS/icons source; build propagates these into the output dir.
+SITE_ASSETS_SRC = ROOT / "scripts" / "site_assets"
 
 BRAND_COLOR = "#7c5cff"
+SITE_URL = "https://ds-bridging-bootcamp.vercel.app"
+OG_IMAGE = SITE_URL + "/assets/og-cover.png"
 
 # Bridge-logo mark as inline SVG (reused for nav brand + favicon source).
 LOGO_SVG_INLINE = (
@@ -313,6 +322,16 @@ def head(title, description, theme_color=BRAND_COLOR, extra=""):
 <link rel="icon" href="{FAVICON_HREF}">
 <meta name="theme-color" content="{theme_color}">
 <meta name="robots" content="index, follow">
+<!-- Open Graph / Twitter cards for social sharing -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DS Bridging Bootcamp">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{description}">
+<meta property="og:image" content="{OG_IMAGE}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{title}">
+<meta name="twitter:description" content="{description}">
+<meta name="twitter:image" content="{OG_IMAGE}">
 {extra}</head>'''
 
 
@@ -367,6 +386,19 @@ FAQS = [
 
 
 def build_index_html():
+    # Dynamic content counts (never hand-stale).
+    glossary_n = interview_n = 0
+    try:
+        g = json.loads((ASSETS / "glossary.json").read_text(encoding="utf-8"))
+        glossary_n = len(g)
+    except Exception:
+        glossary_n = 242
+    try:
+        qs = (ASSETS / "quiz-data.js").read_text(encoding="utf-8")
+        interview_n = len(re.findall(r'\bq:\s*"', qs))
+    except Exception:
+        interview_n = 146
+
     curriculum_cards = "\n".join(
         f'''        <article class="card curriculum-card reveal">
           <div class="ico">{emoji}</div>
@@ -435,7 +467,7 @@ def build_index_html():
         <span>✅ 24 hands-on modules</span>
         <span>🗂️ Realistic messy datasets</span>
         <span>🎓 Printable certificate</span>
-        <span>💬 242-term glossary</span>
+        <span>💬 {glossary_n}-term glossary</span>
       </div>
     </div>
   </header>
@@ -447,8 +479,8 @@ def build_index_html():
         <div class="proof-grid reveal">
           <div class="proof-item"><div class="big">24</div><span>Modules</span></div>
           <div class="proof-item"><div class="big">6</div><span>Capstone projects</span></div>
-          <div class="proof-item"><div class="big">40</div><span>Interview questions</span></div>
-          <div class="proof-item"><div class="big">242</div><span>Glossary terms</span></div>
+          <div class="proof-item"><div class="big">{interview_n}</div><span>Interview questions</span></div>
+          <div class="proof-item"><div class="big">{glossary_n}</div><span>Glossary terms</span></div>
           <div class="proof-item"><div class="big">100%</div><span>Free, forever</span></div>
         </div>
       </div>
@@ -747,7 +779,7 @@ RSS_XML = """<?xml version="1.0" encoding="utf-8"?>
     <title>DS Bridging Bootcamp RSS Changelog</title>
     <link>/</link>
     <description>Updates and new content from the DS Bridging Bootcamp</description>
-    <lastBuildDate>{date}T00:00:00+00:00</lastBuildDate>
+    <lastBuildDate>{date}</lastBuildDate>
     <generator>DS Bridging Bootcamp Build Site</generator>
     {items}
   </channel>
@@ -950,6 +982,15 @@ def build():
         shutil.rmtree(LESSONS)
     LESSONS.mkdir(parents=True, exist_ok=True)
     ASSETS.mkdir(parents=True, exist_ok=True)
+
+    # 1b. Propagate canonical CSS/JS/icons from scripts/site_assets (single source of truth)
+    if SITE_ASSETS_SRC.is_dir():
+        synced = 0
+        for asset in SITE_ASSETS_SRC.iterdir():
+            if asset.is_file():
+                shutil.copy2(asset, ASSETS / asset.name)
+                synced += 1
+        print(f"  Synced {synced} asset(s) from scripts/site_assets/")
 
     # 2. Build index.html
     write_html(SITE / "index.html", build_index_html())
