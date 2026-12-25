@@ -432,6 +432,11 @@ button.btn{appearance:none}
 .lesson-meta{display:inline-flex;align-items:center;gap:.5rem;font-size:.84rem;font-weight:800;
   letter-spacing:.14em;text-transform:uppercase;color:var(--brand-ink);margin:0 0 .75rem}
 .lesson-hero h1{font-size:clamp(26px,4vw,34px);line-height:1.15;margin:0;color:var(--ink);letter-spacing:-.02em;font-weight:800}
+.run-badges{display:flex;align-items:center;gap:.75rem;margin-top:1rem;flex-wrap:wrap}
+.run-badge{display:inline-flex;align-items:center;gap:.4rem;padding:.4rem .85rem;border-radius:999px;font-size:.82rem;font-weight:600;text-decoration:none;border:1px solid var(--border);background:var(--surface);color:var(--ink-soft);transition:all .2s}
+.run-badge:hover{border-color:var(--brand);color:var(--brand-ink);text-decoration:none}
+.run-badge.colab img{height:20px;width:auto}
+.run-badge.github{font-size:.82rem}
 .lesson-progress-bar{height:5px;border-radius:99px;background:var(--border);margin-top:1.25rem;overflow:hidden;max-width:320px}
 .lesson-progress-fill{height:100%;background:var(--grad);border-radius:99px}
 .lesson-content{max-width:var(--maxw);margin:0 auto;padding:3rem 1.5rem 5rem;display:flex;flex-direction:column;gap:2rem}

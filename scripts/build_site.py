@@ -630,7 +630,7 @@ def build_index_html():
 # Lesson page template
 # ---------------------------------------------------------------------------
 
-def build_lesson_html(title, body, prev_link, next_link, module_num, label, slug, total):
+def build_lesson_html(title, body, prev_link, next_link, module_num, label, slug, total, colab_url=""):
     nav_block = render_nav(active="/lessons/0-absolute-basics-python.html")
     nav_links = ""
     if prev_link or next_link:
@@ -638,6 +638,16 @@ def build_lesson_html(title, body, prev_link, next_link, module_num, label, slug
       {prev_link}
       {next_link}
     </nav>'''
+    run_badges = ""
+    if colab_url:
+        run_badges = f'''      <div class="run-badges">
+        <a class="run-badge colab" href="{colab_url}" target="_blank" rel="noopener noreferrer" aria-label="Open this notebook in Google Colab">
+          <img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open in Colab" loading="lazy">
+        </a>
+        <a class="run-badge github" href="https://github.com/Kaks753/DS_bridging/blob/main/notebooks/{slug}.ipynb" target="_blank" rel="noopener noreferrer" aria-label="View this notebook on GitHub">
+          View on GitHub
+        </a>
+      </div>'''
     return f'''{head(f"{title} — DS Bridging Bootcamp", f"Module {module_num}: {title}. Part of the free DS Bridging data science bootcamp.")}
 <body data-lesson-slug="{slug}">
 {nav_block}
@@ -648,6 +658,7 @@ def build_lesson_html(title, body, prev_link, next_link, module_num, label, slug
       <h1>{title}</h1>
       <div class="lesson-progress-bar"><div class="lesson-progress-fill" id="lesson-progress-fill"></div></div>
       <p id="lesson-progress-label" style="color:var(--muted);font-size:.85rem;margin-top:.5rem"></p>
+{run_badges}
     </div>
   </header>
 
@@ -1048,6 +1059,8 @@ def build():
         title, body, text = parse_notebook(path, label, slug=slug)
         module_num = str(idx + 1)
 
+        colab_url = f"https://colab.research.google.com/github/Kaks753/DS_bridging/blob/main/notebooks/{stem}.ipynb"
+
         prev_link = next_link = ""
         if idx > 0:
             ps, pl, pe = present[idx - 1]
@@ -1056,7 +1069,7 @@ def build():
             ns, nl, ne = present[idx + 1]
             next_link = f'<a class="pn next" href="/lessons/{slug_for(ns)}.html" aria-label="Next lesson: {html.escape(nl)}">{html.escape(nl)} →</a>'
 
-        content = build_lesson_html(title, body, prev_link, next_link, module_num, label, slug, len(present))
+        content = build_lesson_html(title, body, prev_link, next_link, module_num, label, slug, len(present), colab_url)
         write_html(LESSONS / f"{slug}.html", content)
 
     # 4. Build special pages

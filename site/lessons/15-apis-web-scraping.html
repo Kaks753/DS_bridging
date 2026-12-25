@@ -64,6 +64,14 @@
       <h1>APIs & Web Scraping</h1>
       <div class="lesson-progress-bar"><div class="lesson-progress-fill" id="lesson-progress-fill"></div></div>
       <p id="lesson-progress-label" style="color:var(--muted);font-size:.85rem;margin-top:.5rem"></p>
+      <div class="run-badges">
+        <a class="run-badge colab" href="https://colab.research.google.com/github/Kaks753/DS_bridging/blob/main/notebooks/15_apis_web_scraping.ipynb" target="_blank" rel="noopener noreferrer" aria-label="Open this notebook in Google Colab">
+          <img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open in Colab" loading="lazy">
+        </a>
+        <a class="run-badge github" href="https://github.com/Kaks753/DS_bridging/blob/main/notebooks/15-apis-web-scraping.ipynb" target="_blank" rel="noopener noreferrer" aria-label="View this notebook on GitHub">
+          View on GitHub
+        </a>
+      </div>
     </div>
   </header>
 
@@ -80,6 +88,15 @@
 <p>always the preferred route) or, as a last resort, you <strong>scrape</strong> it off web pages.</p>
 <p>Your Kenya Economic Pulse project pulled live figures from the World Bank API — this</p>
 <p>module is the foundation under exactly that kind of work.</p>
+</section>
+
+<section>
+<div class="codecell">
+<pre><code class="language-python"># BeautifulSoup (bs4) is not pre-installed in Colab; this installs it.
+# Run this cell if you&#x27;re in Google Colab (or locally) to install
+# the extra package this lesson needs that isn&#x27;t pre-installed.
+!pip install -q beautifulsoup4</code></pre>
+</div>
 </section>
 
 <section>
