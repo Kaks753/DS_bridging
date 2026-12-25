@@ -711,4 +711,5 @@ button.btn{appearance:none}
 @media(max-width:640px){
   #bottom-nav{display:flex}
   body{padding-bottom:60px}
+  #back-to-top{bottom:5rem;z-index:1001}
 }

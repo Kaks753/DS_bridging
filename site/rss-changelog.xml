@@ -4,174 +4,174 @@
     <title>DS Bridging Bootcamp RSS Changelog</title>
     <link>/</link>
     <description>Updates and new content from the DS Bridging Bootcamp</description>
-    <lastBuildDate>Sat, 26 Dec 2026 00:47:41 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 00:54:27 +0000</lastBuildDate>
     <generator>DS Bridging Bootcamp Build Site</generator>
           <item>
         <title>Absolute Basics Python</title>
       <link>/lessons/0-absolute-basics-python.html</link>
       <description>Lesson on absolute basics python</description>
-      <pubDate>Sat, 26 Dec 2026 00:47:41 +0000</pubDate>
+      <pubDate>Sat, 26 Dec 2026 00:54:27 +0000</pubDate>
       </item>
 
       <item>
         <title>NumPy</title>
       <link>/lessons/01-numpy.html</link>
       <description>Lesson on numpy</description>
-      <pubDate>Sat, 26 Dec 2026 00:47:41 +0000</pubDate>
+      <pubDate>Sat, 26 Dec 2026 00:54:27 +0000</pubDate>
       </item>
 
       <item>
         <title>Pandas</title>
       <link>/lessons/02-pandas.html</link>
       <description>Lesson on pandas</description>
-      <pubDate>Sat, 26 Dec 2026 00:47:41 +0000</pubDate>
+      <pubDate>Sat, 26 Dec 2026 00:54:27 +0000</pubDate>
       </item>
 
       <item>
         <title>Data Cleaning</title>
       <link>/lessons/03-data-cleaning.html</link>
       <description>Lesson on data cleaning</description>
-      <pubDate>Sat, 26 Dec 2026 00:47:41 +0000</pubDate>
+      <pubDate>Sat, 26 Dec 2026 00:54:27 +0000</pubDate>
       </item>
 
       <item>
         <title>EDA &amp; Visualization</title>
       <link>/lessons/04-eda-visualization.html</link>
       <description>Lesson on eda &amp; visualization</description>
-      <pubDate>Sat, 26 Dec 2026 00:47:41 +0000</pubDate>
+      <pubDate>Sat, 26 Dec 2026 00:54:27 +0000</pubDate>
       </item>
 
       <item>
         <title>Statistics &amp; Probability</title>
       <link>/lessons/05-statistics-probability.html</link>
       <description>Lesson on statistics &amp; probability</description>
-      <pubDate>Sat, 26 Dec 2026 00:47:41 +0000</pubDate>
+      <pubDate>Sat, 26 Dec 2026 00:54:27 +0000</pubDate>
       </item>
 
       <item>
         <title>Feature Engineering &amp; Scaling</title>
       <link>/lessons/06-feature-engineering-scaling.html</link>
       <description>Lesson on feature engineering &amp; scaling</description>
-      <pubDate>Sat, 26 Dec 2026 00:47:41 +0000</pubDate>
+      <pubDate>Sat, 26 Dec 2026 00:54:27 +0000</pubDate>
       </item>
 
       <item>
         <title>Regression</title>
       <link>/lessons/07-regression.html</link>
       <description>Lesson on regression</description>
-      <pubDate>Sat, 26 Dec 2026 00:47:41 +0000</pubDate>
+      <pubDate>Sat, 26 Dec 2026 00:54:27 +0000</pubDate>
       </item>
 
       <item>
         <title>Classification (KNN)</title>
       <link>/lessons/08-classification-knn.html</link>
       <description>Lesson on classification (knn)</description>
-      <pubDate>Sat, 26 Dec 2026 00:47:41 +0000</pubDate>
+      <pubDate>Sat, 26 Dec 2026 00:54:27 +0000</pubDate>
       </item>
 
       <item>
         <title>Evaluation &amp; CV/GridSearch</title>
       <link>/lessons/09-evaluation-cv-gridsearch.html</link>
       <description>Lesson on evaluation &amp; cv/gridsearch</description>
-      <pubDate>Sat, 26 Dec 2026 00:47:41 +0000</pubDate>
+      <pubDate>Sat, 26 Dec 2026 00:54:27 +0000</pubDate>
       </item>
 
       <item>
         <title>Trees, Ensembles &amp; Boosting</title>
       <link>/lessons/10-trees-ensembles-boosting.html</link>
       <description>Lesson on trees, ensembles &amp; boosting</description>
-      <pubDate>Sat, 26 Dec 2026 00:47:41 +0000</pubDate>
+      <pubDate>Sat, 26 Dec 2026 00:54:27 +0000</pubDate>
       </item>
 
       <item>
         <title>Clustering &amp; PCA</title>
       <link>/lessons/11-clustering-pca.html</link>
       <description>Lesson on clustering &amp; pca</description>
-      <pubDate>Sat, 26 Dec 2026 00:47:41 +0000</pubDate>
+      <pubDate>Sat, 26 Dec 2026 00:54:27 +0000</pubDate>
       </item>
 
       <item>
         <title>Neural Networks Intro</title>
       <link>/lessons/12-neural-networks-intro.html</link>
       <description>Lesson on neural networks intro</description>
-      <pubDate>Sat, 26 Dec 2026 00:47:41 +0000</pubDate>
+      <pubDate>Sat, 26 Dec 2026 00:54:27 +0000</pubDate>
       </item>
 
       <item>
         <title>Job Readiness &amp; Interview Prep</title>
       <link>/lessons/13-job-readiness-interview-prep.html</link>
       <description>Lesson on job readiness &amp; interview prep</description>
-      <pubDate>Sat, 26 Dec 2026 00:47:41 +0000</pubDate>
+      <pubDate>Sat, 26 Dec 2026 00:54:27 +0000</pubDate>
       </item>
 
       <item>
         <title>SQL for Data Science</title>
       <link>/lessons/14-sql-for-data-science.html</link>
       <description>Lesson on sql for data science</description>
-      <pubDate>Sat, 26 Dec 2026 00:47:41 +0000</pubDate>
+      <pubDate>Sat, 26 Dec 2026 00:54:27 +0000</pubDate>
       </item>
 
       <item>
         <title>APIs &amp; Web Scraping</title>
       <link>/lessons/15-apis-web-scraping.html</link>
       <description>Lesson on apis &amp; web scraping</description>
-      <pubDate>Sat, 26 Dec 2026 00:47:41 +0000</pubDate>
+      <pubDate>Sat, 26 Dec 2026 00:54:27 +0000</pubDate>
       </item>
 
       <item>
         <title>Probability, Combinatorics &amp; Bayes</title>
       <link>/lessons/16-probability-combinatorics-bayes.html</link>
       <description>Lesson on probability, combinatorics &amp; bayes</description>
-      <pubDate>Sat, 26 Dec 2026 00:47:41 +0000</pubDate>
+      <pubDate>Sat, 26 Dec 2026 00:54:27 +0000</pubDate>
       </item>
 
       <item>
         <title>A/B Testing, ANOVA &amp; Power</title>
       <link>/lessons/17-ab-testing-anova-power.html</link>
       <description>Lesson on a/b testing, anova &amp; power</description>
-      <pubDate>Sat, 26 Dec 2026 00:47:41 +0000</pubDate>
+      <pubDate>Sat, 26 Dec 2026 00:54:27 +0000</pubDate>
       </item>
 
       <item>
         <title>OOP, Linear Algebra &amp; Calculus</title>
       <link>/lessons/18-oop-linear-algebra-calculus.html</link>
       <description>Lesson on oop, linear algebra &amp; calculus</description>
-      <pubDate>Sat, 26 Dec 2026 00:47:41 +0000</pubDate>
+      <pubDate>Sat, 26 Dec 2026 00:54:27 +0000</pubDate>
       </item>
 
       <item>
         <title>Time Series &amp; Forecasting</title>
       <link>/lessons/19-time-series.html</link>
       <description>Lesson on time series &amp; forecasting</description>
-      <pubDate>Sat, 26 Dec 2026 00:47:41 +0000</pubDate>
+      <pubDate>Sat, 26 Dec 2026 00:54:27 +0000</pubDate>
       </item>
 
       <item>
         <title>NLP &amp; Recommendation Systems</title>
       <link>/lessons/20-nlp-recommendation-systems.html</link>
       <description>Lesson on nlp &amp; recommendation systems</description>
-      <pubDate>Sat, 26 Dec 2026 00:47:41 +0000</pubDate>
+      <pubDate>Sat, 26 Dec 2026 00:54:27 +0000</pubDate>
       </item>
 
       <item>
         <title>Bash &amp; Git for Data Science</title>
       <link>/lessons/21-bash-git.html</link>
       <description>Lesson on bash &amp; git for data science</description>
-      <pubDate>Sat, 26 Dec 2026 00:47:41 +0000</pubDate>
+      <pubDate>Sat, 26 Dec 2026 00:54:27 +0000</pubDate>
       </item>
 
       <item>
         <title>Big Data &amp; Apache Spark</title>
       <link>/lessons/22-bigdata-spark.html</link>
       <description>Lesson on big data &amp; apache spark</description>
-      <pubDate>Sat, 26 Dec 2026 00:47:41 +0000</pubDate>
+      <pubDate>Sat, 26 Dec 2026 00:54:27 +0000</pubDate>
       </item>
 
       <item>
         <title>AWS Deployment &amp; MLOps</title>
       <link>/lessons/23-aws-deployment-mlops.html</link>
       <description>Lesson on aws deployment &amp; mlops</description>
-      <pubDate>Sat, 26 Dec 2026 00:47:41 +0000</pubDate>
+      <pubDate>Sat, 26 Dec 2026 00:54:27 +0000</pubDate>
       </item>
 
   </channel>
