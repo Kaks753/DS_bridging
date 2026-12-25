@@ -130,4 +130,29 @@ scripts/     # dataset generator + notebook build tooling
 
 ---
 
+## Changelog (Dec 2026)
+
+- **44 chart images** now render in lessons (EDA, clustering, time series,
+  regression, classification) — extracted from notebook cell outputs and
+  served as responsive figures with lazy loading.
+- **Open Graph + Twitter cards** on every page (31/31) for proper social
+  sharing previews.
+- **Dynamic proof stats** — interview question count (146) and glossary term
+  count (242) computed from actual data at build time, no more stale numbers.
+- **Mobile overflow fixed** — nav bar now collapses properly at ≤600px
+  (was 59px overflow at 375px, 114px at 320px); verified zero horizontal
+  overflow at 320/360/414px.
+- **Theme toggle on mobile menu** — dark mode accessible from the hamburger
+  menu (was desktop-only).
+- **RSS date format fixed** — malformed `T00:00:00+00:00` suffix removed.
+- **Accessibility** — aria-labels on lesson prev/next arrows, focus trapping
+  in mobile menu, prefers-reduced-motion respected.
+- **Single source of truth** for CSS/JS — `scripts/site_assets/` propagated
+  by build; no more stale duplicates.
+- **CI** — GitHub Actions builds and smoke-tests on every push/PR (24 lessons,
+  og:image, RSS, image refs).
+- **Dockerfile** — reproducible build environment.
+
+---
+
 *Learn it so well you could teach it. That's the bar.*

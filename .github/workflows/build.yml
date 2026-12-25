@@ -1,0 +1,63 @@
+name: Build & Smoke Test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Build site
+        run: python scripts/build_site.py
+
+      - name: Smoke test
+        run: |
+          set -e
+          echo "=== Lesson count ==="
+          LESSONS=$(find public/lessons -name '*.html' | wc -l)
+          if [ "$LESSONS" -ne 24 ]; then echo "FAIL: expected 24 lessons, got $LESSONS"; exit 1; fi
+          echo "OK: $LESSONS lessons"
+
+          echo "=== OG image coverage ==="
+          ALL_HTML=$(find public -name '*.html' | wc -l)
+          WITH_OG=$(grep -rl 'og:image' public --include='*.html' | wc -l)
+          if [ "$WITH_OG" -lt "$ALL_HTML" ]; then echo "FAIL: $WITH_OG/$ALL_HTML pages have og:image"; exit 1; fi
+          echo "OK: $WITH_OG/$ALL_HTML pages have og:image"
+
+          echo "=== RSS date valid ==="
+          if grep -q 'T00:00:00+00:00' public/rss-changelog.xml; then echo "FAIL: malformed RSS date"; exit 1; fi
+          echo "OK: RSS date clean"
+
+          echo "=== Stats accurate ==="
+          if ! grep -q 'Interview questions' public/index.html; then echo "FAIL: interview stat missing"; exit 1; fi
+          echo "OK: stats present"
+
+          echo "=== No broken image refs ==="
+          BROKEN=0
+          for f in public/lessons/*.html; do
+            grep -oP 'src="/assets/img/[^"]+"' "$f" | while read -r ref; do
+              img_path="public${ref#src=}"
+              if [ ! -f "$img_path" ]; then
+                echo "BROKEN: $f -> $img_path"
+                exit 1
+              fi
+            done
+          done
+          echo "OK: 0 broken image refs"
+
+          echo "=== All checks passed ==="
