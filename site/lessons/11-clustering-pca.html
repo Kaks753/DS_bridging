@@ -54,6 +54,7 @@
     <a href="/flashcards.html">Flashcards</a>
     <a href="/certificate.html">Certificate</a>
     <a href="/glossary.html">Glossary</a>
+    <button class="mobile-theme-toggle" id="mobile-theme-toggle" type="button" aria-label="Toggle dark mode">🌓 Theme</button>
     <a href="/lessons/0-absolute-basics-python.html" class="mobile-cta">Start Learning</a>
   </div>
 
@@ -112,7 +113,7 @@ plt.figure(figsize=(6, 5))
 plt.scatter(blobs[&quot;x1&quot;], blobs[&quot;x2&quot;], alpha=0.6)
 plt.title(&quot;Raw 2-D data — how many natural groups do YOU see?&quot;)
 plt.show()</code></pre>
-<div class="output result"><pre>&lt;Figure size 600x500 with 1 Axes&gt;</pre></div>
+<figure class="notebook-figure"><img src="/assets/img/11-clustering-pca-01.png" loading="lazy" decoding="async" alt="Lesson output figure 1"><figcaption>Figure 1</figcaption></figure>
 </div>
 </section>
 
@@ -154,7 +155,7 @@ plt.scatter(km.cluster_centers_[:, 0], km.cluster_centers_[:, 1],
             c=&quot;red&quot;, s=200, marker=&quot;X&quot;, label=&quot;centroids&quot;)
 plt.title(&quot;K-Means (k=3): points coloured by cluster&quot;); plt.legend(); plt.show()
 print(&quot;inertia (within-cluster sum of squares):&quot;, round(km.inertia_, 1))</code></pre>
-<div class="output result"><pre>&lt;Figure size 600x500 with 1 Axes&gt;</pre></div>
+<figure class="notebook-figure"><img src="/assets/img/11-clustering-pca-02.png" loading="lazy" decoding="async" alt="Lesson output figure 2"><figcaption>Figure 2</figcaption></figure>
 <div class="output stream"><pre>inertia (within-cluster sum of squares): 346.1
 </pre></div>
 </div>
@@ -196,7 +197,7 @@ plt.figure(figsize=(7, 4))
 plt.plot(list(ks), inertias, &quot;o-&quot;)
 plt.xlabel(&quot;k&quot;); plt.ylabel(&quot;inertia&quot;); plt.title(&quot;Elbow method (the bend is near k=3)&quot;)
 plt.show()</code></pre>
-<div class="output result"><pre>&lt;Figure size 700x400 with 1 Axes&gt;</pre></div>
+<figure class="notebook-figure"><img src="/assets/img/11-clustering-pca-03.png" loading="lazy" decoding="async" alt="Lesson output figure 3"><figcaption>Figure 3</figcaption></figure>
 </div>
 </section>
 
@@ -252,7 +253,7 @@ plt.axvline(silhouette_score(X, km3.labels_), color=&quot;red&quot;, ls=&quot;--
 plt.xlabel(&quot;silhouette value&quot;); plt.ylabel(&quot;samples (grouped by cluster)&quot;)
 plt.title(&quot;Silhouette plot (wide, positive &#x27;knives&#x27; = good clusters)&quot;)
 plt.legend(); plt.show()</code></pre>
-<div class="output result"><pre>&lt;Figure size 700x450 with 1 Axes&gt;</pre></div>
+<figure class="notebook-figure"><img src="/assets/img/11-clustering-pca-04.png" loading="lazy" decoding="async" alt="Lesson output figure 4"><figcaption>Figure 4</figcaption></figure>
 </div>
 </section>
 
@@ -289,7 +290,7 @@ ax[1].set_title(&quot;SCALED: both features actually matter&quot;); ax[1].set_xl
 plt.tight_layout(); plt.show()
 print(&quot;Unscaled silhouette:&quot;, round(silhouette_score(feat,   lab_raw), 3),
       &quot;| Scaled silhouette:&quot;, round(silhouette_score(feat_s, lab_scaled), 3))</code></pre>
-<div class="output result"><pre>&lt;Figure size 1200x450 with 2 Axes&gt;</pre></div>
+<figure class="notebook-figure"><img src="/assets/img/11-clustering-pca-05.png" loading="lazy" decoding="async" alt="Lesson output figure 5"><figcaption>Figure 5</figcaption></figure>
 <div class="output stream"><pre>Unscaled silhouette: 0.624 | Scaled silhouette: 0.627
 </pre></div>
 </div>
@@ -317,7 +318,7 @@ dendrogram(Z, truncate_mode=&quot;level&quot;, p=5, color_threshold=0.7*max(Z[:,
 plt.title(&quot;Dendrogram (Ward) — the tallest vertical gap suggests 3 clusters&quot;)
 plt.xlabel(&quot;samples (merged bottom-up)&quot;); plt.ylabel(&quot;merge distance&quot;)
 plt.show()</code></pre>
-<div class="output result"><pre>&lt;Figure size 900x400 with 1 Axes&gt;</pre></div>
+<figure class="notebook-figure"><img src="/assets/img/11-clustering-pca-06.png" loading="lazy" decoding="async" alt="Lesson output figure 6"><figcaption>Figure 6</figcaption></figure>
 </div>
 </section>
 
@@ -339,7 +340,7 @@ ax[0].set_title(&quot;K-Means: splits the moons WRONG (it needs spheres)&quot;)
 ax[1].scatter(Xm[:, 0], Xm[:, 1], c=db_m, cmap=&quot;coolwarm&quot;, alpha=0.7)
 ax[1].set_title(f&quot;DBSCAN: correct shapes; noise points = {(db_m==-1).sum()}&quot;)
 plt.tight_layout(); plt.show()</code></pre>
-<div class="output result"><pre>&lt;Figure size 1200x450 with 2 Axes&gt;</pre></div>
+<figure class="notebook-figure"><img src="/assets/img/11-clustering-pca-07.png" loading="lazy" decoding="async" alt="Lesson output figure 7"><figcaption>Figure 7</figcaption></figure>
 </div>
 </section>
 
@@ -425,7 +426,7 @@ plt.title(&quot;Scree plot: how many PCs to keep?&quot;); plt.legend(); plt.show
 <div class="output stream"><pre>explained variance ratio per PC: [0.73  0.229 0.037 0.005]
 cumulative: [0.73  0.958 0.995 1.   ]
 </pre></div>
-<div class="output result"><pre>&lt;Figure size 700x400 with 1 Axes&gt;</pre></div>
+<figure class="notebook-figure"><img src="/assets/img/11-clustering-pca-08.png" loading="lazy" decoding="async" alt="Lesson output figure 8"><figcaption>Figure 8</figcaption></figure>
 </div>
 </section>
 
@@ -443,7 +444,7 @@ for cls, name, c in zip(range(3), iris.target_names, [&quot;navy&quot;, &quot;da
 plt.xlabel(&quot;PC1&quot;); plt.ylabel(&quot;PC2&quot;)
 plt.title(&quot;Iris squeezed from 4 features to 2 PCs — classes still separate cleanly&quot;)
 plt.legend(); plt.show()</code></pre>
-<div class="output result"><pre>&lt;Figure size 700x500 with 1 Axes&gt;</pre></div>
+<figure class="notebook-figure"><img src="/assets/img/11-clustering-pca-09.png" loading="lazy" decoding="async" alt="Lesson output figure 9"><figcaption>Figure 9</figcaption></figure>
 </div>
 </section>
 

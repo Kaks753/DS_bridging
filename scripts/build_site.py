@@ -184,7 +184,42 @@ def md_to_html(md_text):
 
     return "\n".join(out)
 
-def parse_notebook(path, label=None):
+def _notebook_figure(out, slug, img_dir, counter):
+    """Return an HTML <figure> for an image output, writing the image to disk.
+
+    Returns ("", counter) if the output is not an image. Supports PNG, JPEG and
+    SVG. counter is a one-element list used as a mutable per-lesson figure index.
+    """
+    data = out.get("data", {})
+    if "image/svg+xml" in data:
+        mime, ext, is_text = "image/svg+xml", "svg", True
+    elif "image/jpeg" in data or "image/jpg" in data:
+        mime, ext, is_text = "image/jpeg", "jpg", False
+    elif "image/png" in data:
+        mime, ext, is_text = "image/png", "png", False
+    else:
+        return "", counter
+
+    b64 = data.get("image/svg+xml") or data.get("image/jpeg") or data.get("image/jpg") or data.get("image/png")
+    if isinstance(b64, list):
+        b64 = "".join(b64)
+
+    img_dir.mkdir(parents=True, exist_ok=True)
+    counter[0] += 1
+    fname = f"{slug}-{counter[0]:02d}.{ext}"
+    dest = img_dir / fname
+    if is_text:
+        dest.write_text(b64, encoding="utf-8")
+    else:
+        dest.write_bytes(__import__("base64").b64decode(b64))
+
+    alt = f"Lesson output figure {counter[0]}"
+    return (f'<figure class="notebook-figure"><img src="/assets/img/{fname}" '
+            f'loading="lazy" decoding="async" alt="{html.escape(alt)}">'
+            f'<figcaption>Figure {counter[0]}</figcaption></figure>'), counter
+
+
+def parse_notebook(path, label=None, slug=""):
     """Parse a notebook and return (title, body_html, raw_text)."""
     import json as _json
     with open(path, encoding="utf-8") as f:
@@ -193,6 +228,8 @@ def parse_notebook(path, label=None):
     title = ""
     body_parts = []
     text_parts = []
+    img_dir = ASSETS / "img"
+    counter = [0]
 
     for cell in nb.get("cells", []):
         cell_type = cell.get("cell_type", "")
@@ -213,6 +250,11 @@ def parse_notebook(path, label=None):
                     out_text = "".join(out.get("text", []))
                     parts.append(f'<div class="output stream"><pre>{html.escape(out_text)}</pre></div>')
                 elif otype in ("execute_result", "display_data"):
+                    # Render embedded images (matplotlib etc.) as figures; otherwise text/plain.
+                    fig, counter = _notebook_figure(out, slug, img_dir, counter)
+                    if fig:
+                        parts.append(fig)
+                        continue
                     out_text = "".join(out.get("data", {}).get("text/plain", []))
                     parts.append(f'<div class="output result"><pre>{html.escape(out_text)}</pre></div>')
                 elif otype == "error":
@@ -284,6 +326,7 @@ def render_nav(active=None):
     <a href="/flashcards.html">Flashcards</a>
     <a href="/certificate.html">Certificate</a>
     <a href="/glossary.html">Glossary</a>
+    <button class="mobile-theme-toggle" id="mobile-theme-toggle" type="button" aria-label="Toggle dark mode">🌓 Theme</button>
     <a href="{FIRST_LESSON}" class="mobile-cta">Start Learning</a>
   </div>'''
 
@@ -1001,8 +1044,8 @@ def build():
 
     for idx, (stem, label, emoji) in enumerate(present):
         path = NOTEBOKS / f"{stem}.ipynb"
-        title, body, text = parse_notebook(path, label)
         slug = slug_for(stem)
+        title, body, text = parse_notebook(path, label, slug=slug)
         module_num = str(idx + 1)
 
         prev_link = next_link = ""

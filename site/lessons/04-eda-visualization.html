@@ -54,6 +54,7 @@
     <a href="/flashcards.html">Flashcards</a>
     <a href="/certificate.html">Certificate</a>
     <a href="/glossary.html">Glossary</a>
+    <button class="mobile-theme-toggle" id="mobile-theme-toggle" type="button" aria-label="Toggle dark mode">🌓 Theme</button>
     <a href="/lessons/0-absolute-basics-python.html" class="mobile-cta">Start Learning</a>
   </div>
 
@@ -188,7 +189,7 @@ plt.show()
 
 print(&quot;income skew:&quot;, round(df[&quot;income&quot;].skew(), 2),
       &quot;| age skew:&quot;, round(df[&quot;age&quot;].skew(), 2))</code></pre>
-<div class="output result"><pre>&lt;Figure size 1100x400 with 2 Axes&gt;</pre></div>
+<figure class="notebook-figure"><img src="/assets/img/04-eda-visualization-01.png" loading="lazy" decoding="async" alt="Lesson output figure 1"><figcaption>Figure 1</figcaption></figure>
 <div class="output stream"><pre>income skew: 21.84 | age skew: 0.25
 </pre></div>
 </div>
@@ -232,7 +233,7 @@ sns.boxplot(x=&quot;plan&quot;, y=&quot;monthly_spend&quot;, data=df, ax=ax[1],
 ax[1].set_title(&quot;Spend rises with plan tier&quot;)
 plt.tight_layout()
 plt.show()</code></pre>
-<div class="output result"><pre>&lt;Figure size 1100x400 with 2 Axes&gt;</pre></div>
+<figure class="notebook-figure"><img src="/assets/img/04-eda-visualization-02.png" loading="lazy" decoding="async" alt="Lesson output figure 2"><figcaption>Figure 2</figcaption></figure>
 </div>
 </section>
 
@@ -272,7 +273,7 @@ ax[1].set_ylabel(&quot;churn rate&quot;)
 plt.tight_layout()
 plt.show()
 print(churn_rate.round(3))</code></pre>
-<div class="output result"><pre>&lt;Figure size 1100x400 with 2 Axes&gt;</pre></div>
+<figure class="notebook-figure"><img src="/assets/img/04-eda-visualization-03.png" loading="lazy" decoding="async" alt="Lesson output figure 3"><figcaption>Figure 3</figcaption></figure>
 <div class="output stream"><pre>plan
 Basic       0.406
 Standard    0.212
@@ -310,7 +311,7 @@ sns.scatterplot(data=df, x=&quot;tenure_months&quot;, y=&quot;monthly_spend&quot
 ax.set_title(&quot;Tenure vs spend, colored by churn&quot;)
 plt.tight_layout()
 plt.show()</code></pre>
-<div class="output result"><pre>&lt;Figure size 700x450 with 1 Axes&gt;</pre></div>
+<figure class="notebook-figure"><img src="/assets/img/04-eda-visualization-04.png" loading="lazy" decoding="async" alt="Lesson output figure 4"><figcaption>Figure 4</figcaption></figure>
 </div>
 </section>
 
@@ -346,7 +347,7 @@ sns.heatmap(corr, annot=True, fmt=&quot;.2f&quot;, cmap=&quot;coolwarm&quot;, ce
 ax.set_title(&quot;Correlation matrix (numeric features)&quot;)
 plt.tight_layout()
 plt.show()</code></pre>
-<div class="output result"><pre>&lt;Figure size 700x550 with 2 Axes&gt;</pre></div>
+<figure class="notebook-figure"><img src="/assets/img/04-eda-visualization-05.png" loading="lazy" decoding="async" alt="Lesson output figure 5"><figcaption>Figure 5</figcaption></figure>
 </div>
 </section>
 
@@ -384,7 +385,7 @@ plt.show()</code></pre>
              hue=&quot;churn&quot;, corner=True, plot_kws={&quot;alpha&quot;: 0.6})
 plt.suptitle(&quot;Pairwise relationships (colored by churn)&quot;, y=1.02)
 plt.show()</code></pre>
-<div class="output result"><pre>&lt;Figure size 814.625x750 with 9 Axes&gt;</pre></div>
+<figure class="notebook-figure"><img src="/assets/img/04-eda-visualization-06.png" loading="lazy" decoding="async" alt="Lesson output figure 6"><figcaption>Figure 6</figcaption></figure>
 </div>
 </section>
 
@@ -439,7 +440,7 @@ ax[1].set_title(&quot;log1p(income) — more symmetric&quot;)
 plt.tight_layout(); plt.show()
 print(&quot;skew raw:&quot;, round(df[&#x27;income&#x27;].skew(),2),
       &quot;| skew log:&quot;, round(np.log1p(df[&#x27;income&#x27;]).skew(),2))</code></pre>
-<div class="output result"><pre>&lt;Figure size 1100x400 with 2 Axes&gt;</pre></div>
+<figure class="notebook-figure"><img src="/assets/img/04-eda-visualization-07.png" loading="lazy" decoding="async" alt="Lesson output figure 7"><figcaption>Figure 7</figcaption></figure>
 <div class="output stream"><pre>skew raw: 21.84 | skew log: 1.16
 </pre></div>
 </div>

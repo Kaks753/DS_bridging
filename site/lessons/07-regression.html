@@ -54,6 +54,7 @@
     <a href="/flashcards.html">Flashcards</a>
     <a href="/certificate.html">Certificate</a>
     <a href="/glossary.html">Glossary</a>
+    <button class="mobile-theme-toggle" id="mobile-theme-toggle" type="button" aria-label="Toggle dark mode">🌓 Theme</button>
     <a href="/lessons/0-absolute-basics-python.html" class="mobile-cta">Start Learning</a>
   </div>
 
@@ -210,7 +211,7 @@ xs = np.linspace(x.min(), x.max(), 100)
 plt.plot(xs, beta[0] + beta[1]*xs, &quot;r&quot;, lw=2, label=&quot;OLS fit&quot;)
 plt.xlabel(&quot;size (sqft)&quot;); plt.ylabel(&quot;price&quot;); plt.legend()
 plt.title(f&quot;Each extra sqft is worth about +{beta[1]:.0f} in price&quot;); plt.show()</code></pre>
-<div class="output result"><pre>&lt;Figure size 700x450 with 1 Axes&gt;</pre></div>
+<figure class="notebook-figure"><img src="/assets/img/07-regression-01.png" loading="lazy" decoding="async" alt="Lesson output figure 1"><figcaption>Figure 1</figcaption></figure>
 </div>
 </section>
 
@@ -369,7 +370,7 @@ ax[0].set_title(&quot;Residuals vs predicted (want: shapeless cloud around 0)&qu
 sns.histplot(resid, kde=True, ax=ax[1], color=&quot;steelblue&quot;)
 ax[1].set_title(&quot;Residual distribution (want: ~normal, centred on 0)&quot;)
 plt.tight_layout(); plt.show()</code></pre>
-<div class="output result"><pre>&lt;Figure size 1200x400 with 2 Axes&gt;</pre></div>
+<figure class="notebook-figure"><img src="/assets/img/07-regression-02.png" loading="lazy" decoding="async" alt="Lesson output figure 2"><figcaption>Figure 2</figcaption></figure>
 </div>
 </section>
 

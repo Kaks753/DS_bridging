@@ -54,6 +54,7 @@
     <a href="/flashcards.html">Flashcards</a>
     <a href="/certificate.html">Certificate</a>
     <a href="/glossary.html">Glossary</a>
+    <button class="mobile-theme-toggle" id="mobile-theme-toggle" type="button" aria-label="Toggle dark mode">🌓 Theme</button>
     <a href="/lessons/0-absolute-basics-python.html" class="mobile-cta">Start Learning</a>
   </div>
 
@@ -123,7 +124,7 @@ plt.ylabel(&quot;price&quot;); plt.show()</code></pre>
 2015-05-01    56.007148
 Freq: MS, Name: price, dtype: float64
 </pre></div>
-<div class="output result"><pre>&lt;Figure size 1000x400 with 1 Axes&gt;</pre></div>
+<figure class="notebook-figure"><img src="/assets/img/19-time-series-01.png" loading="lazy" decoding="async" alt="Lesson output figure 1"><figcaption>Figure 1</figcaption></figure>
 </div>
 </section>
 
@@ -192,7 +193,7 @@ fig = decomp.plot()
 fig.set_size_inches(10, 7)
 plt.tight_layout(); plt.show()
 print(&quot;Decomposition splits the series so you can SEE trend vs seasonality vs noise.&quot;)</code></pre>
-<div class="output result"><pre>&lt;Figure size 1000x700 with 4 Axes&gt;</pre></div>
+<figure class="notebook-figure"><img src="/assets/img/19-time-series-02.png" loading="lazy" decoding="async" alt="Lesson output figure 2"><figcaption>Figure 2</figcaption></figure>
 <div class="output stream"><pre>Decomposition splits the series so you can SEE trend vs seasonality vs noise.
 </pre></div>
 </div>
@@ -268,7 +269,7 @@ plt.tight_layout(); plt.show()</code></pre>
 1st difference         ADF p-value = 0.0000  -&gt; STATIONARY
 1st + seasonal diff    ADF p-value = 0.0000  -&gt; STATIONARY
 </pre></div>
-<div class="output result"><pre>&lt;Figure size 1000x600 with 2 Axes&gt;</pre></div>
+<figure class="notebook-figure"><img src="/assets/img/19-time-series-03.png" loading="lazy" decoding="async" alt="Lesson output figure 3"><figcaption>Figure 3</figcaption></figure>
 </div>
 </section>
 
@@ -303,7 +304,7 @@ fig, ax = plt.subplots(1, 2, figsize=(12, 3.5))
 plot_acf(seasonal_diff.dropna(), lags=24, ax=ax[0])
 plot_pacf(seasonal_diff.dropna(), lags=24, ax=ax[1], method=&quot;ywm&quot;)
 plt.tight_layout(); plt.show()</code></pre>
-<div class="output result"><pre>&lt;Figure size 1200x350 with 2 Axes&gt;</pre></div>
+<figure class="notebook-figure"><img src="/assets/img/19-time-series-04.png" loading="lazy" decoding="async" alt="Lesson output figure 4"><figcaption>Figure 4</figcaption></figure>
 </div>
 </section>
 
@@ -345,7 +346,7 @@ train.plot(label=&quot;train&quot;)
 test.plot(label=&quot;actual (future)&quot;, color=&quot;black&quot;)
 forecast.plot(label=&quot;SARIMA forecast&quot;, color=&quot;red&quot;, ls=&quot;--&quot;)
 plt.legend(); plt.title(&quot;SARIMA forecast vs actual&quot;); plt.show()</code></pre>
-<div class="output result"><pre>&lt;Figure size 1000x400 with 1 Axes&gt;</pre></div>
+<figure class="notebook-figure"><img src="/assets/img/19-time-series-05.png" loading="lazy" decoding="async" alt="Lesson output figure 5"><figcaption>Figure 5</figcaption></figure>
 </div>
 </section>
 

@@ -54,6 +54,7 @@
     <a href="/flashcards.html">Flashcards</a>
     <a href="/certificate.html">Certificate</a>
     <a href="/glossary.html">Glossary</a>
+    <button class="mobile-theme-toggle" id="mobile-theme-toggle" type="button" aria-label="Toggle dark mode">🌓 Theme</button>
     <a href="/lessons/0-absolute-basics-python.html" class="mobile-cta">Start Learning</a>
   </div>
 
@@ -190,7 +191,7 @@ plt.title(&quot;Normal(100, 15): histogram vs true density&quot;); plt.legend();
 within 2 std: 95.5%
 within 3 std: 99.7%
 </pre></div>
-<div class="output result"><pre>&lt;Figure size 700x400 with 1 Axes&gt;</pre></div>
+<figure class="notebook-figure"><img src="/assets/img/05-statistics-probability-01.png" loading="lazy" decoding="async" alt="Lesson output figure 1"><figcaption>Figure 1</figcaption></figure>
 </div>
 </section>
 
@@ -227,7 +228,7 @@ plt.xscale(&quot;log&quot;); plt.xlabel(&quot;number of samples (log)&quot;)
 plt.ylabel(&quot;running proportion of heads&quot;)
 plt.title(&quot;Law of Large Numbers: estimate converges to truth&quot;)
 plt.legend(); plt.show()</code></pre>
-<div class="output result"><pre>&lt;Figure size 800x400 with 1 Axes&gt;</pre></div>
+<figure class="notebook-figure"><img src="/assets/img/05-statistics-probability-02.png" loading="lazy" decoding="async" alt="Lesson output figure 2"><figcaption>Figure 2</figcaption></figure>
 </div>
 </section>
 
@@ -267,7 +268,7 @@ for ax, n in zip(axes[1:], (5, 50)):
 plt.tight_layout(); plt.show()
 print(&quot;Even from a skewed population, the sample means look bell-shaped — and &quot;
       &quot;tighter for larger n.&quot;)</code></pre>
-<div class="output result"><pre>&lt;Figure size 1300x380 with 3 Axes&gt;</pre></div>
+<figure class="notebook-figure"><img src="/assets/img/05-statistics-probability-03.png" loading="lazy" decoding="async" alt="Lesson output figure 3"><figcaption>Figure 3</figcaption></figure>
 <div class="output stream"><pre>Even from a skewed population, the sample means look bell-shaped — and tighter for larger n.
 </pre></div>
 </div>

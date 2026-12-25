@@ -10,14 +10,14 @@
      Theme toggle (light default, explicit .dark class)
   --------------------------------------------------------------- */
   var THEME_KEY = 'dsb_theme';
-  var themeBtn = document.getElementById('theme-toggle');
+  var themeBtns = [document.getElementById('theme-toggle'), document.getElementById('mobile-theme-toggle')].filter(Boolean);
 
   function applyTheme(isDark) {
     docEl.classList.toggle('dark', isDark);
-    if (themeBtn) {
-      themeBtn.textContent = isDark ? '\u2600\uFE0F' : '\uD83C\uDF13';
-      themeBtn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
-    }
+    themeBtns.forEach(function (b) {
+      b.textContent = isDark ? '\u2600\uFE0F' : '\uD83C\uDF13';
+      b.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+    });
   }
   function loadTheme() {
     var stored = null;
@@ -26,13 +26,13 @@
     var isDark = stored ? stored === 'dark' : prefersDark;
     applyTheme(isDark);
   }
-  if (themeBtn) {
-    themeBtn.addEventListener('click', function () {
+  themeBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
       var isDark = !docEl.classList.contains('dark');
       applyTheme(isDark);
       try { localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light'); } catch (e) {}
     });
-  }
+  });
   loadTheme();
 
   /* ---------------------------------------------------------------

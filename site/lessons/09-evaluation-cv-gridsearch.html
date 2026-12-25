@@ -54,6 +54,7 @@
     <a href="/flashcards.html">Flashcards</a>
     <a href="/certificate.html">Certificate</a>
     <a href="/glossary.html">Glossary</a>
+    <button class="mobile-theme-toggle" id="mobile-theme-toggle" type="button" aria-label="Toggle dark mode">🌓 Theme</button>
     <a href="/lessons/0-absolute-basics-python.html" class="mobile-cta">Start Learning</a>
   </div>
 
@@ -355,7 +356,7 @@ plt.plot(depth_vals, train_sc.mean(1), &quot;o-&quot;, label=&quot;train F1&quot
 plt.plot(depth_vals, val_sc.mean(1),   &quot;o-&quot;, label=&quot;validation F1&quot;)
 plt.xlabel(&quot;max_depth&quot;); plt.ylabel(&quot;F1&quot;)
 plt.title(&quot;Validation curve: the widening gap IS overfitting&quot;); plt.legend(); plt.show()</code></pre>
-<div class="output result"><pre>&lt;Figure size 700x400 with 1 Axes&gt;</pre></div>
+<figure class="notebook-figure"><img src="/assets/img/09-evaluation-cv-gridsearch-01.png" loading="lazy" decoding="async" alt="Lesson output figure 1"><figcaption>Figure 1</figcaption></figure>
 </div>
 </section>
 
@@ -372,7 +373,7 @@ plt.plot(sizes, va_sc.mean(1), &quot;o-&quot;, label=&quot;validation&quot;)
 plt.xlabel(&quot;training examples&quot;); plt.ylabel(&quot;F1&quot;)
 plt.title(&quot;Learning curve: converged lines =&gt; more data won&#x27;t help much&quot;)
 plt.legend(); plt.show()</code></pre>
-<div class="output result"><pre>&lt;Figure size 700x400 with 1 Axes&gt;</pre></div>
+<figure class="notebook-figure"><img src="/assets/img/09-evaluation-cv-gridsearch-02.png" loading="lazy" decoding="async" alt="Lesson output figure 2"><figcaption>Figure 2</figcaption></figure>
 </div>
 </section>
 

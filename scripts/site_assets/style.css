@@ -467,6 +467,10 @@ button.btn{appearance:none}
   border-radius:var(--radius-xs);background:var(--surface);color:var(--muted);font-size:.8rem;
   font-weight:700;cursor:pointer;opacity:0;transition:opacity .2s;z-index:2;
 }
+.notebook-figure{margin:1.25rem 0;text-align:center}
+.notebook-figure img{max-width:100%;height:auto;display:block;border-radius:10px;border:1px solid var(--border);background:var(--bg-alt)}
+.notebook-figure figcaption{font-size:.8rem;color:var(--muted);margin-top:.5rem}
+
 .codecell:hover .copy-btn,.codecell:focus-within .copy-btn{opacity:1}
 .copy-btn:hover{border-color:var(--brand);color:var(--brand-ink)}
 .copy-btn.copied{border-color:var(--success);color:var(--success)}
@@ -625,6 +629,7 @@ button.btn{appearance:none}
 }
 @media(max-width:600px){
   body{font-size:15.5px;line-height:1.6}
+  .nav-actions{display:none}
   .section{padding:4rem 0}
   .section-head{margin-bottom:3rem}
   .landing-hero{padding:5.5rem 1rem 3.5rem}

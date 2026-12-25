@@ -54,6 +54,7 @@
     <a href="/flashcards.html">Flashcards</a>
     <a href="/certificate.html">Certificate</a>
     <a href="/glossary.html">Glossary</a>
+    <button class="mobile-theme-toggle" id="mobile-theme-toggle" type="button" aria-label="Toggle dark mode">🌓 Theme</button>
     <a href="/lessons/0-absolute-basics-python.html" class="mobile-cta">Start Learning</a>
   </div>
 
@@ -139,7 +140,7 @@ for a, f, name in zip(ax, [sigmoid, tanh, relu], [&quot;sigmoid&quot;, &quot;tan
     a.plot(z, f(z)); a.set_title(name); a.axhline(0, color=&quot;gray&quot;, lw=0.5)
 plt.suptitle(&quot;Activation functions: the non-linearity that makes depth worthwhile&quot;, y=1.03)
 plt.tight_layout(); plt.show()</code></pre>
-<div class="output result"><pre>&lt;Figure size 1300x350 with 3 Axes&gt;</pre></div>
+<figure class="notebook-figure"><img src="/assets/img/12-neural-networks-intro-01.png" loading="lazy" decoding="async" alt="Lesson output figure 1"><figcaption>Figure 1</figcaption></figure>
 </div>
 </section>
 
@@ -223,7 +224,7 @@ plt.plot(losses)
 plt.xlabel(&quot;epoch&quot;); plt.ylabel(&quot;loss (binary cross-entropy)&quot;)
 plt.title(&quot;Training loss falls as the net learns XOR&quot;); plt.show()
 print(f&quot;final loss: {losses[-1]:.4f}  (started at {losses[0]:.4f})&quot;)</code></pre>
-<div class="output result"><pre>&lt;Figure size 700x400 with 1 Axes&gt;</pre></div>
+<figure class="notebook-figure"><img src="/assets/img/12-neural-networks-intro-02.png" loading="lazy" decoding="async" alt="Lesson output figure 2"><figcaption>Figure 2</figcaption></figure>
 <div class="output stream"><pre>final loss: 0.0009  (started at 0.6712)
 </pre></div>
 </div>
@@ -304,7 +305,7 @@ weighted avg       0.72      0.74      0.72       125
 plt.plot(mlp.loss_curve_)
 plt.xlabel(&quot;iteration&quot;); plt.ylabel(&quot;training loss&quot;)
 plt.title(&quot;MLP training loss curve (the library ran our five-step loop for us)&quot;); plt.show()</code></pre>
-<div class="output result"><pre>&lt;Figure size 700x400 with 1 Axes&gt;</pre></div>
+<figure class="notebook-figure"><img src="/assets/img/12-neural-networks-intro-03.png" loading="lazy" decoding="async" alt="Lesson output figure 3"><figcaption>Figure 3</figcaption></figure>
 </div>
 </section>
 

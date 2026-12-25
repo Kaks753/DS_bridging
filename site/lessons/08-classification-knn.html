@@ -54,6 +54,7 @@
     <a href="/flashcards.html">Flashcards</a>
     <a href="/certificate.html">Certificate</a>
     <a href="/glossary.html">Glossary</a>
+    <button class="mobile-theme-toggle" id="mobile-theme-toggle" type="button" aria-label="Toggle dark mode">🌓 Theme</button>
     <a href="/lessons/0-absolute-basics-python.html" class="mobile-cta">Start Learning</a>
   </div>
 
@@ -151,7 +152,7 @@ plt.plot(z, 1/(1+np.exp(-z)), lw=2)
 plt.axhline(0.5, color=&quot;red&quot;, ls=&quot;--&quot;); plt.axvline(0, color=&quot;gray&quot;, ls=&quot;:&quot;)
 plt.title(&quot;Sigmoid: turns any score z into a probability in (0,1)&quot;)
 plt.xlabel(&quot;z (linear score)&quot;); plt.ylabel(&quot;probability&quot;); plt.show()</code></pre>
-<div class="output result"><pre>&lt;Figure size 650x380 with 1 Axes&gt;</pre></div>
+<figure class="notebook-figure"><img src="/assets/img/08-classification-knn-01.png" loading="lazy" decoding="async" alt="Lesson output figure 1"><figcaption>Figure 1</figcaption></figure>
 </div>
 </section>
 
@@ -250,7 +251,7 @@ plt.figure(figsize=(7, 4))
 plt.plot(list(ks), acc, marker=&quot;o&quot;)
 plt.xlabel(&quot;k (number of neighbours)&quot;); plt.ylabel(&quot;test accuracy&quot;)
 plt.title(&quot;Choosing k: too small overfits, too large underfits&quot;); plt.show()</code></pre>
-<div class="output result"><pre>&lt;Figure size 700x400 with 1 Axes&gt;</pre></div>
+<figure class="notebook-figure"><img src="/assets/img/08-classification-knn-02.png" loading="lazy" decoding="async" alt="Lesson output figure 2"><figcaption>Figure 2</figcaption></figure>
 </div>
 </section>
 
@@ -294,7 +295,7 @@ plt.scatter(xr, yr, s=15, alpha=0.6, label=&quot;data&quot;)
 plt.plot(grid, knr.predict(grid), &quot;r-&quot;, lw=2, label=&quot;KNN regression (k=5)&quot;)
 plt.title(&quot;KNN regression: predict a point as the average of its 5 nearest neighbours&quot;)
 plt.legend(); plt.show()</code></pre>
-<div class="output result"><pre>&lt;Figure size 700x380 with 1 Axes&gt;</pre></div>
+<figure class="notebook-figure"><img src="/assets/img/08-classification-knn-03.png" loading="lazy" decoding="async" alt="Lesson output figure 3"><figcaption>Figure 3</figcaption></figure>
 </div>
 </section>
 
@@ -351,7 +352,7 @@ disp.plot(cmap=&quot;Blues&quot;, values_format=&quot;d&quot;); plt.title(&quot;
 
 tn, fp, fn, tp = cm.ravel()
 print(f&quot;TN={tn}  FP={fp}  FN={fn}  TP={tp}&quot;)</code></pre>
-<div class="output result"><pre>&lt;Figure size 640x480 with 2 Axes&gt;</pre></div>
+<figure class="notebook-figure"><img src="/assets/img/08-classification-knn-04.png" loading="lazy" decoding="async" alt="Lesson output figure 4"><figcaption>Figure 4</figcaption></figure>
 <div class="output stream"><pre>TN=80  FP=6  FN=25  TP=14
 </pre></div>
 </div>
@@ -453,7 +454,7 @@ plt.plot(fpr, tpr, lw=2, label=f&quot;Logistic (AUC={auc:.3f})&quot;)
 plt.plot([0, 1], [0, 1], &quot;k--&quot;, label=&quot;random (AUC=0.5)&quot;)
 plt.xlabel(&quot;False Positive Rate&quot;); plt.ylabel(&quot;True Positive Rate (recall)&quot;)
 plt.title(&quot;ROC curve&quot;); plt.legend(); plt.show()</code></pre>
-<div class="output result"><pre>&lt;Figure size 600x500 with 1 Axes&gt;</pre></div>
+<figure class="notebook-figure"><img src="/assets/img/08-classification-knn-05.png" loading="lazy" decoding="async" alt="Lesson output figure 5"><figcaption>Figure 5</figcaption></figure>
 </div>
 </section>
 
