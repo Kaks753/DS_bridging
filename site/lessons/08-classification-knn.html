@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Classification (KNN) — DS Bridging Bootcamp</title>
 <meta name="description" content="Module 9: Classification (KNN). Part of the free DS Bridging data science bootcamp.">
-<link rel="stylesheet" href="/assets/style.css?v=3">
+<link rel="stylesheet" href="/assets/style.css?v=5">
 <link rel="manifest" href="/manifest.json">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='9' y='12' width='3.2' height='26' rx='1.4' fill='%237c5cff'/%3E%3Crect x='35.8' y='7' width='3.2' height='31' rx='1.4' fill='%234dd0e1'/%3E%3Cpath d='M4 34 L44 27' stroke='%237c5cff' stroke-width='3.2' stroke-linecap='round'/%3E%3Cpath d='M10.6 13 C18 26, 30 22, 37.4 8.5' stroke='%234dd0e1' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#7c5cff">
@@ -120,7 +120,7 @@
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">import numpy as np
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="d5438c4a">▶ Run in browser</button><pre class="run-code"><code class="language-python">import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
@@ -135,7 +135,7 @@ from sklearn.metrics import (confusion_matrix, classification_report,
 sns.set_theme(style=&quot;whitegrid&quot;)
 df = pd.read_csv(&quot;../data/customers_clean.csv&quot;)
 print(&quot;churn balance (fraction of each class):&quot;)
-print(df[&quot;churn&quot;].value_counts(normalize=True).round(3))</code></pre>
+print(df[&quot;churn&quot;].value_counts(normalize=True).round(3))</code></pre></div></div>
 <div class="output stream"><pre>churn balance (fraction of each class):
 churn
 0    0.686
@@ -143,6 +143,7 @@ churn
 Name: proportion, dtype: float64
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -172,14 +173,15 @@ Name: proportion, dtype: float64
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">z = np.linspace(-8, 8, 200)
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="e7012e83">▶ Run in browser</button><pre class="run-code"><code class="language-python">z = np.linspace(-8, 8, 200)
 plt.figure(figsize=(6.5, 3.8))
 plt.plot(z, 1/(1+np.exp(-z)), lw=2)
 plt.axhline(0.5, color=&quot;red&quot;, ls=&quot;--&quot;); plt.axvline(0, color=&quot;gray&quot;, ls=&quot;:&quot;)
 plt.title(&quot;Sigmoid: turns any score z into a probability in (0,1)&quot;)
-plt.xlabel(&quot;z (linear score)&quot;); plt.ylabel(&quot;probability&quot;); plt.show()</code></pre>
+plt.xlabel(&quot;z (linear score)&quot;); plt.ylabel(&quot;probability&quot;); plt.show()</code></pre></div></div>
 <figure class="notebook-figure"><img src="/assets/img/08-classification-knn-01.png" loading="lazy" decoding="async" alt="Lesson output figure 1"><figcaption>Figure 1</figcaption></figure>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -188,7 +190,7 @@ plt.xlabel(&quot;z (linear score)&quot;); plt.ylabel(&quot;probability&quot;); p
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">features = [&quot;age&quot;, &quot;income&quot;, &quot;tenure_months&quot;, &quot;monthly_spend&quot;, &quot;support_calls&quot;]
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="b5e8d92e">▶ Run in browser</button><pre class="run-code"><code class="language-python">features = [&quot;age&quot;, &quot;income&quot;, &quot;tenure_months&quot;, &quot;monthly_spend&quot;, &quot;support_calls&quot;]
 X = df[features]; y = df[&quot;churn&quot;]
 
 X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.25,
@@ -200,7 +202,7 @@ logit = LogisticRegression(max_iter=1000).fit(X_tr_s, y_tr)
 
 coef = pd.Series(logit.coef_[0], index=features).sort_values(key=abs, ascending=False)
 print(&quot;Standardized log-odds coefficients:&quot;)
-print(coef.round(3))</code></pre>
+print(coef.round(3))</code></pre></div></div>
 <div class="output stream"><pre>Standardized log-odds coefficients:
 income          -0.694
 support_calls    0.635
@@ -210,6 +212,7 @@ age             -0.006
 dtype: float64
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -257,28 +260,30 @@ dtype: float64
 
 <section>
 <div class="codecell">
-<pre><code class="language-python"># Proof that scaling changes KNN&#x27;s accuracy meaningfully
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="2bc1701e">▶ Run in browser</button><pre class="run-code"><code class="language-python"># Proof that scaling changes KNN&#x27;s accuracy meaningfully
 knn_unscaled = KNeighborsClassifier(n_neighbors=15).fit(X_tr,   y_tr)
 knn_scaled   = KNeighborsClassifier(n_neighbors=15).fit(X_tr_s, y_tr)
 print(&quot;KNN accuracy WITHOUT scaling:&quot;, round(knn_unscaled.score(X_te,   y_te), 3))
-print(&quot;KNN accuracy WITH    scaling:&quot;, round(knn_scaled.score(X_te_s, y_te), 3))</code></pre>
+print(&quot;KNN accuracy WITH    scaling:&quot;, round(knn_scaled.score(X_te_s, y_te), 3))</code></pre></div></div>
 <div class="output stream"><pre>KNN accuracy WITHOUT scaling: 0.68
 KNN accuracy WITH    scaling: 0.728
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
 <div class="codecell">
-<pre><code class="language-python"># k sweep: the bias-variance knob, seen live
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="2be7f12c">▶ Run in browser</button><pre class="run-code"><code class="language-python"># k sweep: the bias-variance knob, seen live
 ks  = range(1, 40, 2)
 acc = [KNeighborsClassifier(n_neighbors=k).fit(X_tr_s, y_tr).score(X_te_s, y_te) for k in ks]
 plt.figure(figsize=(7, 4))
 plt.plot(list(ks), acc, marker=&quot;o&quot;)
 plt.xlabel(&quot;k (number of neighbours)&quot;); plt.ylabel(&quot;test accuracy&quot;)
-plt.title(&quot;Choosing k: too small overfits, too large underfits&quot;); plt.show()</code></pre>
+plt.title(&quot;Choosing k: too small overfits, too large underfits&quot;); plt.show()</code></pre></div></div>
 <figure class="notebook-figure"><img src="/assets/img/08-classification-knn-02.png" loading="lazy" decoding="async" alt="Lesson output figure 2"><figcaption>Figure 2</figcaption></figure>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -295,23 +300,24 @@ plt.title(&quot;Choosing k: too small overfits, too large underfits&quot;); plt.
 
 <section>
 <div class="codecell">
-<pre><code class="language-python"># (1)+(2): compare metrics and weighting by cross-validated F1
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="c51a4253">▶ Run in browser</button><pre class="run-code"><code class="language-python"># (1)+(2): compare metrics and weighting by cross-validated F1
 for metric, p in [(&quot;euclidean&quot;, 2), (&quot;manhattan&quot;, 1)]:
     for w in [&quot;uniform&quot;, &quot;distance&quot;]:
         clf = KNeighborsClassifier(n_neighbors=15, weights=w, p=p)
         s = cross_val_score(clf, X_tr_s, y_tr, cv=5, scoring=&quot;f1&quot;).mean()
-        print(f&quot;metric={metric:9s} weights={w:8s} -&gt; CV F1 = {s:.3f}&quot;)</code></pre>
+        print(f&quot;metric={metric:9s} weights={w:8s} -&gt; CV F1 = {s:.3f}&quot;)</code></pre></div></div>
 <div class="output stream"><pre>metric=euclidean weights=uniform  -&gt; CV F1 = 0.373
 metric=euclidean weights=distance -&gt; CV F1 = 0.369
 metric=manhattan weights=uniform  -&gt; CV F1 = 0.277
 metric=manhattan weights=distance -&gt; CV F1 = 0.335
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
 <div class="codecell">
-<pre><code class="language-python"># (3): KNN regression = local average of neighbours&#x27; targets
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="edf7944c">▶ Run in browser</button><pre class="run-code"><code class="language-python"># (3): KNN regression = local average of neighbours&#x27; targets
 xr = np.linspace(0, 10, 60)
 yr = np.sin(xr) + np.random.default_rng(0).normal(0, 0.15, xr.size)
 knr = KNeighborsRegressor(n_neighbors=5).fit(xr.reshape(-1, 1), yr)
@@ -320,14 +326,15 @@ plt.figure(figsize=(7, 3.8))
 plt.scatter(xr, yr, s=15, alpha=0.6, label=&quot;data&quot;)
 plt.plot(grid, knr.predict(grid), &quot;r-&quot;, lw=2, label=&quot;KNN regression (k=5)&quot;)
 plt.title(&quot;KNN regression: predict a point as the average of its 5 nearest neighbours&quot;)
-plt.legend(); plt.show()</code></pre>
+plt.legend(); plt.show()</code></pre></div></div>
 <figure class="notebook-figure"><img src="/assets/img/08-classification-knn-03.png" loading="lazy" decoding="async" alt="Lesson output figure 3"><figcaption>Figure 3</figcaption></figure>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
 <div class="codecell">
-<pre><code class="language-python"># (4): the curse, quantified. As dims grow, nearest/farthest -&gt; 1.
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="d3ba37ce">▶ Run in browser</button><pre class="run-code"><code class="language-python"># (4): the curse, quantified. As dims grow, nearest/farthest -&gt; 1.
 from scipy.spatial.distance import pdist
 rng = np.random.default_rng(0)
 print(f&quot;{&#x27;dims&#x27;:&gt;5} {&#x27;min_dist&#x27;:&gt;9} {&#x27;max_dist&#x27;:&gt;9} {&#x27;min/max&#x27;:&gt;8}&quot;)
@@ -336,7 +343,7 @@ for d in [2, 5, 20, 100, 500]:
     dd = pdist(pts)
     print(f&quot;{d:5d} {dd.min():9.3f} {dd.max():9.3f} {dd.min()/dd.max():8.3f}&quot;)
 print(&quot;\nmin/max heading to 1 =&gt; every point looks equally far =&gt; KNN loses its edge.&quot;)
-print(&quot;Fixes: cut dimensions (PCA / feature selection) or switch to Manhattan distance.&quot;)</code></pre>
+print(&quot;Fixes: cut dimensions (PCA / feature selection) or switch to Manhattan distance.&quot;)</code></pre></div></div>
 <div class="output stream"><pre> dims  min_dist  max_dist  min/max
     2     0.002     1.364    0.002
     5     0.076     1.849    0.041
@@ -348,6 +355,7 @@ min/max heading to 1 =&gt; every point looks equally far =&gt; KNN loses its edg
 Fixes: cut dimensions (PCA / feature selection) or switch to Manhattan distance.
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -371,17 +379,18 @@ Fixes: cut dimensions (PCA / feature selection) or switch to Manhattan distance.
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">pred = logit.predict(X_te_s)
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="9a29e013">▶ Run in browser</button><pre class="run-code"><code class="language-python">pred = logit.predict(X_te_s)
 cm = confusion_matrix(y_te, pred)
 disp = ConfusionMatrixDisplay(cm, display_labels=[&quot;stay(0)&quot;, &quot;churn(1)&quot;])
 disp.plot(cmap=&quot;Blues&quot;, values_format=&quot;d&quot;); plt.title(&quot;Confusion Matrix&quot;); plt.show()
 
 tn, fp, fn, tp = cm.ravel()
-print(f&quot;TN={tn}  FP={fp}  FN={fn}  TP={tp}&quot;)</code></pre>
+print(f&quot;TN={tn}  FP={fp}  FN={fn}  TP={tp}&quot;)</code></pre></div></div>
 <figure class="notebook-figure"><img src="/assets/img/08-classification-knn-04.png" loading="lazy" decoding="async" alt="Lesson output figure 4"><figcaption>Figure 4</figcaption></figure>
 <div class="output stream"><pre>TN=80  FP=6  FN=25  TP=14
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -398,25 +407,26 @@ print(f&quot;TN={tn}  FP={fp}  FN={fn}  TP={tp}&quot;)</code></pre>
 
 <section>
 <div class="codecell">
-<pre><code class="language-python"># By hand, from the four counts we just extracted:
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="a934f26e">▶ Run in browser</button><pre class="run-code"><code class="language-python"># By hand, from the four counts we just extracted:
 precision = tp / (tp + fp)          # of those we FLAGGED, how many were right?
 recall    = tp / (tp + fn)          # of all REAL churners, how many did we catch?
 f1        = 2 * precision * recall / (precision + recall)
 
 print(f&quot;precision = TP/(TP+FP) = {tp}/({tp}+{fp}) = {precision:.3f}&quot;)
 print(f&quot;recall    = TP/(TP+FN) = {tp}/({tp}+{fn}) = {recall:.3f}&quot;)
-print(f&quot;F1        = 2·P·R/(P+R)                  = {f1:.3f}&quot;)</code></pre>
+print(f&quot;F1        = 2·P·R/(P+R)                  = {f1:.3f}&quot;)</code></pre></div></div>
 <div class="output stream"><pre>precision = TP/(TP+FP) = 14/(14+6) = 0.700
 recall    = TP/(TP+FN) = 14/(14+25) = 0.359
 F1        = 2·P·R/(P+R)                  = 0.475
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
 <div class="codecell">
-<pre><code class="language-python"># sklearn agrees:
-print(classification_report(y_te, pred, target_names=[&quot;stay&quot;, &quot;churn&quot;]))</code></pre>
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="453c36e4">▶ Run in browser</button><pre class="run-code"><code class="language-python"># sklearn agrees:
+print(classification_report(y_te, pred, target_names=[&quot;stay&quot;, &quot;churn&quot;]))</code></pre></div></div>
 <div class="output stream"><pre>              precision    recall  f1-score   support
 
         stay       0.76      0.93      0.84        86
@@ -428,6 +438,7 @@ weighted avg       0.74      0.75      0.72       125
 
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -471,7 +482,7 @@ weighted avg       0.74      0.75      0.72       125
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">proba = logit.predict_proba(X_te_s)[:, 1]          # P(churn) for each test row
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="ca165cb3">▶ Run in browser</button><pre class="run-code"><code class="language-python">proba = logit.predict_proba(X_te_s)[:, 1]          # P(churn) for each test row
 fpr, tpr, thr = roc_curve(y_te, proba)
 auc = roc_auc_score(y_te, proba)
 
@@ -479,9 +490,10 @@ plt.figure(figsize=(6, 5))
 plt.plot(fpr, tpr, lw=2, label=f&quot;Logistic (AUC={auc:.3f})&quot;)
 plt.plot([0, 1], [0, 1], &quot;k--&quot;, label=&quot;random (AUC=0.5)&quot;)
 plt.xlabel(&quot;False Positive Rate&quot;); plt.ylabel(&quot;True Positive Rate (recall)&quot;)
-plt.title(&quot;ROC curve&quot;); plt.legend(); plt.show()</code></pre>
+plt.title(&quot;ROC curve&quot;); plt.legend(); plt.show()</code></pre></div></div>
 <figure class="notebook-figure"><img src="/assets/img/08-classification-knn-05.png" loading="lazy" decoding="async" alt="Lesson output figure 5"><figcaption>Figure 5</figcaption></figure>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -490,14 +502,14 @@ plt.title(&quot;ROC curve&quot;); plt.legend(); plt.show()</code></pre>
 
 <section>
 <div class="codecell">
-<pre><code class="language-python"># Deliberately move the threshold to hit a recall target (catch &gt;=70% of churners)
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="53b8ed66">▶ Run in browser</button><pre class="run-code"><code class="language-python"># Deliberately move the threshold to hit a recall target (catch &gt;=70% of churners)
 prec, rec, thresholds = precision_recall_curve(y_te, proba)
 target_recall = 0.70
 idx = np.argmin(np.abs(rec[:-1] - target_recall))
 chosen = thresholds[idx]
 print(f&quot;To reach ~{target_recall:.0%} recall, set the threshold to about {chosen:.2f}&quot;)
 new_pred = (proba &gt;= chosen).astype(int)
-print(classification_report(y_te, new_pred, target_names=[&quot;stay&quot;, &quot;churn&quot;]))</code></pre>
+print(classification_report(y_te, new_pred, target_names=[&quot;stay&quot;, &quot;churn&quot;]))</code></pre></div></div>
 <div class="output stream"><pre>To reach ~70% recall, set the threshold to about 0.33
 </pre></div>
 <div class="output stream"><pre>              precision    recall  f1-score   support
@@ -511,6 +523,7 @@ weighted avg       0.73      0.70      0.71       125
 
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -539,10 +552,10 @@ weighted avg       0.73      0.70      0.71       125
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">balanced = LogisticRegression(max_iter=1000, class_weight=&quot;balanced&quot;).fit(X_tr_s, y_tr)
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="3fff2813">▶ Run in browser</button><pre class="run-code"><code class="language-python">balanced = LogisticRegression(max_iter=1000, class_weight=&quot;balanced&quot;).fit(X_tr_s, y_tr)
 bal_pred = balanced.predict(X_te_s)
 print(&quot;With class_weight=&#x27;balanced&#x27;:&quot;)
-print(classification_report(y_te, bal_pred, target_names=[&quot;stay&quot;, &quot;churn&quot;]))</code></pre>
+print(classification_report(y_te, bal_pred, target_names=[&quot;stay&quot;, &quot;churn&quot;]))</code></pre></div></div>
 <div class="output stream"><pre>With class_weight=&#x27;balanced&#x27;:
               precision    recall  f1-score   support
 
@@ -555,6 +568,7 @@ weighted avg       0.74      0.70      0.71       125
 
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -626,7 +640,7 @@ weighted avg       0.74      0.70      0.71       125
     <a href="/certificate.html">🎓 Certificate</a>
   </nav>
 
-  <script src="/assets/app.js?v=3"></script>
+  <script src="/assets/app.js?v=5"></script>
 
 </body>
 </html>

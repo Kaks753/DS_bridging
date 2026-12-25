@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Big Data & Apache Spark — DS Bridging Bootcamp</title>
 <meta name="description" content="Module 23: Big Data & Apache Spark. Part of the free DS Bridging data science bootcamp.">
-<link rel="stylesheet" href="/assets/style.css?v=3">
+<link rel="stylesheet" href="/assets/style.css?v=5">
 <link rel="manifest" href="/manifest.json">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='9' y='12' width='3.2' height='26' rx='1.4' fill='%237c5cff'/%3E%3Crect x='35.8' y='7' width='3.2' height='31' rx='1.4' fill='%234dd0e1'/%3E%3Cpath d='M4 34 L44 27' stroke='%237c5cff' stroke-width='3.2' stroke-linecap='round'/%3E%3Cpath d='M10.6 13 C18 26, 30 22, 37.4 8.5' stroke='%234dd0e1' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#7c5cff">
@@ -188,7 +188,7 @@
 
 <section>
 <div class="codecell">
-<pre><code class="language-python"># Try to start a real local Spark session. Fall back to pandas if unavailable.
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="70bd865c">▶ Run in browser</button><pre class="run-code"><code class="language-python"># Try to start a real local Spark session. Fall back to pandas if unavailable.
 SPARK_OK = False
 try:
     from pyspark.sql import SparkSession, functions as F, Window
@@ -203,7 +203,7 @@ try:
     print(&quot;Spark version:&quot;, spark.version)
     print(&quot;default parallelism (cores):&quot;, spark.sparkContext.defaultParallelism)
 except Exception as e:
-    print(&quot;Spark unavailable, using pandas fallback. Reason:&quot;, type(e).__name__)</code></pre>
+    print(&quot;Spark unavailable, using pandas fallback. Reason:&quot;, type(e).__name__)</code></pre></div></div>
 <div class="output stream"><pre>WARNING: Using incubator modules: jdk.incubator.vector
 </pre></div>
 <div class="output stream"><pre>Using Spark&#x27;s default log4j profile: org/apache/spark/log4j2-defaults.properties
@@ -220,6 +220,7 @@ To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLeve
 default parallelism (cores): 2
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -231,7 +232,7 @@ default parallelism (cores): 2
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">if SPARK_OK:
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="208c3fe0">▶ Run in browser</button><pre class="run-code"><code class="language-python">if SPARK_OK:
     data = [
         (&quot;Ann&quot;,  &quot;Nairobi&quot;,  &quot;Premium&quot;,  92000, 3),
         (&quot;Ben&quot;,  &quot;Nairobi&quot;,  &quot;Basic&quot;,    41000, 0),
@@ -252,7 +253,7 @@ else:
         (&quot;Cara&quot;,&quot;Mombasa&quot;,&quot;Standard&quot;,55000,5),(&quot;Dan&quot;,&quot;Mombasa&quot;,&quot;Premium&quot;,120000,1),
         (&quot;Eve&quot;,&quot;Kisumu&quot;,&quot;Basic&quot;,38000,6),(&quot;Fay&quot;,&quot;Nairobi&quot;,&quot;Standard&quot;,60000,2)],
         columns=[&quot;name&quot;,&quot;city&quot;,&quot;plan&quot;,&quot;income&quot;,&quot;support_calls&quot;])
-    print(sdf)</code></pre>
+    print(sdf)</code></pre></div></div>
 <div class="output stream"><pre>root
  |-- name: string (nullable = true)
  |-- city: string (nullable = true)
@@ -277,6 +278,7 @@ else:
 num partitions: 2
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -292,7 +294,7 @@ num partitions: 2
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">if SPARK_OK:
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="8f470842">▶ Run in browser</button><pre class="run-code"><code class="language-python">if SPARK_OK:
     result = (sdf
               .filter(F.col(&quot;income&quot;) &gt; 50000)             # WHERE
               .withColumn(&quot;income_k&quot;, F.round(F.col(&quot;income&quot;)/1000, 1))  # new col
@@ -301,7 +303,7 @@ num partitions: 2
 else:
     r = sdf[sdf.income &gt; 50000].copy()
     r[&quot;income_k&quot;] = (r[&quot;income&quot;]/1000).round(1)
-    print(r[[&quot;name&quot;,&quot;city&quot;,&quot;plan&quot;,&quot;income_k&quot;]])</code></pre>
+    print(r[[&quot;name&quot;,&quot;city&quot;,&quot;plan&quot;,&quot;income_k&quot;]])</code></pre></div></div>
 <div class="output stream"><pre>+----+-------+--------+--------+
 |name|   city|    plan|income_k|
 +----+-------+--------+--------+
@@ -313,6 +315,7 @@ else:
 
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -342,7 +345,7 @@ else:
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">if SPARK_OK:
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="d0fdbf93">▶ Run in browser</button><pre class="run-code"><code class="language-python">if SPARK_OK:
     (sdf.groupBy(&quot;city&quot;)
         .agg(F.count(&quot;*&quot;).alias(&quot;customers&quot;),
              F.round(F.avg(&quot;income&quot;), 0).alias(&quot;avg_income&quot;),
@@ -355,7 +358,7 @@ else:
                  avg_income=(&quot;income&quot;,&quot;mean&quot;),
                  max_calls=(&quot;support_calls&quot;,&quot;max&quot;))
             .sort_values(&quot;customers&quot;, ascending=False))
-    print(g.round(0))</code></pre>
+    print(g.round(0))</code></pre></div></div>
 <div class="output stream"><pre>+-------+---------+----------+---------+
 |   city|customers|avg_income|max_calls|
 +-------+---------+----------+---------+
@@ -366,6 +369,7 @@ else:
 
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -381,7 +385,7 @@ else:
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">if SPARK_OK:
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="38420a14">▶ Run in browser</button><pre class="run-code"><code class="language-python">if SPARK_OK:
     plans = spark.createDataFrame(
         [(&quot;Basic&quot;, 10), (&quot;Standard&quot;, 25), (&quot;Premium&quot;, 60)],
         [&quot;plan&quot;, &quot;monthly_fee&quot;])
@@ -398,7 +402,7 @@ else:
     j[&quot;income_rank_in_city&quot;] = (j.groupby(&quot;city&quot;)[&quot;income&quot;]
                                  .rank(ascending=False, method=&quot;min&quot;).astype(int))
     print(j.sort_values([&quot;city&quot;,&quot;income_rank_in_city&quot;])
-            [[&quot;name&quot;,&quot;city&quot;,&quot;plan&quot;,&quot;income&quot;,&quot;monthly_fee&quot;,&quot;income_rank_in_city&quot;]])</code></pre>
+            [[&quot;name&quot;,&quot;city&quot;,&quot;plan&quot;,&quot;income&quot;,&quot;monthly_fee&quot;,&quot;income_rank_in_city&quot;]])</code></pre></div></div>
 <div class="output stream"><pre>[Stage 11:&gt;                                                         (0 + 1) / 1]</pre></div>
 <div class="output stream"><pre>[Stage 15:&gt;                                                         (0 + 1) / 1]</pre></div>
 <div class="output stream"><pre>[Stage 15:==========================================================(1 + 0) / 1]                                                                                </pre></div>
@@ -415,6 +419,7 @@ else:
 
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -430,7 +435,7 @@ else:
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">if SPARK_OK:
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="dc8218fd">▶ Run in browser</button><pre class="run-code"><code class="language-python">if SPARK_OK:
     sdf.createOrReplaceTempView(&quot;customers&quot;)
     spark.sql(&#x27;&#x27;&#x27;
         SELECT plan,
@@ -443,7 +448,7 @@ else:
 else:
     print(sdf.groupby(&quot;plan&quot;)
              .agg(n=(&quot;name&quot;,&quot;count&quot;), avg_income=(&quot;income&quot;,&quot;mean&quot;))
-             .sort_values(&quot;avg_income&quot;, ascending=False).round(0))</code></pre>
+             .sort_values(&quot;avg_income&quot;, ascending=False).round(0))</code></pre></div></div>
 <div class="output stream"><pre>[Stage 16:&gt;                                                         (0 + 2) / 2]</pre></div>
 <div class="output stream"><pre>[Stage 16:=============================&gt;                            (1 + 1) / 2]</pre></div>
 <div class="output stream"><pre>[Stage 18:&gt;                                                         (0 + 0) / 1][Stage 18:&gt;                                                         (0 + 1) / 1]</pre></div>
@@ -458,6 +463,7 @@ else:
 </pre></div>
 <div class="output stream"><pre>                                                                                </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -475,14 +481,14 @@ else:
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">if SPARK_OK:
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="80d9667f">▶ Run in browser</button><pre class="run-code"><code class="language-python">if SPARK_OK:
     plan = (sdf.filter(F.col(&quot;income&quot;) &gt; 40000)
                .groupBy(&quot;city&quot;).count())
     plan.explain()          # shows the optimized physical plan (still lazy!)
     print(&quot;\n--- now the ACTION runs it ---&quot;)
     plan.show()
 else:
-    print(&quot;(explain() is Spark-specific; pandas is eager so there is no plan.)&quot;)</code></pre>
+    print(&quot;(explain() is Spark-specific; pandas is eager so there is no plan.)&quot;)</code></pre></div></div>
 <div class="output stream"><pre>== Physical Plan ==
 AdaptiveSparkPlan isFinalPlan=false
 +- HashAggregate(keys=[city#1], functions=[count(1)])
@@ -509,6 +515,7 @@ AdaptiveSparkPlan isFinalPlan=false
 </pre></div>
 <div class="output stream"><pre>                                                                                </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -517,13 +524,14 @@ AdaptiveSparkPlan isFinalPlan=false
 
 <section>
 <div class="codecell">
-<pre><code class="language-python"># Always release cluster resources when done.
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="c17b0d5a">▶ Run in browser</button><pre class="run-code"><code class="language-python"># Always release cluster resources when done.
 if SPARK_OK:
     spark.stop()
-    print(&quot;Spark session stopped.&quot;)</code></pre>
+    print(&quot;Spark session stopped.&quot;)</code></pre></div></div>
 <div class="output stream"><pre>Spark session stopped.
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -619,7 +627,7 @@ if SPARK_OK:
     <a href="/certificate.html">🎓 Certificate</a>
   </nav>
 
-  <script src="/assets/app.js?v=3"></script>
+  <script src="/assets/app.js?v=5"></script>
 
 </body>
 </html>

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NumPy — DS Bridging Bootcamp</title>
 <meta name="description" content="Module 2: NumPy. Part of the free DS Bridging data science bootcamp.">
-<link rel="stylesheet" href="/assets/style.css?v=3">
+<link rel="stylesheet" href="/assets/style.css?v=5">
 <link rel="manifest" href="/manifest.json">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='9' y='12' width='3.2' height='26' rx='1.4' fill='%237c5cff'/%3E%3Crect x='35.8' y='7' width='3.2' height='31' rx='1.4' fill='%234dd0e1'/%3E%3Cpath d='M4 34 L44 27' stroke='%237c5cff' stroke-width='3.2' stroke-linecap='round'/%3E%3Cpath d='M10.6 13 C18 26, 30 22, 37.4 8.5' stroke='%234dd0e1' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#7c5cff">
@@ -130,7 +130,7 @@
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">import numpy as np                       # load NumPy, nickname it &#x27;np&#x27;
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="53461a58">▶ Run in browser</button><pre class="run-code"><code class="language-python">import numpy as np                       # load NumPy, nickname it &#x27;np&#x27;
 
 prices_list = [100, 200, 300]            # a plain Python list
 prices = np.array([100, 200, 300])       # the same numbers as a NumPy array
@@ -140,13 +140,14 @@ print(&quot;array:&quot;, prices)
 
 # The magic: maths on the WHOLE array at once (no loop!)
 print(&quot;with 16% VAT:&quot;, prices * 1.16)
-print(&quot;all doubled  :&quot;, prices * 2)</code></pre>
+print(&quot;all doubled  :&quot;, prices * 2)</code></pre></div></div>
 <div class="output stream"><pre>list : [100, 200, 300]
 array: [100 200 300]
 with 16% VAT: [116. 232. 348.]
 all doubled  : [200 400 600]
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -179,7 +180,7 @@ all doubled  : [200 400 600]
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">import time
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="1580cab2">▶ Run in browser</button><pre class="run-code"><code class="language-python">import time
 n = 1_000_000                                  # one million numbers
 
 py_list = list(range(n))
@@ -194,12 +195,13 @@ t3 = time.perf_counter()
 
 print(f&quot;Python loop     : {t1 - t0:.4f} seconds&quot;)
 print(f&quot;NumPy vectorized: {t3 - t2:.4f} seconds&quot;)
-print(f&quot;NumPy was about {(t1 - t0) / (t3 - t2):.0f}x faster&quot;)</code></pre>
+print(f&quot;NumPy was about {(t1 - t0) / (t3 - t2):.0f}x faster&quot;)</code></pre></div></div>
 <div class="output stream"><pre>Python loop     : 0.8962 seconds
 NumPy vectorized: 0.1062 seconds
 NumPy was about 8x faster
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -232,7 +234,7 @@ NumPy was about 8x faster
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">a = np.array([1, 2, 3])                    # 1-D: just a row of 3 numbers
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="e01b33e2">▶ Run in browser</button><pre class="run-code"><code class="language-python">a = np.array([1, 2, 3])                    # 1-D: just a row of 3 numbers
 b = np.array([[1.0, 2.0],                  # 2-D: 2 rows, 2 columns (a grid)
               [3.0, 4.0]])
 zeros = np.zeros((2, 3))                   # a 2x3 grid filled with 0.0
@@ -242,13 +244,14 @@ rng = np.random.default_rng(0)             # a random-number generator (seed 0 =
 randoms = rng.normal(0, 1, size=(2, 2))    # 2x2 of random &#x27;normal&#x27; numbers
 
 for name, x in [(&quot;a&quot;, a), (&quot;b&quot;, b), (&quot;zeros&quot;, zeros), (&quot;randoms&quot;, randoms)]:
-    print(f&quot;{name:8s} shape={x.shape}  dtype={x.dtype}&quot;)</code></pre>
+    print(f&quot;{name:8s} shape={x.shape}  dtype={x.dtype}&quot;)</code></pre></div></div>
 <div class="output stream"><pre>a        shape=(3,)  dtype=int64
 b        shape=(2, 2)  dtype=float64
 zeros    shape=(2, 3)  dtype=float64
 randoms  shape=(2, 2)  dtype=float64
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -281,7 +284,7 @@ randoms  shape=(2, 2)  dtype=float64
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">base = np.arange(10)              # array 0,1,2,...,9
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="63c776cf">▶ Run in browser</button><pre class="run-code"><code class="language-python">base = np.arange(10)              # array 0,1,2,...,9
 print(&quot;base       :&quot;, base)
 print(&quot;base[0]    :&quot;, base[0])    # first item (index 0)
 print(&quot;base[2:5]  :&quot;, base[2:5])  # positions 2,3,4  (5 is NOT included)
@@ -292,7 +295,7 @@ print(&quot;base after editing view:&quot;, base)   # ...and base changed too!
 
 safe = base[2:5].copy()           # a real, independent COPY
 safe[:] = -1
-print(&quot;base after editing copy:&quot;, base)    # base is untouched this time</code></pre>
+print(&quot;base after editing copy:&quot;, base)    # base is untouched this time</code></pre></div></div>
 <div class="output stream"><pre>base       : [0 1 2 3 4 5 6 7 8 9]
 base[0]    : 0
 base[2:5]  : [2 3 4]
@@ -300,6 +303,7 @@ base after editing view: [ 0  1 99 99 99  5  6  7  8  9]
 base after editing copy: [ 0  1 99 99 99  5  6  7  8  9]
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -332,7 +336,7 @@ base after editing copy: [ 0  1 99 99 99  5  6  7  8  9]
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">data = np.array([12, -3, 7, 0, -8, 21, 5])
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="274deb4e">▶ Run in browser</button><pre class="run-code"><code class="language-python">data = np.array([12, -3, 7, 0, -8, 21, 5])
 
 mask = data &gt; 0                       # a True/False for each element
 print(&quot;the mask      :&quot;, mask)
@@ -342,7 +346,7 @@ print(&quot;any negative? :&quot;, (data &lt; 0).any())   # is at least one nega
 print(&quot;all positive? :&quot;, (data &gt; 0).all())   # are they ALL positive?
 
 # Combine conditions with &amp; (and), | (or), ~ (not) — wrap each in ( ):
-print(&quot;between 0 and 10:&quot;, data[(data &gt; 0) &amp; (data &lt; 10)])</code></pre>
+print(&quot;between 0 and 10:&quot;, data[(data &gt; 0) &amp; (data &lt; 10)])</code></pre></div></div>
 <div class="output stream"><pre>the mask      : [ True False  True False False  True  True]
 positives only: [12  7 21  5]
 count positive: 4
@@ -351,6 +355,7 @@ all positive? : False
 between 0 and 10: [7 5]
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -383,7 +388,7 @@ between 0 and 10: [7 5]
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">X = np.array([[1.0, 2.0, 3.0],
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="c72518d2">▶ Run in browser</button><pre class="run-code"><code class="language-python">X = np.array([[1.0, 2.0, 3.0],
               [4.0, 5.0, 6.0],
               [7.0, 8.0, 9.0]])
 
@@ -392,7 +397,7 @@ print(&quot;column means:&quot;, col_means)
 
 centered = X - col_means            # subtract that row of means from EVERY row
 print(&quot;centered:\n&quot;, centered)
-print(&quot;new column means (~0):&quot;, centered.mean(axis=0).round(10))</code></pre>
+print(&quot;new column means (~0):&quot;, centered.mean(axis=0).round(10))</code></pre></div></div>
 <div class="output stream"><pre>column means: [4. 5. 6.]
 centered:
  [[-3. -3. -3.]
@@ -401,6 +406,7 @@ centered:
 new column means (~0): [0. 0. 0.]
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -413,11 +419,11 @@ new column means (~0): [0. 0. 0.]
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">col_std = X.std(axis=0)                     # spread of each column
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="8997c5d1">▶ Run in browser</button><pre class="run-code"><code class="language-python">col_std = X.std(axis=0)                     # spread of each column
 standardized = (X - col_means) / col_std     # centre, then scale — &#x27;standardizing&#x27;
 print(&quot;standardized:\n&quot;, standardized.round(3))
 print(&quot;means ~0:&quot;, standardized.mean(axis=0).round(10))
-print(&quot;stds  ~1:&quot;, standardized.std(axis=0).round(10))</code></pre>
+print(&quot;stds  ~1:&quot;, standardized.std(axis=0).round(10))</code></pre></div></div>
 <div class="output stream"><pre>standardized:
  [[-1.225 -1.225 -1.225]
  [ 0.     0.     0.   ]
@@ -426,6 +432,7 @@ means ~0: [0. 0. 0.]
 stds  ~1: [1. 1. 1.]
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -446,18 +453,19 @@ stds  ~1: [1. 1. 1.]
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">M = np.array([[1, 2, 3],
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="44534088">▶ Run in browser</button><pre class="run-code"><code class="language-python">M = np.array([[1, 2, 3],
               [4, 5, 6]])
 print(&quot;M shape:&quot;, M.shape)                       # (2, 3)  -&gt; 2 rows, 3 cols
 print(&quot;sum axis=0 (down rows -&gt; per column):&quot;, M.sum(axis=0))  # [5, 7, 9]
 print(&quot;sum axis=1 (across cols -&gt; per row) :&quot;, M.sum(axis=1))  # [6, 15]
-print(&quot;sum with no axis (everything)       :&quot;, M.sum())         # 21</code></pre>
+print(&quot;sum with no axis (everything)       :&quot;, M.sum())         # 21</code></pre></div></div>
 <div class="output stream"><pre>M shape: (2, 3)
 sum axis=0 (down rows -&gt; per column): [5 7 9]
 sum axis=1 (across cols -&gt; per row) : [ 6 15]
 sum with no axis (everything)       : 21
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -482,13 +490,13 @@ sum with no axis (everything)       : 21
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">v = np.arange(12)                    # 0..11  (12 numbers)
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="6ae992e4">▶ Run in browser</button><pre class="run-code"><code class="language-python">v = np.arange(12)                    # 0..11  (12 numbers)
 print(&quot;original shape:&quot;, v.shape)    # (12,)
 
 print(&quot;as 3x4:\n&quot;, v.reshape(3, 4))  # same 12 numbers, arranged 3 rows x 4 cols
 
 col = v.reshape(-1, 1)               # -1 =&gt; &quot;figure out the rows&quot;; 1 =&gt; one column
-print(&quot;as a single column, first 4 rows:\n&quot;, col[:4], &quot;...&quot;)</code></pre>
+print(&quot;as a single column, first 4 rows:\n&quot;, col[:4], &quot;...&quot;)</code></pre></div></div>
 <div class="output stream"><pre>original shape: (12,)
 as 3x4:
  [[ 0  1  2  3]
@@ -501,6 +509,7 @@ as a single column, first 4 rows:
  [3]] ...
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -529,7 +538,7 @@ as a single column, first 4 rows:
 
 <section>
 <div class="codecell">
-<pre><code class="language-python"># List comprehension — build a list in one readable line (a compact for-loop):
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="f98bff9f">▶ Run in browser</button><pre class="run-code"><code class="language-python"># List comprehension — build a list in one readable line (a compact for-loop):
 squares = [x**2 for x in range(6)]
 print(&quot;squares:&quot;, squares)
 
@@ -545,7 +554,7 @@ for name, score in zip(names, scores):
 
 # f-string formatting — clean reports (:.2% shows a percentage with 2 decimals):
 acc = 0.8072
-print(f&quot;accuracy = {acc:.2%}&quot;)     # -&gt; accuracy = 80.72%</code></pre>
+print(f&quot;accuracy = {acc:.2%}&quot;)     # -&gt; accuracy = 80.72%</code></pre></div></div>
 <div class="output stream"><pre>squares: [0, 1, 4, 9, 16, 25]
 0 Ann
 1 Ben
@@ -556,6 +565,7 @@ Cid scored 88
 accuracy = 80.72%
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -580,12 +590,12 @@ accuracy = 80.72%
 
 <section>
 <div class="codecell">
-<pre><code class="language-python"># Scratch space — try the exercises here before peeking anywhere.
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="4e1b5d9a">▶ Run in browser</button><pre class="run-code"><code class="language-python"># Scratch space — try the exercises here before peeking anywhere.
 rng = np.random.default_rng(7)
 grid = rng.integers(0, 10, size=(5, 5))
 print(grid)
 print(&quot;col means :&quot;, grid.mean(axis=0).round(2))
-print(&quot;row maxima:&quot;, grid.max(axis=1))</code></pre>
+print(&quot;row maxima:&quot;, grid.max(axis=1))</code></pre></div></div>
 <div class="output stream"><pre>[[9 6 6 8 5]
  [7 8 2 0 3]
  [2 8 9 0 4]
@@ -595,6 +605,7 @@ col means : [6.8 5.2 5.4 2.2 4.6]
 row maxima: [9 8 9 8 8]
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -653,7 +664,7 @@ row maxima: [9 8 9 8 8]
     <a href="/certificate.html">🎓 Certificate</a>
   </nav>
 
-  <script src="/assets/app.js?v=3"></script>
+  <script src="/assets/app.js?v=5"></script>
 
 </body>
 </html>

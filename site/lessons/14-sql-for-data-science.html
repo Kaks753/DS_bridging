@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SQL for Data Science — DS Bridging Bootcamp</title>
 <meta name="description" content="Module 15: SQL for Data Science. Part of the free DS Bridging data science bootcamp.">
-<link rel="stylesheet" href="/assets/style.css?v=3">
+<link rel="stylesheet" href="/assets/style.css?v=5">
 <link rel="manifest" href="/manifest.json">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='9' y='12' width='3.2' height='26' rx='1.4' fill='%237c5cff'/%3E%3Crect x='35.8' y='7' width='3.2' height='31' rx='1.4' fill='%234dd0e1'/%3E%3Cpath d='M4 34 L44 27' stroke='%237c5cff' stroke-width='3.2' stroke-linecap='round'/%3E%3Cpath d='M10.6 13 C18 26, 30 22, 37.4 8.5' stroke='%234dd0e1' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#7c5cff">
@@ -119,7 +119,7 @@
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">import sqlite3
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="5c173e2f">▶ Run in browser</button><pre class="run-code"><code class="language-python">import sqlite3
 import pandas as pd
 
 # Load our CSVs into an in-memory SQLite database
@@ -140,7 +140,7 @@ def q(sql):
     return pd.read_sql_query(sql, con)
 
 print(&quot;tables:&quot;, q(&quot;SELECT name FROM sqlite_master WHERE type=&#x27;table&#x27;&quot;)[&quot;name&quot;].tolist())
-q(&quot;SELECT customer_id, age, city, plan, monthly_spend, churn FROM customers LIMIT 5&quot;)</code></pre>
+q(&quot;SELECT customer_id, age, city, plan, monthly_spend, churn FROM customers LIMIT 5&quot;)</code></pre></div></div>
 <div class="output stream"><pre>tables: [&#x27;customers&#x27;, &#x27;cities&#x27;]
 </pre></div>
 <div class="output result"><pre>   customer_id   age     city     plan  monthly_spend  churn
@@ -150,6 +150,7 @@ q(&quot;SELECT customer_id, age, city, plan, monthly_spend, churn FROM customers
 3            4  44.0  Mombasa  Premium          23.34      0
 4            5  18.0  Nairobi    Basic          12.17      1</pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -193,14 +194,14 @@ q(&quot;SELECT customer_id, age, city, plan, monthly_spend, churn FROM customers
 
 <section>
 <div class="codecell">
-<pre><code class="language-python"># WHERE filters rows BEFORE grouping
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="82a1645e">▶ Run in browser</button><pre class="run-code"><code class="language-python"># WHERE filters rows BEFORE grouping
 q(&#x27;&#x27;&#x27;
 SELECT city, plan, monthly_spend
 FROM customers
 WHERE monthly_spend &gt; 100 AND plan = &#x27;Premium&#x27;
 ORDER BY monthly_spend DESC
 LIMIT 5
-&#x27;&#x27;&#x27;)</code></pre>
+&#x27;&#x27;&#x27;)</code></pre></div></div>
 <div class="output result"><pre>      city     plan  monthly_spend
 0  Nairobi  Premium         236.80
 1  Nairobi  Premium         202.72
@@ -208,6 +209,7 @@ LIMIT 5
 3   Kisumu  Premium         186.77
 4  Nairobi  Premium         141.83</pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -220,7 +222,7 @@ LIMIT 5
 
 <section>
 <div class="codecell">
-<pre><code class="language-python"># Churn rate &amp; average spend per plan.
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="0f3aea92">▶ Run in browser</button><pre class="run-code"><code class="language-python"># Churn rate &amp; average spend per plan.
 # Neat trick: AVG of a 0/1 column IS the rate — same idea as in pandas.
 q(&#x27;&#x27;&#x27;
 SELECT plan,
@@ -230,24 +232,25 @@ SELECT plan,
 FROM customers
 GROUP BY plan
 ORDER BY churn_rate DESC
-&#x27;&#x27;&#x27;)</code></pre>
+&#x27;&#x27;&#x27;)</code></pre></div></div>
 <div class="output result"><pre>       plan  n_customers  avg_spend  churn_rate
 0     Basic          249      68.28       0.406
 1   Premium           95      63.58       0.242
 2  Standard          156      72.65       0.212</pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
 <div class="codecell">
-<pre><code class="language-python"># HAVING: keep only cities with more than 50 customers (a filter on the GROUP)
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="eb715b1e">▶ Run in browser</button><pre class="run-code"><code class="language-python"># HAVING: keep only cities with more than 50 customers (a filter on the GROUP)
 q(&#x27;&#x27;&#x27;
 SELECT city, COUNT(*) AS n
 FROM customers
 GROUP BY city
 HAVING COUNT(*) &gt; 50
 ORDER BY n DESC
-&#x27;&#x27;&#x27;)</code></pre>
+&#x27;&#x27;&#x27;)</code></pre></div></div>
 <div class="output result"><pre>      city    n
 0  Nairobi  208
 1  Mombasa  102
@@ -255,6 +258,7 @@ ORDER BY n DESC
 3   Kisumu   69
 4  Eldoret   51</pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -279,13 +283,13 @@ ORDER BY n DESC
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">q(&#x27;&#x27;&#x27;
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="aec62222">▶ Run in browser</button><pre class="run-code"><code class="language-python">q(&#x27;&#x27;&#x27;
 SELECT c.customer_id, c.city, ci.region, c.plan, c.monthly_spend
 FROM customers AS c
 LEFT JOIN cities AS ci
        ON c.city = ci.city
 LIMIT 5
-&#x27;&#x27;&#x27;)</code></pre>
+&#x27;&#x27;&#x27;)</code></pre></div></div>
 <div class="output result"><pre>   customer_id     city       region     plan  monthly_spend
 0            1   Kisumu       Nyanza    Basic         186.65
 1            2   Nakuru  Rift Valley    Basic          76.83
@@ -293,11 +297,12 @@ LIMIT 5
 3            4  Mombasa        Coast  Premium          23.34
 4            5  Nairobi      Central    Basic          12.17</pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
 <div class="codecell">
-<pre><code class="language-python"># Aggregate AFTER joining: churn rate by region
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="586ba68e">▶ Run in browser</button><pre class="run-code"><code class="language-python"># Aggregate AFTER joining: churn rate by region
 q(&#x27;&#x27;&#x27;
 SELECT ci.region,
        COUNT(*)               AS n_customers,
@@ -306,13 +311,14 @@ FROM customers AS c
 LEFT JOIN cities AS ci ON c.city = ci.city
 GROUP BY ci.region
 ORDER BY churn_rate DESC
-&#x27;&#x27;&#x27;)</code></pre>
+&#x27;&#x27;&#x27;)</code></pre></div></div>
 <div class="output result"><pre>        region  n_customers  churn_rate
 0       Nyanza           69       0.362
 1      Central          208       0.341
 2  Rift Valley          121       0.306
 3        Coast          102       0.235</pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -344,14 +350,14 @@ ORDER BY churn_rate DESC
 
 <section>
 <div class="codecell">
-<pre><code class="language-python"># Subquery: customers spending above the overall average
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="44767ce6">▶ Run in browser</button><pre class="run-code"><code class="language-python"># Subquery: customers spending above the overall average
 q(&#x27;&#x27;&#x27;
 SELECT customer_id, plan, monthly_spend
 FROM customers
 WHERE monthly_spend &gt; (SELECT AVG(monthly_spend) FROM customers)
 ORDER BY monthly_spend DESC
 LIMIT 5
-&#x27;&#x27;&#x27;)</code></pre>
+&#x27;&#x27;&#x27;)</code></pre></div></div>
 <div class="output result"><pre>   customer_id      plan  monthly_spend
 0          347  Standard         427.55
 1           54  Standard         244.80
@@ -359,11 +365,12 @@ LIMIT 5
 3          254     Basic         237.17
 4          151   Premium         236.80</pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
 <div class="codecell">
-<pre><code class="language-python"># CTE: same idea per PLAN, but readable top-to-bottom
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="b69fd1a6">▶ Run in browser</button><pre class="run-code"><code class="language-python"># CTE: same idea per PLAN, but readable top-to-bottom
 q(&#x27;&#x27;&#x27;
 WITH plan_stats AS (
     SELECT plan, AVG(monthly_spend) AS plan_avg_spend
@@ -377,7 +384,7 @@ FROM customers AS c
 JOIN plan_stats AS p ON c.plan = p.plan
 ORDER BY vs_plan_avg DESC
 LIMIT 5
-&#x27;&#x27;&#x27;)</code></pre>
+&#x27;&#x27;&#x27;)</code></pre></div></div>
 <div class="output result"><pre>   customer_id      plan  monthly_spend  plan_avg  vs_plan_avg
 0          347  Standard         427.55     72.65       354.90
 1            7     Basic         242.23     68.28       173.95
@@ -385,6 +392,7 @@ LIMIT 5
 3           54  Standard         244.80     72.65       172.15
 4          254     Basic         237.17     68.28       168.89</pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -409,14 +417,14 @@ LIMIT 5
 
 <section>
 <div class="codecell">
-<pre><code class="language-python"># Rank customers by spend WITHIN each plan (top spender in a plan = rank 1)
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="b814301b">▶ Run in browser</button><pre class="run-code"><code class="language-python"># Rank customers by spend WITHIN each plan (top spender in a plan = rank 1)
 q(&#x27;&#x27;&#x27;
 SELECT customer_id, plan, monthly_spend,
        RANK() OVER (PARTITION BY plan ORDER BY monthly_spend DESC) AS spend_rank
 FROM customers
 ORDER BY plan, spend_rank
 LIMIT 9
-&#x27;&#x27;&#x27;)</code></pre>
+&#x27;&#x27;&#x27;)</code></pre></div></div>
 <div class="output result"><pre>   customer_id   plan  monthly_spend  spend_rank
 0            7  Basic         242.23           1
 1          254  Basic         237.17           2
@@ -428,11 +436,12 @@ LIMIT 9
 7            1  Basic         186.65           8
 8           25  Basic         183.64           9</pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
 <div class="codecell">
-<pre><code class="language-python"># Attach each plan&#x27;s average to EVERY row (no GROUP BY collapse) and compute the gap
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="6e6c7e79">▶ Run in browser</button><pre class="run-code"><code class="language-python"># Attach each plan&#x27;s average to EVERY row (no GROUP BY collapse) and compute the gap
 q(&#x27;&#x27;&#x27;
 SELECT customer_id, plan, monthly_spend,
        ROUND(AVG(monthly_spend) OVER (PARTITION BY plan), 2) AS plan_avg,
@@ -440,7 +449,7 @@ SELECT customer_id, plan, monthly_spend,
 FROM customers
 ORDER BY diff DESC
 LIMIT 5
-&#x27;&#x27;&#x27;)</code></pre>
+&#x27;&#x27;&#x27;)</code></pre></div></div>
 <div class="output result"><pre>   customer_id      plan  monthly_spend  plan_avg    diff
 0          347  Standard         427.55     72.65  354.90
 1            7     Basic         242.23     68.28  173.95
@@ -448,6 +457,7 @@ LIMIT 5
 3           54  Standard         244.80     72.65  172.15
 4          254     Basic         237.17     68.28  168.89</pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -488,19 +498,20 @@ LIMIT 5
 
 <section>
 <div class="codecell">
-<pre><code class="language-python"># Worked example of a common interview move: conditional aggregation (a pivot in SQL)
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="f9def4f3">▶ Run in browser</button><pre class="run-code"><code class="language-python"># Worked example of a common interview move: conditional aggregation (a pivot in SQL)
 q(&#x27;&#x27;&#x27;
 SELECT plan,
        SUM(CASE WHEN churn = 1 THEN 1 ELSE 0 END) AS churned,
        SUM(CASE WHEN churn = 0 THEN 1 ELSE 0 END) AS stayed
 FROM customers
 GROUP BY plan
-&#x27;&#x27;&#x27;)</code></pre>
+&#x27;&#x27;&#x27;)</code></pre></div></div>
 <div class="output result"><pre>       plan  churned  stayed
 0     Basic      101     148
 1   Premium       23      72
 2  Standard       33     123</pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -513,11 +524,12 @@ GROUP BY plan
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">con.close()   # always close the connection when done
-print(&quot;connection closed — module complete&quot;)</code></pre>
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="fe78bc6e">▶ Run in browser</button><pre class="run-code"><code class="language-python">con.close()   # always close the connection when done
+print(&quot;connection closed — module complete&quot;)</code></pre></div></div>
 <div class="output stream"><pre>connection closed — module complete
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -573,7 +585,7 @@ print(&quot;connection closed — module complete&quot;)</code></pre>
     <a href="/certificate.html">🎓 Certificate</a>
   </nav>
 
-  <script src="/assets/app.js?v=3"></script>
+  <script src="/assets/app.js?v=5"></script>
 
 </body>
 </html>

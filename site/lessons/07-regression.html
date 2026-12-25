@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Regression — DS Bridging Bootcamp</title>
 <meta name="description" content="Module 8: Regression. Part of the free DS Bridging data science bootcamp.">
-<link rel="stylesheet" href="/assets/style.css?v=3">
+<link rel="stylesheet" href="/assets/style.css?v=5">
 <link rel="manifest" href="/manifest.json">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='9' y='12' width='3.2' height='26' rx='1.4' fill='%237c5cff'/%3E%3Crect x='35.8' y='7' width='3.2' height='31' rx='1.4' fill='%234dd0e1'/%3E%3Cpath d='M4 34 L44 27' stroke='%237c5cff' stroke-width='3.2' stroke-linecap='round'/%3E%3Cpath d='M10.6 13 C18 26, 30 22, 37.4 8.5' stroke='%234dd0e1' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#7c5cff">
@@ -123,7 +123,7 @@
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">import numpy as np
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="30505f99">▶ Run in browser</button><pre class="run-code"><code class="language-python">import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
@@ -135,7 +135,7 @@ from sklearn.preprocessing import StandardScaler
 sns.set_theme(style=&quot;whitegrid&quot;)
 df = pd.read_csv(&quot;../data/house_prices.csv&quot;)
 print(&quot;shape:&quot;, df.shape)
-df.head()</code></pre>
+df.head()</code></pre></div></div>
 <div class="output stream"><pre>shape: (400, 5)
 </pre></div>
 <div class="output result"><pre>   size_sqft  bedrooms  age_years  dist_center_km     price
@@ -145,6 +145,7 @@ df.head()</code></pre>
 3     1190.0         1         54            3.43  269103.0
 4     1296.0         2         34            8.55  227354.0</pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -204,7 +205,7 @@ df.head()</code></pre>
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">x = df[&quot;size_sqft&quot;].values
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="05098216">▶ Run in browser</button><pre class="run-code"><code class="language-python">x = df[&quot;size_sqft&quot;].values
 y = df[&quot;price&quot;].values
 
 # Design matrix: a column of 1s (for the intercept) next to the feature
@@ -216,13 +217,14 @@ print(f&quot;from scratch:  intercept = {beta[0]:,.1f}, slope = {beta[1]:.2f}&qu
 
 lr = LinearRegression().fit(x.reshape(-1, 1), y)
 print(f&quot;scikit-learn:  intercept = {lr.intercept_:,.1f}, slope = {lr.coef_[0]:.2f}&quot;)
-print(&quot;\nSame numbers -&gt; OLS is just linear algebra, not magic.&quot;)</code></pre>
+print(&quot;\nSame numbers -&gt; OLS is just linear algebra, not magic.&quot;)</code></pre></div></div>
 <div class="output stream"><pre>from scratch:  intercept = 34,396.0, slope = 187.51
 scikit-learn:  intercept = 34,396.0, slope = 187.51
 
 Same numbers -&gt; OLS is just linear algebra, not magic.
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -231,14 +233,15 @@ Same numbers -&gt; OLS is just linear algebra, not magic.
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">plt.figure(figsize=(7, 4.5))
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="56785539">▶ Run in browser</button><pre class="run-code"><code class="language-python">plt.figure(figsize=(7, 4.5))
 plt.scatter(x, y, alpha=0.5, label=&quot;data&quot;)
 xs = np.linspace(x.min(), x.max(), 100)
 plt.plot(xs, beta[0] + beta[1]*xs, &quot;r&quot;, lw=2, label=&quot;OLS fit&quot;)
 plt.xlabel(&quot;size (sqft)&quot;); plt.ylabel(&quot;price&quot;); plt.legend()
-plt.title(f&quot;Each extra sqft is worth about +{beta[1]:.0f} in price&quot;); plt.show()</code></pre>
+plt.title(f&quot;Each extra sqft is worth about +{beta[1]:.0f} in price&quot;); plt.show()</code></pre></div></div>
 <figure class="notebook-figure"><img src="/assets/img/07-regression-01.png" loading="lazy" decoding="async" alt="Lesson output figure 1"><figcaption>Figure 1</figcaption></figure>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -262,7 +265,7 @@ plt.title(f&quot;Each extra sqft is worth about +{beta[1]:.0f} in price&quot;); 
 
 <section>
 <div class="codecell">
-<pre><code class="language-python"># Four toy houses: size (100s of sqft) -&gt; price (10k)
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="9bb396e4">▶ Run in browser</button><pre class="run-code"><code class="language-python"># Four toy houses: size (100s of sqft) -&gt; price (10k)
 xs = np.array([1.0, 2.0, 3.0, 4.0])
 ys = np.array([2.0, 3.0, 5.0, 4.0])
 
@@ -281,7 +284,7 @@ print(f&quot;step 5  intercept = {ybar} - {slope}*{xbar} = {intercept}&quot;)
 
 # verify against numpy&#x27;s polyfit
 m, b = np.polyfit(xs, ys, 1)
-print(f&quot;\nnumpy check: slope = {m:.4f}, intercept = {b:.4f}&quot;)</code></pre>
+print(f&quot;\nnumpy check: slope = {m:.4f}, intercept = {b:.4f}&quot;)</code></pre></div></div>
 <div class="output stream"><pre>step 1  means:      x̄ = 2.5, ȳ = 3.5
 step 2  numerator Σ(x-x̄)(y-ȳ) = 4.0
 step 3  denominator Σ(x-x̄)²   = 5.0
@@ -291,6 +294,7 @@ step 5  intercept = 3.5 - 0.8*2.5 = 1.5
 numpy check: slope = 0.8000, intercept = 1.5000
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -307,7 +311,7 @@ numpy check: slope = 0.8000, intercept = 1.5000
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">features = [&quot;size_sqft&quot;, &quot;bedrooms&quot;, &quot;age_years&quot;, &quot;dist_center_km&quot;]
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="bb34d27e">▶ Run in browser</button><pre class="run-code"><code class="language-python">features = [&quot;size_sqft&quot;, &quot;bedrooms&quot;, &quot;age_years&quot;, &quot;dist_center_km&quot;]
 X = df[features]
 y = df[&quot;price&quot;]
 
@@ -322,7 +326,7 @@ pred = model.predict(X_te_s)
 
 coefs = pd.Series(model.coef_, index=features).sort_values(key=abs, ascending=False)
 print(&quot;Standardized coefficients (impact per 1 std of the feature):&quot;)
-print(coefs.round(0))</code></pre>
+print(coefs.round(0))</code></pre></div></div>
 <div class="output stream"><pre>Standardized coefficients (impact per 1 std of the feature):
 size_sqft         92135.0
 bedrooms          22070.0
@@ -331,6 +335,7 @@ age_years        -14104.0
 dtype: float64
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -351,18 +356,19 @@ dtype: float64
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">mae  = mean_absolute_error(y_te, pred)
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="3aa8d447">▶ Run in browser</button><pre class="run-code"><code class="language-python">mae  = mean_absolute_error(y_te, pred)
 mse  = mean_squared_error(y_te, pred)
 rmse = np.sqrt(mse)
 r2   = r2_score(y_te, pred)
 print(f&quot;MAE  = {mae:,.0f}   (typical miss, in price units)&quot;)
 print(f&quot;RMSE = {rmse:,.0f}   (miss, but big errors weigh more)&quot;)
-print(f&quot;R2   = {r2:.3f}   -&gt; explains {r2*100:.1f}% of price variance&quot;)</code></pre>
+print(f&quot;R2   = {r2:.3f}   -&gt; explains {r2*100:.1f}% of price variance&quot;)</code></pre></div></div>
 <div class="output stream"><pre>MAE  = 20,520   (typical miss, in price units)
 RMSE = 25,870   (miss, but big errors weigh more)
 R2   = 0.910   -&gt; explains 91.0% of price variance
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -388,16 +394,17 @@ R2   = 0.910   -&gt; explains 91.0% of price variance
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">resid = y_te - pred
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="da082242">▶ Run in browser</button><pre class="run-code"><code class="language-python">resid = y_te - pred
 fig, ax = plt.subplots(1, 2, figsize=(12, 4))
 ax[0].scatter(pred, resid, alpha=0.5); ax[0].axhline(0, color=&quot;red&quot;, ls=&quot;--&quot;)
 ax[0].set_xlabel(&quot;predicted&quot;); ax[0].set_ylabel(&quot;residual (actual - predicted)&quot;)
 ax[0].set_title(&quot;Residuals vs predicted (want: shapeless cloud around 0)&quot;)
 sns.histplot(resid, kde=True, ax=ax[1], color=&quot;steelblue&quot;)
 ax[1].set_title(&quot;Residual distribution (want: ~normal, centred on 0)&quot;)
-plt.tight_layout(); plt.show()</code></pre>
+plt.tight_layout(); plt.show()</code></pre></div></div>
 <figure class="notebook-figure"><img src="/assets/img/07-regression-02.png" loading="lazy" decoding="async" alt="Lesson output figure 2"><figcaption>Figure 2</figcaption></figure>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -436,19 +443,20 @@ plt.tight_layout(); plt.show()</code></pre>
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">for name, mdl in [(&quot;OLS&quot;,            LinearRegression()),
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="dd259b36">▶ Run in browser</button><pre class="run-code"><code class="language-python">for name, mdl in [(&quot;OLS&quot;,            LinearRegression()),
                   (&quot;Ridge(a=10)&quot;,    Ridge(alpha=10)),
                   (&quot;Lasso(a=1000)&quot;,  Lasso(alpha=1000, max_iter=10000))]:
     mdl.fit(X_tr_s, y_tr)
     p = mdl.predict(X_te_s)
     print(f&quot;{name:14s} R2={r2_score(y_te, p):.3f}  &quot;
           f&quot;RMSE={np.sqrt(mean_squared_error(y_te, p)):,.0f}  &quot;
-          f&quot;coefs={np.round(mdl.coef_, 0)}&quot;)</code></pre>
+          f&quot;coefs={np.round(mdl.coef_, 0)}&quot;)</code></pre></div></div>
 <div class="output stream"><pre>OLS            R2=0.910  RMSE=25,870  coefs=[ 92135.  22070. -14104. -21319.]
 Ridge(a=10)    R2=0.911  RMSE=25,762  coefs=[ 89415.  21580. -13732. -21079.]
 Lasso(a=1000)  R2=0.912  RMSE=25,631  coefs=[ 91337.  21115. -13184. -20482.]
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -545,7 +553,7 @@ Lasso(a=1000)  R2=0.912  RMSE=25,631  coefs=[ 91337.  21115. -13184. -20482.]
     <a href="/certificate.html">🎓 Certificate</a>
   </nav>
 
-  <script src="/assets/app.js?v=3"></script>
+  <script src="/assets/app.js?v=5"></script>
 
 </body>
 </html>

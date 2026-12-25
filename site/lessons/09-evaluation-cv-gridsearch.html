@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Evaluation & CV/GridSearch — DS Bridging Bootcamp</title>
 <meta name="description" content="Module 10: Evaluation & CV/GridSearch. Part of the free DS Bridging data science bootcamp.">
-<link rel="stylesheet" href="/assets/style.css?v=3">
+<link rel="stylesheet" href="/assets/style.css?v=5">
 <link rel="manifest" href="/manifest.json">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='9' y='12' width='3.2' height='26' rx='1.4' fill='%237c5cff'/%3E%3Crect x='35.8' y='7' width='3.2' height='31' rx='1.4' fill='%234dd0e1'/%3E%3Cpath d='M4 34 L44 27' stroke='%237c5cff' stroke-width='3.2' stroke-linecap='round'/%3E%3Cpath d='M10.6 13 C18 26, 30 22, 37.4 8.5' stroke='%234dd0e1' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#7c5cff">
@@ -122,7 +122,7 @@
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">import numpy as np
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="8f35a02d">▶ Run in browser</button><pre class="run-code"><code class="language-python">import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
@@ -140,10 +140,11 @@ from sklearn.metrics import f1_score
 
 sns.set_theme(style=&quot;whitegrid&quot;)
 df = pd.read_csv(&quot;../data/customers_clean.csv&quot;)
-print(&quot;loaded:&quot;, df.shape)</code></pre>
+print(&quot;loaded:&quot;, df.shape)</code></pre></div></div>
 <div class="output stream"><pre>loaded: (500, 16)
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -184,7 +185,7 @@ print(&quot;loaded:&quot;, df.shape)</code></pre>
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">features_num = [&quot;age&quot;, &quot;income&quot;, &quot;tenure_months&quot;, &quot;monthly_spend&quot;, &quot;support_calls&quot;]
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="01a79f9f">▶ Run in browser</button><pre class="run-code"><code class="language-python">features_num = [&quot;age&quot;, &quot;income&quot;, &quot;tenure_months&quot;, &quot;monthly_spend&quot;, &quot;support_calls&quot;]
 X = df[features_num]; y = df[&quot;churn&quot;]
 X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.2,
                                           random_state=42, stratify=y)
@@ -193,11 +194,12 @@ model = LogisticRegression(max_iter=1000, class_weight=&quot;balanced&quot;)
 cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
 scores = cross_val_score(model, X_tr, y_tr, cv=cv, scoring=&quot;f1&quot;)
 print(&quot;F1 per fold:&quot;, np.round(scores, 3))
-print(f&quot;CV F1 = {scores.mean():.3f} ± {scores.std():.3f}&quot;)</code></pre>
+print(f&quot;CV F1 = {scores.mean():.3f} ± {scores.std():.3f}&quot;)</code></pre></div></div>
 <div class="output stream"><pre>F1 per fold: [0.576 0.542 0.557 0.655 0.594]
 CV F1 = 0.585 ± 0.039
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -234,7 +236,7 @@ CV F1 = 0.585 ± 0.039
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">num_features = [&quot;age&quot;, &quot;income&quot;, &quot;tenure_months&quot;, &quot;monthly_spend&quot;, &quot;support_calls&quot;]
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="5995a45e">▶ Run in browser</button><pre class="run-code"><code class="language-python">num_features = [&quot;age&quot;, &quot;income&quot;, &quot;tenure_months&quot;, &quot;monthly_spend&quot;, &quot;support_calls&quot;]
 cat_features = [&quot;city&quot;, &quot;plan&quot;]
 
 X = df[num_features + cat_features]
@@ -261,10 +263,11 @@ clf = Pipeline([
 ])
 
 clf.fit(X_tr, y_tr)
-print(&quot;Test F1 (full pipeline):&quot;, round(f1_score(y_te, clf.predict(X_te)), 3))</code></pre>
+print(&quot;Test F1 (full pipeline):&quot;, round(f1_score(y_te, clf.predict(X_te)), 3))</code></pre></div></div>
 <div class="output stream"><pre>Test F1 (full pipeline): 0.575
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -296,7 +299,7 @@ print(&quot;Test F1 (full pipeline):&quot;, round(f1_score(y_te, clf.predict(X_t
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">param_grid = {
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="12fe4949">▶ Run in browser</button><pre class="run-code"><code class="language-python">param_grid = {
     &quot;model__C&quot;: [0.01, 0.1, 1, 10, 100],       # inverse regularization strength
     &quot;model__penalty&quot;: [&quot;l2&quot;],
 }
@@ -305,12 +308,13 @@ grid.fit(X_tr, y_tr)
 
 print(&quot;best params:&quot;, grid.best_params_)
 print(&quot;best CV F1 :&quot;, round(grid.best_score_, 3))
-print(&quot;test F1    :&quot;, round(f1_score(y_te, grid.predict(X_te)), 3))</code></pre>
+print(&quot;test F1    :&quot;, round(f1_score(y_te, grid.predict(X_te)), 3))</code></pre></div></div>
 <div class="output stream"><pre>best params: {&#x27;model__C&#x27;: 100, &#x27;model__penalty&#x27;: &#x27;l2&#x27;}
 best CV F1 : 0.571
 test F1    : 0.592
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -323,7 +327,7 @@ test F1    : 0.592
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">from scipy.stats import randint
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="e427ec69">▶ Run in browser</button><pre class="run-code"><code class="language-python">from scipy.stats import randint
 rf_pipe = Pipeline([(&quot;prep&quot;, preprocess),
                     (&quot;model&quot;, RandomForestClassifier(random_state=42,
                                                      class_weight=&quot;balanced&quot;))])
@@ -337,12 +341,13 @@ rand = RandomizedSearchCV(rf_pipe, rf_dist, n_iter=15, cv=5,
 rand.fit(X_tr, y_tr)
 print(&quot;best params:&quot;, rand.best_params_)
 print(&quot;best CV F1 :&quot;, round(rand.best_score_, 3))
-print(&quot;test F1    :&quot;, round(f1_score(y_te, rand.predict(X_te)), 3))</code></pre>
+print(&quot;test F1    :&quot;, round(f1_score(y_te, rand.predict(X_te)), 3))</code></pre></div></div>
 <div class="output stream"><pre>best params: {&#x27;model__max_depth&#x27;: 12, &#x27;model__min_samples_leaf&#x27;: 9, &#x27;model__n_estimators&#x27;: 152}
 best CV F1 : 0.55
 test F1    : 0.5
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -367,7 +372,7 @@ test F1    : 0.5
 
 <section>
 <div class="codecell">
-<pre><code class="language-python"># Validation curve over Random Forest depth (numeric-only for a clean view)
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="74dda08e">▶ Run in browser</button><pre class="run-code"><code class="language-python"># Validation curve over Random Forest depth (numeric-only for a clean view)
 Xn = df[num_features].fillna(df[num_features].median())
 depths = [1, 2, 3, 5, 8, 12, 20, None]
 depth_vals = [d if d is not None else 25 for d in depths]
@@ -381,14 +386,15 @@ plt.figure(figsize=(7, 4))
 plt.plot(depth_vals, train_sc.mean(1), &quot;o-&quot;, label=&quot;train F1&quot;)
 plt.plot(depth_vals, val_sc.mean(1),   &quot;o-&quot;, label=&quot;validation F1&quot;)
 plt.xlabel(&quot;max_depth&quot;); plt.ylabel(&quot;F1&quot;)
-plt.title(&quot;Validation curve: the widening gap IS overfitting&quot;); plt.legend(); plt.show()</code></pre>
+plt.title(&quot;Validation curve: the widening gap IS overfitting&quot;); plt.legend(); plt.show()</code></pre></div></div>
 <figure class="notebook-figure"><img src="/assets/img/09-evaluation-cv-gridsearch-01.png" loading="lazy" decoding="async" alt="Lesson output figure 1"><figcaption>Figure 1</figcaption></figure>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
 <div class="codecell">
-<pre><code class="language-python"># Learning curve: would MORE data actually help?
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="9bef2fc9">▶ Run in browser</button><pre class="run-code"><code class="language-python"># Learning curve: would MORE data actually help?
 sizes, tr_sc, va_sc = learning_curve(
     LogisticRegression(max_iter=1000, class_weight=&quot;balanced&quot;),
     Xn, y, cv=5, scoring=&quot;f1&quot;,
@@ -398,9 +404,10 @@ plt.plot(sizes, tr_sc.mean(1), &quot;o-&quot;, label=&quot;train&quot;)
 plt.plot(sizes, va_sc.mean(1), &quot;o-&quot;, label=&quot;validation&quot;)
 plt.xlabel(&quot;training examples&quot;); plt.ylabel(&quot;F1&quot;)
 plt.title(&quot;Learning curve: converged lines =&gt; more data won&#x27;t help much&quot;)
-plt.legend(); plt.show()</code></pre>
+plt.legend(); plt.show()</code></pre></div></div>
 <figure class="notebook-figure"><img src="/assets/img/09-evaluation-cv-gridsearch-02.png" loading="lazy" decoding="async" alt="Lesson output figure 2"><figcaption>Figure 2</figcaption></figure>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -483,7 +490,7 @@ plt.legend(); plt.show()</code></pre>
     <a href="/certificate.html">🎓 Certificate</a>
   </nav>
 
-  <script src="/assets/app.js?v=3"></script>
+  <script src="/assets/app.js?v=5"></script>
 
 </body>
 </html>

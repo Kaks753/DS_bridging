@@ -574,4 +574,82 @@
       }
     });
   });
+  /* ---------------------------------------------------------------
+     Interactive code runner (Pyodide — Python in the browser)
+  --------------------------------------------------------------- */
+  var runButtons = document.querySelectorAll('.run-btn');
+  if (runButtons.length) {
+    var pyodideReady = false;
+    var pyodidePromise = null;
+
+    function loadPyodide() {
+      if (pyodidePromise) return pyodidePromise;
+      pyodidePromise = new Promise(function (resolve, reject) {
+        var script = document.createElement('script');
+        script.src = 'https://cdn.jsdelivr.net/pyodide/v0.27.2/full/pyodide.js';
+        script.onload = function () {
+          if (window.loadPyodide) {
+            window.loadPyodide().then(function (pyodide) {
+              window.pyodide = pyodide;
+              // Pre-load common packages
+              return pyodide.loadPackage(['numpy', 'pandas', 'matplotlib']).then(function () {
+                resolve(true);
+              });
+            }).catch(function (e) { reject(e); });
+          } else {
+            reject(new Error('Pyodide not loaded'));
+          }
+        };
+        script.onerror = function () { reject(new Error('Failed to load Pyodide')); };
+        document.head.appendChild(script);
+      });
+      return pyodidePromise;
+    }
+
+    runButtons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var runner = btn.closest('.codecell-runner');
+        if (!runner) return;
+        var codeEl = runner.querySelector('pre.run-code code');
+        if (!codeEl) return;
+        var code = codeEl.textContent;
+        var outputId = 'run-output-' + btn.getAttribute('data-hash');
+        var output = document.getElementById(outputId);
+        if (!output) {
+          output = document.createElement('div');
+          output.className = 'run-output';
+          output.id = outputId;
+          runner.parentNode.insertBefore(output, runner.nextSibling);
+        }
+        output.hidden = false;
+        output.innerHTML = '<span class="run-spinner"></span> Loading Python...';
+
+        // Preamble: import common packages that may be used
+        var preamble = [
+          'import numpy as np',
+          'import pandas as pd'
+        ].join('\n');
+        var fullCode = preamble + '\n' + code;
+
+        loadPyodide().then(function () {
+          btn.textContent = 'Running...';
+          btn.classList.add('loading');
+          return window.pyodide.runPythonAsync(fullCode);
+        }).then(function (result) {
+          btn.textContent = '▶ Run in browser';
+          btn.classList.remove('loading');
+          if (output) {
+            output.innerHTML = '<pre class="run-success">' + escapeHtml(String(result || '')) + '</pre>';
+          }
+        }).catch(function (err) {
+          btn.textContent = '▶ Run in browser';
+          btn.classList.remove('loading');
+          if (output) {
+            output.innerHTML = '<pre class="run-error">' + escapeHtml(String(err)) + '</pre>';
+          }
+        });
+      });
+    });
+  }
+
 })();

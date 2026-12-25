@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A/B Testing, ANOVA & Power — DS Bridging Bootcamp</title>
 <meta name="description" content="Module 18: A/B Testing, ANOVA & Power. Part of the free DS Bridging data science bootcamp.">
-<link rel="stylesheet" href="/assets/style.css?v=3">
+<link rel="stylesheet" href="/assets/style.css?v=5">
 <link rel="manifest" href="/manifest.json">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='9' y='12' width='3.2' height='26' rx='1.4' fill='%237c5cff'/%3E%3Crect x='35.8' y='7' width='3.2' height='31' rx='1.4' fill='%234dd0e1'/%3E%3Cpath d='M4 34 L44 27' stroke='%237c5cff' stroke-width='3.2' stroke-linecap='round'/%3E%3Cpath d='M10.6 13 C18 26, 30 22, 37.4 8.5' stroke='%234dd0e1' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#7c5cff">
@@ -121,11 +121,12 @@
 
 <section>
 <div class="codecell">
-<pre><code class="language-python"># statsmodels is not pre-installed in Colab; this installs it.
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="fead5559">▶ Run in browser</button><pre class="run-code"><code class="language-python"># statsmodels is not pre-installed in Colab; this installs it.
 # Run this cell if you&#x27;re in Google Colab (or locally) to install
 # the extra package this lesson needs that isn&#x27;t pre-installed.
-!pip install -q statsmodels</code></pre>
+!pip install -q statsmodels</code></pre></div></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -134,17 +135,18 @@
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">import numpy as np
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="f7af4b17">▶ Run in browser</button><pre class="run-code"><code class="language-python">import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
 from scipy import stats
 sns.set_theme(style=&quot;whitegrid&quot;)
 rng = np.random.default_rng(42)
-print(&quot;Tools ready.&quot;)</code></pre>
+print(&quot;Tools ready.&quot;)</code></pre></div></div>
 <div class="output stream"><pre>Tools ready.
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -205,7 +207,7 @@ print(&quot;Tools ready.&quot;)</code></pre>
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">from statsmodels.stats.power import NormalIndPower
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="936bec1e">▶ Run in browser</button><pre class="run-code"><code class="language-python">from statsmodels.stats.power import NormalIndPower
 from statsmodels.stats.proportion import proportion_effectsize
 
 baseline = 0.10           # current conversion 10%
@@ -217,12 +219,13 @@ n_per_group = analysis.solve_power(effect_size=effect, alpha=0.05, power=0.80,
                                    alternative=&quot;two-sided&quot;)
 print(f&quot;standardized effect size (Cohen&#x27;s h) = {effect:.3f}&quot;)
 print(f&quot;required sample size PER GROUP ~ {int(np.ceil(n_per_group)):,}&quot;)
-print(&quot;Run until each arm reaches this size - decided IN ADVANCE.&quot;)</code></pre>
+print(&quot;Run until each arm reaches this size - decided IN ADVANCE.&quot;)</code></pre></div></div>
 <div class="output stream"><pre>standardized effect size (Cohen&#x27;s h) = 0.064
 required sample size PER GROUP ~ 3,835
 Run until each arm reaches this size - decided IN ADVANCE.
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -249,7 +252,7 @@ Run until each arm reaches this size - decided IN ADVANCE.
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">n = 3000
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="972737a0">▶ Run in browser</button><pre class="run-code"><code class="language-python">n = 3000
 conv_A = rng.random(n) &lt; 0.10        # control: true 10%
 conv_B = rng.random(n) &lt; 0.12        # treatment: true 12%
 
@@ -264,7 +267,7 @@ print(f&quot;B (treatment) conversion: {rate_B:.3%}&quot;)
 print(f&quot;absolute lift: {rate_B - rate_A:+.3%} | relative: {(rate_B/rate_A - 1):+.1%}&quot;)
 print(f&quot;z = {z:.3f}, p = {p:.4f}&quot;)
 print(&quot;Decision:&quot;, &quot;ship B - significant improvement&quot; if p &lt; 0.05
-      else &quot;not significant - keep A / gather more data&quot;)</code></pre>
+      else &quot;not significant - keep A / gather more data&quot;)</code></pre></div></div>
 <div class="output stream"><pre>A (control)   conversion: 9.800%
 B (treatment) conversion: 12.067%
 absolute lift: +2.267% | relative: +23.1%
@@ -272,6 +275,7 @@ z = 2.813, p = 0.0025
 Decision: ship B - significant improvement
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -296,16 +300,17 @@ Decision: ship B - significant improvement
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">time_A = rng.normal(50, 15, 500)     # seconds on page, control
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="b9914e07">▶ Run in browser</button><pre class="run-code"><code class="language-python">time_A = rng.normal(50, 15, 500)     # seconds on page, control
 time_B = rng.normal(54, 15, 500)     # treatment slightly higher
 t, p = stats.ttest_ind(time_B, time_A, equal_var=False)  # Welch&#x27;s t-test
 print(f&quot;mean time A={time_A.mean():.1f}s, B={time_B.mean():.1f}s&quot;)
 print(f&quot;t = {t:.3f}, p = {p:.4f} -&gt;&quot;,
-      &quot;significant&quot; if p &lt; 0.05 else &quot;not significant&quot;)</code></pre>
+      &quot;significant&quot; if p &lt; 0.05 else &quot;not significant&quot;)</code></pre></div></div>
 <div class="output stream"><pre>mean time A=50.8s, B=54.2s
 t = 3.452, p = 0.0006 -&gt; significant
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -337,7 +342,7 @@ t = 3.452, p = 0.0006 -&gt; significant
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">A = np.array([4, 6, 8]); B = np.array([7, 9, 11])
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="715d0331">▶ Run in browser</button><pre class="run-code"><code class="language-python">A = np.array([4, 6, 8]); B = np.array([7, 9, 11])
 mean_A, mean_B = A.mean(), B.mean()
 varA, varB = A.var(ddof=1), B.var(ddof=1)          # ddof=1 -&gt; divide by n-1
 se = np.sqrt(varA/len(A) + varB/len(B))
@@ -349,7 +354,7 @@ print(f&quot;t (by hand) = {t_byhand:.3f}&quot;)
 
 # Confirm against scipy
 t_scipy, p_scipy = stats.ttest_ind(B, A, equal_var=True)
-print(f&quot;t (scipy)   = {t_scipy:.3f}   MATCH: {np.isclose(t_byhand, t_scipy)}&quot;)</code></pre>
+print(f&quot;t (scipy)   = {t_scipy:.3f}   MATCH: {np.isclose(t_byhand, t_scipy)}&quot;)</code></pre></div></div>
 <div class="output stream"><pre>means: A=6.0, B=9.0
 variances: sA^2=4.0, sB^2=4.0
 SE = 1.633
@@ -357,6 +362,7 @@ t (by hand) = 1.837
 t (scipy)   = 1.837   MATCH: True
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -395,18 +401,19 @@ t (scipy)   = 1.837   MATCH: True
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">page_A = rng.normal(50, 12, 300)
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="59966a4f">▶ Run in browser</button><pre class="run-code"><code class="language-python">page_A = rng.normal(50, 12, 300)
 page_B = rng.normal(52, 12, 300)
 page_C = rng.normal(57, 12, 300)     # C is genuinely better
 
 f_stat, p_anova = stats.f_oneway(page_A, page_B, page_C)
 print(f&quot;ANOVA F = {f_stat:.3f}, p = {p_anova:.4g}&quot;)
 print(&quot;Interpretation:&quot;, &quot;at least one page differs&quot; if p_anova &lt; 0.05
-      else &quot;no evidence of any difference&quot;)</code></pre>
+      else &quot;no evidence of any difference&quot;)</code></pre></div></div>
 <div class="output stream"><pre>ANOVA F = 15.952, p = 1.558e-07
 Interpretation: at least one page differs
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -416,12 +423,12 @@ Interpretation: at least one page differs
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">from statsmodels.stats.multicomp import pairwise_tukeyhsd
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="88b2cc7e">▶ Run in browser</button><pre class="run-code"><code class="language-python">from statsmodels.stats.multicomp import pairwise_tukeyhsd
 vals = np.concatenate([page_A, page_B, page_C])
 grp = ([&quot;A&quot;]*300) + ([&quot;B&quot;]*300) + ([&quot;C&quot;]*300)
 tukey = pairwise_tukeyhsd(vals, grp, alpha=0.05)
 print(tukey)
-print(&quot;\n&#x27;reject=True&#x27; rows are the pairs that significantly differ.&quot;)</code></pre>
+print(&quot;\n&#x27;reject=True&#x27; rows are the pairs that significantly differ.&quot;)</code></pre></div></div>
 <div class="output stream"><pre>Multiple Comparison of Means - Tukey HSD, FWER=0.05
 ===================================================
 group1 group2 meandiff p-adj   lower  upper  reject
@@ -434,6 +441,7 @@ group1 group2 meandiff p-adj   lower  upper  reject
 &#x27;reject=True&#x27; rows are the pairs that significantly differ.
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -462,7 +470,7 @@ group1 group2 meandiff p-adj   lower  upper  reject
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">sizes = np.arange(500, 12001, 500)
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="93924c20">▶ Run in browser</button><pre class="run-code"><code class="language-python">sizes = np.arange(500, 12001, 500)
 powers = [NormalIndPower().solve_power(effect_size=effect, nobs1=nn,
                                        alpha=0.05, alternative=&quot;two-sided&quot;)
           for nn in sizes]
@@ -470,9 +478,10 @@ plt.figure(figsize=(7,4))
 plt.plot(sizes, powers, &quot;o-&quot;)
 plt.axhline(0.80, color=&quot;red&quot;, ls=&quot;--&quot;, label=&quot;target power 0.80&quot;)
 plt.xlabel(&quot;sample size per group&quot;); plt.ylabel(&quot;statistical power&quot;)
-plt.title(&quot;Power rises with sample size (for a fixed effect)&quot;); plt.legend(); plt.show()</code></pre>
+plt.title(&quot;Power rises with sample size (for a fixed effect)&quot;); plt.legend(); plt.show()</code></pre></div></div>
 <figure class="notebook-figure"><img src="/assets/img/17-ab-testing-anova-power-01.png" loading="lazy" decoding="async" alt="Lesson output figure 1"><figcaption>Figure 1</figcaption></figure>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -568,7 +577,7 @@ plt.title(&quot;Power rises with sample size (for a fixed effect)&quot;); plt.le
     <a href="/certificate.html">🎓 Certificate</a>
   </nav>
 
-  <script src="/assets/app.js?v=3"></script>
+  <script src="/assets/app.js?v=5"></script>
 
 </body>
 </html>

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pandas — DS Bridging Bootcamp</title>
 <meta name="description" content="Module 3: Pandas. Part of the free DS Bridging data science bootcamp.">
-<link rel="stylesheet" href="/assets/style.css?v=3">
+<link rel="stylesheet" href="/assets/style.css?v=5">
 <link rel="manifest" href="/manifest.json">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='9' y='12' width='3.2' height='26' rx='1.4' fill='%237c5cff'/%3E%3Crect x='35.8' y='7' width='3.2' height='31' rx='1.4' fill='%234dd0e1'/%3E%3Cpath d='M4 34 L44 27' stroke='%237c5cff' stroke-width='3.2' stroke-linecap='round'/%3E%3Cpath d='M10.6 13 C18 26, 30 22, 37.4 8.5' stroke='%234dd0e1' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#7c5cff">
@@ -132,14 +132,14 @@
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">import numpy as np
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="5a510e74">▶ Run in browser</button><pre class="run-code"><code class="language-python">import numpy as np
 import pandas as pd
 
 # A Series: three scores, labelled a/b/c
 s = pd.Series([10, 20, 30], index=[&quot;a&quot;, &quot;b&quot;, &quot;c&quot;], name=&quot;score&quot;)
 print(s)
 print(&quot;\nthe labels (index):&quot;, list(s.index))
-print(&quot;the raw values    :&quot;, s.values, &quot;  &lt;- a NumPy array underneath&quot;)</code></pre>
+print(&quot;the raw values    :&quot;, s.values, &quot;  &lt;- a NumPy array underneath&quot;)</code></pre></div></div>
 <div class="output stream"><pre>a    10
 b    20
 c    30
@@ -149,6 +149,7 @@ the labels (index): [&#x27;a&#x27;, &#x27;b&#x27;, &#x27;c&#x27;]
 the raw values    : [10 20 30]   &lt;- a NumPy array underneath
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -157,10 +158,10 @@ the raw values    : [10 20 30]   &lt;- a NumPy array underneath
 
 <section>
 <div class="codecell">
-<pre><code class="language-python"># &#x27;Automatic alignment&#x27;: maths lines up by LABEL, not by position.
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="8252e50b">▶ Run in browser</button><pre class="run-code"><code class="language-python"># &#x27;Automatic alignment&#x27;: maths lines up by LABEL, not by position.
 s1 = pd.Series({&quot;a&quot;: 1, &quot;b&quot;: 2, &quot;c&quot;: 3})
 s2 = pd.Series({&quot;b&quot;: 10, &quot;c&quot;: 20, &quot;d&quot;: 30})
-print(s1 + s2)     # only b and c exist in BOTH -&gt; a and d become NaN</code></pre>
+print(s1 + s2)     # only b and c exist in BOTH -&gt; a and d become NaN</code></pre></div></div>
 <div class="output stream"><pre>a     NaN
 b    12.0
 c    23.0
@@ -168,6 +169,7 @@ d     NaN
 dtype: float64
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -208,9 +210,9 @@ dtype: float64
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">df = pd.read_csv(&quot;../data/customers.csv&quot;)   # load the CSV into a DataFrame
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="240d2bf3">▶ Run in browser</button><pre class="run-code"><code class="language-python">df = pd.read_csv(&quot;../data/customers.csv&quot;)   # load the CSV into a DataFrame
 print(&quot;shape (rows, columns):&quot;, df.shape)
-df.head()                                    # show the first 5 rows</code></pre>
+df.head()                                    # show the first 5 rows</code></pre></div></div>
 <div class="output stream"><pre>shape (rows, columns): (508, 9)
 </pre></div>
 <div class="output result"><pre>   customer_id   age      income     city     plan  tenure_months  \
@@ -227,11 +229,12 @@ df.head()                                    # show the first 5 rows</code></pre
 3          23.34              0      0  
 4          12.17              4      1  </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">df.info()      # each column&#x27;s type + how many non-missing values it has</code></pre>
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="50c4ced8">▶ Run in browser</button><pre class="run-code"><code class="language-python">df.info()      # each column&#x27;s type + how many non-missing values it has</code></pre></div></div>
 <div class="output stream"><pre>&lt;class &#x27;pandas.core.frame.DataFrame&#x27;&gt;
 RangeIndex: 508 entries, 0 to 507
 Data columns (total 9 columns):
@@ -250,11 +253,12 @@ dtypes: float64(3), int64(4), object(2)
 memory usage: 35.8+ KB
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">df.describe()  # count/mean/std/min/quartiles/max for NUMERIC columns</code></pre>
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="4e3a3a99">▶ Run in browser</button><pre class="run-code"><code class="language-python">df.describe()  # count/mean/std/min/quartiles/max for NUMERIC columns</code></pre></div></div>
 <div class="output result"><pre>       customer_id         age        income  tenure_months  monthly_spend  \
 count   508.000000  488.000000  4.850000e+02     508.000000     508.000000   
 mean    250.631890   35.016393  6.464815e+04      34.931102      68.869941   
@@ -275,6 +279,7 @@ min         0.000000    0.000000
 75%         2.000000    1.000000  
 max         7.000000    1.000000  </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -299,7 +304,7 @@ max         7.000000    1.000000  </pre></div>
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">print(type(df[&quot;age&quot;]))            # one column -&gt; a Series
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="5dbd2a84">▶ Run in browser</button><pre class="run-code"><code class="language-python">print(type(df[&quot;age&quot;]))            # one column -&gt; a Series
 print(type(df[[&quot;age&quot;, &quot;city&quot;]]))  # a list of columns -&gt; a DataFrame
 
 # .loc = by label:
@@ -308,7 +313,7 @@ print(df.loc[0, [&quot;age&quot;, &quot;plan&quot;, &quot;churn&quot;]])
 
 # .iloc = by position:
 print(&quot;\n.iloc  first 3 rows, first 3 columns:&quot;)
-print(df.iloc[0:3, 0:3])</code></pre>
+print(df.iloc[0:3, 0:3])</code></pre></div></div>
 <div class="output stream"><pre>&lt;class &#x27;pandas.core.series.Series&#x27;&gt;
 &lt;class &#x27;pandas.core.frame.DataFrame&#x27;&gt;
 
@@ -325,6 +330,7 @@ Name: 0, dtype: object
 2            3   NaN    34209.54
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -357,7 +363,7 @@ Name: 0, dtype: object
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">premium = df[df[&quot;plan&quot;] == &quot;Premium&quot;]        # keep rows where plan is Premium
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="f84887dc">▶ Run in browser</button><pre class="run-code"><code class="language-python">premium = df[df[&quot;plan&quot;] == &quot;Premium&quot;]        # keep rows where plan is Premium
 print(&quot;Premium customers:&quot;, len(premium))
 
 # Two rules at once: use &amp; (and), | (or), ~ (not), each in parentheses
@@ -366,12 +372,13 @@ print(&quot;High-risk (&gt;=3 calls AND &lt;12 months):&quot;, len(high_risk))
 
 # &#x27;isin&#x27; checks membership in a list of allowed values
 coastal = df[df[&quot;city&quot;].str.strip().str.title().isin([&quot;Mombasa&quot;])]
-print(&quot;Mombasa (after tidying the text):&quot;, len(coastal))</code></pre>
+print(&quot;Mombasa (after tidying the text):&quot;, len(coastal))</code></pre></div></div>
 <div class="output stream"><pre>Premium customers: 95
 High-risk (&gt;=3 calls AND &lt;12 months): 10
 Mombasa (after tidying the text): 102
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -396,7 +403,7 @@ Mombasa (after tidying the text): 102
 
 <section>
 <div class="codecell">
-<pre><code class="language-python"># 1) arithmetic on whole columns (vectorized)
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="ea4fb84e">▶ Run in browser</button><pre class="run-code"><code class="language-python"># 1) arithmetic on whole columns (vectorized)
 df[&quot;spend_per_month_ratio&quot;] = df[&quot;monthly_spend&quot;] / (df[&quot;tenure_months&quot;] + 1)
 
 # 2) a conditional column with NO loop: if calls&gt;=3 -&gt; &#x27;high&#x27; else &#x27;normal&#x27;
@@ -407,7 +414,7 @@ plan_rank = {&quot;Basic&quot;: 0, &quot;Standard&quot;: 1, &quot;Premium&quot;:
 df[&quot;plan_rank&quot;] = df[&quot;plan&quot;].map(plan_rank)
 
 df[[&quot;monthly_spend&quot;, &quot;tenure_months&quot;, &quot;spend_per_month_ratio&quot;,
-    &quot;support_calls&quot;, &quot;risk_flag&quot;, &quot;plan&quot;, &quot;plan_rank&quot;]].head()</code></pre>
+    &quot;support_calls&quot;, &quot;risk_flag&quot;, &quot;plan&quot;, &quot;plan_rank&quot;]].head()</code></pre></div></div>
 <div class="output result"><pre>   monthly_spend  tenure_months  spend_per_month_ratio  support_calls  \
 0         186.65             14              12.443333              1   
 1          76.83             46               1.634681              1   
@@ -422,6 +429,7 @@ df[[&quot;monthly_spend&quot;, &quot;tenure_months&quot;, &quot;spend_per_month_
 3    normal  Premium          2  
 4      high    Basic          0  </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -434,7 +442,7 @@ df[[&quot;monthly_spend&quot;, &quot;tenure_months&quot;, &quot;spend_per_month_
 
 <section>
 <div class="codecell">
-<pre><code class="language-python"># A rule that mixes columns awkwardly -&gt; .apply on each row (axis=1) is justified.
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="139503f2">▶ Run in browser</button><pre class="run-code"><code class="language-python"># A rule that mixes columns awkwardly -&gt; .apply on each row (axis=1) is justified.
 def segment(row):
     if row[&quot;plan&quot;] == &quot;Premium&quot; and row[&quot;support_calls&quot;] == 0:
         return &quot;loyal_premium&quot;
@@ -443,7 +451,7 @@ def segment(row):
     return &quot;standard&quot;
 
 df[&quot;segment&quot;] = df.apply(segment, axis=1)   # axis=1 =&gt; feed one ROW at a time
-print(df[&quot;segment&quot;].value_counts())          # count how many in each segment</code></pre>
+print(df[&quot;segment&quot;].value_counts())          # count how many in each segment</code></pre></div></div>
 <div class="output stream"><pre>segment
 standard         396
 at_risk           92
@@ -451,6 +459,7 @@ loyal_premium     20
 Name: count, dtype: int64
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -475,20 +484,21 @@ Name: count, dtype: int64
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">summary = (
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="0ae97132">▶ Run in browser</button><pre class="run-code"><code class="language-python">summary = (
     df.groupby(&quot;plan&quot;)                              # 1) split rows by plan
       .agg(customers=(&quot;customer_id&quot;, &quot;count&quot;),      # 2) apply: count customers,
            avg_spend=(&quot;monthly_spend&quot;, &quot;mean&quot;),     #           average spend,
            churn_rate=(&quot;churn&quot;, &quot;mean&quot;))            #           average churn
       .sort_values(&quot;churn_rate&quot;, ascending=False)   # 3) combine + sort
 )
-summary.round(3)</code></pre>
+summary.round(3)</code></pre></div></div>
 <div class="output result"><pre>          customers  avg_spend  churn_rate
 plan                                      
 Basic           252     68.167       0.409
 Premium          95     63.584       0.242
 Standard        161     73.089       0.217</pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -501,15 +511,16 @@ Standard        161     73.089       0.217</pre></div>
 
 <section>
 <div class="codecell">
-<pre><code class="language-python"># churn rate broken down by plan AND risk_flag -&gt; a tidy cross-table
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="b16275ee">▶ Run in browser</button><pre class="run-code"><code class="language-python"># churn rate broken down by plan AND risk_flag -&gt; a tidy cross-table
 two_way = df.groupby([&quot;plan&quot;, &quot;risk_flag&quot;])[&quot;churn&quot;].mean().unstack().round(3)
-two_way</code></pre>
+two_way</code></pre></div></div>
 <div class="output result"><pre>risk_flag   high  normal
 plan                    
 Basic      0.653   0.350
 Premium    0.400   0.212
 Standard   0.357   0.188</pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -534,7 +545,7 @@ Standard   0.357   0.188</pre></div>
 
 <section>
 <div class="codecell">
-<pre><code class="language-python"># a small lookup table: a discount for each city
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="01fc1c2d">▶ Run in browser</button><pre class="run-code"><code class="language-python"># a small lookup table: a discount for each city
 discounts = pd.DataFrame({
     &quot;city&quot;: [&quot;Nairobi&quot;, &quot;Mombasa&quot;, &quot;Kisumu&quot;, &quot;Nakuru&quot;, &quot;Eldoret&quot;],
     &quot;discount_pct&quot;: [5, 8, 6, 4, 7],
@@ -544,7 +555,7 @@ df[&quot;city&quot;] = df[&quot;city&quot;].str.strip().str.title()   # tidy key
 
 merged = df.merge(discounts, on=&quot;city&quot;, how=&quot;left&quot;)
 print(&quot;rows before:&quot;, len(df), &quot; | rows after left-merge:&quot;, len(merged))
-merged[[&quot;city&quot;, &quot;discount_pct&quot;]].drop_duplicates().sort_values(&quot;city&quot;)</code></pre>
+merged[[&quot;city&quot;, &quot;discount_pct&quot;]].drop_duplicates().sort_values(&quot;city&quot;)</code></pre></div></div>
 <div class="output stream"><pre>rows before: 508  | rows after left-merge: 508
 </pre></div>
 <div class="output result"><pre>       city  discount_pct
@@ -554,6 +565,7 @@ merged[[&quot;city&quot;, &quot;discount_pct&quot;]].drop_duplicates().sort_valu
 2   Nairobi             5
 1    Nakuru             4</pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -582,7 +594,7 @@ merged[[&quot;city&quot;, &quot;discount_pct&quot;]].drop_duplicates().sort_valu
 
 <section>
 <div class="codecell">
-<pre><code class="language-python"># WIDE: average spend, plan as rows, risk_flag as columns
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="3c7788a9">▶ Run in browser</button><pre class="run-code"><code class="language-python"># WIDE: average spend, plan as rows, risk_flag as columns
 wide = df.pivot_table(index=&quot;plan&quot;, columns=&quot;risk_flag&quot;,
                       values=&quot;monthly_spend&quot;, aggfunc=&quot;mean&quot;).round(1)
 print(&quot;WIDE (avg spend, plan x risk):&quot;)
@@ -592,7 +604,7 @@ print(wide)
 long = wide.reset_index().melt(id_vars=&quot;plan&quot;,
                                var_name=&quot;risk_flag&quot;, value_name=&quot;avg_spend&quot;)
 print(&quot;\nLONG (tidy) form:&quot;)
-print(long)</code></pre>
+print(long)</code></pre></div></div>
 <div class="output stream"><pre>WIDE (avg spend, plan x risk):
 risk_flag  high  normal
 plan                   
@@ -610,6 +622,7 @@ LONG (tidy) form:
 5  Standard    normal       73.9
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -638,11 +651,11 @@ LONG (tidy) form:
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">print(&quot;Top 5 spenders:&quot;)
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="2e692c04">▶ Run in browser</button><pre class="run-code"><code class="language-python">print(&quot;Top 5 spenders:&quot;)
 print(df.nlargest(5, &quot;monthly_spend&quot;)[[&quot;customer_id&quot;, &quot;plan&quot;, &quot;monthly_spend&quot;]])
 
 print(&quot;\nCity distribution (as proportions):&quot;)
-print(df[&quot;city&quot;].value_counts(normalize=True).round(3))</code></pre>
+print(df[&quot;city&quot;].value_counts(normalize=True).round(3))</code></pre></div></div>
 <div class="output stream"><pre>Top 5 spenders:
      customer_id      plan  monthly_spend
 346          347  Standard         427.55
@@ -661,6 +674,7 @@ Eldoret    0.104
 Name: proportion, dtype: float64
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -683,10 +697,10 @@ Name: proportion, dtype: float64
 
 <section>
 <div class="codecell">
-<pre><code class="language-python"># Scratch space — try first, then check.
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="5d215f73">▶ Run in browser</button><pre class="run-code"><code class="language-python"># Scratch space — try first, then check.
 print(df.groupby(&quot;city&quot;)[&quot;income&quot;].mean().round(0).sort_values(ascending=False))
 df[&quot;is_loyal&quot;] = (df[&quot;tenure_months&quot;] &gt; 36).astype(int)
-print(&quot;\nloyal customers:&quot;, df[&quot;is_loyal&quot;].sum())</code></pre>
+print(&quot;\nloyal customers:&quot;, df[&quot;is_loyal&quot;].sum())</code></pre></div></div>
 <div class="output stream"><pre>city
 Kisumu     128162.0
 Eldoret     57459.0
@@ -698,6 +712,7 @@ Name: income, dtype: float64
 loyal customers: 232
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -757,7 +772,7 @@ loyal customers: 232
     <a href="/certificate.html">🎓 Certificate</a>
   </nav>
 
-  <script src="/assets/app.js?v=3"></script>
+  <script src="/assets/app.js?v=5"></script>
 
 </body>
 </html>

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Neural Networks Intro — DS Bridging Bootcamp</title>
 <meta name="description" content="Module 13: Neural Networks Intro. Part of the free DS Bridging data science bootcamp.">
-<link rel="stylesheet" href="/assets/style.css?v=3">
+<link rel="stylesheet" href="/assets/style.css?v=5">
 <link rel="manifest" href="/manifest.json">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='9' y='12' width='3.2' height='26' rx='1.4' fill='%237c5cff'/%3E%3Crect x='35.8' y='7' width='3.2' height='31' rx='1.4' fill='%234dd0e1'/%3E%3Cpath d='M4 34 L44 27' stroke='%237c5cff' stroke-width='3.2' stroke-linecap='round'/%3E%3Cpath d='M10.6 13 C18 26, 30 22, 37.4 8.5' stroke='%234dd0e1' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#7c5cff">
@@ -122,16 +122,17 @@
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">import numpy as np
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="4c3dbc3f">▶ Run in browser</button><pre class="run-code"><code class="language-python">import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
 sns.set_theme(style=&quot;whitegrid&quot;)
 rng = np.random.default_rng(0)
-print(&quot;ready&quot;)</code></pre>
+print(&quot;ready&quot;)</code></pre></div></div>
 <div class="output stream"><pre>ready
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -156,7 +157,7 @@ print(&quot;ready&quot;)</code></pre>
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">def sigmoid(z): return 1 / (1 + np.exp(-z))
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="1c48f582">▶ Run in browser</button><pre class="run-code"><code class="language-python">def sigmoid(z): return 1 / (1 + np.exp(-z))
 def relu(z):    return np.maximum(0, z)
 def tanh(z):    return np.tanh(z)
 
@@ -165,9 +166,10 @@ fig, ax = plt.subplots(1, 3, figsize=(13, 3.5))
 for a, f, name in zip(ax, [sigmoid, tanh, relu], [&quot;sigmoid&quot;, &quot;tanh&quot;, &quot;relu&quot;]):
     a.plot(z, f(z)); a.set_title(name); a.axhline(0, color=&quot;gray&quot;, lw=0.5)
 plt.suptitle(&quot;Activation functions: the non-linearity that makes depth worthwhile&quot;, y=1.03)
-plt.tight_layout(); plt.show()</code></pre>
+plt.tight_layout(); plt.show()</code></pre></div></div>
 <figure class="notebook-figure"><img src="/assets/img/12-neural-networks-intro-01.png" loading="lazy" decoding="async" alt="Lesson output figure 1"><figcaption>Figure 1</figcaption></figure>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -196,7 +198,7 @@ plt.tight_layout(); plt.show()</code></pre>
 
 <section>
 <div class="codecell">
-<pre><code class="language-python"># XOR truth table
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="22e95a03">▶ Run in browser</button><pre class="run-code"><code class="language-python"># XOR truth table
 X = np.array([[0, 0], [0, 1], [1, 0], [1, 1]], dtype=float)
 y = np.array([[0], [1], [1], [0]], dtype=float)
 
@@ -232,11 +234,12 @@ for epoch in range(5000):
 
 final, _ = forward(params, X)
 print(&quot;Learned XOR predictions (rounded):&quot;, final.round(2).ravel())
-print(&quot;Targets                          :&quot;, y.ravel())</code></pre>
+print(&quot;Targets                          :&quot;, y.ravel())</code></pre></div></div>
 <div class="output stream"><pre>Learned XOR predictions (rounded): [0. 1. 1. 0.]
 Targets                          : [0. 1. 1. 0.]
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -245,15 +248,16 @@ Targets                          : [0. 1. 1. 0.]
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">plt.figure(figsize=(7, 4))
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="a3343fab">▶ Run in browser</button><pre class="run-code"><code class="language-python">plt.figure(figsize=(7, 4))
 plt.plot(losses)
 plt.xlabel(&quot;epoch&quot;); plt.ylabel(&quot;loss (binary cross-entropy)&quot;)
 plt.title(&quot;Training loss falls as the net learns XOR&quot;); plt.show()
-print(f&quot;final loss: {losses[-1]:.4f}  (started at {losses[0]:.4f})&quot;)</code></pre>
+print(f&quot;final loss: {losses[-1]:.4f}  (started at {losses[0]:.4f})&quot;)</code></pre></div></div>
 <figure class="notebook-figure"><img src="/assets/img/12-neural-networks-intro-02.png" loading="lazy" decoding="async" alt="Lesson output figure 2"><figcaption>Figure 2</figcaption></figure>
 <div class="output stream"><pre>final loss: 0.0009  (started at 0.6712)
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -289,7 +293,7 @@ print(f&quot;final loss: {losses[-1]:.4f}  (started at {losses[0]:.4f})&quot;)</
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">from sklearn.model_selection import train_test_split
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="6da9e31c">▶ Run in browser</button><pre class="run-code"><code class="language-python">from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
 from sklearn.neural_network import MLPClassifier
 from sklearn.metrics import classification_report, roc_auc_score
@@ -307,7 +311,7 @@ mlp = MLPClassifier(hidden_layer_sizes=(16, 8), activation=&quot;relu&quot;,
                     alpha=1e-3, max_iter=800, random_state=42)
 mlp.fit(X_tr_s, y_tr)
 print(&quot;test AUC:&quot;, round(roc_auc_score(y_te, mlp.predict_proba(X_te_s)[:, 1]), 3))
-print(classification_report(y_te, mlp.predict(X_te_s), target_names=[&quot;stay&quot;, &quot;churn&quot;]))</code></pre>
+print(classification_report(y_te, mlp.predict(X_te_s), target_names=[&quot;stay&quot;, &quot;churn&quot;]))</code></pre></div></div>
 <div class="output stream"><pre>test AUC: 0.718
               precision    recall  f1-score   support
 
@@ -323,16 +327,18 @@ weighted avg       0.72      0.74      0.72       125
   warnings.warn(
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">plt.figure(figsize=(7, 4))
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="bc760f45">▶ Run in browser</button><pre class="run-code"><code class="language-python">plt.figure(figsize=(7, 4))
 plt.plot(mlp.loss_curve_)
 plt.xlabel(&quot;iteration&quot;); plt.ylabel(&quot;training loss&quot;)
-plt.title(&quot;MLP training loss curve (the library ran our five-step loop for us)&quot;); plt.show()</code></pre>
+plt.title(&quot;MLP training loss curve (the library ran our five-step loop for us)&quot;); plt.show()</code></pre></div></div>
 <figure class="notebook-figure"><img src="/assets/img/12-neural-networks-intro-03.png" loading="lazy" decoding="async" alt="Lesson output figure 3"><figcaption>Figure 3</figcaption></figure>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -440,7 +446,7 @@ plt.title(&quot;MLP training loss curve (the library ran our five-step loop for 
     <a href="/certificate.html">🎓 Certificate</a>
   </nav>
 
-  <script src="/assets/app.js?v=3"></script>
+  <script src="/assets/app.js?v=5"></script>
 
 </body>
 </html>

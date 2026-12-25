@@ -439,6 +439,18 @@ button.btn{appearance:none}
 .run-badge.github{font-size:.82rem}
 .share-btn{padding:.5rem 1rem;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--ink-soft);cursor:pointer;font-size:.85rem;font-weight:600;transition:all .2s;margin-top:.75rem}
 .share-btn:hover{border-color:var(--brand);color:var(--brand);transform:translateY(-1px)}
+/* ---------- Run in browser (Pyodide) ---------- */
+.codecell-runner{margin:1rem 0}
+.codecell-runner .codecell{position:relative}
+.run-btn{display:inline-flex;align-items:center;gap:.4rem;padding:.4rem 1rem;border-radius:10px;border:1px solid var(--brand);background:var(--brand-soft);color:var(--brand-ink);cursor:pointer;font-size:.85rem;font-weight:600;transition:all .2s;margin-bottom:.75rem}
+.run-btn:hover{background:var(--brand);color:#fff}
+.run-btn.loading{opacity:.6;cursor:not-allowed}
+.run-output{margin:1rem 0;padding:1rem;background:var(--bg-alt);border:1px solid var(--border);border-radius:12px;min-height:60px}
+.run-output .run-error{color:var(--danger);font-family:monospace;font-size:.9rem;white-space:pre-wrap}
+.run-output .run-success{color:var(--success);font-family:monospace;font-size:.9rem;white-space:pre-wrap}
+.run-status{margin-top:.5rem;font-size:.8rem;color:var(--muted)}
+.run-spinner{display:inline-block;width:16px;height:16px;border:2px solid var(--border);border-top-color:var(--brand);border-radius:50%;animation:spin .6s linear infinite;margin-right:.5rem;vertical-align:middle}
+@keyframes spin{to{transform:rotate(360deg)}}
 .lesson-progress-bar{height:5px;border-radius:99px;background:var(--border);margin-top:1.25rem;overflow:hidden;max-width:320px}
 .lesson-progress-fill{height:100%;background:var(--grad);border-radius:99px}
 .lesson-content{max-width:var(--maxw);margin:0 auto;padding:3rem 1.5rem 5rem;display:flex;flex-direction:column;gap:2rem}

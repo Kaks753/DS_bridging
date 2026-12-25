@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Clustering & PCA — DS Bridging Bootcamp</title>
 <meta name="description" content="Module 12: Clustering & PCA. Part of the free DS Bridging data science bootcamp.">
-<link rel="stylesheet" href="/assets/style.css?v=3">
+<link rel="stylesheet" href="/assets/style.css?v=5">
 <link rel="manifest" href="/manifest.json">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='9' y='12' width='3.2' height='26' rx='1.4' fill='%237c5cff'/%3E%3Crect x='35.8' y='7' width='3.2' height='31' rx='1.4' fill='%234dd0e1'/%3E%3Cpath d='M4 34 L44 27' stroke='%237c5cff' stroke-width='3.2' stroke-linecap='round'/%3E%3Cpath d='M10.6 13 C18 26, 30 22, 37.4 8.5' stroke='%234dd0e1' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#7c5cff">
@@ -122,7 +122,7 @@
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">import numpy as np
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="5bd89d9d">▶ Run in browser</button><pre class="run-code"><code class="language-python">import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
@@ -138,9 +138,10 @@ blobs = pd.read_csv(&quot;../data/blobs_2d.csv&quot;)   # we secretly KNOW there
 plt.figure(figsize=(6, 5))
 plt.scatter(blobs[&quot;x1&quot;], blobs[&quot;x2&quot;], alpha=0.6)
 plt.title(&quot;Raw 2-D data — how many natural groups do YOU see?&quot;)
-plt.show()</code></pre>
+plt.show()</code></pre></div></div>
 <figure class="notebook-figure"><img src="/assets/img/11-clustering-pca-01.png" loading="lazy" decoding="async" alt="Lesson output figure 1"><figcaption>Figure 1</figcaption></figure>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -171,7 +172,7 @@ plt.show()</code></pre>
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">X = blobs[[&quot;x1&quot;, &quot;x2&quot;]].values
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="ba06be81">▶ Run in browser</button><pre class="run-code"><code class="language-python">X = blobs[[&quot;x1&quot;, &quot;x2&quot;]].values
 km = KMeans(n_clusters=3, n_init=10, random_state=42).fit(X)
 labels = km.labels_
 
@@ -180,11 +181,12 @@ plt.scatter(X[:, 0], X[:, 1], c=labels, cmap=&quot;viridis&quot;, alpha=0.6)
 plt.scatter(km.cluster_centers_[:, 0], km.cluster_centers_[:, 1],
             c=&quot;red&quot;, s=200, marker=&quot;X&quot;, label=&quot;centroids&quot;)
 plt.title(&quot;K-Means (k=3): points coloured by cluster&quot;); plt.legend(); plt.show()
-print(&quot;inertia (within-cluster sum of squares):&quot;, round(km.inertia_, 1))</code></pre>
+print(&quot;inertia (within-cluster sum of squares):&quot;, round(km.inertia_, 1))</code></pre></div></div>
 <figure class="notebook-figure"><img src="/assets/img/11-clustering-pca-02.png" loading="lazy" decoding="async" alt="Lesson output figure 2"><figcaption>Figure 2</figcaption></figure>
 <div class="output stream"><pre>inertia (within-cluster sum of squares): 346.1
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -217,14 +219,15 @@ print(&quot;inertia (within-cluster sum of squares):&quot;, round(km.inertia_, 1
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">ks = range(1, 10)
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="9018a066">▶ Run in browser</button><pre class="run-code"><code class="language-python">ks = range(1, 10)
 inertias = [KMeans(n_clusters=k, n_init=10, random_state=42).fit(X).inertia_ for k in ks]
 plt.figure(figsize=(7, 4))
 plt.plot(list(ks), inertias, &quot;o-&quot;)
 plt.xlabel(&quot;k&quot;); plt.ylabel(&quot;inertia&quot;); plt.title(&quot;Elbow method (the bend is near k=3)&quot;)
-plt.show()</code></pre>
+plt.show()</code></pre></div></div>
 <figure class="notebook-figure"><img src="/assets/img/11-clustering-pca-03.png" loading="lazy" decoding="async" alt="Lesson output figure 3"><figcaption>Figure 3</figcaption></figure>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -241,10 +244,10 @@ plt.show()</code></pre>
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">for k in range(2, 7):
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="e68b5ccb">▶ Run in browser</button><pre class="run-code"><code class="language-python">for k in range(2, 7):
     km_k = KMeans(n_clusters=k, n_init=10, random_state=42).fit(X)
     print(f&quot;k={k}: silhouette = {silhouette_score(X, km_k.labels_):.3f}&quot;)
-print(&quot;\nHighest silhouette =&gt; best-separated clustering (should favour k=3).&quot;)</code></pre>
+print(&quot;\nHighest silhouette =&gt; best-separated clustering (should favour k=3).&quot;)</code></pre></div></div>
 <div class="output stream"><pre>k=2: silhouette = 0.590
 k=3: silhouette = 0.775
 k=4: silhouette = 0.619
@@ -254,6 +257,7 @@ k=6: silhouette = 0.346
 Highest silhouette =&gt; best-separated clustering (should favour k=3).
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -262,7 +266,7 @@ Highest silhouette =&gt; best-separated clustering (should favour k=3).
 
 <section>
 <div class="codecell">
-<pre><code class="language-python"># Silhouette PLOT: diagnose each cluster&#x27;s quality visually
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="8bcf7685">▶ Run in browser</button><pre class="run-code"><code class="language-python"># Silhouette PLOT: diagnose each cluster&#x27;s quality visually
 k = 3
 km3 = KMeans(n_clusters=k, n_init=10, random_state=42).fit(X)
 sv = silhouette_samples(X, km3.labels_)
@@ -278,9 +282,10 @@ for i in range(k):
 plt.axvline(silhouette_score(X, km3.labels_), color=&quot;red&quot;, ls=&quot;--&quot;, label=&quot;mean silhouette&quot;)
 plt.xlabel(&quot;silhouette value&quot;); plt.ylabel(&quot;samples (grouped by cluster)&quot;)
 plt.title(&quot;Silhouette plot (wide, positive &#x27;knives&#x27; = good clusters)&quot;)
-plt.legend(); plt.show()</code></pre>
+plt.legend(); plt.show()</code></pre></div></div>
 <figure class="notebook-figure"><img src="/assets/img/11-clustering-pca-04.png" loading="lazy" decoding="async" alt="Lesson output figure 4"><figcaption>Figure 4</figcaption></figure>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -300,7 +305,7 @@ plt.legend(); plt.show()</code></pre>
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">cust = pd.read_csv(&quot;../data/customers_clean.csv&quot;)
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="03335efa">▶ Run in browser</button><pre class="run-code"><code class="language-python">cust = pd.read_csv(&quot;../data/customers_clean.csv&quot;)
 feat = cust[[&quot;income&quot;, &quot;support_calls&quot;]].dropna().values
 
 lab_raw    = KMeans(n_clusters=3, n_init=10, random_state=42).fit_predict(feat)
@@ -315,11 +320,12 @@ ax[1].scatter(feat[:, 0], feat[:, 1], c=lab_scaled, cmap=&quot;viridis&quot;, al
 ax[1].set_title(&quot;SCALED: both features actually matter&quot;); ax[1].set_xlabel(&quot;income&quot;)
 plt.tight_layout(); plt.show()
 print(&quot;Unscaled silhouette:&quot;, round(silhouette_score(feat,   lab_raw), 3),
-      &quot;| Scaled silhouette:&quot;, round(silhouette_score(feat_s, lab_scaled), 3))</code></pre>
+      &quot;| Scaled silhouette:&quot;, round(silhouette_score(feat_s, lab_scaled), 3))</code></pre></div></div>
 <figure class="notebook-figure"><img src="/assets/img/11-clustering-pca-05.png" loading="lazy" decoding="async" alt="Lesson output figure 5"><figcaption>Figure 5</figcaption></figure>
 <div class="output stream"><pre>Unscaled silhouette: 0.624 | Scaled silhouette: 0.627
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -336,16 +342,17 @@ print(&quot;Unscaled silhouette:&quot;, round(silhouette_score(feat,   lab_raw),
 
 <section>
 <div class="codecell">
-<pre><code class="language-python"># Agglomerative: repeatedly merge the two closest clusters, forming a dendrogram
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="6e682429">▶ Run in browser</button><pre class="run-code"><code class="language-python"># Agglomerative: repeatedly merge the two closest clusters, forming a dendrogram
 from scipy.cluster.hierarchy import dendrogram, linkage
 Z = linkage(X, method=&quot;ward&quot;)
 plt.figure(figsize=(9, 4))
 dendrogram(Z, truncate_mode=&quot;level&quot;, p=5, color_threshold=0.7*max(Z[:, 2]))
 plt.title(&quot;Dendrogram (Ward) — the tallest vertical gap suggests 3 clusters&quot;)
 plt.xlabel(&quot;samples (merged bottom-up)&quot;); plt.ylabel(&quot;merge distance&quot;)
-plt.show()</code></pre>
+plt.show()</code></pre></div></div>
 <figure class="notebook-figure"><img src="/assets/img/11-clustering-pca-06.png" loading="lazy" decoding="async" alt="Lesson output figure 6"><figcaption>Figure 6</figcaption></figure>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -354,7 +361,7 @@ plt.show()</code></pre>
 
 <section>
 <div class="codecell">
-<pre><code class="language-python"># DBSCAN vs K-Means on two interleaving moons — a shape K-Means CANNOT do
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="b3d22ae0">▶ Run in browser</button><pre class="run-code"><code class="language-python"># DBSCAN vs K-Means on two interleaving moons — a shape K-Means CANNOT do
 from sklearn.datasets import make_moons
 Xm, _ = make_moons(n_samples=300, noise=0.06, random_state=42)
 km_m = KMeans(n_clusters=2, n_init=10, random_state=42).fit_predict(Xm)
@@ -365,9 +372,10 @@ ax[0].scatter(Xm[:, 0], Xm[:, 1], c=km_m, cmap=&quot;coolwarm&quot;, alpha=0.7)
 ax[0].set_title(&quot;K-Means: splits the moons WRONG (it needs spheres)&quot;)
 ax[1].scatter(Xm[:, 0], Xm[:, 1], c=db_m, cmap=&quot;coolwarm&quot;, alpha=0.7)
 ax[1].set_title(f&quot;DBSCAN: correct shapes; noise points = {(db_m==-1).sum()}&quot;)
-plt.tight_layout(); plt.show()</code></pre>
+plt.tight_layout(); plt.show()</code></pre></div></div>
 <figure class="notebook-figure"><img src="/assets/img/11-clustering-pca-07.png" loading="lazy" decoding="async" alt="Lesson output figure 7"><figcaption>Figure 7</figcaption></figure>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -376,12 +384,12 @@ plt.tight_layout(); plt.show()</code></pre>
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">gmm = GaussianMixture(n_components=3, covariance_type=&quot;full&quot;, random_state=42).fit(X)
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="bf796b7f">▶ Run in browser</button><pre class="run-code"><code class="language-python">gmm = GaussianMixture(n_components=3, covariance_type=&quot;full&quot;, random_state=42).fit(X)
 proba = gmm.predict_proba(X)     # soft memberships, each row sums to 1
 print(&quot;example soft memberships (first 3 points):&quot;)
 print(np.round(proba[:3], 3))
 bics = [GaussianMixture(n, covariance_type=&quot;full&quot;, random_state=42).fit(X).bic(X) for n in range(1, 7)]
-print(&quot;\nBIC by n_components:&quot;, [round(b) for b in bics], &quot;-&gt; best =&quot;, int(np.argmin(bics)) + 1)</code></pre>
+print(&quot;\nBIC by n_components:&quot;, [round(b) for b in bics], &quot;-&gt; best =&quot;, int(np.argmin(bics)) + 1)</code></pre></div></div>
 <div class="output stream"><pre>example soft memberships (first 3 points):
 [[0. 0. 1.]
  [0. 0. 1.]
@@ -390,6 +398,7 @@ print(&quot;\nBIC by n_components:&quot;, [round(b) for b in bics], &quot;-&gt; 
 BIC by n_components: [2965, 2491, 2118, 2150, 2179, 2202] -&gt; best = 3
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -434,7 +443,7 @@ BIC by n_components: [2965, 2491, 2118, 2150, 2179, 2202] -&gt; best = 3
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">from sklearn.datasets import load_iris
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="cabe0ae8">▶ Run in browser</button><pre class="run-code"><code class="language-python">from sklearn.datasets import load_iris
 iris = load_iris()
 Xi = StandardScaler().fit_transform(iris.data)     # 4 features, scaled
 
@@ -448,12 +457,13 @@ plt.bar(range(1, len(ev)+1), ev, alpha=0.6, label=&quot;individual&quot;)
 plt.plot(range(1, len(ev)+1), ev.cumsum(), &quot;ro-&quot;, label=&quot;cumulative&quot;)
 plt.axhline(0.95, color=&quot;gray&quot;, ls=&quot;--&quot;, label=&quot;95% threshold&quot;)
 plt.xlabel(&quot;principal component&quot;); plt.ylabel(&quot;explained variance ratio&quot;)
-plt.title(&quot;Scree plot: how many PCs to keep?&quot;); plt.legend(); plt.show()</code></pre>
+plt.title(&quot;Scree plot: how many PCs to keep?&quot;); plt.legend(); plt.show()</code></pre></div></div>
 <div class="output stream"><pre>explained variance ratio per PC: [0.73  0.229 0.037 0.005]
 cumulative: [0.73  0.958 0.995 1.   ]
 </pre></div>
 <figure class="notebook-figure"><img src="/assets/img/11-clustering-pca-08.png" loading="lazy" decoding="async" alt="Lesson output figure 8"><figcaption>Figure 8</figcaption></figure>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -462,16 +472,17 @@ cumulative: [0.73  0.958 0.995 1.   ]
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">proj = PCA(n_components=2).fit_transform(Xi)
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="19f3613c">▶ Run in browser</button><pre class="run-code"><code class="language-python">proj = PCA(n_components=2).fit_transform(Xi)
 plt.figure(figsize=(7, 5))
 for cls, name, c in zip(range(3), iris.target_names, [&quot;navy&quot;, &quot;darkorange&quot;, &quot;green&quot;]):
     m = iris.target == cls
     plt.scatter(proj[m, 0], proj[m, 1], label=name, alpha=0.7, color=c)
 plt.xlabel(&quot;PC1&quot;); plt.ylabel(&quot;PC2&quot;)
 plt.title(&quot;Iris squeezed from 4 features to 2 PCs — classes still separate cleanly&quot;)
-plt.legend(); plt.show()</code></pre>
+plt.legend(); plt.show()</code></pre></div></div>
 <figure class="notebook-figure"><img src="/assets/img/11-clustering-pca-09.png" loading="lazy" decoding="async" alt="Lesson output figure 9"><figcaption>Figure 9</figcaption></figure>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -553,7 +564,7 @@ plt.legend(); plt.show()</code></pre>
     <a href="/certificate.html">🎓 Certificate</a>
   </nav>
 
-  <script src="/assets/app.js?v=3"></script>
+  <script src="/assets/app.js?v=5"></script>
 
 </body>
 </html>

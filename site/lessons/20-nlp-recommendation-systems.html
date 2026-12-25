@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NLP & Recommendation Systems — DS Bridging Bootcamp</title>
 <meta name="description" content="Module 21: NLP & Recommendation Systems. Part of the free DS Bridging data science bootcamp.">
-<link rel="stylesheet" href="/assets/style.css?v=3">
+<link rel="stylesheet" href="/assets/style.css?v=5">
 <link rel="manifest" href="/manifest.json">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='9' y='12' width='3.2' height='26' rx='1.4' fill='%237c5cff'/%3E%3Crect x='35.8' y='7' width='3.2' height='31' rx='1.4' fill='%234dd0e1'/%3E%3Cpath d='M4 34 L44 27' stroke='%237c5cff' stroke-width='3.2' stroke-linecap='round'/%3E%3Cpath d='M10.6 13 C18 26, 30 22, 37.4 8.5' stroke='%234dd0e1' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#7c5cff">
@@ -122,15 +122,16 @@
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">import numpy as np
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="28d03128">▶ Run in browser</button><pre class="run-code"><code class="language-python">import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
 sns.set_theme(style=&quot;whitegrid&quot;)
-print(&quot;Tools ready.&quot;)</code></pre>
+print(&quot;Tools ready.&quot;)</code></pre></div></div>
 <div class="output stream"><pre>Tools ready.
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -165,7 +166,7 @@ print(&quot;Tools ready.&quot;)</code></pre>
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">import re
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="9aabb903">▶ Run in browser</button><pre class="run-code"><code class="language-python">import re
 
 def clean_text(text):
     text = text.lower()
@@ -181,12 +182,13 @@ print(&quot;clean :&quot;, clean_text(raw))
 STOPWORDS = {&quot;the&quot;,&quot;is&quot;,&quot;a&quot;,&quot;an&quot;,&quot;and&quot;,&quot;or&quot;,&quot;this&quot;,&quot;was&quot;,&quot;were&quot;,&quot;of&quot;,&quot;to&quot;,&quot;it&quot;,
              &quot;in&quot;,&quot;on&quot;,&quot;for&quot;,&quot;with&quot;,&quot;out&quot;,&quot;check&quot;}
 tokens = [w for w in clean_text(raw).split() if w not in STOPWORDS]
-print(&quot;tokens:&quot;, tokens)</code></pre>
+print(&quot;tokens:&quot;, tokens)</code></pre></div></div>
 <div class="output stream"><pre>raw   : Check out https://x.com @user This MOVIE was absolutely AMAZING!!! 10/10
 clean : check out   this movie was absolutely amazing
 tokens: [&#x27;movie&#x27;, &#x27;absolutely&#x27;, &#x27;amazing&#x27;]
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -216,7 +218,7 @@ tokens: [&#x27;movie&#x27;, &#x27;absolutely&#x27;, &#x27;amazing&#x27;]
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">from sklearn.feature_extraction.text import CountVectorizer
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="02629029">▶ Run in browser</button><pre class="run-code"><code class="language-python">from sklearn.feature_extraction.text import CountVectorizer
 
 corpus = [
     &quot;the movie was great and the acting was great&quot;,
@@ -227,7 +229,7 @@ corpus = [
 bow = CountVectorizer(stop_words=&quot;english&quot;)
 X_bow = bow.fit_transform(corpus)
 print(&quot;vocabulary:&quot;, bow.get_feature_names_out().tolist())
-print(pd.DataFrame(X_bow.toarray(), columns=bow.get_feature_names_out()))</code></pre>
+print(pd.DataFrame(X_bow.toarray(), columns=bow.get_feature_names_out()))</code></pre></div></div>
 <div class="output stream"><pre>vocabulary: [&#x27;acting&#x27;, &#x27;boring&#x27;, &#x27;film&#x27;, &#x27;great&#x27;, &#x27;movie&#x27;, &#x27;terrible&#x27;, &#x27;wonderful&#x27;]
    acting  boring  film  great  movie  terrible  wonderful
 0       1       0     0      2      1         0          0
@@ -236,6 +238,7 @@ print(pd.DataFrame(X_bow.toarray(), columns=bow.get_feature_names_out()))</code>
 3       0       1     1      0      0         1          0
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -271,13 +274,13 @@ print(pd.DataFrame(X_bow.toarray(), columns=bow.get_feature_names_out()))</code>
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">from sklearn.feature_extraction.text import TfidfVectorizer
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="1f0c8909">▶ Run in browser</button><pre class="run-code"><code class="language-python">from sklearn.feature_extraction.text import TfidfVectorizer
 tfidf = TfidfVectorizer(stop_words=&quot;english&quot;)
 X_tfidf = tfidf.fit_transform(corpus)
 df_tfidf = pd.DataFrame(X_tfidf.toarray().round(2),
                         columns=tfidf.get_feature_names_out())
 print(&quot;TF-IDF matrix (higher = more distinctive to that document):&quot;)
-print(df_tfidf)</code></pre>
+print(df_tfidf)</code></pre></div></div>
 <div class="output stream"><pre>TF-IDF matrix (higher = more distinctive to that document):
    acting  boring  film  great  movie  terrible  wonderful
 0    0.34    0.00  0.00   0.84   0.42      0.00       0.00
@@ -286,6 +289,7 @@ print(df_tfidf)</code></pre>
 3    0.00    0.58  0.58   0.00   0.00      0.58       0.00
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -314,35 +318,37 @@ print(df_tfidf)</code></pre>
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">neg = &quot;the movie was not good not funny&quot;
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="25d32c0a">▶ Run in browser</button><pre class="run-code"><code class="language-python">neg = &quot;the movie was not good not funny&quot;
 uni = CountVectorizer(ngram_range=(1,1)).fit([neg])
 bi  = CountVectorizer(ngram_range=(2,2)).fit([neg])
 tri = CountVectorizer(ngram_range=(3,3)).fit([neg])
 print(&quot;unigrams:&quot;, uni.get_feature_names_out().tolist())
 print(&quot;bigrams :&quot;, bi.get_feature_names_out().tolist())
-print(&quot;trigrams:&quot;, tri.get_feature_names_out().tolist())</code></pre>
+print(&quot;trigrams:&quot;, tri.get_feature_names_out().tolist())</code></pre></div></div>
 <div class="output stream"><pre>unigrams: [&#x27;funny&#x27;, &#x27;good&#x27;, &#x27;movie&#x27;, &#x27;not&#x27;, &#x27;the&#x27;, &#x27;was&#x27;]
 bigrams : [&#x27;good not&#x27;, &#x27;movie was&#x27;, &#x27;not funny&#x27;, &#x27;not good&#x27;, &#x27;the movie&#x27;, &#x27;was not&#x27;]
 trigrams: [&#x27;good not funny&#x27;, &#x27;movie was not&#x27;, &#x27;not good not&#x27;, &#x27;the movie was&#x27;, &#x27;was not good&#x27;]
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
 <div class="codecell">
-<pre><code class="language-python"># Proof it helps: &#x27;not good&#x27; vs &#x27;good&#x27; become DIFFERENT features with bigrams.
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="826e8d8b">▶ Run in browser</button><pre class="run-code"><code class="language-python"># Proof it helps: &#x27;not good&#x27; vs &#x27;good&#x27; become DIFFERENT features with bigrams.
 from sklearn.metrics.pairwise import cosine_similarity
 pair = [&quot;this is good&quot;, &quot;this is not good&quot;]
 uni_v = TfidfVectorizer(ngram_range=(1,1)).fit_transform(pair)
 bi_v  = TfidfVectorizer(ngram_range=(1,2)).fit_transform(pair)
 print(&quot;cosine similarity of the two sentences:&quot;)
 print(f&quot;  unigrams only : {cosine_similarity(uni_v)[0,1]:.3f}  (look almost identical!)&quot;)
-print(f&quot;  with bigrams  : {cosine_similarity(bi_v)[0,1]:.3f}  (correctly more different)&quot;)</code></pre>
+print(f&quot;  with bigrams  : {cosine_similarity(bi_v)[0,1]:.3f}  (correctly more different)&quot;)</code></pre></div></div>
 <div class="output stream"><pre>cosine similarity of the two sentences:
   unigrams only : 0.777  (look almost identical!)
   with bigrams  : 0.519  (correctly more different)
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -378,7 +384,7 @@ print(f&quot;  with bigrams  : {cosine_similarity(bi_v)[0,1]:.3f}  (correctly mo
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">from sklearn.metrics.pairwise import cosine_similarity
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="53d72998">▶ Run in browser</button><pre class="run-code"><code class="language-python">from sklearn.metrics.pairwise import cosine_similarity
 sim = cosine_similarity(X_tfidf)
 print(&quot;document-document cosine similarity:&quot;)
 print(pd.DataFrame(sim.round(2),
@@ -389,7 +395,7 @@ print(pd.DataFrame(sim.round(2),
 query = tfidf.transform([&quot;wonderful great acting&quot;])
 scores = cosine_similarity(query, X_tfidf).ravel()
 best = scores.argmax()
-print(f&quot;\nquery best-matches doc{best}: &#x27;{corpus[best]}&#x27; (score {scores[best]:.2f})&quot;)</code></pre>
+print(f&quot;\nquery best-matches doc{best}: &#x27;{corpus[best]}&#x27; (score {scores[best]:.2f})&quot;)</code></pre></div></div>
 <div class="output stream"><pre>document-document cosine similarity:
       doc0  doc1  doc2  doc3
 doc0  1.00  0.36  0.54  0.00
@@ -401,6 +407,7 @@ doc3  0.00  0.60  0.28  1.00
 query best-matches doc2: &#x27;great acting wonderful film&#x27; (score 0.87)
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -430,7 +437,7 @@ query best-matches doc2: &#x27;great acting wonderful film&#x27; (score 0.87)
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">from sklearn.decomposition import LatentDirichletAllocation
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="40ebeb41">▶ Run in browser</button><pre class="run-code"><code class="language-python">from sklearn.decomposition import LatentDirichletAllocation
 
 docs = [
     &quot;the team won the game with a great score&quot;,
@@ -452,7 +459,7 @@ for k, comp in enumerate(lda_topics.components_):
 
 doc_topics = lda_topics.transform(dtm)
 for i, dist in enumerate(doc_topics):
-    print(f&quot;doc{i} topic mix -&gt; {dist.round(2)}  (dominant: Topic {dist.argmax()})&quot;)</code></pre>
+    print(f&quot;doc{i} topic mix -&gt; {dist.round(2)}  (dominant: Topic {dist.argmax()})&quot;)</code></pre></div></div>
 <div class="output stream"><pre>Topic 0: [&#x27;election&#x27;, &#x27;policy&#x27;, &#x27;team&#x27;, &#x27;government&#x27;, &#x27;debate&#x27;]
 Topic 1: [&#x27;match&#x27;, &#x27;team&#x27;, &#x27;scored&#x27;, &#x27;players&#x27;, &#x27;goals&#x27;]
 doc0 topic mix -&gt; [0.91 0.09]  (dominant: Topic 0)
@@ -463,6 +470,7 @@ doc4 topic mix -&gt; [0.09 0.91]  (dominant: Topic 1)
 doc5 topic mix -&gt; [0.1 0.9]  (dominant: Topic 1)
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -482,7 +490,7 @@ doc5 topic mix -&gt; [0.1 0.9]  (dominant: Topic 1)
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">from sklearn.pipeline import Pipeline
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="4baecfd3">▶ Run in browser</button><pre class="run-code"><code class="language-python">from sklearn.pipeline import Pipeline
 from sklearn.linear_model import LogisticRegression
 
 train_texts = [
@@ -502,12 +510,13 @@ tests = [&quot;wonderful and amazing&quot;, &quot;boring waste of time&quot;, &q
 for t in tests:
     p = sentiment.predict([t])[0]
     prob = sentiment.predict_proba([t])[0][1]
-    print(f&quot;&#x27;{t}&#x27; -&gt; {&#x27;POSITIVE&#x27; if p==1 else &#x27;NEGATIVE&#x27;} (P(pos)={prob:.2f})&quot;)</code></pre>
+    print(f&quot;&#x27;{t}&#x27; -&gt; {&#x27;POSITIVE&#x27; if p==1 else &#x27;NEGATIVE&#x27;} (P(pos)={prob:.2f})&quot;)</code></pre></div></div>
 <div class="output stream"><pre>&#x27;wonderful and amazing&#x27; -&gt; POSITIVE (P(pos)=0.58)
 &#x27;boring waste of time&#x27; -&gt; NEGATIVE (P(pos)=0.42)
 &#x27;i loved the acting&#x27; -&gt; POSITIVE (P(pos)=0.54)
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -540,7 +549,7 @@ for t in tests:
 
 <section>
 <div class="codecell">
-<pre><code class="language-python"># CONTENT-BASED: recommend movies by genre-feature similarity
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="bf5f6b69">▶ Run in browser</button><pre class="run-code"><code class="language-python"># CONTENT-BASED: recommend movies by genre-feature similarity
 movies = pd.DataFrame({
     &quot;title&quot;: [&quot;Action A&quot;,&quot;Action B&quot;,&quot;Romance C&quot;,&quot;Romance D&quot;,&quot;ComedyE&quot;],
     &quot;action&quot;:[1,1,0,0,0], &quot;romance&quot;:[0,0,1,1,0], &quot;comedy&quot;:[0,0,0,0,1],
@@ -552,7 +561,7 @@ item_sim = pd.DataFrame(item_sim, index=movies.index, columns=movies.index)
 liked = &quot;Action A&quot;
 recs = item_sim[liked].drop(liked).sort_values(ascending=False)
 print(f&quot;Because you liked &#x27;{liked}&#x27;, we recommend:&quot;)
-print(recs.round(2))</code></pre>
+print(recs.round(2))</code></pre></div></div>
 <div class="output stream"><pre>Because you liked &#x27;Action A&#x27;, we recommend:
 title
 Action B     1.0
@@ -562,11 +571,12 @@ ComedyE      0.0
 Name: Action A, dtype: float64
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
 <div class="codecell">
-<pre><code class="language-python"># COLLABORATIVE: user-item ratings; find similar users and recommend
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="c107b6d4">▶ Run in browser</button><pre class="run-code"><code class="language-python"># COLLABORATIVE: user-item ratings; find similar users and recommend
 ratings = pd.DataFrame({
     &quot;Action A&quot;:[5, 4, 1, np.nan, 5],
     &quot;Action B&quot;:[4, 5, np.nan, 1, 4],
@@ -583,7 +593,7 @@ closest = user_sim[target].drop(target).idxmax()
 print(f&quot;\n&#x27;{target}&#x27; is most similar to &#x27;{closest}&#x27;.&quot;)
 unseen = ratings.loc[target].isna()
 recommend = ratings.loc[closest][unseen].idxmax()
-print(f&quot;Recommend &#x27;{recommend}&#x27; to {target} (highly rated by {closest}, unseen by {target}).&quot;)</code></pre>
+print(f&quot;Recommend &#x27;{recommend}&#x27; to {target} (highly rated by {closest}, unseen by {target}).&quot;)</code></pre></div></div>
 <div class="output stream"><pre>user-item rating matrix:</pre></div>
 <div class="output stream"><pre>
       Action A  Action B  Romance C  Romance D
@@ -600,6 +610,7 @@ Recommend &#x27;nan&#x27; to Eve (highly rated by Ann, unseen by Eve).
   recommend = ratings.loc[closest][unseen].idxmax()
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -687,7 +698,7 @@ Recommend &#x27;nan&#x27; to Eve (highly rated by Ann, unseen by Eve).
     <a href="/certificate.html">🎓 Certificate</a>
   </nav>
 
-  <script src="/assets/app.js?v=3"></script>
+  <script src="/assets/app.js?v=5"></script>
 
 </body>
 </html>

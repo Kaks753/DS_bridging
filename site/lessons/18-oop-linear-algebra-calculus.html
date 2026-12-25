@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OOP, Linear Algebra & Calculus — DS Bridging Bootcamp</title>
 <meta name="description" content="Module 19: OOP, Linear Algebra & Calculus. Part of the free DS Bridging data science bootcamp.">
-<link rel="stylesheet" href="/assets/style.css?v=3">
+<link rel="stylesheet" href="/assets/style.css?v=5">
 <link rel="manifest" href="/manifest.json">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='9' y='12' width='3.2' height='26' rx='1.4' fill='%237c5cff'/%3E%3Crect x='35.8' y='7' width='3.2' height='31' rx='1.4' fill='%234dd0e1'/%3E%3Cpath d='M4 34 L44 27' stroke='%237c5cff' stroke-width='3.2' stroke-linecap='round'/%3E%3Cpath d='M10.6 13 C18 26, 30 22, 37.4 8.5' stroke='%234dd0e1' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#7c5cff">
@@ -128,16 +128,17 @@
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">import numpy as np
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="ab2bcb2a">▶ Run in browser</button><pre class="run-code"><code class="language-python">import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
 sns.set_theme(style=&quot;whitegrid&quot;)
 rng = np.random.default_rng(0)
-print(&quot;Tools ready.&quot;)</code></pre>
+print(&quot;Tools ready.&quot;)</code></pre></div></div>
 <div class="output stream"><pre>Tools ready.
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -173,7 +174,7 @@ print(&quot;Tools ready.&quot;)</code></pre>
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">class RunningStats:
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="2178c409">▶ Run in browser</button><pre class="run-code"><code class="language-python">class RunningStats:
     &quot;A small object that tracks numbers and computes stats -- demonstrates state.&quot;
     def __init__(self, name):
         self.name = name          # attribute (state)
@@ -191,10 +192,11 @@ print(&quot;Tools ready.&quot;)</code></pre>
 
 s = RunningStats(&quot;spend&quot;)
 s.add(10).add(20).add(30)         # method chaining
-print(s, &quot;-&gt; mean =&quot;, s.mean())</code></pre>
+print(s, &quot;-&gt; mean =&quot;, s.mean())</code></pre></div></div>
 <div class="output stream"><pre>RunningStats(name=&#x27;spend&#x27;, n=3) -&gt; mean = 20.0
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -212,7 +214,7 @@ print(s, &quot;-&gt; mean =&quot;, s.mean())</code></pre>
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">from sklearn.base import BaseEstimator, TransformerMixin
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="639257e2">▶ Run in browser</button><pre class="run-code"><code class="language-python">from sklearn.base import BaseEstimator, TransformerMixin
 
 class MyStandardScaler(BaseEstimator, TransformerMixin):
     &quot;Reimplements StandardScaler to show the fit/transform contract.&quot;
@@ -233,12 +235,13 @@ print(&quot;transformed mean (~0):&quot;, out.mean(0).round(6), &quot;| std (~1)
 
 from sklearn.preprocessing import StandardScaler
 ref = StandardScaler().fit_transform(X)
-print(&quot;matches sklearn StandardScaler:&quot;, np.allclose(out, ref))</code></pre>
+print(&quot;matches sklearn StandardScaler:&quot;, np.allclose(out, ref))</code></pre></div></div>
 <div class="output stream"><pre>learned mean: [50.35 50.1 ] | learned std: [7.4  6.66]
 transformed mean (~0): [-0. -0.] | std (~1): [1. 1.]
 matches sklearn StandardScaler: True
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -287,7 +290,7 @@ matches sklearn StandardScaler: True
 
 <section>
 <div class="codecell">
-<pre><code class="language-python"># A linear model&#x27;s predictions ARE a matrix-vector product
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="7c0a783d">▶ Run in browser</button><pre class="run-code"><code class="language-python"># A linear model&#x27;s predictions ARE a matrix-vector product
 X = np.array([[1400, 3], [1800, 4], [1200, 2]], dtype=float)  # [sqft, bedrooms]
 weights = np.array([180.0, 15000.0])
 bias = 50000.0
@@ -300,12 +303,13 @@ print(&quot;row 0 by hand: 180*1400 + 15000*3 + 50000 =&quot;, 180*1400 + 15000*
 # dot product as similarity (cosine) -- used in NLP &amp; recommenders
 a = np.array([1, 0, 1]); b = np.array([1, 1, 1])
 cos = (a @ b) / (np.linalg.norm(a) * np.linalg.norm(b))
-print(&quot;cosine similarity a,b:&quot;, round(cos, 3))</code></pre>
+print(&quot;cosine similarity a,b:&quot;, round(cos, 3))</code></pre></div></div>
 <div class="output stream"><pre>predictions: [347000. 434000. 296000.]
 row 0 by hand: 180*1400 + 15000*3 + 50000 = 347000
 cosine similarity a,b: 0.816
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -346,7 +350,7 @@ cosine similarity a,b: 0.816
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">A = np.array([[2, 0], [0, 5]], dtype=float)
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="546ef64a">▶ Run in browser</button><pre class="run-code"><code class="language-python">A = np.array([[2, 0], [0, 5]], dtype=float)
 vals, vecs = np.linalg.eig(A)
 print(&quot;eigenvalues:&quot;, vals)          # expect 2 and 5
 print(&quot;eigenvectors (columns):\n&quot;, vecs.round(3))
@@ -364,7 +368,7 @@ plt.scatter(data[:,0], data[:,1], alpha=0.3)
 for val, vec in zip(eigvals, eigvecs.T):
     plt.arrow(0, 0, vec[0]*np.sqrt(val)*2, vec[1]*np.sqrt(val)*2, width=0.05, color=&quot;red&quot;)
 plt.axis(&quot;equal&quot;); plt.title(&quot;Eigenvectors of covariance = principal components&quot;)
-plt.show()</code></pre>
+plt.show()</code></pre></div></div>
 <div class="output stream"><pre>eigenvalues: [2. 5.]
 eigenvectors (columns):
  [[1. 0.]
@@ -374,6 +378,7 @@ covariance eigenvalues (variance per component): [4.44 0.41]
 </pre></div>
 <figure class="notebook-figure"><img src="/assets/img/18-oop-linear-algebra-calculus-01.png" loading="lazy" decoding="async" alt="Lesson output figure 1"><figcaption>Figure 1</figcaption></figure>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -406,16 +411,17 @@ covariance eigenvalues (variance per component): [4.44 0.41]
 
 <section>
 <div class="codecell">
-<pre><code class="language-python"># Numerically verify a derivative: f(x)=x^2 -&gt; f&#x27;(x)=2x
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="45d72468">▶ Run in browser</button><pre class="run-code"><code class="language-python"># Numerically verify a derivative: f(x)=x^2 -&gt; f&#x27;(x)=2x
 def f(x): return x**2
 def numerical_deriv(f, x, h=1e-6): return (f(x+h) - f(x-h)) / (2*h)
 for x in [1, 3, -2]:
-    print(f&quot;f&#x27;({x}): numerical={numerical_deriv(f, x):.4f}, exact(2x)={2*x}&quot;)</code></pre>
+    print(f&quot;f&#x27;({x}): numerical={numerical_deriv(f, x):.4f}, exact(2x)={2*x}&quot;)</code></pre></div></div>
 <div class="output stream"><pre>f&#x27;(1): numerical=2.0000, exact(2x)=2
 f&#x27;(3): numerical=6.0000, exact(2x)=6
 f&#x27;(-2): numerical=-4.0000, exact(2x)=-4
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -436,17 +442,18 @@ f&#x27;(-2): numerical=-4.0000, exact(2x)=-4
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">x_pt, y_pt, w, lr = 2.0, 10.0, 0.0, 0.1
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="32b56252">▶ Run in browser</button><pre class="run-code"><code class="language-python">x_pt, y_pt, w, lr = 2.0, 10.0, 0.0, 0.1
 y_hat = w * x_pt
 error = y_hat - y_pt
 grad  = 2 * error * x_pt
 w_new = w - lr * grad
 print(f&quot;pred={y_hat}, error={error}, grad={grad}, w after 1 step={w_new}&quot;)
-print(&quot;(ideal w is 5, since 5*2=10 -- we&#x27;re heading there)&quot;)</code></pre>
+print(&quot;(ideal w is 5, since 5*2=10 -- we&#x27;re heading there)&quot;)</code></pre></div></div>
 <div class="output stream"><pre>pred=0.0, error=-10.0, grad=-40.0, w after 1 step=4.0
 (ideal w is 5, since 5*2=10 -- we&#x27;re heading there)
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -458,7 +465,7 @@ print(&quot;(ideal w is 5, since 5*2=10 -- we&#x27;re heading there)&quot;)</cod
 
 <section>
 <div class="codecell">
-<pre><code class="language-python"># Synthetic linear data: y = 3x + 7 + noise
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="4dabcf5d">▶ Run in browser</button><pre class="run-code"><code class="language-python"># Synthetic linear data: y = 3x + 7 + noise
 x = rng.uniform(-5, 5, 200)
 y = 3*x + 7 + rng.normal(0, 2, 200)
 
@@ -479,11 +486,12 @@ print(f&quot;learned:  w={w:.3f} (true 3), b={b:.3f} (true 7)&quot;)
 plt.figure(figsize=(7,4))
 plt.plot(history)
 plt.xlabel(&quot;iteration&quot;); plt.ylabel(&quot;MSE loss&quot;)
-plt.title(&quot;Gradient descent: loss falls as parameters learn&quot;); plt.show()</code></pre>
+plt.title(&quot;Gradient descent: loss falls as parameters learn&quot;); plt.show()</code></pre></div></div>
 <div class="output stream"><pre>learned:  w=3.044 (true 3), b=7.043 (true 7)
 </pre></div>
 <figure class="notebook-figure"><img src="/assets/img/18-oop-linear-algebra-calculus-02.png" loading="lazy" decoding="async" alt="Lesson output figure 2"><figcaption>Figure 2</figcaption></figure>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -565,7 +573,7 @@ plt.title(&quot;Gradient descent: loss falls as parameters learn&quot;); plt.sho
     <a href="/certificate.html">🎓 Certificate</a>
   </nav>
 
-  <script src="/assets/app.js?v=3"></script>
+  <script src="/assets/app.js?v=5"></script>
 
 </body>
 </html>

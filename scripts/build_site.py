@@ -232,6 +232,11 @@ def parse_notebook(path, label=None, slug=""):
     img_dir = ASSETS / "img"
     counter = [0]
 
+    def hash_code(code):
+        """Deterministic short hash for output div IDs."""
+        import hashlib
+        return hashlib.md5(code.encode('utf-8')).hexdigest()[:8]
+
     for cell in nb.get("cells", []):
         cell_type = cell.get("cell_type", "")
         source = "".join(cell.get("source", []))
@@ -243,7 +248,7 @@ def parse_notebook(path, label=None, slug=""):
         elif cell_type == "code":
             code = "".join(cell.get("source", []))
             escaped_code = html.escape(code).rstrip()
-            parts = [f'<pre><code class="language-python">{escaped_code}</code></pre>']
+            parts = [f'<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="{hash_code(code)}">▶ Run in browser</button><pre class="run-code"><code class="language-python">{escaped_code}</code></pre></div></div>']
             outputs = cell.get("outputs", [])
             for out in outputs:
                 otype = out.get("output_type")
@@ -265,7 +270,7 @@ def parse_notebook(path, label=None, slug=""):
                     parts.append(
                         f'<div class="output error"><pre>{html.escape(ename + ": " + evalue + "\n" + tb)}</pre></div>'
                     )
-            body_parts.append(f"<section>\n<div class=\"codecell\">\n" + "\n".join(parts) + "\n</div>\n</section>")
+            body_parts.append(f"<section>\n<div class=\"codecell\">\n" + "\n".join(parts) + "\n</div>\n<div class=\"run-output\" id=\"run-output-{hash(code)}\" hidden></div>\n</section>")
             text_parts.append("```python\n" + source + "\n```")
 
     if label:
@@ -360,7 +365,7 @@ FOOTER_HTML = f'''  <footer class="foot">
     <a href="/certificate.html">🎓 Certificate</a>
   </nav>
 
-  <script src="/assets/app.js?v=3"></script>'''
+  <script src="/assets/app.js?v=5"></script>'''
 
 
 def head(title, description, theme_color=BRAND_COLOR, extra=""):
@@ -371,7 +376,7 @@ def head(title, description, theme_color=BRAND_COLOR, extra=""):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{description}">
-<link rel="stylesheet" href="/assets/style.css?v=3">
+<link rel="stylesheet" href="/assets/style.css?v=5">
 <link rel="manifest" href="/manifest.json">
 <link rel="icon" href="{FAVICON_HREF}">
 <meta name="theme-color" content="{theme_color}">

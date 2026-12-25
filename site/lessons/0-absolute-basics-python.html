@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Absolute Basics Python — DS Bridging Bootcamp</title>
 <meta name="description" content="Module 1: Absolute Basics Python. Part of the free DS Bridging data science bootcamp.">
-<link rel="stylesheet" href="/assets/style.css?v=3">
+<link rel="stylesheet" href="/assets/style.css?v=5">
 <link rel="manifest" href="/manifest.json">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='9' y='12' width='3.2' height='26' rx='1.4' fill='%237c5cff'/%3E%3Crect x='35.8' y='7' width='3.2' height='31' rx='1.4' fill='%234dd0e1'/%3E%3Cpath d='M4 34 L44 27' stroke='%237c5cff' stroke-width='3.2' stroke-linecap='round'/%3E%3Cpath d='M10.6 13 C18 26, 30 22, 37.4 8.5' stroke='%234dd0e1' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#7c5cff">
@@ -131,12 +131,13 @@
 
 <section>
 <div class="codecell">
-<pre><code class="language-python"># This grey box is a CODE cell. Lines starting with # are &#x27;comments&#x27; —
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="b08fd460">▶ Run in browser</button><pre class="run-code"><code class="language-python"># This grey box is a CODE cell. Lines starting with # are &#x27;comments&#x27; —
 # notes for humans that Python ignores. The line below is a real instruction.
-print(&quot;Hello, Stephen! This line ran on the computer.&quot;)</code></pre>
+print(&quot;Hello, Stephen! This line ran on the computer.&quot;)</code></pre></div></div>
 <div class="output stream"><pre>Hello, Stephen! This line ran on the computer.
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -165,7 +166,7 @@ print(&quot;Hello, Stephen! This line ran on the computer.&quot;)</code></pre>
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">name = &quot;Stephen&quot;     # a box called name, holding the text &quot;Stephen&quot;
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="dab3c115">▶ Run in browser</button><pre class="run-code"><code class="language-python">name = &quot;Stephen&quot;     # a box called name, holding the text &quot;Stephen&quot;
 age = 27             # a box called age, holding the number 27
 height_m = 1.78      # a box called height_m, holding a decimal number
 
@@ -174,13 +175,14 @@ print(age)
 print(height_m)
 
 age = 28             # we can OVERWRITE a box; now age holds 28
-print(&quot;updated age:&quot;, age)</code></pre>
+print(&quot;updated age:&quot;, age)</code></pre></div></div>
 <div class="output stream"><pre>Stephen
 27
 1.78
 updated age: 28
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -213,7 +215,7 @@ updated age: 28
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">a_string  = &quot;data science&quot;
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="88677cce">▶ Run in browser</button><pre class="run-code"><code class="language-python">a_string  = &quot;data science&quot;
 an_int    = 42
 a_float   = 3.14
 a_bool    = True
@@ -226,7 +228,7 @@ print(type(a_bool))
 
 # The classic gotcha — text vs numbers:
 print(&quot;5&quot; + &quot;5&quot;)   # strings get GLUED together
-print(5 + 5)       # numbers get ADDED</code></pre>
+print(5 + 5)       # numbers get ADDED</code></pre></div></div>
 <div class="output stream"><pre>&lt;class &#x27;str&#x27;&gt;
 &lt;class &#x27;int&#x27;&gt;
 &lt;class &#x27;float&#x27;&gt;
@@ -235,6 +237,7 @@ print(5 + 5)       # numbers get ADDED</code></pre>
 10
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -263,7 +266,7 @@ print(5 + 5)       # numbers get ADDED</code></pre>
 
 <section>
 <div class="codecell">
-<pre><code class="language-python"># A LIST — ordered, accessed by position (starting at 0)
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="93023261">▶ Run in browser</button><pre class="run-code"><code class="language-python"># A LIST — ordered, accessed by position (starting at 0)
 cities = [&quot;Nairobi&quot;, &quot;Mombasa&quot;, &quot;Kisumu&quot;]
 print(&quot;whole list :&quot;, cities)
 print(&quot;first item :&quot;, cities[0])     # index 0 = first
@@ -271,7 +274,7 @@ print(&quot;second item:&quot;, cities[1])
 print(&quot;how many   :&quot;, len(cities))   # len() counts the items
 
 cities.append(&quot;Nakuru&quot;)              # add a new item to the end
-print(&quot;after adding:&quot;, cities)</code></pre>
+print(&quot;after adding:&quot;, cities)</code></pre></div></div>
 <div class="output stream"><pre>whole list : [&#x27;Nairobi&#x27;, &#x27;Mombasa&#x27;, &#x27;Kisumu&#x27;]
 first item : Nairobi
 second item: Mombasa
@@ -279,11 +282,12 @@ how many   : 3
 after adding: [&#x27;Nairobi&#x27;, &#x27;Mombasa&#x27;, &#x27;Kisumu&#x27;, &#x27;Nakuru&#x27;]
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
 <div class="codecell">
-<pre><code class="language-python"># A DICTIONARY — accessed by name (key), not position
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="7b31ad81">▶ Run in browser</button><pre class="run-code"><code class="language-python"># A DICTIONARY — accessed by name (key), not position
 customer = {
     &quot;name&quot;: &quot;Stephen&quot;,
     &quot;age&quot;: 27,
@@ -292,12 +296,13 @@ customer = {
 print(&quot;the whole dict:&quot;, customer)
 print(&quot;just the city :&quot;, customer[&quot;city&quot;])   # look up by KEY, not number
 customer[&quot;plan&quot;] = &quot;Premium&quot;                  # add a new key:value pair
-print(&quot;after adding plan:&quot;, customer)</code></pre>
+print(&quot;after adding plan:&quot;, customer)</code></pre></div></div>
 <div class="output stream"><pre>the whole dict: {&#x27;name&#x27;: &#x27;Stephen&#x27;, &#x27;age&#x27;: 27, &#x27;city&#x27;: &#x27;Nairobi&#x27;}
 just the city : Nairobi
 after adding plan: {&#x27;name&#x27;: &#x27;Stephen&#x27;, &#x27;age&#x27;: 27, &#x27;city&#x27;: &#x27;Nairobi&#x27;, &#x27;plan&#x27;: &#x27;Premium&#x27;}
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -342,7 +347,7 @@ after adding plan: {&#x27;name&#x27;: &#x27;Stephen&#x27;, &#x27;age&#x27;: 27, 
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">age = 20
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="7c023bd5">▶ Run in browser</button><pre class="run-code"><code class="language-python">age = 20
 
 if age &gt;= 18:                     # note the colon &#x27;:&#x27; and the indented line below
     print(&quot;Adult&quot;)                # runs only if age &gt;= 18 is True
@@ -354,13 +359,14 @@ else:                             # if none of the above were True
 # comparison operators produce booleans (True/False):
 print(&quot;is 5 equal to 5? &quot;, 5 == 5)
 print(&quot;is 5 equal to 6? &quot;, 5 == 6)
-print(&quot;is 7 greater than 3?&quot;, 7 &gt; 3)</code></pre>
+print(&quot;is 7 greater than 3?&quot;, 7 &gt; 3)</code></pre></div></div>
 <div class="output stream"><pre>Adult
 is 5 equal to 5?  True
 is 5 equal to 6?  False
 is 7 greater than 3? True
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -393,7 +399,7 @@ is 7 greater than 3? True
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">cities = [&quot;Nairobi&quot;, &quot;Mombasa&quot;, &quot;Kisumu&quot;]
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="23df8d27">▶ Run in browser</button><pre class="run-code"><code class="language-python">cities = [&quot;Nairobi&quot;, &quot;Mombasa&quot;, &quot;Kisumu&quot;]
 
 for city in cities:               # &#x27;city&#x27; takes each value in turn
     print(&quot;Welcome to&quot;, city)     # this indented line runs once per city
@@ -402,7 +408,7 @@ print(&quot;---&quot;)
 
 # Loop a fixed number of times with range():
 for i in range(3):                # range(3) gives 0, 1, 2
-    print(&quot;this is loop number&quot;, i)</code></pre>
+    print(&quot;this is loop number&quot;, i)</code></pre></div></div>
 <div class="output stream"><pre>Welcome to Nairobi
 Welcome to Mombasa
 Welcome to Kisumu
@@ -412,6 +418,7 @@ this is loop number 1
 this is loop number 2
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -448,7 +455,7 @@ this is loop number 2
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">def greet(person):                 # &#x27;def&#x27; defines a function called greet
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="96c0692d">▶ Run in browser</button><pre class="run-code"><code class="language-python">def greet(person):                 # &#x27;def&#x27; defines a function called greet
     message = &quot;Hello, &quot; + person   # the work it does (inputs -&gt; some result)
     return message                 # &#x27;return&#x27; hands the result back
 
@@ -459,12 +466,13 @@ print(greet(&quot;Ada&quot;))
 def area_of_rectangle(width, height):   # a function can take several inputs
     return width * height
 
-print(&quot;area:&quot;, area_of_rectangle(4, 3))</code></pre>
+print(&quot;area:&quot;, area_of_rectangle(4, 3))</code></pre></div></div>
 <div class="output stream"><pre>Hello, Stephen
 Hello, Ada
 area: 12
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -501,19 +509,20 @@ area: 12
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">import math                       # import the built-in maths library
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="c0422bb0">▶ Run in browser</button><pre class="run-code"><code class="language-python">import math                       # import the built-in maths library
 
 print(&quot;square root of 16:&quot;, math.sqrt(16))   # use a tool from it with math.&lt;tool&gt;
 print(&quot;pi is about:&quot;, round(math.pi, 3))
 
 import numpy as np                # import NumPy, nicknamed &#x27;np&#x27; (the convention)
-print(&quot;a NumPy array:&quot;, np.array([1, 2, 3]))</code></pre>
+print(&quot;a NumPy array:&quot;, np.array([1, 2, 3]))</code></pre></div></div>
 <div class="output stream"><pre>square root of 16: 4.0
 pi is about: 3.142
 </pre></div>
 <div class="output stream"><pre>a NumPy array: [1 2 3]
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -542,17 +551,18 @@ pi is about: 3.142
 
 <section>
 <div class="codecell">
-<pre><code class="language-python"># We deliberately cause an error, then read it. (This cell is MEANT to fail.)
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="068dbd9d">▶ Run in browser</button><pre class="run-code"><code class="language-python"># We deliberately cause an error, then read it. (This cell is MEANT to fail.)
 try:
     numbers = [10, 20, 30]
     print(numbers[5])          # position 5 doesn&#x27;t exist (only 0,1,2)
 except Exception as e:
     print(&quot;Python raised:&quot;, type(e).__name__)
-    print(&quot;message      :&quot;, e)</code></pre>
+    print(&quot;message      :&quot;, e)</code></pre></div></div>
 <div class="output stream"><pre>Python raised: IndexError
 message      : list index out of range
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -585,7 +595,7 @@ message      : list index out of range
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">def risk_label(support_calls):        # a function: input -&gt; output
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="1ee9346c">▶ Run in browser</button><pre class="run-code"><code class="language-python">def risk_label(support_calls):        # a function: input -&gt; output
     if support_calls &gt;= 4:
         return &quot;HIGH risk&quot;
     elif support_calls &gt;= 2:
@@ -602,12 +612,13 @@ customers = [
 
 for c in customers:                   # loop over each customer (each row)
     label = risk_label(c[&quot;calls&quot;])    # call our function on this customer&#x27;s calls
-    print(c[&quot;name&quot;], &quot;-&gt;&quot;, label)</code></pre>
+    print(c[&quot;name&quot;], &quot;-&gt;&quot;, label)</code></pre></div></div>
 <div class="output stream"><pre>Ann -&gt; HIGH risk
 Ben -&gt; low risk
 Cara -&gt; medium risk
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -681,7 +692,7 @@ Cara -&gt; medium risk
     <a href="/certificate.html">🎓 Certificate</a>
   </nav>
 
-  <script src="/assets/app.js?v=3"></script>
+  <script src="/assets/app.js?v=5"></script>
 
 </body>
 </html>

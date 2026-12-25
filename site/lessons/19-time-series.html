@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Time Series & Forecasting — DS Bridging Bootcamp</title>
 <meta name="description" content="Module 20: Time Series & Forecasting. Part of the free DS Bridging data science bootcamp.">
-<link rel="stylesheet" href="/assets/style.css?v=3">
+<link rel="stylesheet" href="/assets/style.css?v=5">
 <link rel="manifest" href="/manifest.json">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='9' y='12' width='3.2' height='26' rx='1.4' fill='%237c5cff'/%3E%3Crect x='35.8' y='7' width='3.2' height='31' rx='1.4' fill='%234dd0e1'/%3E%3Cpath d='M4 34 L44 27' stroke='%237c5cff' stroke-width='3.2' stroke-linecap='round'/%3E%3Cpath d='M10.6 13 C18 26, 30 22, 37.4 8.5' stroke='%234dd0e1' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#7c5cff">
@@ -119,11 +119,12 @@
 
 <section>
 <div class="codecell">
-<pre><code class="language-python"># statsmodels is not pre-installed in Colab; this installs it.
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="fead5559">▶ Run in browser</button><pre class="run-code"><code class="language-python"># statsmodels is not pre-installed in Colab; this installs it.
 # Run this cell if you&#x27;re in Google Colab (or locally) to install
 # the extra package this lesson needs that isn&#x27;t pre-installed.
-!pip install -q statsmodels</code></pre>
+!pip install -q statsmodels</code></pre></div></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -132,7 +133,7 @@
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">import numpy as np
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="262c97d0">▶ Run in browser</button><pre class="run-code"><code class="language-python">import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
@@ -151,7 +152,7 @@ dates = pd.date_range(&quot;2015-01-01&quot;, periods=n_months, freq=&quot;MS&qu
 ts = pd.Series(price, index=dates, name=&quot;price&quot;)
 print(ts.head())
 ts.plot(figsize=(10,4), title=&quot;Simulated monthly commodity price (trend + seasonality)&quot;)
-plt.ylabel(&quot;price&quot;); plt.show()</code></pre>
+plt.ylabel(&quot;price&quot;); plt.show()</code></pre></div></div>
 <div class="output stream"><pre>2015-01-01    50.914151
 2015-02-01    52.680048
 2015-03-01    62.511608
@@ -161,6 +162,7 @@ Freq: MS, Name: price, dtype: float64
 </pre></div>
 <figure class="notebook-figure"><img src="/assets/img/19-time-series-01.png" loading="lazy" decoding="async" alt="Lesson output figure 1"><figcaption>Figure 1</figcaption></figure>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -222,16 +224,17 @@ Freq: MS, Name: price, dtype: float64
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">from statsmodels.tsa.seasonal import seasonal_decompose
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="d049cca7">▶ Run in browser</button><pre class="run-code"><code class="language-python">from statsmodels.tsa.seasonal import seasonal_decompose
 decomp = seasonal_decompose(ts, model=&quot;additive&quot;, period=12)
 fig = decomp.plot()
 fig.set_size_inches(10, 7)
 plt.tight_layout(); plt.show()
-print(&quot;Decomposition splits the series so you can SEE trend vs seasonality vs noise.&quot;)</code></pre>
+print(&quot;Decomposition splits the series so you can SEE trend vs seasonality vs noise.&quot;)</code></pre></div></div>
 <figure class="notebook-figure"><img src="/assets/img/19-time-series-02.png" loading="lazy" decoding="async" alt="Lesson output figure 2"><figcaption>Figure 2</figcaption></figure>
 <div class="output stream"><pre>Decomposition splits the series so you can SEE trend vs seasonality vs noise.
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -266,17 +269,18 @@ print(&quot;Decomposition splits the series so you can SEE trend vs seasonality 
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">from statsmodels.tsa.stattools import adfuller
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="36565116">▶ Run in browser</button><pre class="run-code"><code class="language-python">from statsmodels.tsa.stattools import adfuller
 
 def adf_report(series, label):
     stat, p, *_ = adfuller(series.dropna())
     verdict = &quot;STATIONARY&quot; if p &lt; 0.05 else &quot;non-stationary&quot;
     print(f&quot;{label:22s} ADF p-value = {p:.4f}  -&gt; {verdict}&quot;)
 
-adf_report(ts, &quot;original&quot;)</code></pre>
+adf_report(ts, &quot;original&quot;)</code></pre></div></div>
 <div class="output stream"><pre>original               ADF p-value = 0.9273  -&gt; non-stationary
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -290,7 +294,7 @@ adf_report(ts, &quot;original&quot;)</code></pre>
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">diff1 = ts.diff()                     # first difference removes the trend
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="9fcbfd02">▶ Run in browser</button><pre class="run-code"><code class="language-python">diff1 = ts.diff()                     # first difference removes the trend
 seasonal_diff = ts.diff().diff(12)    # + seasonal difference removes the cycle
 adf_report(ts, &quot;original&quot;)
 adf_report(diff1, &quot;1st difference&quot;)
@@ -299,13 +303,14 @@ adf_report(seasonal_diff, &quot;1st + seasonal diff&quot;)
 fig, ax = plt.subplots(2, 1, figsize=(10, 6), sharex=True)
 diff1.plot(ax=ax[0], title=&quot;1st difference (trend removed)&quot;)
 seasonal_diff.plot(ax=ax[1], title=&quot;1st + seasonal difference (now stationary)&quot;)
-plt.tight_layout(); plt.show()</code></pre>
+plt.tight_layout(); plt.show()</code></pre></div></div>
 <div class="output stream"><pre>original               ADF p-value = 0.9273  -&gt; non-stationary
 1st difference         ADF p-value = 0.0000  -&gt; STATIONARY
 1st + seasonal diff    ADF p-value = 0.0000  -&gt; STATIONARY
 </pre></div>
 <figure class="notebook-figure"><img src="/assets/img/19-time-series-03.png" loading="lazy" decoding="async" alt="Lesson output figure 3"><figcaption>Figure 3</figcaption></figure>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -334,13 +339,14 @@ plt.tight_layout(); plt.show()</code></pre>
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">from statsmodels.graphics.tsaplots import plot_acf, plot_pacf
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="a59009ef">▶ Run in browser</button><pre class="run-code"><code class="language-python">from statsmodels.graphics.tsaplots import plot_acf, plot_pacf
 fig, ax = plt.subplots(1, 2, figsize=(12, 3.5))
 plot_acf(seasonal_diff.dropna(), lags=24, ax=ax[0])
 plot_pacf(seasonal_diff.dropna(), lags=24, ax=ax[1], method=&quot;ywm&quot;)
-plt.tight_layout(); plt.show()</code></pre>
+plt.tight_layout(); plt.show()</code></pre></div></div>
 <figure class="notebook-figure"><img src="/assets/img/19-time-series-04.png" loading="lazy" decoding="async" alt="Lesson output figure 4"><figcaption>Figure 4</figcaption></figure>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -366,7 +372,7 @@ plt.tight_layout(); plt.show()</code></pre>
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">from statsmodels.tsa.statespace.sarimax import SARIMAX
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="e9176505">▶ Run in browser</button><pre class="run-code"><code class="language-python">from statsmodels.tsa.statespace.sarimax import SARIMAX
 
 # TIME-BASED split: last 12 months are the test set (the future)
 train, test = ts.iloc[:-12], ts.iloc[-12:]
@@ -380,9 +386,10 @@ plt.figure(figsize=(10,4))
 train.plot(label=&quot;train&quot;)
 test.plot(label=&quot;actual (future)&quot;, color=&quot;black&quot;)
 forecast.plot(label=&quot;SARIMA forecast&quot;, color=&quot;red&quot;, ls=&quot;--&quot;)
-plt.legend(); plt.title(&quot;SARIMA forecast vs actual&quot;); plt.show()</code></pre>
+plt.legend(); plt.title(&quot;SARIMA forecast vs actual&quot;); plt.show()</code></pre></div></div>
 <figure class="notebook-figure"><img src="/assets/img/19-time-series-05.png" loading="lazy" decoding="async" alt="Lesson output figure 5"><figcaption>Figure 5</figcaption></figure>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -391,18 +398,19 @@ plt.legend(); plt.title(&quot;SARIMA forecast vs actual&quot;); plt.show()</code
 
 <section>
 <div class="codecell">
-<pre><code class="language-python"># Evaluate with MAPE (Mean Absolute Percentage Error) -- interpretable as a %
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="ccac8b14">▶ Run in browser</button><pre class="run-code"><code class="language-python"># Evaluate with MAPE (Mean Absolute Percentage Error) -- interpretable as a %
 def mape(actual, pred):
     actual, pred = np.asarray(actual), np.asarray(pred)
     return np.mean(np.abs((actual - pred) / actual)) * 100
 
 rmse = np.sqrt(np.mean((test.values - forecast.values)**2))
 print(f&quot;MAPE = {mape(test, forecast):.2f}%&quot;)
-print(f&quot;RMSE = {rmse:.2f}&quot;)</code></pre>
+print(f&quot;RMSE = {rmse:.2f}&quot;)</code></pre></div></div>
 <div class="output stream"><pre>MAPE = 2.16%
 RMSE = 3.92
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -429,12 +437,12 @@ RMSE = 3.92
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">from sklearn.model_selection import TimeSeriesSplit
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="da0eb3d7">▶ Run in browser</button><pre class="run-code"><code class="language-python">from sklearn.model_selection import TimeSeriesSplit
 tscv = TimeSeriesSplit(n_splits=4)
 print(&quot;TimeSeriesSplit -- train indices always precede test indices:&quot;)
 idx = np.arange(len(ts))
 for i, (tr, te) in enumerate(tscv.split(idx)):
-    print(f&quot; fold {i}: train [{tr[0]:&gt;3}..{tr[-1]:&gt;3}]  -&gt;  test [{te[0]:&gt;3}..{te[-1]:&gt;3}]&quot;)</code></pre>
+    print(f&quot; fold {i}: train [{tr[0]:&gt;3}..{tr[-1]:&gt;3}]  -&gt;  test [{te[0]:&gt;3}..{te[-1]:&gt;3}]&quot;)</code></pre></div></div>
 <div class="output stream"><pre>TimeSeriesSplit -- train indices always precede test indices:
  fold 0: train [  0.. 23]  -&gt;  test [ 24.. 47]
  fold 1: train [  0.. 47]  -&gt;  test [ 48.. 71]
@@ -442,6 +450,7 @@ for i, (tr, te) in enumerate(tscv.split(idx)):
  fold 3: train [  0.. 95]  -&gt;  test [ 96..119]
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -515,7 +524,7 @@ for i, (tr, te) in enumerate(tscv.split(idx)):
     <a href="/certificate.html">🎓 Certificate</a>
   </nav>
 
-  <script src="/assets/app.js?v=3"></script>
+  <script src="/assets/app.js?v=5"></script>
 
 </body>
 </html>

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Statistics & Probability — DS Bridging Bootcamp</title>
 <meta name="description" content="Module 6: Statistics & Probability. Part of the free DS Bridging data science bootcamp.">
-<link rel="stylesheet" href="/assets/style.css?v=3">
+<link rel="stylesheet" href="/assets/style.css?v=5">
 <link rel="manifest" href="/manifest.json">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='9' y='12' width='3.2' height='26' rx='1.4' fill='%237c5cff'/%3E%3Crect x='35.8' y='7' width='3.2' height='31' rx='1.4' fill='%234dd0e1'/%3E%3Cpath d='M4 34 L44 27' stroke='%237c5cff' stroke-width='3.2' stroke-linecap='round'/%3E%3Cpath d='M10.6 13 C18 26, 30 22, 37.4 8.5' stroke='%234dd0e1' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#7c5cff">
@@ -129,7 +129,7 @@
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">import numpy as np
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="1afd88ca">▶ Run in browser</button><pre class="run-code"><code class="language-python">import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
@@ -138,10 +138,11 @@ from scipy import stats
 sns.set_theme(style=&quot;whitegrid&quot;)
 rng = np.random.default_rng(0)
 df = pd.read_csv(&quot;../data/customers_clean.csv&quot;)
-print(&quot;loaded:&quot;, df.shape)</code></pre>
+print(&quot;loaded:&quot;, df.shape)</code></pre></div></div>
 <div class="output stream"><pre>loaded: (500, 16)
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -166,12 +167,12 @@ print(&quot;loaded:&quot;, df.shape)</code></pre>
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">x = df[&quot;income&quot;]
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="215cb3e9">▶ Run in browser</button><pre class="run-code"><code class="language-python">x = df[&quot;income&quot;]
 print(f&quot;mean   : {x.mean():,.0f}&quot;)
 print(f&quot;median : {x.median():,.0f}   &lt;- lower than mean =&gt; right skew&quot;)
 print(f&quot;std    : {x.std():,.0f}&quot;)
 print(f&quot;skew   : {x.skew():.2f}      (&gt;0 right-skewed)&quot;)
-print(f&quot;IQR    : {x.quantile(.75) - x.quantile(.25):,.0f}&quot;)</code></pre>
+print(f&quot;IQR    : {x.quantile(.75) - x.quantile(.25):,.0f}&quot;)</code></pre></div></div>
 <div class="output stream"><pre>mean   : 63,706
 median : 47,496   &lt;- lower than mean =&gt; right skew
 std    : 222,935
@@ -179,6 +180,7 @@ skew   : 21.84      (&gt;0 right-skewed)
 IQR    : 29,858
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -203,7 +205,7 @@ IQR    : 29,858
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">samples = rng.normal(loc=100, scale=15, size=100_000)   # e.g. IQ-like
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="cdc81dc4">▶ Run in browser</button><pre class="run-code"><code class="language-python">samples = rng.normal(loc=100, scale=15, size=100_000)   # e.g. IQ-like
 for k in (1, 2, 3):
     within = np.mean(np.abs(samples - 100) &lt; k * 15) * 100
     print(f&quot;within {k} std: {within:.1f}%&quot;)
@@ -212,13 +214,14 @@ plt.figure(figsize=(7,4))
 sns.histplot(samples, bins=60, stat=&quot;density&quot;, color=&quot;steelblue&quot;)
 xs = np.linspace(40, 160, 300)
 plt.plot(xs, stats.norm.pdf(xs, 100, 15), &quot;r&quot;, lw=2, label=&quot;theoretical pdf&quot;)
-plt.title(&quot;Normal(100, 15): histogram vs true density&quot;); plt.legend(); plt.show()</code></pre>
+plt.title(&quot;Normal(100, 15): histogram vs true density&quot;); plt.legend(); plt.show()</code></pre></div></div>
 <div class="output stream"><pre>within 1 std: 68.4%
 within 2 std: 95.5%
 within 3 std: 99.7%
 </pre></div>
 <figure class="notebook-figure"><img src="/assets/img/05-statistics-probability-01.png" loading="lazy" decoding="async" alt="Lesson output figure 1"><figcaption>Figure 1</figcaption></figure>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -243,7 +246,7 @@ within 3 std: 99.7%
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">true_p = 0.3                      # true probability of &quot;heads&quot;
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="7720f652">▶ Run in browser</button><pre class="run-code"><code class="language-python">true_p = 0.3                      # true probability of &quot;heads&quot;
 flips = rng.binomial(1, true_p, size=5000)
 running_mean = np.cumsum(flips) / np.arange(1, 5001)
 
@@ -253,9 +256,10 @@ plt.axhline(true_p, color=&quot;red&quot;, ls=&quot;--&quot;, label=f&quot;true 
 plt.xscale(&quot;log&quot;); plt.xlabel(&quot;number of samples (log)&quot;)
 plt.ylabel(&quot;running proportion of heads&quot;)
 plt.title(&quot;Law of Large Numbers: estimate converges to truth&quot;)
-plt.legend(); plt.show()</code></pre>
+plt.legend(); plt.show()</code></pre></div></div>
 <figure class="notebook-figure"><img src="/assets/img/05-statistics-probability-02.png" loading="lazy" decoding="async" alt="Lesson output figure 2"><figcaption>Figure 2</figcaption></figure>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -280,7 +284,7 @@ plt.legend(); plt.show()</code></pre>
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">population = rng.exponential(scale=2.0, size=200_000)   # heavily right-skewed
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="6656249b">▶ Run in browser</button><pre class="run-code"><code class="language-python">population = rng.exponential(scale=2.0, size=200_000)   # heavily right-skewed
 
 def sample_means(n, reps=2000):
     return np.array([rng.choice(population, n).mean() for _ in range(reps)])
@@ -293,11 +297,12 @@ for ax, n in zip(axes[1:], (5, 50)):
     ax.set_title(f&quot;Means of samples (n={n})&quot;)
 plt.tight_layout(); plt.show()
 print(&quot;Even from a skewed population, the sample means look bell-shaped — and &quot;
-      &quot;tighter for larger n.&quot;)</code></pre>
+      &quot;tighter for larger n.&quot;)</code></pre></div></div>
 <figure class="notebook-figure"><img src="/assets/img/05-statistics-probability-03.png" loading="lazy" decoding="async" alt="Lesson output figure 3"><figcaption>Figure 3</figcaption></figure>
 <div class="output stream"><pre>Even from a skewed population, the sample means look bell-shaped — and tighter for larger n.
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -330,7 +335,7 @@ print(&quot;Even from a skewed population, the sample means look bell-shaped —
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">sample = df[&quot;monthly_spend&quot;]
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="bbde81ee">▶ Run in browser</button><pre class="run-code"><code class="language-python">sample = df[&quot;monthly_spend&quot;]
 
 # --- step by step, like on paper ---
 n       = len(sample)
@@ -347,7 +352,7 @@ print(f&quot;step 3  std (n-1)     = {std:.2f}&quot;)
 print(f&quot;step 4  SE = std/sqrt(n) = {std:.2f}/sqrt({n}) = {se:.3f}&quot;)
 print(f&quot;step 5  t* (95%)     = {tcrit:.3f}&quot;)
 print(f&quot;step 6  margin = t*·SE = {tcrit:.3f} x {se:.3f} = {margin:.3f}&quot;)
-print(f&quot;RESULT  95% CI       = [{lo:.2f}, {hi:.2f}]&quot;)</code></pre>
+print(f&quot;RESULT  95% CI       = [{lo:.2f}, {hi:.2f}]&quot;)</code></pre></div></div>
 <div class="output stream"><pre>step 1  n            = 500
 step 2  mean         = 68.75
 step 3  std (n-1)     = 46.78
@@ -357,6 +362,7 @@ step 6  margin = t*·SE = 1.965 x 2.092 = 4.110
 RESULT  95% CI       = [64.64, 72.86]
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -397,7 +403,7 @@ RESULT  95% CI       = [64.64, 72.86]
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">observed_heads = 63
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="a252e503">▶ Run in browser</button><pre class="run-code"><code class="language-python">observed_heads = 63
 n_flips = 100
 
 # Simulate 100,000 fair-coin experiments and see how extreme 63 is.
@@ -411,13 +417,14 @@ print(f&quot;Simulated p-value (two-sided): {as_extreme:.4f}&quot;)
 exact = stats.binomtest(observed_heads, n_flips, 0.5).pvalue
 print(f&quot;Exact p-value (scipy):        {exact:.4f}&quot;)
 print(&quot;Decision at α=0.05:&quot;, &quot;reject H0 (coin looks biased)&quot;
-      if exact &lt; 0.05 else &quot;fail to reject H0 (could be fair)&quot;)</code></pre>
+      if exact &lt; 0.05 else &quot;fail to reject H0 (could be fair)&quot;)</code></pre></div></div>
 <div class="output stream"><pre>Observed: 63/100 heads
 Simulated p-value (two-sided): 0.0121
 Exact p-value (scipy):        0.0120
 Decision at α=0.05: reject H0 (coin looks biased)
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -462,19 +469,20 @@ Decision at α=0.05: reject H0 (coin looks biased)
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">churn_calls = df.loc[df[&quot;churn&quot;] == 1, &quot;support_calls&quot;]
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="e4a8a9b5">▶ Run in browser</button><pre class="run-code"><code class="language-python">churn_calls = df.loc[df[&quot;churn&quot;] == 1, &quot;support_calls&quot;]
 stay_calls  = df.loc[df[&quot;churn&quot;] == 0, &quot;support_calls&quot;]
 
 t_stat, p_val = stats.ttest_ind(churn_calls, stay_calls, equal_var=False)  # Welch
 print(f&quot;mean calls — churned: {churn_calls.mean():.2f} | stayed: {stay_calls.mean():.2f}&quot;)
 print(f&quot;t = {t_stat:.3f}, p = {p_val:.4g}&quot;)
 print(&quot;Decision:&quot;, &quot;reject H0 (means differ)&quot; if p_val &lt; 0.05
-      else &quot;fail to reject H0&quot;)</code></pre>
+      else &quot;fail to reject H0&quot;)</code></pre></div></div>
 <div class="output stream"><pre>mean calls — churned: 1.99 | stayed: 1.25
 t = 5.889, p = 1.186e-08
 Decision: reject H0 (means differ)
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -487,11 +495,11 @@ Decision: reject H0 (means differ)
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">table = pd.crosstab(df[&quot;plan&quot;], df[&quot;churn&quot;])
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="2fefb2c3">▶ Run in browser</button><pre class="run-code"><code class="language-python">table = pd.crosstab(df[&quot;plan&quot;], df[&quot;churn&quot;])
 print(&quot;contingency table:\n&quot;, table)
 chi2, p, dof, expected = stats.chi2_contingency(table)
 print(f&quot;\nchi2 = {chi2:.3f}, dof = {dof}, p = {p:.4g}&quot;)
-print(&quot;Decision:&quot;, &quot;association exists&quot; if p &lt; 0.05 else &quot;no evidence of association&quot;)</code></pre>
+print(&quot;Decision:&quot;, &quot;association exists&quot; if p &lt; 0.05 else &quot;no evidence of association&quot;)</code></pre></div></div>
 <div class="output stream"><pre>contingency table:
  churn       0    1
 plan              
@@ -503,6 +511,7 @@ chi2 = 19.587, dof = 2, p = 5.582e-05
 Decision: association exists
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -527,16 +536,17 @@ Decision: association exists
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">def cohens_d(a, b):
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="dc16a28b">▶ Run in browser</button><pre class="run-code"><code class="language-python">def cohens_d(a, b):
     na, nb_ = len(a), len(b)
     pooled = np.sqrt(((na-1)*a.var(ddof=1) + (nb_-1)*b.var(ddof=1)) / (na+nb_-2))
     return (a.mean() - b.mean()) / pooled
 
 d = cohens_d(churn_calls, stay_calls)
-print(f&quot;Cohen&#x27;s d = {d:.2f}  (0.2 small, 0.5 medium, 0.8 large)&quot;)</code></pre>
+print(f&quot;Cohen&#x27;s d = {d:.2f}  (0.2 small, 0.5 medium, 0.8 large)&quot;)</code></pre></div></div>
 <div class="output stream"><pre>Cohen&#x27;s d = 0.60  (0.2 small, 0.5 medium, 0.8 large)
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -623,7 +633,7 @@ print(f&quot;Cohen&#x27;s d = {d:.2f}  (0.2 small, 0.5 medium, 0.8 large)&quot;)
     <a href="/certificate.html">🎓 Certificate</a>
   </nav>
 
-  <script src="/assets/app.js?v=3"></script>
+  <script src="/assets/app.js?v=5"></script>
 
 </body>
 </html>

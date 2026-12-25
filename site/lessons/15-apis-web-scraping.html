@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>APIs & Web Scraping — DS Bridging Bootcamp</title>
 <meta name="description" content="Module 16: APIs & Web Scraping. Part of the free DS Bridging data science bootcamp.">
-<link rel="stylesheet" href="/assets/style.css?v=3">
+<link rel="stylesheet" href="/assets/style.css?v=5">
 <link rel="manifest" href="/manifest.json">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='9' y='12' width='3.2' height='26' rx='1.4' fill='%237c5cff'/%3E%3Crect x='35.8' y='7' width='3.2' height='31' rx='1.4' fill='%234dd0e1'/%3E%3Cpath d='M4 34 L44 27' stroke='%237c5cff' stroke-width='3.2' stroke-linecap='round'/%3E%3Cpath d='M10.6 13 C18 26, 30 22, 37.4 8.5' stroke='%234dd0e1' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#7c5cff">
@@ -110,11 +110,12 @@
 
 <section>
 <div class="codecell">
-<pre><code class="language-python"># BeautifulSoup (bs4) is not pre-installed in Colab; this installs it.
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="ebe3b9b6">▶ Run in browser</button><pre class="run-code"><code class="language-python"># BeautifulSoup (bs4) is not pre-installed in Colab; this installs it.
 # Run this cell if you&#x27;re in Google Colab (or locally) to install
 # the extra package this lesson needs that isn&#x27;t pre-installed.
-!pip install -q beautifulsoup4</code></pre>
+!pip install -q beautifulsoup4</code></pre></div></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -140,7 +141,7 @@
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">import requests
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="5ea90f5d">▶ Run in browser</button><pre class="run-code"><code class="language-python">import requests
 import pandas as pd
 
 # We call a real, key-free public API (World Bank), but wrap it so the notebook
@@ -159,10 +160,11 @@ def safe_get(url, params=None, timeout=8):
         return None, None, False
 
 payload, status, online = safe_get(URL, params)
-print(&quot;online:&quot;, online, &quot;| status:&quot;, status)</code></pre>
+print(&quot;online:&quot;, online, &quot;| status:&quot;, status)</code></pre></div></div>
 <div class="output stream"><pre>online: True | status: 200
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -171,7 +173,7 @@ print(&quot;online:&quot;, online, &quot;| status:&quot;, status)</code></pre>
 
 <section>
 <div class="codecell">
-<pre><code class="language-python"># World Bank returns [metadata, data]. Provide a small embedded sample as fallback.
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="30e0c7ac">▶ Run in browser</button><pre class="run-code"><code class="language-python"># World Bank returns [metadata, data]. Provide a small embedded sample as fallback.
 sample = [
     {&quot;date&quot;: &quot;2020&quot;, &quot;value&quot;: 100380000000}, {&quot;date&quot;: &quot;2019&quot;, &quot;value&quot;: 100550000000},
     {&quot;date&quot;: &quot;2018&quot;, &quot;value&quot;: 92210000000},  {&quot;date&quot;: &quot;2017&quot;, &quot;value&quot;: 82040000000},
@@ -188,7 +190,7 @@ else:
 gdp = pd.DataFrame(rows).sort_values(&quot;year&quot;).reset_index(drop=True)
 gdp[&quot;gdp_usd_bn&quot;] = (gdp[&quot;gdp_usd&quot;] / 1e9).round(1)
 print(&quot;Kenya GDP (current US$) — tidy DataFrame built from a JSON API:&quot;)
-gdp</code></pre>
+gdp</code></pre></div></div>
 <div class="output stream"><pre>Kenya GDP (current US$) — tidy DataFrame built from a JSON API:
 </pre></div>
 <div class="output result"><pre>   year       gdp_usd  gdp_usd_bn
@@ -199,6 +201,7 @@ gdp</code></pre>
 4  2019  1.003784e+11       100.4
 5  2020  1.006575e+11       100.7</pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -265,7 +268,7 @@ gdp</code></pre>
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">from bs4 import BeautifulSoup
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="298ce3de">▶ Run in browser</button><pre class="run-code"><code class="language-python">from bs4 import BeautifulSoup
 
 # Imagine this came from: html = requests.get(url).text
 html = &#x27;&#x27;&#x27;
@@ -284,16 +287,17 @@ html = &#x27;&#x27;&#x27;
 
 soup = BeautifulSoup(html, &quot;html.parser&quot;)
 print(&quot;page title (h1):&quot;, soup.find(&quot;h1&quot;).text)
-print(&quot;the &#x27;Next&#x27; link :&quot;, soup.find(&quot;a&quot;)[&quot;href&quot;])</code></pre>
+print(&quot;the &#x27;Next&#x27; link :&quot;, soup.find(&quot;a&quot;)[&quot;href&quot;])</code></pre></div></div>
 <div class="output stream"><pre>page title (h1): Top Stocks
 the &#x27;Next&#x27; link : /page/2
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
 <div class="codecell">
-<pre><code class="language-python"># Extract the table into a DataFrame — the core scraping task
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="30539fd6">▶ Run in browser</button><pre class="run-code"><code class="language-python"># Extract the table into a DataFrame — the core scraping task
 rows = []
 for tr in soup.select(&quot;table#stocks tr&quot;)[1:]:      # [1:] skips the header row
     cells = tr.find_all(&quot;td&quot;)
@@ -306,7 +310,7 @@ for tr in soup.select(&quot;table#stocks tr&quot;)[1:]:      # [1:] skips the he
 stocks = pd.DataFrame(rows)
 print(stocks)
 print(&quot;\naverage price by sector:&quot;)
-print(stocks.groupby(&quot;sector&quot;)[&quot;price&quot;].mean().round(2))</code></pre>
+print(stocks.groupby(&quot;sector&quot;)[&quot;price&quot;].mean().round(2))</code></pre></div></div>
 <div class="output stream"><pre>  ticker   price    sector
 0   SCOM   18.50   Telecom
 1   EQTY   45.20   Banking
@@ -322,6 +326,7 @@ Telecom      18.50
 Name: price, dtype: float64
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -330,10 +335,10 @@ Name: price, dtype: float64
 
 <section>
 <div class="codecell">
-<pre><code class="language-python"># Shortcut: pandas can often read HTML tables in ONE line — try this before hand-parsing
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="0f54d24f">▶ Run in browser</button><pre class="run-code"><code class="language-python"># Shortcut: pandas can often read HTML tables in ONE line — try this before hand-parsing
 tables = pd.read_html(html)          # returns a list of DataFrames
 print(&quot;pd.read_html found&quot;, len(tables), &quot;table(s):&quot;)
-tables[0]</code></pre>
+tables[0]</code></pre></div></div>
 <div class="output stream"><pre>pd.read_html found 1 table(s):
 </pre></div>
 <div class="output stream"><pre>/home/user/webapp/.pytmp/ipykernel_30694/3545125446.py:2: FutureWarning: Passing literal html to &#x27;read_html&#x27; is deprecated and will be removed in a future version. To read from a literal string, wrap it in a &#x27;StringIO&#x27; object.
@@ -345,6 +350,7 @@ tables[0]</code></pre>
 2    KCB   38.75   Banking
 3   EABL  155.00  Consumer</pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -440,7 +446,7 @@ tables[0]</code></pre>
     <a href="/certificate.html">🎓 Certificate</a>
   </nav>
 
-  <script src="/assets/app.js?v=3"></script>
+  <script src="/assets/app.js?v=5"></script>
 
 </body>
 </html>

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bash & Git for Data Science — DS Bridging Bootcamp</title>
 <meta name="description" content="Module 22: Bash & Git for Data Science. Part of the free DS Bridging data science bootcamp.">
-<link rel="stylesheet" href="/assets/style.css?v=3">
+<link rel="stylesheet" href="/assets/style.css?v=5">
 <link rel="manifest" href="/manifest.json">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='9' y='12' width='3.2' height='26' rx='1.4' fill='%237c5cff'/%3E%3Crect x='35.8' y='7' width='3.2' height='31' rx='1.4' fill='%234dd0e1'/%3E%3Cpath d='M4 34 L44 27' stroke='%237c5cff' stroke-width='3.2' stroke-linecap='round'/%3E%3Cpath d='M10.6 13 C18 26, 30 22, 37.4 8.5' stroke='%234dd0e1' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#7c5cff">
@@ -124,7 +124,7 @@
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">import subprocess, os, tempfile, textwrap
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="99c8761f">▶ Run in browser</button><pre class="run-code"><code class="language-python">import subprocess, os, tempfile, textwrap
 
 # A tiny helper so every cell shows the command AND its output.
 def sh(cmd, cwd=None):
@@ -137,10 +137,11 @@ def sh(cmd, cwd=None):
 
 # Work in an isolated temp directory so we never touch the real repo.
 SANDBOX = tempfile.mkdtemp(prefix=&quot;m21_&quot;)
-print(&quot;sandbox:&quot;, SANDBOX)</code></pre>
+print(&quot;sandbox:&quot;, SANDBOX)</code></pre></div></div>
 <div class="output stream"><pre>sandbox: /home/user/webapp/.pytmp/m21_nem2ya3t
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -162,10 +163,10 @@ print(&quot;sandbox:&quot;, SANDBOX)</code></pre>
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">sh(&quot;pwd&quot;)                          # where am I?
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="ef954b34">▶ Run in browser</button><pre class="run-code"><code class="language-python">sh(&quot;pwd&quot;)                          # where am I?
 sh(&quot;mkdir -p project/data project/src &amp;&amp; ls -R project&quot;, cwd=SANDBOX)  # make dirs
 sh(&quot;echo &#x27;hello from bash&#x27; &gt; project/notes.txt&quot;, cwd=SANDBOX)          # write file
-sh(&quot;cat project/notes.txt&quot;, cwd=SANDBOX)                               # read file</code></pre>
+sh(&quot;cat project/notes.txt&quot;, cwd=SANDBOX)                               # read file</code></pre></div></div>
 <div class="output stream"><pre>$ pwd
 /home/user/webapp/notebooks
 $ mkdir -p project/data project/src &amp;&amp; ls -R project
@@ -183,6 +184,7 @@ hello from bash
 </pre></div>
 <div class="output result"><pre>&#x27;hello from bash\n&#x27;</pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -216,7 +218,7 @@ hello from bash
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">csv = textwrap.dedent(&#x27;&#x27;&#x27;\
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="610d059c">▶ Run in browser</button><pre class="run-code"><code class="language-python">csv = textwrap.dedent(&#x27;&#x27;&#x27;\
     id,city,plan,income
     1,Nairobi,Premium,92000
     2,Nairobi,Basic,41000
@@ -229,7 +231,7 @@ open(os.path.join(SANDBOX, &quot;customers.csv&quot;), &quot;w&quot;).write(csv)
 
 sh(&quot;head -n 3 customers.csv&quot;, cwd=SANDBOX)        # first rows (incl. header)
 sh(&quot;wc -l customers.csv&quot;, cwd=SANDBOX)            # count lines (rows+header)
-sh(&quot;cut -d, -f2 customers.csv | tail -n +2 | sort | uniq -c&quot;, cwd=SANDBOX)  # value counts of &#x27;city&#x27;!</code></pre>
+sh(&quot;cut -d, -f2 customers.csv | tail -n +2 | sort | uniq -c&quot;, cwd=SANDBOX)  # value counts of &#x27;city&#x27;!</code></pre></div></div>
 <div class="output stream"><pre>$ head -n 3 customers.csv
 id,city,plan,income
 1,Nairobi,Premium,92000
@@ -243,6 +245,7 @@ $ cut -d, -f2 customers.csv | tail -n +2 | sort | uniq -c
 </pre></div>
 <div class="output result"><pre>&#x27;      1 Kisumu\n      2 Mombasa\n      3 Nairobi\n&#x27;</pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -255,9 +258,9 @@ $ cut -d, -f2 customers.csv | tail -n +2 | sort | uniq -c
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">sh(&quot;grep Premium customers.csv&quot;, cwd=SANDBOX)                 # filter rows
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="c87496a8">▶ Run in browser</button><pre class="run-code"><code class="language-python">sh(&quot;grep Premium customers.csv&quot;, cwd=SANDBOX)                 # filter rows
 sh(&quot;awk -F, &#x27;NR&gt;1 {sum+=$4} END {print \&quot;total income:\&quot;, sum}&#x27; customers.csv&quot;,
-   cwd=SANDBOX)                                               # sum a column with awk</code></pre>
+   cwd=SANDBOX)                                               # sum a column with awk</code></pre></div></div>
 <div class="output stream"><pre>$ grep Premium customers.csv
 1,Nairobi,Premium,92000
 4,Mombasa,Premium,120000
@@ -266,6 +269,7 @@ total income: 406000
 </pre></div>
 <div class="output result"><pre>&#x27;total income: 406000\n&#x27;</pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -311,14 +315,14 @@ total income: 406000
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">repo = os.path.join(SANDBOX, &quot;demo_repo&quot;)
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="ce6a6619">▶ Run in browser</button><pre class="run-code"><code class="language-python">repo = os.path.join(SANDBOX, &quot;demo_repo&quot;)
 os.makedirs(repo, exist_ok=True)
 
 sh(&quot;git init -q&quot;, cwd=repo)                                   # start a repo
 sh(&quot;git config user.email &#x27;you@example.com&#x27;&quot;, cwd=repo)       # identity (once)
 sh(&quot;git config user.name &#x27;DS Learner&#x27;&quot;, cwd=repo)
 sh(&quot;git branch -m main&quot;, cwd=repo)                            # name default branch &#x27;main&#x27;
-sh(&quot;git status&quot;, cwd=repo)</code></pre>
+sh(&quot;git status&quot;, cwd=repo)</code></pre></div></div>
 <div class="output stream"><pre>$ git init -q
 (no output)
 $ git config user.email &#x27;you@example.com&#x27;
@@ -336,11 +340,12 @@ nothing to commit (create/copy files and use &quot;git add&quot; to track)
 </pre></div>
 <div class="output result"><pre>&#x27;On branch main\n\nNo commits yet\n\nnothing to commit (create/copy files and use &quot;git add&quot; to track)\n&#x27;</pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
 <div class="codecell">
-<pre><code class="language-python"># 1) Create a file (it&#x27;s UNTRACKED in the working directory)
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="7fd09c79">▶ Run in browser</button><pre class="run-code"><code class="language-python"># 1) Create a file (it&#x27;s UNTRACKED in the working directory)
 open(os.path.join(repo, &quot;analysis.py&quot;), &quot;w&quot;).write(&quot;print(&#x27;v1&#x27;)\n&quot;)
 sh(&quot;git status --short&quot;, cwd=repo)          # &#x27;??&#x27; = untracked
 
@@ -350,7 +355,7 @@ sh(&quot;git status --short&quot;, cwd=repo)          # &#x27;A&#x27; = staged/a
 
 # 3) COMMIT it (snapshot saved to local history)
 sh(&quot;git commit -q -m &#x27;Add analysis script (v1)&#x27;&quot;, cwd=repo)
-sh(&quot;git log --oneline&quot;, cwd=repo)</code></pre>
+sh(&quot;git log --oneline&quot;, cwd=repo)</code></pre></div></div>
 <div class="output stream"><pre>$ git status --short
 </pre></div>
 <div class="output stream"><pre>?? analysis.py
@@ -365,6 +370,7 @@ $ git log --oneline
 </pre></div>
 <div class="output result"><pre>&#x27;1273cec Add analysis script (v1)\n&#x27;</pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -377,11 +383,11 @@ $ git log --oneline
 
 <section>
 <div class="codecell">
-<pre><code class="language-python"># Change the file, then see WHAT changed with git diff
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="d0a39e65">▶ Run in browser</button><pre class="run-code"><code class="language-python"># Change the file, then see WHAT changed with git diff
 open(os.path.join(repo, &quot;analysis.py&quot;), &quot;w&quot;).write(&quot;print(&#x27;v2 - added feature&#x27;)\n&quot;)
 sh(&quot;git diff&quot;, cwd=repo)                     # unstaged changes vs last commit
 sh(&quot;git add -A &amp;&amp; git commit -q -m &#x27;feat: update analysis to v2&#x27;&quot;, cwd=repo)
-sh(&quot;git log --oneline&quot;, cwd=repo)</code></pre>
+sh(&quot;git log --oneline&quot;, cwd=repo)</code></pre></div></div>
 <div class="output stream"><pre>$ git diff
 diff --git a/analysis.py b/analysis.py
 index e59f059..7aa7115 100644
@@ -399,6 +405,7 @@ $ git log --oneline
 </pre></div>
 <div class="output result"><pre>&#x27;415fcc4 feat: update analysis to v2\n1273cec Add analysis script (v1)\n&#x27;</pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -429,7 +436,7 @@ $ git log --oneline
 
 <section>
 <div class="codecell">
-<pre><code class="language-python"># Create and switch to a feature branch
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="d7f56995">▶ Run in browser</button><pre class="run-code"><code class="language-python"># Create and switch to a feature branch
 sh(&quot;git checkout -q -b feature/add-readme&quot;, cwd=repo)   # -b = create + switch
 sh(&quot;git branch&quot;, cwd=repo)                              # &#x27;*&#x27; marks current branch
 
@@ -440,7 +447,7 @@ sh(&quot;git add README.md &amp;&amp; git commit -q -m &#x27;docs: add README&#x
 sh(&quot;git checkout -q main&quot;, cwd=repo)
 sh(&quot;git merge -q feature/add-readme&quot;, cwd=repo)
 sh(&quot;git log --oneline --graph --all&quot;, cwd=repo)
-sh(&quot;ls&quot;, cwd=repo)                                      # README.md is now on main</code></pre>
+sh(&quot;ls&quot;, cwd=repo)                                      # README.md is now on main</code></pre></div></div>
 <div class="output stream"><pre>$ git checkout -q -b feature/add-readme
 </pre></div>
 <div class="output stream"><pre>(no output)
@@ -463,6 +470,7 @@ analysis.py
 </pre></div>
 <div class="output result"><pre>&#x27;README.md\nanalysis.py\n&#x27;</pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -488,7 +496,7 @@ analysis.py
 
 <section>
 <div class="codecell">
-<pre><code class="language-python">gitignore = textwrap.dedent(&#x27;&#x27;&#x27;\
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="3160eb0c">▶ Run in browser</button><pre class="run-code"><code class="language-python">gitignore = textwrap.dedent(&#x27;&#x27;&#x27;\
     # data &amp; artifacts
     data/*.csv
     *.parquet
@@ -509,7 +517,7 @@ open(os.path.join(repo, &quot;.gitignore&quot;), &quot;w&quot;).write(gitignore)
 open(os.path.join(repo, &quot;.env&quot;), &quot;w&quot;).write(&quot;API_KEY=super-secret\n&quot;)
 open(os.path.join(repo, &quot;keep.py&quot;), &quot;w&quot;).write(&quot;x = 1\n&quot;)
 
-sh(&quot;git add -A &amp;&amp; git status --short&quot;, cwd=repo)   # .env is absent -&gt; correctly ignored!</code></pre>
+sh(&quot;git add -A &amp;&amp; git status --short&quot;, cwd=repo)   # .env is absent -&gt; correctly ignored!</code></pre></div></div>
 <div class="output stream"><pre>$ git add -A &amp;&amp; git status --short
 </pre></div>
 <div class="output stream"><pre>A  .gitignore
@@ -517,6 +525,7 @@ A  keep.py
 </pre></div>
 <div class="output result"><pre>&#x27;A  .gitignore\nA  keep.py\n&#x27;</pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -553,13 +562,14 @@ A  keep.py
 
 <section>
 <div class="codecell">
-<pre><code class="language-python"># Tidy up the sandbox
+<div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="2ada2567">▶ Run in browser</button><pre class="run-code"><code class="language-python"># Tidy up the sandbox
 import shutil
 shutil.rmtree(SANDBOX, ignore_errors=True)
-print(&quot;cleaned up sandbox -- none of this touched your real repo.&quot;)</code></pre>
+print(&quot;cleaned up sandbox -- none of this touched your real repo.&quot;)</code></pre></div></div>
 <div class="output stream"><pre>cleaned up sandbox -- none of this touched your real repo.
 </pre></div>
 </div>
+<div class="run-output" id="run-output-{hash(code)}" hidden></div>
 </section>
 
 <section>
@@ -629,7 +639,7 @@ print(&quot;cleaned up sandbox -- none of this touched your real repo.&quot;)</c
     <a href="/certificate.html">🎓 Certificate</a>
   </nav>
 
-  <script src="/assets/app.js?v=3"></script>
+  <script src="/assets/app.js?v=5"></script>
 
 </body>
 </html>
