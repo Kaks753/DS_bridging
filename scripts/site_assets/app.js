@@ -146,6 +146,25 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(); });
     window.addEventListener('resize', function () { if (window.innerWidth > 900) closeMenu(); });
     mobileMenu.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', closeMenu); });
+    // Focus trapping: when menu is open, Tab/Shift+Tab cycles within the menu
+    mobileMenu.addEventListener('keydown', function (e) {
+      if (e.key !== 'Tab') return;
+      var focusable = mobileMenu.querySelectorAll('a, button');
+      if (!focusable.length) return;
+      var first = focusable[0], last = focusable[focusable.length - 1];
+      if (e.shiftKey) {
+        if (document.activeElement === first) { e.preventDefault(); last.focus(); }
+      } else {
+        if (document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+    // On open, focus the first link
+    var origOpen = openMenu;
+    openMenu = function () {
+      origOpen();
+      var first = mobileMenu.querySelector('a');
+      if (first) setTimeout(function () { first.focus(); }, 50);
+    };
   }
 
   /* ---------------------------------------------------------------

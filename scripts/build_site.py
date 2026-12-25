@@ -1051,10 +1051,10 @@ def build():
         prev_link = next_link = ""
         if idx > 0:
             ps, pl, pe = present[idx - 1]
-            prev_link = f'<a class="pn prev" href="/lessons/{slug_for(ps)}.html">← {html.escape(pl)}</a>'
+            prev_link = f'<a class="pn prev" href="/lessons/{slug_for(ps)}.html" aria-label="Previous lesson: {html.escape(pl)}">← {html.escape(pl)}</a>'
         if idx < len(present) - 1:
             ns, nl, ne = present[idx + 1]
-            next_link = f'<a class="pn next" href="/lessons/{slug_for(ns)}.html">{html.escape(nl)} →</a>'
+            next_link = f'<a class="pn next" href="/lessons/{slug_for(ns)}.html" aria-label="Next lesson: {html.escape(nl)}">{html.escape(nl)} →</a>'
 
         content = build_lesson_html(title, body, prev_link, next_link, module_num, label, slug, len(present))
         write_html(LESSONS / f"{slug}.html", content)
