@@ -68,31 +68,32 @@ FAVICON_HREF = (
 )
 
 # Modules definition
+# Each: (stem, label, emoji, category, difficulty, hours, prerequisites, description)
 MODULES = [
-    ("0_absolute_basics_python", "Absolute Basics Python", "🐣"),
-    ("01_numpy", "NumPy", "🔢"),
-    ("02_pandas", "Pandas", "🐼"),
-    ("03_data_cleaning", "Data Cleaning", "🧹"),
-    ("04_eda_visualization", "EDA & Visualization", "📊"),
-    ("05_statistics_probability", "Statistics & Probability", "📘"),
-    ("06_feature_engineering_scaling", "Feature Engineering & Scaling", "⚙️"),
-    ("07_regression", "Regression", "📉"),
-    ("08_classification_knn", "Classification (KNN)", "🏷️"),
-    ("09_evaluation_cv_gridsearch", "Evaluation & CV/GridSearch", "✅"),
-    ("10_trees_ensembles_boosting", "Trees, Ensembles & Boosting", "🌲"),
-    ("11_clustering_pca", "Clustering & PCA", "🌀"),
-    ("12_neural_networks_intro", "Neural Networks Intro", "🧠"),
-    ("13_job_readiness_interview_prep", "Job Readiness & Interview Prep", "💼"),
-    ("14_sql_for_data_science", "SQL for Data Science", "🗄️"),
-    ("15_apis_web_scraping", "APIs & Web Scraping", "🌐"),
-    ("16_probability_combinatorics_bayes", "Probability, Combinatorics & Bayes", "🎯"),
-    ("17_ab_testing_anova_power", "A/B Testing, ANOVA & Power", "🧪"),
-    ("18_oop_linear_algebra_calculus", "OOP, Linear Algebra & Calculus", "⚛️"),
-    ("19_time_series", "Time Series & Forecasting", "📈"),
-    ("20_nlp_recommendation_systems", "NLP & Recommendation Systems", "💬"),
-    ("21_bash_git", "Bash & Git for Data Science", "🐚"),
-    ("22_bigdata_spark", "Big Data & Apache Spark", "⚡"),
-    ("23_aws_deployment_mlops", "AWS Deployment & MLOps", "☁️"),
+    ("0_absolute_basics_python", "Absolute Basics Python", "🐣", "Foundations", "Beginner", "2–3 hrs", [], "What code/notebook/cell is, variables, types, dicts, if/for, functions, imports, reading errors"),
+    ("01_numpy", "NumPy", "🔢", "Foundations", "Beginner", "2–3 hrs", ["M0"], "Vectorization, broadcasting, why loops are slow"),
+    ("02_pandas", "Pandas", "🐼", "Foundations", "Beginner", "3–4 hrs", ["M0", "M1"], "Indexing, groupby, merge, reshape, renaming, datetime parsing, apply vs vectorized"),
+    ("03_data_cleaning", "Data Cleaning", "🧹", "Analysis", "Beginner", "3–4 hrs", ["M2"], "Missing data (MCAR/MAR/MNAR), dtypes, duplicates, outliers"),
+    ("04_eda_visualization", "EDA & Visualization", "📊", "Analysis", "Beginner", "3–4 hrs", ["M3"], "Asking questions with data, matplotlib/seaborn, storytelling"),
+    ("05_statistics_probability", "Statistics & Probability", "📘", "Foundations", "Intermediate", "4–5 hrs", ["M0"], "Distributions, CLT, hypothesis tests, p-values, confidence intervals"),
+    ("06_feature_engineering_scaling", "Feature Engineering & Scaling", "⚙️", "Modeling", "Intermediate", "3–4 hrs", ["M2", "M3"], "Skewness, encoding, all scalers, leakage"),
+    ("07_regression", "Regression", "📉", "Modeling", "Intermediate", "4–5 hrs", ["M5", "M6"], "Linear regression from scratch + sklearn, assumptions, metrics"),
+    ("08_classification_knn", "Classification (KNN)", "🏷️", "Modeling", "Intermediate", "4–5 hrs", ["M6"], "Logistic regression, KNN (metrics/weights/regression), decision boundaries, imbalance"),
+    ("09_evaluation_cv_gridsearch", "Evaluation & CV/GridSearch", "✅", "Modeling", "Intermediate", "3–4 hrs", ["M7", "M8"], "Train/val/test, k-fold, GridSearch, the right metric"),
+    ("10_trees_ensembles_boosting", "Trees, Ensembles & Boosting", "🌲", "Modeling", "Intermediate", "4–5 hrs", ["M8", "M9"], "Decision trees, Random Forest, XGBoost, bias–variance"),
+    ("11_clustering_pca", "Clustering & PCA", "🌀", "Modeling", "Intermediate", "4–5 hrs", ["M6"], "KMeans, silhouette, hierarchical/DBSCAN/GMM, PCA math + intuition"),
+    ("12_neural_networks_intro", "Neural Networks Intro", "🧠", "Deep Learning", "Intermediate", "4–5 hrs", ["M10"], "Neurons, activations, backprop intuition, a tiny net"),
+    ("13_job_readiness_interview_prep", "Job Readiness & Interview Prep", "💼", "Career", "Intermediate", "3–4 hrs", ["M12"], "How to talk DS, project narratives, interview Q&A"),
+    ("14_sql_for_data_science", "SQL for Data Science", "🗄️", "Foundations", "Beginner", "3–4 hrs", ["M2"], "Execution order, JOINs, subqueries, CTEs, window functions"),
+    ("15_apis_web_scraping", "APIs & Web Scraping", "🌐", "Production", "Intermediate", "3–4 hrs", ["M2"], "Requests, JSON, status codes, BeautifulSoup, ethics"),
+    ("16_probability_combinatorics_bayes", "Probability, Combinatorics & Bayes", "🎯", "Foundations", "Intermediate", "4–5 hrs", ["M5"], "Counting, Bayes' theorem, Naive Bayes classifier (+ by-hand examples)"),
+    ("17_ab_testing_anova_power", "A/B Testing, ANOVA & Power", "🧪", "Experimentation", "Intermediate", "4–5 hrs", ["M5"], "Experiments, z/t-tests, ANOVA+Tukey, power analysis (+ by-hand t-test)"),
+    ("18_oop_linear_algebra_calculus", "OOP, Linear Algebra & Calculus", "⚛️", "Foundations", "Intermediate", "4–5 hrs", ["M0"], "Classes, sklearn estimator pattern, eigen/PCA, gradient descent (+ worked examples)"),
+    ("19_time_series", "Time Series & Forecasting", "📈", "Analysis", "Intermediate", "4–5 hrs", ["M5"], "Decomposition, stationarity, ARIMA/SARIMA, MAPE"),
+    ("20_nlp_recommendation_systems", "NLP & Recommendation Systems", "💬", "Deep Learning", "Intermediate", "4–5 hrs", ["M6"], "TF-IDF, n-grams/bigrams, cosine similarity, sentiment, LDA topics, content/collaborative"),
+    ("21_bash_git", "Bash & Git for Data Science", "🐚", "Production", "Beginner", "2–3 hrs", [], "Shell file-wrangling (grep/cut/awk/pipes), the git model, branching, .gitignore"),
+    ("22_bigdata_spark", "Big Data & Apache Spark", "⚡", "Production", "Intermediate", "4–5 hrs", ["M2"], "Scale-out, partitions, lazy eval, PySpark DataFrames, Spark SQL, when not to use it"),
+    ("23_aws_deployment_mlops", "AWS Deployment & MLOps", "☁️", "Production", "Intermediate", "4–5 hrs", ["M10", "M12"], "Serialize (joblib), serving API, Docker, the AWS map, drift monitoring"),
 ]
 
 # ---------------------------------------------------------------------------
@@ -283,6 +284,8 @@ def parse_notebook(path, label=None, slug=""):
 
 NAV_ITEMS = [
     ("/lessons/0-absolute-basics-python.html", "Lessons"),
+    ("/modules.html", "Module Explorer"),
+    ("/paths.html", "Learning Paths"),
     ("/projects.html", "Projects"),
     ("/interview.html", "Interview Sim"),
     ("/flashcards.html", "Flashcards"),
@@ -482,7 +485,7 @@ def build_index_html():
 
     lesson_items = "\n".join(
         f'        <li><a href="/lessons/{slug_for(stem)}.html">{emoji} Module {i if i > 0 else 0} — {label}</a></li>'
-        for i, (stem, label, emoji) in enumerate(MODULES)
+        for i, (stem, label, emoji, *_rest) in enumerate(MODULES)
     )
 
     return f'''{head(
@@ -816,7 +819,7 @@ def build_projects_html():
 
 def build_rss_changelog():
     items = []
-    for stem, label, emoji in MODULES:
+    for stem, label, emoji, *_rest in MODULES:
         items.append(
             f'      <item>\n        <title>{html.escape(label)}</title>\n'
             f'      <link>/lessons/{slug_for(stem)}.html</link>\n'
@@ -1003,19 +1006,219 @@ def build_flashcards_page():
 def build_interview_page():
     write_html(SITE / "interview.html", build_interview_html())
 
+def build_modules_page():
+    write_html(SITE / "modules.html", _modules_content())
+
+def build_paths_page():
+    write_html(SITE / "paths.html", _paths_content())
+
 def build_projects_page():
     write_html(SITE / "projects.html", build_projects_html())
+
+def _modules_content():
+    """Interactive module explorer with category/difficulty filters."""
+    # Build module cards HTML
+    cards = []
+    for stem, label, emoji, category, difficulty, hours, prereqs, desc in MODULES:
+        slug = slug_for(stem)
+        prereq_badge = ""
+        if prereqs:
+            prereq_badge = '<div class="mod-prereqs">Prereq: ' + ', '.join(prereqs) + '</div>'
+        cards.append(f'''
+        <article class="mod-card reveal" data-category="{category}" data-difficulty="{difficulty}" data-stem="{stem}">
+          <div class="mod-header">
+            <span class="mod-emoji">{emoji}</span>
+            <span class="mod-diff">{difficulty}</span>
+          </div>
+          <h3><a href="/lessons/{slug}.html">{label}</a></h3>
+          <p class="mod-desc">{desc}</p>
+          <div class="mod-meta">
+            <span class="mod-cat">{category}</span>
+            <span class="mod-hours">{hours}</span>
+          </div>
+          {prereq_badge}
+        </article>''')
+    cards_html = "\n".join(cards)
+
+    # Category options
+    categories = sorted(set(m[3] for m in MODULES))
+    cat_options = "\n".join(f'<option value="{c}">{c}</option>' for c in categories)
+
+    # Difficulty options
+    diff_options = '\n'.join(f'<option value="{d}">{d}</option>' for d in ["Beginner", "Intermediate"])
+
+    content = f'''{head("Module Explorer — DS Bridging Bootcamp", "Browse and filter all 24 modules by category, difficulty, and estimated time.")}
+<body>
+{render_nav(active="/modules.html")}
+
+  <header class="tool-hero">
+    <h1 id="content">🗺️ Module Explorer</h1>
+    <p>Filter the 24-module curriculum to find exactly what you want to learn next.</p>
+  </header>
+
+  <div class="tool-wrap">
+    <div class="explore-filters">
+      <label for="mod-category">Category</label>
+      <select id="mod-category">{cat_options}</select>
+      <label for="mod-difficulty">Difficulty</label>
+      <select id="mod-difficulty">{diff_options}</select>
+      <label for="mod-search">Search</label>
+      <input type="text" id="mod-search" placeholder="Search modules…">
+      <button id="mod-reset" type="button">Reset</button>
+    </div>
+
+    <div class="mod-grid" id="mod-grid">
+      {cards_html}
+    </div>
+
+    <p class="mod-count" id="mod-count">{len(MODULES)} modules</p>
+  </div>
+
+<script>
+(function() {{
+  var grid = document.getElementById('mod-grid');
+  var catSel = document.getElementById('mod-category');
+  var diffSel = document.getElementById('mod-difficulty');
+  var searchIn = document.getElementById('mod-search');
+  var resetBtn = document.getElementById('mod-reset');
+  var countEl = document.getElementById('mod-count');
+  var cards = Array.from(grid.querySelectorAll('.mod-card'));
+
+  function filter() {{
+    var c = catSel.value;
+    var d = diffSel.value;
+    var q = (searchIn.value || '').toLowerCase();
+    var shown = 0;
+    cards.forEach(function(card) {{
+      var matchCat = (c === 'all' || card.getAttribute('data-category') === c);
+      var matchDiff = (d === 'all' || card.getAttribute('data-difficulty') === d);
+      var text = (card.querySelector('h3').textContent + ' ' + card.querySelector('.mod-desc').textContent).toLowerCase();
+      var matchSearch = text.indexOf(q) >= 0;
+      var show = matchCat && matchDiff && matchSearch;
+      card.style.display = show ? '' : 'none';
+      if (show) shown++;
+    }});
+    countEl.textContent = shown + ' of ' + cards.length + ' modules';
+  }}
+
+  catSel.addEventListener('change', filter);
+  diffSel.addEventListener('change', filter);
+  searchIn.addEventListener('input', filter);
+  resetBtn.addEventListener('click', function() {{
+    catSel.value = 'all';
+    diffSel.value = 'all';
+    searchIn.value = '';
+    filter();
+  }});
+  filter();
+}})();
+</script>
+
+{FOOTER_HTML}
+
+</body>
+</html>'''
+
+    write_html(SITE / "modules.html", content)
+    return content
+
+def _paths_content():
+    """Learning path selector — guided journeys through the curriculum."""
+    paths = [
+        {
+          "title": "Zero to Job-Ready (Full Path)",
+          "emoji": "🎯",
+          "description": "Complete all 24 modules in order. Best if you're starting from scratch or want zero gaps.",
+          "modules": "Modules 0 → 23",
+          "hours": "~100 hrs",
+          "badge": "Full curriculum"
+        },
+        {
+          "title": "Python & Data Foundations",
+          "emoji": "🐍",
+          "description": "Modules 0–5: Python, NumPy, Pandas, cleaning, EDA, statistics. Best if you're new to data work.",
+          "modules": "Modules 0 → 5",
+          "hours": "~18 hrs",
+          "badge": "Foundations track"
+        },
+        {
+          "title": "Machine Learning Core",
+          "emoji": "🤖",
+          "description": "Modules 6–12: feature engineering, regression, classification, evaluation, trees, clustering, neural nets.",
+          "modules": "Modules 6 → 12",
+          "hours": "~30 hrs",
+          "badge": "ML track"
+        },
+        {
+          "title": "Production & MLOps",
+          "emoji": "☁️",
+          "description": "Modules 21–23: Bash/Git, Spark, AWS deployment. Best if you already know ML and want engineering skills.",
+          "modules": "Modules 21 → 23",
+          "hours": "~12 hrs",
+          "badge": "Engineering track"
+        },
+        {
+          "title": "Job Readiness Sprint",
+          "emoji": "💼",
+          "description": "Modules 13 + interview prep + flashcards + capstone projects. Best if you're applying soon.",
+          "modules": "Module 13 + tools",
+          "hours": "~10 hrs",
+          "badge": "Career track"
+        },
+    ]
+
+    path_cards = "\n".join(f'''
+    <article class="path-card reveal">
+      <div class="path-header">
+        <span class="path-emoji">{p["emoji"]}</span>
+        <span class="path-badge">{p["badge"]}</span>
+      </div>
+      <h3>{p["title"]}</h3>
+      <p>{p["description"]}</p>
+      <div class="path-meta">
+        <span><strong>Modules:</strong> {p["modules"]}</span>
+        <span><strong>Time:</strong> {p["hours"]}</span>
+      </div>
+      <a href="/lessons/0-absolute-basics-python.html" class="btn btn-primary">Start Path →</a>
+    </article>''' for p in paths)
+
+    content = f'''{head("Learning Paths — DS Bridging Bootcamp", "Choose a guided learning path through the curriculum based on your goals.")}
+<body>
+{render_nav(active="/paths.html")}
+
+  <header class="tool-hero">
+    <h1 id="content">🛤️ Learning Paths</h1>
+    <p>Not sure where to start? Pick a guided path that matches your goals.</p>
+  </header>
+
+  <div class="tool-wrap">
+    <div class="path-grid">
+      {path_cards}
+    </div>
+
+    <div class="path-note">
+      <p><strong>Tip:</strong> Every module page shows a progress bar and "Open in Colab" badge, so you can run any lesson in the browser with one click. Your progress is saved in your browser — come back anytime and pick up where you left off.</p>
+    </div>
+  </div>
+
+{FOOTER_HTML}
+
+</body>
+</html>'''
+
+    write_html(SITE / "paths.html", content)
+    return content
 
 def generate_seo_files():
     """Generate sitemap.xml and robots.txt."""
     base = "https://ds-bridging-bootcamp.vercel.app"
     urls = ["/"]
-    for i, (stem, label, emoji) in enumerate(MODULES):
+    for i, (stem, label, emoji, *_rest) in enumerate(MODULES):
         if (NOTEBOKS / f"{stem}.ipynb").exists():
             slug = slug_for(stem)
             urls.append(f"/lessons/{slug}.html")
     for pg in ["certificate.html", "flashcards.html", "interview.html", "projects.html",
-               "glossary.html", "rss-changelog.xml", "manifest.json"]:
+               "glossary.html", "modules.html", "paths.html", "rss-changelog.xml", "manifest.json"]:
         urls.append(f"/{pg}")
 
     sm_lines = ['<?xml version="1.0" encoding="utf-8"?>',
@@ -1054,10 +1257,10 @@ def build():
     write_html(SITE / "index.html", build_index_html())
 
     # 3. Build lesson pages
-    present = [(s, l, e) for (s, l, e) in MODULES if (NOTEBOKS / f"{s}.ipynb").exists()]
+    present = [(s, l, e, *_rest) for (s, l, e, *_rest) in MODULES if (NOTEBOKS / f"{s}.ipynb").exists()]
     print(f"Found {len(present)}/{len(MODULES)} notebooks present.")
 
-    for idx, (stem, label, emoji) in enumerate(present):
+    for idx, (stem, label, emoji, *_rest) in enumerate(present):
         path = NOTEBOKS / f"{stem}.ipynb"
         slug = slug_for(stem)
         title, body, text = parse_notebook(path, label, slug=slug)
@@ -1067,10 +1270,10 @@ def build():
 
         prev_link = next_link = ""
         if idx > 0:
-            ps, pl, pe = present[idx - 1]
+            ps, pl, pe, *_ = present[idx - 1]
             prev_link = f'<a class="pn prev" href="/lessons/{slug_for(ps)}.html" aria-label="Previous lesson: {html.escape(pl)}">← {html.escape(pl)}</a>'
         if idx < len(present) - 1:
-            ns, nl, ne = present[idx + 1]
+            ns, nl, ne, *_ = present[idx + 1]
             next_link = f'<a class="pn next" href="/lessons/{slug_for(ns)}.html" aria-label="Next lesson: {html.escape(nl)}">{html.escape(nl)} →</a>'
 
         content = build_lesson_html(title, body, prev_link, next_link, module_num, label, slug, len(present), colab_url)
@@ -1080,6 +1283,8 @@ def build():
     build_certificate_page()
     build_flashcards_page()
     build_interview_page()
+    build_modules_page()
+    build_paths_page()
     build_projects_page()
 
     # 5. Build RSS changelog

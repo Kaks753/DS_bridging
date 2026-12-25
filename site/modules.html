@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module Explorer — DS Bridging Bootcamp</title>
+<meta name="description" content="Browse and filter all 24 modules by category, difficulty, and estimated time.">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='9' y='12' width='3.2' height='26' rx='1.4' fill='%237c5cff'/%3E%3Crect x='35.8' y='7' width='3.2' height='31' rx='1.4' fill='%234dd0e1'/%3E%3Cpath d='M4 34 L44 27' stroke='%237c5cff' stroke-width='3.2' stroke-linecap='round'/%3E%3Cpath d='M10.6 13 C18 26, 30 22, 37.4 8.5' stroke='%234dd0e1' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#7c5cff">
+<meta name="robots" content="index, follow">
+<!-- Open Graph / Twitter cards for social sharing -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DS Bridging Bootcamp">
+<meta property="og:title" content="Module Explorer — DS Bridging Bootcamp">
+<meta property="og:description" content="Browse and filter all 24 modules by category, difficulty, and estimated time.">
+<meta property="og:image" content="https://ds-bridging-bootcamp.vercel.app/assets/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Module Explorer — DS Bridging Bootcamp">
+<meta name="twitter:description" content="Browse and filter all 24 modules by category, difficulty, and estimated time.">
+<meta name="twitter:image" content="https://ds-bridging-bootcamp.vercel.app/assets/og-cover.png">
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to main content</a>
+  <div id="read-progress"></div>
+
+  <nav class="nav" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a class="nav-brand" href="/"><svg class="logo-mark" width="28" height="28" viewBox="0 0 48 48" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="lg" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#7c5cff"/><stop offset="1" stop-color="#4dd0e1"/></linearGradient></defs><rect x="9" y="12" width="3.2" height="26" rx="1.4" fill="url(#lg)"/><rect x="35.8" y="7" width="3.2" height="31" rx="1.4" fill="url(#lg)"/><path d="M4 34 L44 27" stroke="url(#lg)" stroke-width="3.2" stroke-linecap="round"/><path d="M10.6 13 C18 26, 30 22, 37.4 8.5" stroke="url(#lg)" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>DS<span class="accent">Bridging</span></a>
+
+      <div class="nav-links">
+        <a class="nav-link" href="/lessons/0-absolute-basics-python.html">Lessons</a>
+        <a class="nav-link is-active" href="/modules.html">Module Explorer</a>
+        <a class="nav-link" href="/paths.html">Learning Paths</a>
+        <a class="nav-link" href="/projects.html">Projects</a>
+        <a class="nav-link" href="/interview.html">Interview Sim</a>
+        <a class="nav-link" href="/flashcards.html">Flashcards</a>
+        <a class="nav-link" href="/certificate.html">Certificate</a>
+        <a class="nav-link" href="/glossary.html">Glossary</a>
+      </div>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">🌓</button>
+        <a href="/lessons/0-absolute-basics-python.html" class="btn btn-primary btn-sm">Start Learning</a>
+      </div>
+
+      <button class="nav-menu" id="menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+    </div>
+  </nav>
+
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="/lessons/0-absolute-basics-python.html">Lessons</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/interview.html">Interview Sim</a>
+    <a href="/flashcards.html">Flashcards</a>
+    <a href="/certificate.html">Certificate</a>
+    <a href="/glossary.html">Glossary</a>
+    <button class="mobile-theme-toggle" id="mobile-theme-toggle" type="button" aria-label="Toggle dark mode">🌓 Theme</button>
+    <a href="/lessons/0-absolute-basics-python.html" class="mobile-cta">Start Learning</a>
+  </div>
+
+  <header class="tool-hero">
+    <h1 id="content">🗺️ Module Explorer</h1>
+    <p>Filter the 24-module curriculum to find exactly what you want to learn next.</p>
+  </header>
+
+  <div class="tool-wrap">
+    <div class="explore-filters">
+      <label for="mod-category">Category</label>
+      <select id="mod-category"><option value="Analysis">Analysis</option>
+<option value="Career">Career</option>
+<option value="Deep Learning">Deep Learning</option>
+<option value="Experimentation">Experimentation</option>
+<option value="Foundations">Foundations</option>
+<option value="Modeling">Modeling</option>
+<option value="Production">Production</option></select>
+      <label for="mod-difficulty">Difficulty</label>
+      <select id="mod-difficulty"><option value="Beginner">Beginner</option>
+<option value="Intermediate">Intermediate</option></select>
+      <label for="mod-search">Search</label>
+      <input type="text" id="mod-search" placeholder="Search modules…">
+      <button id="mod-reset" type="button">Reset</button>
+    </div>
+
+    <div class="mod-grid" id="mod-grid">
+      
+        <article class="mod-card reveal" data-category="Foundations" data-difficulty="Beginner" data-stem="0_absolute_basics_python">
+          <div class="mod-header">
+            <span class="mod-emoji">🐣</span>
+            <span class="mod-diff">Beginner</span>
+          </div>
+          <h3><a href="/lessons/0-absolute-basics-python.html">Absolute Basics Python</a></h3>
+          <p class="mod-desc">What code/notebook/cell is, variables, types, dicts, if/for, functions, imports, reading errors</p>
+          <div class="mod-meta">
+            <span class="mod-cat">Foundations</span>
+            <span class="mod-hours">2–3 hrs</span>
+          </div>
+          
+        </article>
+
+        <article class="mod-card reveal" data-category="Foundations" data-difficulty="Beginner" data-stem="01_numpy">
+          <div class="mod-header">
+            <span class="mod-emoji">🔢</span>
+            <span class="mod-diff">Beginner</span>
+          </div>
+          <h3><a href="/lessons/01-numpy.html">NumPy</a></h3>
+          <p class="mod-desc">Vectorization, broadcasting, why loops are slow</p>
+          <div class="mod-meta">
+            <span class="mod-cat">Foundations</span>
+            <span class="mod-hours">2–3 hrs</span>
+          </div>
+          <div class="mod-prereqs">Prereq: M0</div>
+        </article>
+
+        <article class="mod-card reveal" data-category="Foundations" data-difficulty="Beginner" data-stem="02_pandas">
+          <div class="mod-header">
+            <span class="mod-emoji">🐼</span>
+            <span class="mod-diff">Beginner</span>
+          </div>
+          <h3><a href="/lessons/02-pandas.html">Pandas</a></h3>
+          <p class="mod-desc">Indexing, groupby, merge, reshape, renaming, datetime parsing, apply vs vectorized</p>
+          <div class="mod-meta">
+            <span class="mod-cat">Foundations</span>
+            <span class="mod-hours">3–4 hrs</span>
+          </div>
+          <div class="mod-prereqs">Prereq: M0, M1</div>
+        </article>
+
+        <article class="mod-card reveal" data-category="Analysis" data-difficulty="Beginner" data-stem="03_data_cleaning">
+          <div class="mod-header">
+            <span class="mod-emoji">🧹</span>
+            <span class="mod-diff">Beginner</span>
+          </div>
+          <h3><a href="/lessons/03-data-cleaning.html">Data Cleaning</a></h3>
+          <p class="mod-desc">Missing data (MCAR/MAR/MNAR), dtypes, duplicates, outliers</p>
+          <div class="mod-meta">
+            <span class="mod-cat">Analysis</span>
+            <span class="mod-hours">3–4 hrs</span>
+          </div>
+          <div class="mod-prereqs">Prereq: M2</div>
+        </article>
+
+        <article class="mod-card reveal" data-category="Analysis" data-difficulty="Beginner" data-stem="04_eda_visualization">
+          <div class="mod-header">
+            <span class="mod-emoji">📊</span>
+            <span class="mod-diff">Beginner</span>
+          </div>
+          <h3><a href="/lessons/04-eda-visualization.html">EDA & Visualization</a></h3>
+          <p class="mod-desc">Asking questions with data, matplotlib/seaborn, storytelling</p>
+          <div class="mod-meta">
+            <span class="mod-cat">Analysis</span>
+            <span class="mod-hours">3–4 hrs</span>
+          </div>
+          <div class="mod-prereqs">Prereq: M3</div>
+        </article>
+
+        <article class="mod-card reveal" data-category="Foundations" data-difficulty="Intermediate" data-stem="05_statistics_probability">
+          <div class="mod-header">
+            <span class="mod-emoji">📘</span>
+            <span class="mod-diff">Intermediate</span>
+          </div>
+          <h3><a href="/lessons/05-statistics-probability.html">Statistics & Probability</a></h3>
+          <p class="mod-desc">Distributions, CLT, hypothesis tests, p-values, confidence intervals</p>
+          <div class="mod-meta">
+            <span class="mod-cat">Foundations</span>
+            <span class="mod-hours">4–5 hrs</span>
+          </div>
+          <div class="mod-prereqs">Prereq: M0</div>
+        </article>
+
+        <article class="mod-card reveal" data-category="Modeling" data-difficulty="Intermediate" data-stem="06_feature_engineering_scaling">
+          <div class="mod-header">
+            <span class="mod-emoji">⚙️</span>
+            <span class="mod-diff">Intermediate</span>
+          </div>
+          <h3><a href="/lessons/06-feature-engineering-scaling.html">Feature Engineering & Scaling</a></h3>
+          <p class="mod-desc">Skewness, encoding, all scalers, leakage</p>
+          <div class="mod-meta">
+            <span class="mod-cat">Modeling</span>
+            <span class="mod-hours">3–4 hrs</span>
+          </div>
+          <div class="mod-prereqs">Prereq: M2, M3</div>
+        </article>
+
+        <article class="mod-card reveal" data-category="Modeling" data-difficulty="Intermediate" data-stem="07_regression">
+          <div class="mod-header">
+            <span class="mod-emoji">📉</span>
+            <span class="mod-diff">Intermediate</span>
+          </div>
+          <h3><a href="/lessons/07-regression.html">Regression</a></h3>
+          <p class="mod-desc">Linear regression from scratch + sklearn, assumptions, metrics</p>
+          <div class="mod-meta">
+            <span class="mod-cat">Modeling</span>
+            <span class="mod-hours">4–5 hrs</span>
+          </div>
+          <div class="mod-prereqs">Prereq: M5, M6</div>
+        </article>
+
+        <article class="mod-card reveal" data-category="Modeling" data-difficulty="Intermediate" data-stem="08_classification_knn">
+          <div class="mod-header">
+            <span class="mod-emoji">🏷️</span>
+            <span class="mod-diff">Intermediate</span>
+          </div>
+          <h3><a href="/lessons/08-classification-knn.html">Classification (KNN)</a></h3>
+          <p class="mod-desc">Logistic regression, KNN (metrics/weights/regression), decision boundaries, imbalance</p>
+          <div class="mod-meta">
+            <span class="mod-cat">Modeling</span>
+            <span class="mod-hours">4–5 hrs</span>
+          </div>
+          <div class="mod-prereqs">Prereq: M6</div>
+        </article>
+
+        <article class="mod-card reveal" data-category="Modeling" data-difficulty="Intermediate" data-stem="09_evaluation_cv_gridsearch">
+          <div class="mod-header">
+            <span class="mod-emoji">✅</span>
+            <span class="mod-diff">Intermediate</span>
+          </div>
+          <h3><a href="/lessons/09-evaluation-cv-gridsearch.html">Evaluation & CV/GridSearch</a></h3>
+          <p class="mod-desc">Train/val/test, k-fold, GridSearch, the right metric</p>
+          <div class="mod-meta">
+            <span class="mod-cat">Modeling</span>
+            <span class="mod-hours">3–4 hrs</span>
+          </div>
+          <div class="mod-prereqs">Prereq: M7, M8</div>
+        </article>
+
+        <article class="mod-card reveal" data-category="Modeling" data-difficulty="Intermediate" data-stem="10_trees_ensembles_boosting">
+          <div class="mod-header">
+            <span class="mod-emoji">🌲</span>
+            <span class="mod-diff">Intermediate</span>
+          </div>
+          <h3><a href="/lessons/10-trees-ensembles-boosting.html">Trees, Ensembles & Boosting</a></h3>
+          <p class="mod-desc">Decision trees, Random Forest, XGBoost, bias–variance</p>
+          <div class="mod-meta">
+            <span class="mod-cat">Modeling</span>
+            <span class="mod-hours">4–5 hrs</span>
+          </div>
+          <div class="mod-prereqs">Prereq: M8, M9</div>
+        </article>
+
+        <article class="mod-card reveal" data-category="Modeling" data-difficulty="Intermediate" data-stem="11_clustering_pca">
+          <div class="mod-header">
+            <span class="mod-emoji">🌀</span>
+            <span class="mod-diff">Intermediate</span>
+          </div>
+          <h3><a href="/lessons/11-clustering-pca.html">Clustering & PCA</a></h3>
+          <p class="mod-desc">KMeans, silhouette, hierarchical/DBSCAN/GMM, PCA math + intuition</p>
+          <div class="mod-meta">
+            <span class="mod-cat">Modeling</span>
+            <span class="mod-hours">4–5 hrs</span>
+          </div>
+          <div class="mod-prereqs">Prereq: M6</div>
+        </article>
+
+        <article class="mod-card reveal" data-category="Deep Learning" data-difficulty="Intermediate" data-stem="12_neural_networks_intro">
+          <div class="mod-header">
+            <span class="mod-emoji">🧠</span>
+            <span class="mod-diff">Intermediate</span>
+          </div>
+          <h3><a href="/lessons/12-neural-networks-intro.html">Neural Networks Intro</a></h3>
+          <p class="mod-desc">Neurons, activations, backprop intuition, a tiny net</p>
+          <div class="mod-meta">
+            <span class="mod-cat">Deep Learning</span>
+            <span class="mod-hours">4–5 hrs</span>
+          </div>
+          <div class="mod-prereqs">Prereq: M10</div>
+        </article>
+
+        <article class="mod-card reveal" data-category="Career" data-difficulty="Intermediate" data-stem="13_job_readiness_interview_prep">
+          <div class="mod-header">
+            <span class="mod-emoji">💼</span>
+            <span class="mod-diff">Intermediate</span>
+          </div>
+          <h3><a href="/lessons/13-job-readiness-interview-prep.html">Job Readiness & Interview Prep</a></h3>
+          <p class="mod-desc">How to talk DS, project narratives, interview Q&A</p>
+          <div class="mod-meta">
+            <span class="mod-cat">Career</span>
+            <span class="mod-hours">3–4 hrs</span>
+          </div>
+          <div class="mod-prereqs">Prereq: M12</div>
+        </article>
+
+        <article class="mod-card reveal" data-category="Foundations" data-difficulty="Beginner" data-stem="14_sql_for_data_science">
+          <div class="mod-header">
+            <span class="mod-emoji">🗄️</span>
+            <span class="mod-diff">Beginner</span>
+          </div>
+          <h3><a href="/lessons/14-sql-for-data-science.html">SQL for Data Science</a></h3>
+          <p class="mod-desc">Execution order, JOINs, subqueries, CTEs, window functions</p>
+          <div class="mod-meta">
+            <span class="mod-cat">Foundations</span>
+            <span class="mod-hours">3–4 hrs</span>
+          </div>
+          <div class="mod-prereqs">Prereq: M2</div>
+        </article>
+
+        <article class="mod-card reveal" data-category="Production" data-difficulty="Intermediate" data-stem="15_apis_web_scraping">
+          <div class="mod-header">
+            <span class="mod-emoji">🌐</span>
+            <span class="mod-diff">Intermediate</span>
+          </div>
+          <h3><a href="/lessons/15-apis-web-scraping.html">APIs & Web Scraping</a></h3>
+          <p class="mod-desc">Requests, JSON, status codes, BeautifulSoup, ethics</p>
+          <div class="mod-meta">
+            <span class="mod-cat">Production</span>
+            <span class="mod-hours">3–4 hrs</span>
+          </div>
+          <div class="mod-prereqs">Prereq: M2</div>
+        </article>
+
+        <article class="mod-card reveal" data-category="Foundations" data-difficulty="Intermediate" data-stem="16_probability_combinatorics_bayes">
+          <div class="mod-header">
+            <span class="mod-emoji">🎯</span>
+            <span class="mod-diff">Intermediate</span>
+          </div>
+          <h3><a href="/lessons/16-probability-combinatorics-bayes.html">Probability, Combinatorics & Bayes</a></h3>
+          <p class="mod-desc">Counting, Bayes' theorem, Naive Bayes classifier (+ by-hand examples)</p>
+          <div class="mod-meta">
+            <span class="mod-cat">Foundations</span>
+            <span class="mod-hours">4–5 hrs</span>
+          </div>
+          <div class="mod-prereqs">Prereq: M5</div>
+        </article>
+
+        <article class="mod-card reveal" data-category="Experimentation" data-difficulty="Intermediate" data-stem="17_ab_testing_anova_power">
+          <div class="mod-header">
+            <span class="mod-emoji">🧪</span>
+            <span class="mod-diff">Intermediate</span>
+          </div>
+          <h3><a href="/lessons/17-ab-testing-anova-power.html">A/B Testing, ANOVA & Power</a></h3>
+          <p class="mod-desc">Experiments, z/t-tests, ANOVA+Tukey, power analysis (+ by-hand t-test)</p>
+          <div class="mod-meta">
+            <span class="mod-cat">Experimentation</span>
+            <span class="mod-hours">4–5 hrs</span>
+          </div>
+          <div class="mod-prereqs">Prereq: M5</div>
+        </article>
+
+        <article class="mod-card reveal" data-category="Foundations" data-difficulty="Intermediate" data-stem="18_oop_linear_algebra_calculus">
+          <div class="mod-header">
+            <span class="mod-emoji">⚛️</span>
+            <span class="mod-diff">Intermediate</span>
+          </div>
+          <h3><a href="/lessons/18-oop-linear-algebra-calculus.html">OOP, Linear Algebra & Calculus</a></h3>
+          <p class="mod-desc">Classes, sklearn estimator pattern, eigen/PCA, gradient descent (+ worked examples)</p>
+          <div class="mod-meta">
+            <span class="mod-cat">Foundations</span>
+            <span class="mod-hours">4–5 hrs</span>
+          </div>
+          <div class="mod-prereqs">Prereq: M0</div>
+        </article>
+
+        <article class="mod-card reveal" data-category="Analysis" data-difficulty="Intermediate" data-stem="19_time_series">
+          <div class="mod-header">
+            <span class="mod-emoji">📈</span>
+            <span class="mod-diff">Intermediate</span>
+          </div>
+          <h3><a href="/lessons/19-time-series.html">Time Series & Forecasting</a></h3>
+          <p class="mod-desc">Decomposition, stationarity, ARIMA/SARIMA, MAPE</p>
+          <div class="mod-meta">
+            <span class="mod-cat">Analysis</span>
+            <span class="mod-hours">4–5 hrs</span>
+          </div>
+          <div class="mod-prereqs">Prereq: M5</div>
+        </article>
+
+        <article class="mod-card reveal" data-category="Deep Learning" data-difficulty="Intermediate" data-stem="20_nlp_recommendation_systems">
+          <div class="mod-header">
+            <span class="mod-emoji">💬</span>
+            <span class="mod-diff">Intermediate</span>
+          </div>
+          <h3><a href="/lessons/20-nlp-recommendation-systems.html">NLP & Recommendation Systems</a></h3>
+          <p class="mod-desc">TF-IDF, n-grams/bigrams, cosine similarity, sentiment, LDA topics, content/collaborative</p>
+          <div class="mod-meta">
+            <span class="mod-cat">Deep Learning</span>
+            <span class="mod-hours">4–5 hrs</span>
+          </div>
+          <div class="mod-prereqs">Prereq: M6</div>
+        </article>
+
+        <article class="mod-card reveal" data-category="Production" data-difficulty="Beginner" data-stem="21_bash_git">
+          <div class="mod-header">
+            <span class="mod-emoji">🐚</span>
+            <span class="mod-diff">Beginner</span>
+          </div>
+          <h3><a href="/lessons/21-bash-git.html">Bash & Git for Data Science</a></h3>
+          <p class="mod-desc">Shell file-wrangling (grep/cut/awk/pipes), the git model, branching, .gitignore</p>
+          <div class="mod-meta">
+            <span class="mod-cat">Production</span>
+            <span class="mod-hours">2–3 hrs</span>
+          </div>
+          
+        </article>
+
+        <article class="mod-card reveal" data-category="Production" data-difficulty="Intermediate" data-stem="22_bigdata_spark">
+          <div class="mod-header">
+            <span class="mod-emoji">⚡</span>
+            <span class="mod-diff">Intermediate</span>
+          </div>
+          <h3><a href="/lessons/22-bigdata-spark.html">Big Data & Apache Spark</a></h3>
+          <p class="mod-desc">Scale-out, partitions, lazy eval, PySpark DataFrames, Spark SQL, when not to use it</p>
+          <div class="mod-meta">
+            <span class="mod-cat">Production</span>
+            <span class="mod-hours">4–5 hrs</span>
+          </div>
+          <div class="mod-prereqs">Prereq: M2</div>
+        </article>
+
+        <article class="mod-card reveal" data-category="Production" data-difficulty="Intermediate" data-stem="23_aws_deployment_mlops">
+          <div class="mod-header">
+            <span class="mod-emoji">☁️</span>
+            <span class="mod-diff">Intermediate</span>
+          </div>
+          <h3><a href="/lessons/23-aws-deployment-mlops.html">AWS Deployment & MLOps</a></h3>
+          <p class="mod-desc">Serialize (joblib), serving API, Docker, the AWS map, drift monitoring</p>
+          <div class="mod-meta">
+            <span class="mod-cat">Production</span>
+            <span class="mod-hours">4–5 hrs</span>
+          </div>
+          <div class="mod-prereqs">Prereq: M10, M12</div>
+        </article>
+    </div>
+
+    <p class="mod-count" id="mod-count">24 modules</p>
+  </div>
+
+<script>
+(function() {
+  var grid = document.getElementById('mod-grid');
+  var catSel = document.getElementById('mod-category');
+  var diffSel = document.getElementById('mod-difficulty');
+  var searchIn = document.getElementById('mod-search');
+  var resetBtn = document.getElementById('mod-reset');
+  var countEl = document.getElementById('mod-count');
+  var cards = Array.from(grid.querySelectorAll('.mod-card'));
+
+  function filter() {
+    var c = catSel.value;
+    var d = diffSel.value;
+    var q = (searchIn.value || '').toLowerCase();
+    var shown = 0;
+    cards.forEach(function(card) {
+      var matchCat = (c === 'all' || card.getAttribute('data-category') === c);
+      var matchDiff = (d === 'all' || card.getAttribute('data-difficulty') === d);
+      var text = (card.querySelector('h3').textContent + ' ' + card.querySelector('.mod-desc').textContent).toLowerCase();
+      var matchSearch = text.indexOf(q) >= 0;
+      var show = matchCat && matchDiff && matchSearch;
+      card.style.display = show ? '' : 'none';
+      if (show) shown++;
+    });
+    countEl.textContent = shown + ' of ' + cards.length + ' modules';
+  }
+
+  catSel.addEventListener('change', filter);
+  diffSel.addEventListener('change', filter);
+  searchIn.addEventListener('input', filter);
+  resetBtn.addEventListener('click', function() {
+    catSel.value = 'all';
+    diffSel.value = 'all';
+    searchIn.value = '';
+    filter();
+  });
+  filter();
+})();
+</script>
+
+  <footer class="foot">
+    <div class="foot-inner">
+      <div class="foot-top">
+        <div class="foot-brand"><svg class="logo-mark" width="28" height="28" viewBox="0 0 48 48" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="lg" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#7c5cff"/><stop offset="1" stop-color="#4dd0e1"/></linearGradient></defs><rect x="9" y="12" width="3.2" height="26" rx="1.4" fill="url(#lg)"/><rect x="35.8" y="7" width="3.2" height="31" rx="1.4" fill="url(#lg)"/><path d="M4 34 L44 27" stroke="url(#lg)" stroke-width="3.2" stroke-linecap="round"/><path d="M10.6 13 C18 26, 30 22, 37.4 8.5" stroke="url(#lg)" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>DS<span class="accent">Bridging</span></div>
+        <p class="foot-tag">A free, self-paced path from zero to job-ready data scientist — 24 modules, real messy data, interview-grade talking points.</p>
+      </div>
+      <div class="foot-links">
+        <a href="/lessons/0-absolute-basics-python.html">Start Learning</a>
+        <a href="/projects.html">Capstone Projects</a>
+        <a href="/interview.html">Interview Sim</a>
+        <a href="/flashcards.html">Flashcards</a>
+        <a href="/certificate.html">Certificate</a>
+        <a href="/glossary.html">Glossary</a>
+      </div>
+      <div class="foot-copy">&copy; 2026 DS Bridging Bootcamp. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script src="/assets/app.js"></script>
+
+</body>
+</html>
