@@ -270,7 +270,7 @@ def parse_notebook(path, label=None, slug=""):
                     parts.append(
                         f'<div class="output error"><pre>{html.escape(ename + ": " + evalue + "\n" + tb)}</pre></div>'
                     )
-            body_parts.append(f"<section>\n<div class=\"codecell\">\n" + "\n".join(parts) + "\n</div>\n<div class=\"run-output\" id=\"run-output-{hash(code)}\" hidden></div>\n</section>")
+            body_parts.append(f"<section>\n" + "\n".join(parts) + f"\n<div class=\"run-output\" id=\"run-output-{hash_code(code)}\" hidden></div>\n</section>")
             text_parts.append("```python\n" + source + "\n```")
 
     if label:

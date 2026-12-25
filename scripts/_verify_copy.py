@@ -1,0 +1,8 @@
+content = open('public/lessons/04-eda-visualization.html', encoding='utf-8').read()
+print('codecell count:', content.count('class="codecell"'))
+print('codecell-runner count:', content.count('codecell-runner'))
+print('run-btn count:', content.count('run-btn'))
+# Verify copy button will appear once per codecell (JS adds to .codecell elements)
+print('Copy buttons will be added by JS to .codecell elements: one per codecell')
+print('Total codecells:', content.count('class="codecell"'))
+print('Expected copy buttons:', content.count('class="codecell"'))

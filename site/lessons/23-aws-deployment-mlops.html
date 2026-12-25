@@ -126,7 +126,6 @@
 </section>
 
 <section>
-<div class="codecell">
 <div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="2ce89dc0">▶ Run in browser</button><pre class="run-code"><code class="language-python">import os, json, tempfile, numpy as np, pandas as pd
 import joblib
 from sklearn.datasets import make_classification
@@ -139,8 +138,7 @@ ARTIFACTS = tempfile.mkdtemp(prefix=&quot;m23_&quot;)
 print(&quot;artifact dir:&quot;, ARTIFACTS)</code></pre></div></div>
 <div class="output stream"><pre>artifact dir: /home/user/webapp/.pytmp/m23_u5j8q9he
 </pre></div>
-</div>
-<div class="run-output" id="run-output-{hash(code)}" hidden></div>
+<div class="run-output" id="run-output-2ce89dc0" hidden></div>
 </section>
 
 <section>
@@ -159,7 +157,6 @@ print(&quot;artifact dir:&quot;, ARTIFACTS)</code></pre></div></div>
 </section>
 
 <section>
-<div class="codecell">
 <div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="d109b9f0">▶ Run in browser</button><pre class="run-code"><code class="language-python">X, y = make_classification(n_samples=1000, n_features=5, n_informative=3,
                            random_state=42)
 feat_names = [f&quot;f{i}&quot; for i in range(5)]
@@ -174,8 +171,7 @@ model = Pipeline([
 print(&quot;test accuracy:&quot;, round(model.score(X_te, y_te), 3))</code></pre></div></div>
 <div class="output stream"><pre>test accuracy: 0.925
 </pre></div>
-</div>
-<div class="run-output" id="run-output-{hash(code)}" hidden></div>
+<div class="run-output" id="run-output-d109b9f0" hidden></div>
 </section>
 
 <section>
@@ -202,7 +198,6 @@ print(&quot;test accuracy:&quot;, round(model.score(X_te, y_te), 3))</code></pre
 </section>
 
 <section>
-<div class="codecell">
 <div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="a40a3bf6">▶ Run in browser</button><pre class="run-code"><code class="language-python">model_path = os.path.join(ARTIFACTS, &quot;churn_model_v1.joblib&quot;)
 joblib.dump(model, model_path)
 print(&quot;saved:&quot;, os.path.basename(model_path), f&quot;({os.path.getsize(model_path)} bytes)&quot;)
@@ -248,8 +243,7 @@ metadata.json:
   }
 } ...
 </pre></div>
-</div>
-<div class="run-output" id="run-output-{hash(code)}" hidden></div>
+<div class="run-output" id="run-output-a40a3bf6" hidden></div>
 </section>
 
 <section>
@@ -287,7 +281,6 @@ metadata.json:
 </section>
 
 <section>
-<div class="codecell">
 <div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="e536812a">▶ Run in browser</button><pre class="run-code"><code class="language-python">app_code = &#x27;&#x27;&#x27;\
 # app.py  -- a minimal model-serving API (Flask)
 import joblib, pandas as pd
@@ -336,8 +329,7 @@ if __name__ == &quot;__main__&quot;:
     app.run(host=&quot;0.0.0.0&quot;, port=8080)         # 0.0.0.0 so it&#x27;s reachable in a container
 
 </pre></div>
-</div>
-<div class="run-output" id="run-output-{hash(code)}" hidden></div>
+<div class="run-output" id="run-output-e536812a" hidden></div>
 </section>
 
 <section>
@@ -345,7 +337,6 @@ if __name__ == &quot;__main__&quot;:
 </section>
 
 <section>
-<div class="codecell">
 <div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="b700c8d8">▶ Run in browser</button><pre class="run-code"><code class="language-python"># Run the SAME logic inline (no server needed) to prove the request/response cycle:
 def predict_endpoint(payload: dict, model, features):
     &quot;Exactly what the Flask /predict route does, callable in-process.&quot;
@@ -359,8 +350,7 @@ print(&quot;RESPONSE JSON:&quot;, json.dumps(predict_endpoint(incoming_json, loa
 <div class="output stream"><pre>REQUEST  JSON: {&quot;f0&quot;: -0.10911311558082241, &quot;f1&quot;: -0.6011592913187642, &quot;f2&quot;: -0.038835767718248926, &quot;f3&quot;: -0.9586056446824868, &quot;f4&quot;: 1.2203243010303995}
 RESPONSE JSON: {&quot;prediction&quot;: 0, &quot;probability&quot;: 0.0907}
 </pre></div>
-</div>
-<div class="run-output" id="run-output-{hash(code)}" hidden></div>
+<div class="run-output" id="run-output-b700c8d8" hidden></div>
 </section>
 
 <section>
@@ -395,7 +385,6 @@ RESPONSE JSON: {&quot;prediction&quot;: 0, &quot;probability&quot;: 0.0907}
 </section>
 
 <section>
-<div class="codecell">
 <div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="650d5550">▶ Run in browser</button><pre class="run-code"><code class="language-python">dockerfile = &#x27;&#x27;&#x27;\
 # Dockerfile
 FROM python:3.11-slim                 # small, official base image
@@ -428,8 +417,7 @@ Build &amp; run locally:
   curl -X POST localhost:8080/predict -H &#x27;Content-Type: application/json&#x27; \\
        -d &#x27;{&quot;f0&quot;:0.1,&quot;f1&quot;:-0.3,&quot;f2&quot;:1.2,&quot;f3&quot;:0.0,&quot;f4&quot;:-1.1}&#x27;
 </pre></div>
-</div>
-<div class="run-output" id="run-output-{hash(code)}" hidden></div>
+<div class="run-output" id="run-output-650d5550" hidden></div>
 </section>
 
 <section>
@@ -464,7 +452,6 @@ Build &amp; run locally:
 </section>
 
 <section>
-<div class="codecell">
 <div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="048aaa2b">▶ Run in browser</button><pre class="run-code"><code class="language-python"># Illustrate the S3 artifact convention (paths only -- no real upload/network).
 bucket = &quot;s3://my-ml-artifacts&quot;
 print(&quot;Typical S3 layout for model artifacts:&quot;)
@@ -488,8 +475,7 @@ import boto3; boto3.client(&#x27;s3&#x27;).upload_file(
     &#x27;churn_model_v1.joblib&#x27;, &#x27;my-ml-artifacts&#x27;,
     &#x27;models/churn/v1/churn_model_v1.joblib&#x27;)
 </pre></div>
-</div>
-<div class="run-output" id="run-output-{hash(code)}" hidden></div>
+<div class="run-output" id="run-output-048aaa2b" hidden></div>
 </section>
 
 <section>
@@ -528,7 +514,6 @@ import boto3; boto3.client(&#x27;s3&#x27;).upload_file(
 </section>
 
 <section>
-<div class="codecell">
 <div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="e6293b72">▶ Run in browser</button><pre class="run-code"><code class="language-python"># Simple data-drift check: compare live feature means to the training baseline.
 baseline = pd.Series(metadata[&quot;train_feature_means&quot;])
 
@@ -558,8 +543,7 @@ f4      0.8238     0.7028     0.1210  False
 
 Features flagged for drift: [&#x27;f0&#x27;, &#x27;f2&#x27;] -&gt; investigate / consider retraining.
 </pre></div>
-</div>
-<div class="run-output" id="run-output-{hash(code)}" hidden></div>
+<div class="run-output" id="run-output-e6293b72" hidden></div>
 </section>
 
 <section>
@@ -582,14 +566,12 @@ Features flagged for drift: [&#x27;f0&#x27;, &#x27;f2&#x27;] -&gt; investigate /
 </section>
 
 <section>
-<div class="codecell">
 <div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="7dee92d9">▶ Run in browser</button><pre class="run-code"><code class="language-python">import shutil
 shutil.rmtree(ARTIFACTS, ignore_errors=True)
 print(&quot;cleaned up temporary artifacts.&quot;)</code></pre></div></div>
 <div class="output stream"><pre>cleaned up temporary artifacts.
 </pre></div>
-</div>
-<div class="run-output" id="run-output-{hash(code)}" hidden></div>
+<div class="run-output" id="run-output-7dee92d9" hidden></div>
 </section>
 
 <section>

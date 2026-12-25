@@ -124,7 +124,6 @@
 </section>
 
 <section>
-<div class="codecell">
 <div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="a9d23cb6">▶ Run in browser</button><pre class="run-code"><code class="language-python">import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -135,8 +134,7 @@ rng = np.random.default_rng(0)
 print(&quot;Tools ready.&quot;)</code></pre></div></div>
 <div class="output stream"><pre>Tools ready.
 </pre></div>
-</div>
-<div class="run-output" id="run-output-{hash(code)}" hidden></div>
+<div class="run-output" id="run-output-a9d23cb6" hidden></div>
 </section>
 
 <section>
@@ -177,7 +175,6 @@ print(&quot;Tools ready.&quot;)</code></pre></div></div>
 </section>
 
 <section>
-<div class="codecell">
 <div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="23b4c086">▶ Run in browser</button><pre class="run-code"><code class="language-python">print(&quot;Ways to rank top-3 of 8 runners (order matters):&quot;, perm(8, 3))
 print(&quot;Ways to pick a 3-person committee from 8 (order doesn&#x27;t):&quot;, comb(8, 3))
 print(&quot;Distinct 5-card poker hands from 52:&quot;, comb(52, 5))
@@ -194,8 +191,7 @@ Distinct 5-card poker hands from 52: 2598960
 perm(4,2) = 12 == 12
 comb(4,2) = 6 == 6
 </pre></div>
-</div>
-<div class="run-output" id="run-output-{hash(code)}" hidden></div>
+<div class="run-output" id="run-output-23b4c086" hidden></div>
 </section>
 
 <section>
@@ -220,7 +216,6 @@ comb(4,2) = 6 == 6
 </section>
 
 <section>
-<div class="codecell">
 <div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="f79b7274">▶ Run in browser</button><pre class="run-code"><code class="language-python"># Confirm the by-hand arithmetic step by step
 top = 8 * 7 * 6            # this is perm(8,3)
 bottom = 3 * 2 * 1         # this is 3!
@@ -231,8 +226,7 @@ print(&quot;C(8,3) = top / bottom =&quot;, top // bottom, &quot; == comb(8,3)?&q
 bottom (3!) = 6
 C(8,3) = top / bottom = 56  == comb(8,3)? True
 </pre></div>
-</div>
-<div class="run-output" id="run-output-{hash(code)}" hidden></div>
+<div class="run-output" id="run-output-f79b7274" hidden></div>
 </section>
 
 <section>
@@ -278,7 +272,6 @@ C(8,3) = top / bottom = 56  == comb(8,3)? True
 </section>
 
 <section>
-<div class="codecell">
 <div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="15345c56">▶ Run in browser</button><pre class="run-code"><code class="language-python"># Simulate a fair die to confirm P(even OR &gt;4) via the addition rule
 rolls = rng.integers(1, 7, size=200_000)
 p_even = np.mean(rolls % 2 == 0)
@@ -291,8 +284,7 @@ print(f&quot;P(even OR &gt;4): simulated={p_union_sim:.3f}, formula={p_union_for
 <div class="output stream"><pre>P(even)=0.497  P(&gt;4)=0.333  P(both=6)=0.166
 P(even OR &gt;4): simulated=0.664, formula=0.664
 </pre></div>
-</div>
-<div class="run-output" id="run-output-{hash(code)}" hidden></div>
+<div class="run-output" id="run-output-15345c56" hidden></div>
 </section>
 
 <section>
@@ -319,7 +311,6 @@ P(even OR &gt;4): simulated=0.664, formula=0.664
 </section>
 
 <section>
-<div class="codecell">
 <div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="0fa1cb1d">▶ Run in browser</button><pre class="run-code"><code class="language-python">p_no_six_one = 5/6
 p_no_six_four = p_no_six_one ** 4
 p_at_least_one = 1 - p_no_six_four
@@ -334,8 +325,7 @@ print(f&quot;simulated P(at least one six) = {got_a_six:.4f}&quot;)</code></pre>
 P(at least one six) = 0.5177
 simulated P(at least one six) = 0.5177
 </pre></div>
-</div>
-<div class="run-output" id="run-output-{hash(code)}" hidden></div>
+<div class="run-output" id="run-output-0fa1cb1d" hidden></div>
 </section>
 
 <section>
@@ -400,7 +390,6 @@ simulated P(at least one six) = 0.5177
 </section>
 
 <section>
-<div class="codecell">
 <div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="fd484350">▶ Run in browser</button><pre class="run-code"><code class="language-python">p_disease = 0.01
 p_pos_given_disease = 0.99        # sensitivity
 p_pos_given_healthy = 0.05        # 1 - specificity
@@ -434,8 +423,7 @@ P(sick | +) = 99/594 = 0.167
 <div class="output stream"><pre>
 simulated P(disease | positive) = 0.167
 </pre></div>
-</div>
-<div class="run-output" id="run-output-{hash(code)}" hidden></div>
+<div class="run-output" id="run-output-fd484350" hidden></div>
 </section>
 
 <section>
@@ -470,7 +458,6 @@ simulated P(disease | positive) = 0.167
 </section>
 
 <section>
-<div class="codecell">
 <div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="e492efcb">▶ Run in browser</button><pre class="run-code"><code class="language-python"># Naive Bayes FROM SCRATCH on a tiny spam problem (word-presence features)
 docs = [
     (&quot;win money now&quot;, 1), (&quot;cheap money offer&quot;, 1), (&quot;win free prize&quot;, 1),
@@ -504,8 +491,7 @@ for msg in [&quot;win free money&quot;, &quot;project meeting today&quot;, &quot
 &#x27;project meeting today&#x27;  -&gt; HAM
 &#x27;cheap prize now&#x27;  -&gt; SPAM
 </pre></div>
-</div>
-<div class="run-output" id="run-output-{hash(code)}" hidden></div>
+<div class="run-output" id="run-output-e492efcb" hidden></div>
 </section>
 
 <section>
@@ -519,7 +505,6 @@ for msg in [&quot;win free money&quot;, &quot;project meeting today&quot;, &quot
 </section>
 
 <section>
-<div class="codecell">
 <div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="ee21319a">▶ Run in browser</button><pre class="run-code"><code class="language-python"># The professional version: same idea, scaled up with scikit-learn
 from sklearn.feature_extraction.text import CountVectorizer
 from sklearn.naive_bayes import MultinomialNB
@@ -536,8 +521,7 @@ for t, p in zip(tests, model.predict(vec.transform(tests))):
 <div class="output stream"><pre>&#x27;win money prize&#x27; -&gt; SPAM
 &#x27;deadline meeting notes&#x27; -&gt; HAM
 </pre></div>
-</div>
-<div class="run-output" id="run-output-{hash(code)}" hidden></div>
+<div class="run-output" id="run-output-ee21319a" hidden></div>
 </section>
 
 <section>
@@ -556,15 +540,13 @@ for t, p in zip(tests, model.predict(vec.transform(tests))):
 </section>
 
 <section>
-<div class="codecell">
 <div class="codecell-runner"><div class="codecell"><button class="run-btn" type="button" aria-label="Run this code cell in the browser" data-hash="d307ad01">▶ Run in browser</button><pre class="run-code"><code class="language-python">fig, ax = plt.subplots(1, 3, figsize=(13, 3.5))
 sns.histplot(rng.binomial(10, 0.3, 5000), ax=ax[0], discrete=True); ax[0].set_title(&quot;Binomial(10, 0.3)&quot;)
 sns.histplot(rng.poisson(2.0, 5000), ax=ax[1], discrete=True); ax[1].set_title(&quot;Poisson(2)&quot;)
 sns.histplot(rng.exponential(2.0, 5000), ax=ax[2]); ax[2].set_title(&quot;Exponential(2)&quot;)
 plt.tight_layout(); plt.show()</code></pre></div></div>
 <figure class="notebook-figure"><img src="/assets/img/16-probability-combinatorics-bayes-01.png" loading="lazy" decoding="async" alt="Lesson output figure 1"><figcaption>Figure 1</figcaption></figure>
-</div>
-<div class="run-output" id="run-output-{hash(code)}" hidden></div>
+<div class="run-output" id="run-output-d307ad01" hidden></div>
 </section>
 
 <section>
