@@ -437,6 +437,8 @@ button.btn{appearance:none}
 .run-badge:hover{border-color:var(--brand);color:var(--brand-ink);text-decoration:none}
 .run-badge.colab img{height:20px;width:auto}
 .run-badge.github{font-size:.82rem}
+.share-btn{padding:.5rem 1rem;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--ink-soft);cursor:pointer;font-size:.85rem;font-weight:600;transition:all .2s;margin-top:.75rem}
+.share-btn:hover{border-color:var(--brand);color:var(--brand);transform:translateY(-1px)}
 .lesson-progress-bar{height:5px;border-radius:99px;background:var(--border);margin-top:1.25rem;overflow:hidden;max-width:320px}
 .lesson-progress-fill{height:100%;background:var(--grad);border-radius:99px}
 .lesson-content{max-width:var(--maxw);margin:0 auto;padding:3rem 1.5rem 5rem;display:flex;flex-direction:column;gap:2rem}

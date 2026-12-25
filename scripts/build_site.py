@@ -352,6 +352,14 @@ FOOTER_HTML = f'''  <footer class="foot">
     </div>
   </footer>
 
+  <nav id="bottom-nav" aria-label="Mobile navigation">
+    <a href="{FIRST_LESSON}">📚 Lessons</a>
+    <a href="/modules.html">🗺️ Explore</a>
+    <a href="/flashcards.html">🃏 Flashcards</a>
+    <a href="/interview.html">💼 Interview</a>
+    <a href="/certificate.html">🎓 Certificate</a>
+  </nav>
+
   <script src="/assets/app.js"></script>'''
 
 
@@ -676,6 +684,7 @@ def build_lesson_html(title, body, prev_link, next_link, module_num, label, slug
       <div class="lesson-progress-bar"><div class="lesson-progress-fill" id="lesson-progress-fill"></div></div>
       <p id="lesson-progress-label" style="color:var(--muted);font-size:.85rem;margin-top:.5rem"></p>
 {run_badges}
+      <button class="share-btn" type="button" data-title="I just completed {title} on DS Bridging Bootcamp! 🚀" aria-label="Share this lesson">📤 Share</button>
     </div>
   </header>
 
