@@ -247,16 +247,25 @@
   }
 
   /* ---------------------------------------------------------------
-     Flashcards deck
+     Flashcards deck (spaced repetition)
   --------------------------------------------------------------- */
   var fcDeck = document.getElementById('fc-deck');
-  if (fcDeck && window.DSBQuiz && window.DSBQuiz.concepts) {
-    var concepts = window.DSBQuiz.concepts.slice();
+  if (fcDeck && window.DSBQuiz && window.DSBQuiz.flashcards) {
+    var allCards = window.DSBQuiz.flashcards.slice();
     var fcIdx = 0;
     var fcCountEl = document.getElementById('fc-count');
     var fcPrev = document.getElementById('fc-prev');
     var fcNext = document.getElementById('fc-next');
     var fcShuffle = document.getElementById('fc-shuffle');
+    var fcFilter = document.getElementById('fc-filter');
+    var correctCount = 0;
+
+    // Populate category filter
+    if (fcFilter) {
+      var cats = Array.from(new Set(allCards.map(function (c) { return c.cat; }))).sort();
+      fcFilter.innerHTML = '<option value="all">All categories</option>' +
+        cats.map(function (c) { return '<option value="' + escapeHtml(c) + '">' + escapeHtml(c) + '</option>'; }).join('');
+    }
 
     function shuffle(arr) {
       for (var i = arr.length - 1; i > 0; i--) {
@@ -265,25 +274,48 @@
       }
       return arr;
     }
+    function getFiltered() {
+      if (!fcFilter) return allCards;
+      var cat = fcFilter.value;
+      if (cat === 'all') return allCards;
+      return allCards.filter(function (c) { return c.cat === cat; });
+    }
+    var concepts = getFiltered();
     function renderFC() {
       var c = concepts[fcIdx];
       fcDeck.innerHTML =
         '<div class="fc-card" role="button" tabindex="0" aria-label="Flashcard">' +
         '  <div class="fc-front"><div class="fc-question">' + escapeHtml(c.q) + '</div><div class="fc-flip-hint">Tap or press Enter to flip</div></div>' +
-        '  <div class="fc-back"><span class="fc-answer-label">Answer</span><div class="fc-answer">' + escapeHtml(c.a) + '</div></div>' +
+        '  <div class="fc-back"><span class="fc-answer-label">Answer (' + c.cat + ', ' + c.level + ')</span><div class="fc-answer">' + escapeHtml(c.a) + '</div>' +
+        '  <div class="fc-actions"><button type="button" class="fc-btn fc-yes" aria-label="Got it">✅</button><button type="button" class="fc-btn fc-no" aria-label="Need practice">❌</button></div>' +
+        '  </div>' +
         '</div>';
       var card = fcDeck.querySelector('.fc-card');
-      card.addEventListener('click', function () { card.classList.toggle('flipped'); });
+      var flipped = false;
+      card.addEventListener('click', function () { flipped = !flipped; card.classList.toggle('flipped'); });
       card.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); card.classList.toggle('flipped'); }
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flipped = !flipped; card.classList.toggle('flipped'); }
       });
-      if (fcCountEl) fcCountEl.textContent = (fcIdx + 1) + ' / ' + concepts.length;
+      var yesBtn = card.querySelector('.fc-yes');
+      var noBtn = card.querySelector('.fc-no');
+      if (yesBtn) yesBtn.addEventListener('click', function (e) { e.stopPropagation(); correctCount++; advance(); });
+      if (noBtn) noBtn.addEventListener('click', function (e) { e.stopPropagation(); advance(); });
+      if (fcCountEl) fcCountEl.textContent = (fcIdx + 1) + ' / ' + concepts.length + '  ·  ✅ ' + correctCount;
       if (fcPrev) fcPrev.disabled = fcIdx === 0;
       if (fcNext) fcNext.disabled = fcIdx === concepts.length - 1;
     }
+    function advance() {
+      if (fcIdx < concepts.length - 1) { fcIdx++; renderFC(); }
+      else {
+        fcDeck.innerHTML = '<div class="fc-done"><h3>Deck complete!</h3><p>You scored <b>' + correctCount + ' / ' + concepts.length + '</b> correct.</p><button type="button" class="btn btn-primary" id="fc-restart">Study again</button></div>';
+        var restart = document.getElementById('fc-restart');
+        if (restart) restart.addEventListener('click', function () { fcIdx = 0; correctCount = 0; concepts = getFiltered(); renderFC(); });
+      }
+    }
     if (fcPrev) fcPrev.addEventListener('click', function () { if (fcIdx > 0) { fcIdx--; renderFC(); } });
     if (fcNext) fcNext.addEventListener('click', function () { if (fcIdx < concepts.length - 1) { fcIdx++; renderFC(); } });
-    if (fcShuffle) fcShuffle.addEventListener('click', function () { shuffle(concepts); fcIdx = 0; renderFC(); });
+    if (fcShuffle) fcShuffle.addEventListener('click', function () { shuffle(allCards); concepts = getFiltered(); fcIdx = 0; correctCount = 0; renderFC(); });
+    if (fcFilter) fcFilter.addEventListener('change', function () { concepts = getFiltered(); fcIdx = 0; correctCount = 0; renderFC(); });
     document.addEventListener('keydown', function (e) {
       if (!fcDeck) return;
       if (e.key === 'ArrowRight' && fcIdx < concepts.length - 1) { fcIdx++; renderFC(); }

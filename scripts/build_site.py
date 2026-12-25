@@ -511,6 +511,7 @@ def build_index_html():
         <span>🗂️ Realistic messy datasets</span>
         <span>🎓 Printable certificate</span>
         <span>💬 {glossary_n}-term glossary</span>
+      <div id="progress-panel" hidden></div>
       </div>
     </div>
   </header>
@@ -736,6 +737,9 @@ def build_flashcards_html():
   <div class="tool-wrap">
     <div class="deck-toolbar">
       <span class="deck-count" id="fc-count">0 / 0</span>
+      <select id="fc-filter" class="nav-btn" aria-label="Filter by category">
+        <option value="all">All categories</option>
+      </select>
       <div class="deck-nav">
         <button class="nav-btn" id="fc-prev" type="button" aria-label="Previous card">←</button>
         <button class="nav-btn text" id="fc-shuffle" type="button">🔀 Shuffle</button>
