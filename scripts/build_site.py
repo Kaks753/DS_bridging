@@ -378,6 +378,19 @@ def head(title, description, theme_color=BRAND_COLOR, extra=""):
 <meta name="twitter:title" content="{title}">
 <meta name="twitter:description" content="{description}">
 <meta name="twitter:image" content="{OG_IMAGE}">
+<script type="application/ld+json">
+{{
+  "@context": "https://schema.org",
+  "@type": "Course",
+  "name": "{title}",
+  "description": "{description}",
+  "provider": {{
+    "@type": "Organization",
+    "name": "DS Bridging Bootcamp"
+  }},
+  "url": "{SITE_URL}{extra.split('canonical')[0] if 'canonical' in extra else ''}"
+}}
+</script>
 {extra}</head>'''
 
 
@@ -668,9 +681,12 @@ def build_lesson_html(title, body, prev_link, next_link, module_num, label, slug
 
   <main class="lesson-content" id="content">
 {nav_links}
-    <article class="lesson-body">
-      {body}
-    </article>
+    <div class="lesson-wrapper">
+      <aside id="lesson-toc"></aside>
+      <article class="lesson-body">
+        {body}
+      </article>
+    </div>
 {nav_links}
   </main>
 

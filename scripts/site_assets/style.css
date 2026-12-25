@@ -656,3 +656,45 @@ button.btn{appearance:none}
   .cert-actions{flex-direction:column;align-items:center}
   .cert-actions .btn{width:100%;max-width:280px}
 }
+
+/* ---------- Lesson wrapper with TOC ---------- */
+.lesson-wrapper{display:block;gap:2rem;margin:1.5rem 0}
+.lesson-wrapper aside#lesson-toc{display:none}
+.lesson-wrapper .lesson-body{width:100%}
+@media(min-width:901px){
+  .lesson-wrapper{display:grid;grid-template-columns:220px 1fr}
+  .lesson-wrapper aside#lesson-toc{display:block;position:sticky;top:100px;height:fit-content;max-height:calc(100vh - 120px);overflow-y:auto;padding:1rem;background:var(--surface);border:1px solid var(--border);border-radius:12px}
+}
+.toc-title{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:.5rem;font-weight:600}
+.toc-list{list-style:none;padding:0;margin:0}
+.toc-list li{margin:.25rem 0}
+.toc-list a{display:block;padding:.3rem .5rem;border-radius:6px;font-size:.85rem;color:var(--ink-soft);text-decoration:none;transition:all .15s}
+.toc-list a:hover{color:var(--brand);background:var(--bg-alt)}
+.toc-list a.active{color:var(--brand);background:rgba(124,92,255,.1);font-weight:600}
+.toc-h3{padding-left:1.25rem}
+.toc-h3 a{font-size:.8rem}
+@media(max-width:768px){
+  .lesson-wrapper{grid-template-columns:1fr}
+}
+
+/* ---------- Progress bar ---------- */
+.progress-bar{width:100%;height:8px;background:var(--bg-alt);border-radius:999px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--brand),var(--accent));border-radius:999px;transition:width .3s ease}
+.progress-row{display:flex;justify-content:space-between;align-items:center;padding:.4rem 0}
+.progress-row b{color:var(--brand-ink)}
+
+/* ---------- Exercise solutions ---------- */
+.exercise{background:var(--bg-alt);border:1px solid var(--border);border-radius:12px;padding:1.25rem;margin:1.5rem 0}
+.exercise .solution{display:none;margin-top:1rem;padding-top:1rem;border-top:1px solid var(--border);color:var(--ink-soft)}
+.exercise .solution.open{display:block}
+.solution-toggle{padding:.4rem .8rem;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--ink-soft);cursor:pointer;font-size:.85rem}
+.solution-toggle:hover{border-color:var(--brand);color:var(--brand)}
+
+/* ---------- Mobile bottom nav ---------- */
+#bottom-nav{position:fixed;bottom:0;left:0;right:0;display:none;background:var(--surface);border-top:1px solid var(--border);padding:.5rem;z-index:1000;justify-content:space-around;gap:.5rem}
+#bottom-nav a{flex:1;text-align:center;padding:.5rem;border-radius:8px;color:var(--ink-soft);font-size:.75rem;text-decoration:none}
+#bottom-nav a.active{color:var(--brand);background:rgba(124,92,255,.1)}
+@media(max-width:640px){
+  #bottom-nav{display:flex}
+  body{padding-bottom:60px}
+}
