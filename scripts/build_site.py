@@ -47,14 +47,24 @@ OG_IMAGE = SITE_URL + "/assets/og-cover.png"
 
 # Bridge-logo mark as inline SVG (reused for nav brand + favicon source).
 LOGO_SVG_INLINE = (
-    '<svg class="logo-mark" width="28" height="28" viewBox="0 0 48 48" fill="none" '
+    '<svg class="logo-mark" width="28" height="28" viewBox="0 0 64 64" fill="none" '
     'aria-hidden="true" xmlns="http://www.w3.org/2000/svg">'
-    '<defs><linearGradient id="lg" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">'
-    '<stop stop-color="#7c5cff"/><stop offset="1" stop-color="#4dd0e1"/></linearGradient></defs>'
-    '<rect x="9" y="12" width="3.2" height="26" rx="1.4" fill="url(#lg)"/>'
-    '<rect x="35.8" y="7" width="3.2" height="31" rx="1.4" fill="url(#lg)"/>'
-    '<path d="M4 34 L44 27" stroke="url(#lg)" stroke-width="3.2" stroke-linecap="round"/>'
-    '<path d="M10.6 13 C18 26, 30 22, 37.4 8.5" stroke="url(#lg)" stroke-width="2.2" fill="none" stroke-linecap="round"/>'
+    '<defs>'
+    '<linearGradient id="lg" x1="0%" y1="0%" x2="100%" y2="100%">'
+    '<stop offset="0%" style="stop-color:#0f172a"/><stop offset="100%" style="stop-color:#1e293b"/></linearGradient>'
+    '<filter id="iconBezel" x="-20%" y="-20%" width="140%" height="140%">'
+    '<feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#000000" flood-opacity="0.4"/>'
+    '<feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>'
+    '<linearGradient id="bridgeGrad" x1="0%" y1="0%" x2="100%" y2="100%">'
+    '<stop offset="0%" style="stop-color:#2563eb"/><stop offset="100%" style="stop-color:#1e40af"/></linearGradient>'
+    '</defs>'
+    '<rect x="0" y="0" width="64" height="64" rx="16" fill="url(#lg)" filter="url(#iconBezel)"/>'
+    '<text x="32" y="38" font-size="26" font-family="system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" '
+    'font-weight="700" fill="#f1f5f9" text-anchor="middle" letter-spacing="1">DS</text>'
+    '<g transform="translate(24, 50)">'
+    '<line x1="0" y1="0" x2="16" y2="0" stroke="url(#bridgeGrad)" stroke-width="3" stroke-linecap="round"/>'
+    '<polygon points="16,-4 24,0 16,4" fill="url(#bridgeGrad)"/>'
+    '</g>'
     '</svg>'
 )
 

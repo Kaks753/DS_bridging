@@ -1,0 +1,18 @@
+<!-- DS Bridging Logo - Monochrome (for print, embroidery, etc.) -->
+<svg width="200" height="60" viewBox="0 0 200 60" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="monoBezel" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000000" flood-opacity="0.3"/>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <g filter="url(#monoBezel)" fill="#1e293b">
+    <text x="20" y="28" font-size="20" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-weight="600" letter-spacing="2">DS</text>
+    <text x="56" y="34" font-size="28" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-weight="700" letter-spacing="-1">Bridging</text>
+  </g>
+  <g transform="translate(80, 14)">
+    <line x1="0" y1="-6" x2="30" y2="6" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+    <polygon points="30,0 42,-6 42,6" fill="#1e293b"/>
+  </g>
+  <text x="20" y="50" font-size="11" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" fill="#64748b" letter-spacing="1" font-weight="500">Data Science Bootcamp</text>
+</svg>
